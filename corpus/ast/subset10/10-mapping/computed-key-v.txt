@@ -11,12 +11,14 @@
         (value-type (position 24:5 24:8) int))
       (rest
         (value-type (position 25:5 25:11) string))))
-  (variable (position 28:1 28:24) moduleKey (position 28:8 28:17) (type
-    (value-type (position 28:1 28:7) string)) (expr
-    (literal (position 28:20 28:23) a)))
-  (variable (position 29:1 29:15) calls (position 29:5 29:10) (type
-    (value-type (position 29:1 29:4) int)) (expr
-    (literal (position 29:13 29:14) 0)))
+  (var-def (position 28:1 28:24)
+    (variable (position 28:1 28:24) moduleKey (position 28:8 28:17) (type
+      (value-type (position 28:1 28:7) string)) (expr
+      (literal (position 28:20 28:23) a))))
+  (var-def (position 29:1 29:15)
+    (variable (position 29:1 29:15) calls (position 29:5 29:10) (type
+      (value-type (position 29:1 29:4) int)) (expr
+      (literal (position 29:13 29:14) 0))))
   (function (position 31:1 34:2) nextKey (position 31:10 31:17) () (
     (return-type-desc (position 31:28 31:34)
       (value-type (position 31:28 31:34) string)))

@@ -1,9 +1,10 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 24:1 24:35) seed (position 24:26 24:30) (type
-    (intersection-type (position 24:7 24:25)
-      (value-type (position 24:7 24:15) readonly)
-      (value-type (position 24:18 24:25) anydata))))
+  (var-def (position 24:1 24:35)
+    (variable (position 24:1 24:35) seed (position 24:26 24:30) (type
+      (intersection-type (position 24:7 24:25)
+        (value-type (position 24:7 24:15) readonly)
+        (value-type (position 24:18 24:25) anydata)))))
   (type-definition (position 20:1 22:4) Outer (position 20:6 20:11)
     (record-type (position 20:12 22:3)
       (field (position 21:5 21:22) inner

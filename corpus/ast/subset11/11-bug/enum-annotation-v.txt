@@ -10,12 +10,14 @@
     (attach-point type))
   (annotation (position 21:1 21:27) marker (position 21:12 21:18)
     (attach-point type))
-  (const (position 26:5 26:8) RED (position 26:5 26:8) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 26:5 26:8) RED)))
-  (const (position 27:5 27:10) GREEN (position 27:5 27:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 27:5 27:10) GREEN)))
+  (var-def (position 26:5 26:8)
+    (const (position 26:5 26:8) RED (position 26:5 26:8) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 26:5 26:8) RED))))
+  (var-def (position 27:5 27:10)
+    (const (position 27:5 27:10) GREEN (position 27:5 27:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 27:5 27:10) GREEN))))
   (type-definition (position 23:1 28:2) Color (position 25:6 25:11) enum
     (annotation-attachment (position 23:1 23:16) info (position 23:2 23:6)
       (mapping-constructor-expr (position 23:7 23:16)

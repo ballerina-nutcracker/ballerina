@@ -103,9 +103,20 @@ type (
 		IsDeclaredWithVar bool
 	}
 
+	// BLangVariableDef defines Var. When Pattern is non-nil, Var is the `$bp$N` root that holds the initializer's
+	// value and Pattern binds the declared variables from it; Pattern is nil for a capture or wildcard declaration.
 	BLangVariableDef struct {
 		bLangStatementBase
-		Var *BLangVariable
+		Var     *BLangVariable
+		Pattern BindingPatternNode
+	}
+
+	// BLangDestructuringAssignment is `Pattern = Expr;`, where Pattern is a list binding pattern whose captures and
+	// rests refer to existing variables. `_ = e;` is a BLangAssignment.
+	BLangDestructuringAssignment struct {
+		bLangStatementBase
+		Pattern BindingPatternNode
+		Expr    BLangActionOrExpression
 	}
 
 	BLangReturn struct {
@@ -229,6 +240,7 @@ var (
 	_ BLangNode = &BLangWhile{}
 	_ BLangNode = &BLangForeach{}
 	_ BLangNode = &BLangVariableDef{}
+	_ BLangNode = &BLangDestructuringAssignment{}
 	_ BLangNode = &BLangReturn{}
 	_ BLangNode = &BLangPanic{}
 	_ BLangNode = &BLangMatchStatement{}

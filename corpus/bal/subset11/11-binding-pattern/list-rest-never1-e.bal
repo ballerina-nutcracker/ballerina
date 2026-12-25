@@ -14,8 +14,35 @@
 // specific language governing permissions and limitations
 // under the License.
 
+function stop() returns never {
+    panic error("stop");
+}
+
+function use(never value) {
+    use(value);
+}
+
+public never [_, ...r] = stop(); // @error
+
+var [_, ...moduleRest] = stop(); // @error
+
+function typedDecls() {
+    never [] = stop(); // @error
+    never [a, [b]] = stop(); // @error
+    use(a);
+    use(b);
+    never [_, ...s] = stop(); // @error
+    use(s);
+}
+
+function inferredDecls() {
+    var [_] = stop(); // @error
+    var [c, _] = stop(); // @error
+    use(c);
+    var [_, ...t] = stop(); // @error
+    use(t);
+}
+
 public function main() {
-    [int, int][] xs = [[1, 2], [3, 4]];
-    foreach [int, int] [a, b] in xs { // @error unsupported list binding must diagnose, not crash
-    }
+    use(moduleRest);
 }

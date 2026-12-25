@@ -1,14 +1,15 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 56:1 58:43) moduleCalculator (position 58:3 58:19) (type
-    (object-type (position 56:1 58:2)
-      (method-decl (position 57:5 57:55) add public (
-        (param (position 57:25 57:30) x (position 57:29 57:30)
-          (value-type (position 57:25 57:28) int))
-        (param (position 57:32 57:41) y (position 57:36 57:37)
-          (value-type (position 57:32 57:35) int)
-          (literal (position 57:40 57:41) 2))) (
-        (value-type (position 57:51 57:54) int))))))
+  (var-def (position 56:1 58:43)
+    (variable (position 56:1 58:43) moduleCalculator (position 58:3 58:19) (type
+      (object-type (position 56:1 58:2)
+        (method-decl (position 57:5 57:55) add public (
+          (param (position 57:25 57:30) x (position 57:29 57:30)
+            (value-type (position 57:25 57:28) int))
+          (param (position 57:32 57:41) y (position 57:36 57:37)
+            (value-type (position 57:32 57:35) int)
+            (literal (position 57:40 57:41) 2))) (
+          (value-type (position 57:51 57:54) int)))))))
   (type-definition (position 19:1 22:4) Config (position 19:6 19:12)
     (record-type (position 19:13 22:3)
       (field (position 20:5 20:11) x

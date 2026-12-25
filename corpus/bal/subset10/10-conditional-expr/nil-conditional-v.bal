@@ -34,7 +34,11 @@ function abort() returns never {
 }
 
 function neverResult() {
-    never _ = abort() ?: 1;
+    takeNever(abort() ?: 1);
+}
+
+function takeNever(never value) {
+    takeNever(value);
 }
 
 function mixedResult(int|string? value) returns int|string {

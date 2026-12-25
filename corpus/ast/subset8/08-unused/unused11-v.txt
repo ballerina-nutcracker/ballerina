@@ -1,12 +1,15 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (const (position 20:1 20:17) R (position 20:7 20:8) () (
-    (literal (position 20:11 20:16) red)))
-  (const (position 21:1 21:19) G (position 21:7 21:8) () (
-    (literal (position 21:11 21:18) green)))
-  (const (position 22:1 22:18) B (position 22:7 22:8) () (
-    (literal (position 22:11 22:17) blue)))
+  (var-def (position 20:1 20:17)
+    (const (position 20:1 20:17) R (position 20:7 20:8) () (
+      (literal (position 20:11 20:16) red))))
+  (var-def (position 21:1 21:19)
+    (const (position 21:1 21:19) G (position 21:7 21:8) () (
+      (literal (position 21:11 21:18) green))))
+  (var-def (position 22:1 22:18)
+    (const (position 22:1 22:18) B (position 22:7 22:8) () (
+      (literal (position 22:11 22:17) blue))))
   (type-definition (position 24:1 24:18) Color (position 24:6 24:11)
     (union-type (position 24:12 24:17)
       (union-type (position 24:12 24:15)

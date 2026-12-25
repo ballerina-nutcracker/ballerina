@@ -1,0 +1,13 @@
+module $anon.. v 0.0.0;
+$bp$0  [int, int, never...];
+a  int;
+b  int;
+x  int;
+main() -> nil{
+  bb0 {
+    %1 = println(x,a) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

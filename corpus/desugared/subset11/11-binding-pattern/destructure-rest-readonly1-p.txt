@@ -1,0 +1,62 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
+  (import-package (position unknown) ballerina (position 21:9 21:18) lang (position 21:9 21:18) array (position 21:9 21:18) (as lang.array (position 21:9 21:18)))
+  (function (position 19:1 23:2) push (position 19:10 19:14) (
+    (variable (position 19:15 19:26) v (position 19:25 19:26) (type
+      (union-type (position 19:15 19:24)
+        (value-type (position 19:15 19:18) any)
+        (error-type (position 19:19 19:24)))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:28 23:2)
+      (if (position 20:5 22:6)
+        (type-test-expr is (position 20:8 20:26)
+          (simple-var-ref (position 20:8 20:9) v (position 20:8 20:9))
+          (array-type (position 20:13 20:26)
+            (union-type (position 20:14 20:23)
+              (value-type (position 20:14 20:17) any)
+              (error-type (position 20:18 20:23))) dimensions: 1 ([])))
+        (block-stmt (position 20:27 22:6)
+          (expression-stmt (position 21:9 21:19)
+            (invocation (position 21:9 21:18) lang.array (position 21:9 21:18) push (position 21:11 21:15) (
+              (simple-var-ref (position 21:9 21:10) v (position 21:9 21:10))
+              (literal (position 21:16 21:17) 9))))) ())
+      (block-stmt (position 20:5 23:2))))
+  (function (position 25:1 32:2) main (position 25:17 25:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 25:24 32:2)
+      (var-def (position 26:5 26:11)
+        (variable (position 26:5 26:11) a (position 26:9 26:10) (type
+          (value-type (position 26:5 26:8) int))))
+      (var-def (position 27:5 27:16)
+        (variable (position 27:5 27:16) r (position 27:14 27:15) (type
+          (value-type (position 27:5 27:13) readonly))))
+      (var-def (position 29:5 29:27)
+        (variable (position 29:5 29:27) $desugar$0 (position <built-in>) (expr
+          (list-constructor-expr (position 29:17 29:26)
+            (literal (position 29:18 29:19) 1)
+            (literal (position 29:21 29:22) 2)
+            (literal (position 29:24 29:25) 3)))))
+      (assignment (position 29:6 29:7)
+        (simple-var-ref (position 29:6 29:7) a (position 29:6 29:7))
+        (index-based-access (position 29:6 29:7)
+          (simple-var-ref (position 29:6 29:7) $desugar$0 (position <built-in>))
+          (numeric-literal (position 29:6 29:7) 0)))
+      (assignment (position 29:9 29:13)
+        (simple-var-ref (position 29:12 29:13) r (position 29:12 29:13))
+        (invocation (position 29:9 29:13) lang.__internal (position <built-in>) listRest (position <built-in>) (
+          (simple-var-ref (position 29:9 29:13) $desugar$0 (position <built-in>))
+          (numeric-literal (position 29:9 29:13) 1)
+          (typedesc-expr (position 29:9 29:13)))))
+      (expression-stmt (position 30:5 30:39)
+        (invocation (position 30:5 30:38) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (simple-var-ref (position 30:16 30:17) a (position 30:16 30:17))
+          (literal (position 30:19 30:22)  )
+          (type-test-expr is (position 30:24 30:37)
+            (simple-var-ref (position 30:24 30:25) r (position 30:24 30:25))
+            (value-type (position 30:29 30:37) readonly)))))
+      (expression-stmt (position 31:5 31:13)
+        (invocation (position 31:5 31:12) push (position 31:5 31:9) (
+          (simple-var-ref (position 31:10 31:11) r (position 31:10 31:11))))))))

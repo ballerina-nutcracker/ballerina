@@ -18,9 +18,10 @@
 enum Colour { G = } // @error
 -- ast --
 (package (position unknown)
-  (const (position 17:15 17:19) G (position 17:15 17:17) enum-member (
-    (value-type (position <built-in>) string)) (
-    (simple-var-ref (position 17:19 17:19) (bad-identifier) (position 17:19 17:19))))
+  (var-def (position 17:15 17:19)
+    (const (position 17:15 17:19) G (position 17:15 17:17) enum-member (
+      (value-type (position <built-in>) string)) (
+      (simple-var-ref (position 17:19 17:19) (bad-identifier) (position 17:19 17:19)))))
   (type-definition (position 1:1 18:1) Colour (position 17:6 17:13) enum
     (user-defined-type (position 17:15 17:17) G (position 17:15 17:17))))
 -- stderr --

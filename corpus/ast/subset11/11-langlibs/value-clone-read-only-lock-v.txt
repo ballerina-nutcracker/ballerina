@@ -1,12 +1,13 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:30) data (position 19:16 19:20) (type
-    (array-type (position 19:10 19:15)
-      (value-type (position 19:10 19:13) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 19:23 19:29)
-      (literal (position 19:24 19:25) 1)
-      (literal (position 19:27 19:28) 2))))
+  (var-def (position 19:1 19:30)
+    (variable (position 19:1 19:30) data (position 19:16 19:20) (type
+      (array-type (position 19:10 19:15)
+        (value-type (position 19:10 19:13) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 19:23 19:29)
+        (literal (position 19:24 19:25) 1)
+        (literal (position 19:27 19:28) 2)))))
   (function (position 23:1 27:2) snapshot (position 23:19 23:27) () (
     (return-type-desc (position 23:38 23:54)
       (intersection-type (position 23:38 23:54)

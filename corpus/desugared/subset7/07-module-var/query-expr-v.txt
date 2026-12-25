@@ -1,15 +1,18 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (variable (position 19:1 19:30) base (position 19:7 19:11) (type
-    (array-type (position 19:1 19:6)
-      (value-type (position 19:1 19:4) int) dimensions: 1 ([]))))
-  (variable (position 20:1 20:49) doubled (position 20:7 20:14) (type
-    (array-type (position 20:1 20:6)
-      (value-type (position 20:1 20:4) int) dimensions: 1 ([]))))
-  (variable (position 21:1 21:60) evens (position 21:7 21:12) (type
-    (array-type (position 21:1 21:6)
-      (value-type (position 21:1 21:4) int) dimensions: 1 ([]))))
+  (var-def (position 19:1 19:30)
+    (variable (position 19:1 19:30) base (position 19:7 19:11) (type
+      (array-type (position 19:1 19:6)
+        (value-type (position 19:1 19:4) int) dimensions: 1 ([])))))
+  (var-def (position 20:1 20:49)
+    (variable (position 20:1 20:49) doubled (position 20:7 20:14) (type
+      (array-type (position 20:1 20:6)
+        (value-type (position 20:1 20:4) int) dimensions: 1 ([])))))
+  (var-def (position 21:1 21:60)
+    (variable (position 21:1 21:60) evens (position 21:7 21:12) (type
+      (array-type (position 21:1 21:6)
+        (value-type (position 21:1 21:4) int) dimensions: 1 ([])))))
   (function (position 19:14 19:29) init (position <built-in>) () ()
     (block-function-body (position 19:14 19:29)
       (assignment (position 19:14 19:29)

@@ -93,11 +93,12 @@ func walkQueryExpr(cx *functionContext, expr *ast.BLangQueryExpr) desugaredNode[
 		seenKeysRef = createQueryMapStore(cx, &initStmts, basePos)
 	}
 
-	loopBinding, ok := queryRowBindingFromVarDef(cx, fromClause.VariableDefinitionNode, "from")
+	loopBindings, ok := queryRowBindingsFromVarDef(cx, fromClause.VariableDefinitionNode, "from")
 	if !ok {
 		return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
 	}
-	initStmts = append(initStmts, createQueryBindingDeclaration(loopBinding, basePos))
+	initStmts = append(initStmts, createQueryBindingDeclarations(loopBindings, basePos)...)
+	loopBinding := loopBindings[0]
 	stageInput := queryOrderStageInput{
 		rowCountRef: lenRef,
 	}
@@ -203,6 +204,9 @@ type queryRowBinding struct {
 	symbol          model.SymbolRef
 	valueTy         semtypes.SemType
 	groupAggregated bool
+	// pattern is the binding pattern of a clause variable. Each time the clause assigns the variable, the pattern's
+	// variables, which are the bindings that follow this one, are bound from it.
+	pattern ast.BindingPatternNode
 }
 
 type queryOrderStageInput struct {
@@ -374,23 +378,19 @@ func appendInitialQueryRows(
 	initStmts *[]ast.StatementNode,
 	pos diagnostics.Location,
 ) ([]queryRowBinding, bool) {
-	loopBinding, ok := queryRowBindingFromVarDef(cx, fromClause.VariableDefinitionNode, "from")
+	loopBindings, ok := queryRowBindingsFromVarDef(cx, fromClause.VariableDefinitionNode, "from")
 	if !ok {
 		return nil, false
 	}
-	*initStmts = append(*initStmts, createQueryBindingDeclaration(loopBinding, pos))
+	*initStmts = append(*initStmts, createQueryBindingDeclarations(loopBindings, pos)...)
 	collRef, keysRef, rowCountRef, ok := createQueryCollectionSource(cx, initStmts, fromClause.Collection, pos)
 	if !ok {
 		return nil, false
 	}
 	loopCounterRef := createQueryCounterRef(cx, initStmts, pos)
-	elementAccess := queryElementAccess(collRef, keysRef, loopCounterRef, loopBinding.valueTy)
+	elementAccess := queryElementAccess(collRef, keysRef, loopCounterRef, loopBindings[0].valueTy)
 
-	rowTuple := createQueryRowTupleExpr(
-		nil,
-		[]ast.BLangExpression{createVarRef(loopBinding.varName, loopBinding.symbol, loopBinding.valueTy)},
-		pos,
-	)
+	rowTuple := createQueryRowTupleExpr(loopBindings, nil, pos)
 	pushRow := createArrayPushInvocation(cx.pkgCtx, rowsRef, rowTuple)
 	if pushRow == nil {
 		return nil, false
@@ -398,11 +398,8 @@ func appendInitialQueryRows(
 	pushStmt := &ast.BLangExpressionStmt{Expr: pushRow}
 	setPositionIfMissing(pushStmt, pos)
 
-	bodyStmts := []ast.StatementNode{
-		createQueryBindingAssignment(loopBinding, elementAccess, pos),
-		pushStmt,
-		createIncrementStmt(loopCounterRef),
-	}
+	bodyStmts := createQueryClauseAssignment(cx, loopBindings[0], elementAccess, pos)
+	bodyStmts = append(bodyStmts, pushStmt, createIncrementStmt(loopCounterRef))
 
 	cond := &ast.BLangBinaryExpr{
 		LhsExpr: loopCounterRef,
@@ -418,7 +415,7 @@ func appendInitialQueryRows(
 	setPositionIfMissing(whileStmt, pos)
 	*initStmts = append(*initStmts, whileStmt)
 
-	return []queryRowBinding{loopBinding}, true
+	return loopBindings, true
 }
 
 func queryRowBindingFromVarDef(
@@ -443,6 +440,52 @@ func queryRowBindingFromVarDef(
 		symbol:  varDef.Var.Symbol(),
 		valueTy: valueTy,
 	}, true
+}
+
+// queryRowBindingsFromVarDef returns the bindings the variable definition of a query clause declares: its variable,
+// followed by each capture and rest variable of its binding pattern, in pattern order.
+func queryRowBindingsFromVarDef(
+	cx *functionContext,
+	varDef *ast.BLangVariableDef,
+	clauseName string,
+) ([]queryRowBinding, bool) {
+	root, ok := queryRowBindingFromVarDef(cx, varDef, clauseName)
+	if !ok {
+		return nil, false
+	}
+	if varDef.Pattern == nil {
+		return []queryRowBinding{root}, true
+	}
+	root.pattern = varDef.Pattern
+	bindings := []queryRowBinding{root}
+	for _, v := range ast.BindingPatternVariables(varDef.Pattern) {
+		bindings = append(bindings, queryRowBinding{varName: v.Name, symbol: v.Symbol(), valueTy: cx.symbolType(v.Symbol())})
+	}
+	return bindings, true
+}
+
+func createQueryBindingDeclarations(bindings []queryRowBinding, pos diagnostics.Location) []ast.StatementNode {
+	decls := make([]ast.StatementNode, len(bindings))
+	for i, binding := range bindings {
+		decls[i] = createQueryBindingDeclaration(binding, pos)
+	}
+	return decls
+}
+
+// createQueryClauseAssignment assigns expr to binding, the variable of a query clause, and then binds the variables of
+// its binding pattern from it.
+func createQueryClauseAssignment(
+	cx *functionContext,
+	binding queryRowBinding,
+	expr ast.BLangActionOrExpression,
+	pos diagnostics.Location,
+) []ast.StatementNode {
+	stmts := []ast.StatementNode{createQueryBindingAssignment(binding, expr, pos)}
+	if binding.pattern != nil {
+		src := createVarRef(binding.varName, binding.symbol, binding.pattern.Type())
+		stmts = append(stmts, walkExpandedPattern(cx, binding.pattern, src, assignPattern)...)
+	}
+	return stmts
 }
 
 func createQueryBindingDeclaration(binding queryRowBinding, pos diagnostics.Location) *ast.BLangVariableDef {
@@ -554,24 +597,22 @@ func applyQueryLetClauseToRows(
 			cx.internalError("query let clause bindings should have been validated during type resolution", varDef.GetPosition())
 			return nil, false
 		}
-		binding, ok := queryRowBindingFromVarDef(cx, varDef, "let")
+		letBindings, ok := queryRowBindingsFromVarDef(cx, varDef, "let")
 		if !ok {
 			return nil, false
 		}
-		*initStmts = append(*initStmts, createQueryBindingDeclaration(binding, pos))
+		*initStmts = append(*initStmts, createQueryBindingDeclarations(letBindings, pos)...)
 		letResult := walkExpression(cx, varDef.Var.Expr)
-		bodyStmts = append(bodyStmts, createQueryBindingAssignment(
-			binding,
-			letResult,
-			pos,
-		))
+		bodyStmts = append(bodyStmts, createQueryClauseAssignment(cx, letBindings[0], letResult, pos)...)
 
-		pushLetValue := createArrayPushInvocation(cx.pkgCtx, rowRef, createVarRef(binding.varName, binding.symbol, binding.valueTy))
-		if pushLetValue == nil {
-			return nil, false
+		for _, binding := range letBindings {
+			pushLetValue := createArrayPushInvocation(cx.pkgCtx, rowRef, createVarRef(binding.varName, binding.symbol, binding.valueTy))
+			if pushLetValue == nil {
+				return nil, false
+			}
+			bodyStmts = append(bodyStmts, &ast.BLangExpressionStmt{Expr: pushLetValue})
 		}
-		bodyStmts = append(bodyStmts, &ast.BLangExpressionStmt{Expr: pushLetValue})
-		newBindings = append(newBindings, binding)
+		newBindings = append(newBindings, letBindings...)
 	}
 	bodyStmts = append(bodyStmts, createIncrementStmt(loopCounterRef))
 
@@ -940,11 +981,11 @@ func appendQueryJoinClauseRows(
 	pos diagnostics.Location,
 	initStmts *[]ast.StatementNode,
 ) ([]queryRowBinding, *ast.BLangVarRef, bool) {
-	joinBinding, ok := queryRowBindingFromVarDef(cx, clause.VariableDefinitionNode, "join")
+	joinBindings, ok := queryRowBindingsFromVarDef(cx, clause.VariableDefinitionNode, "join")
 	if !ok {
 		return nil, nil, false
 	}
-	*initStmts = append(*initStmts, createQueryBindingDeclaration(joinBinding, pos))
+	*initStmts = append(*initStmts, createQueryBindingDeclarations(joinBindings, pos)...)
 
 	newRowsRef := createQueryListStore(cx, initStmts, pos)
 	rowCountRef, ok := createQueryLengthRef(cx, initStmts, rowsRef, pos)
@@ -981,8 +1022,8 @@ func appendQueryJoinClauseRows(
 	innerCounterRef := createQueryCounterRef(cx, &innerSetup, pos)
 	outerBody = appendModelStatements(outerBody, innerSetup)
 
-	joinElementAccess := queryElementAccess(joinCollRef, joinKeysRef, innerCounterRef, joinBinding.valueTy)
-	innerBody := []ast.StatementNode{createQueryBindingAssignment(joinBinding, joinElementAccess, pos)}
+	joinElementAccess := queryElementAccess(joinCollRef, joinKeysRef, innerCounterRef, joinBindings[0].valueTy)
+	innerBody := createQueryClauseAssignment(cx, joinBindings[0], joinElementAccess, pos)
 
 	rhsResult := walkExpression(cx, clause.OnClause.EqualsExpr)
 
@@ -1002,7 +1043,7 @@ func appendQueryJoinClauseRows(
 		setPositionIfMissing(markMatched, pos)
 		matchBodyStmts = append(matchBodyStmts, markMatched)
 	}
-	matchTuple := createQueryRowTupleExpr(bindings, []ast.BLangExpression{createVarRef(joinBinding.varName, joinBinding.symbol, joinBinding.valueTy)}, pos)
+	matchTuple := createQueryRowTupleExpr(append(append([]queryRowBinding{}, bindings...), joinBindings...), nil, pos)
 	pushMatch := createArrayPushInvocation(cx.pkgCtx, newRowsRef, matchTuple)
 	if pushMatch == nil {
 		return nil, nil, false
@@ -1038,7 +1079,11 @@ func appendQueryJoinClauseRows(
 			Operator: model.OperatorKind_NOT,
 		}
 		notMatched.Ty = semtypes.Boolean
-		unmatchedTuple := createQueryRowTupleExpr(bindings, []ast.BLangExpression{createQueryNilLiteral(pos)}, pos)
+		unmatchedNils := make([]ast.BLangExpression, len(joinBindings))
+		for i := range unmatchedNils {
+			unmatchedNils[i] = createQueryNilLiteral(pos)
+		}
+		unmatchedTuple := createQueryRowTupleExpr(bindings, unmatchedNils, pos)
 		pushUnmatched := createArrayPushInvocation(cx.pkgCtx, newRowsRef, unmatchedTuple)
 		if pushUnmatched == nil {
 			return nil, nil, false
@@ -1068,7 +1113,7 @@ func appendQueryJoinClauseRows(
 	setPositionIfMissing(outerWhile, pos)
 	*initStmts = append(*initStmts, outerWhile)
 
-	newBindings := append(append([]queryRowBinding{}, bindings...), joinBinding)
+	newBindings := append(append([]queryRowBinding{}, bindings...), joinBindings...)
 	return newBindings, newRowsRef, true
 }
 
@@ -1273,7 +1318,7 @@ func appendQueryOrderByStageStmts(
 	elementAccess := queryElementAccess(collRef, keysRef, baseIndexExpr, loopBinding.valueTy)
 
 	var bodyStmts []ast.StatementNode
-	bodyStmts = append(bodyStmts, createQueryBindingAssignment(loopBinding, elementAccess, basePos))
+	bodyStmts = append(bodyStmts, createQueryClauseAssignment(cx, loopBinding, elementAccess, basePos)...)
 	for _, store := range stageInput.payloadStores {
 		storeAccess := &ast.BLangIndexBasedAccess{IndexExpr: loopCounterRef}
 		storeAccess.Expr = store.storeRef
@@ -1379,7 +1424,7 @@ func appendQueryFinalStageStmts(
 	elementAccess := queryElementAccess(collRef, keysRef, baseIndexExpr, loopBinding.valueTy)
 
 	var bodyStmts []ast.StatementNode
-	bodyStmts = append(bodyStmts, createQueryBindingAssignment(loopBinding, elementAccess, basePos))
+	bodyStmts = append(bodyStmts, createQueryClauseAssignment(cx, loopBinding, elementAccess, basePos)...)
 	for _, store := range stageInput.payloadStores {
 		storeAccess := &ast.BLangIndexBasedAccess{IndexExpr: loopCounterRef}
 		storeAccess.Expr = store.storeRef
@@ -1498,16 +1543,18 @@ func createPreOrderLetStores(
 		}
 		for i := range clause.LetVarDeclarations {
 			varDef := &clause.LetVarDeclarations[i]
-			binding, ok := queryRowBindingFromVarDef(cx, varDef, "let")
+			letBindings, ok := queryRowBindingsFromVarDef(cx, varDef, "let")
 			if !ok {
 				return nil, false
 			}
-			*initStmts = append(*initStmts, createQueryBindingDeclaration(binding, pos))
-			storeRef := createQueryListStore(cx, initStmts, pos)
-			stores = append(stores, queryLetStore{
-				binding:  binding,
-				storeRef: storeRef,
-			})
+			for _, binding := range letBindings {
+				*initStmts = append(*initStmts, createQueryBindingDeclaration(binding, pos))
+				storeRef := createQueryListStore(cx, initStmts, pos)
+				stores = append(stores, queryLetStore{
+					binding:  binding,
+					storeRef: storeRef,
+				})
+			}
 		}
 	}
 	return stores, true
@@ -1781,20 +1828,18 @@ func appendQueryIntermediateClauseStmts(
 					cx.internalError("query let clause bindings should have been validated during type resolution", varDef.GetPosition())
 					return nil, false
 				}
-				binding, ok := queryRowBindingFromVarDef(cx, varDef, "let")
+				letBindings, ok := queryRowBindingsFromVarDef(cx, varDef, "let")
 				if !ok {
 					return nil, false
 				}
-				if !declaredBindings[binding.symbol] {
-					*initStmts = append(*initStmts, createQueryBindingDeclaration(binding, clause.GetPosition()))
-					declaredBindings[binding.symbol] = true
+				for _, binding := range letBindings {
+					if !declaredBindings[binding.symbol] {
+						*initStmts = append(*initStmts, createQueryBindingDeclaration(binding, clause.GetPosition()))
+						declaredBindings[binding.symbol] = true
+					}
 				}
 				letResult := walkExpression(cx, varDef.Var.Expr)
-				bodyStmts = append(bodyStmts, createQueryBindingAssignment(
-					binding,
-					letResult,
-					clause.GetPosition(),
-				))
+				bodyStmts = append(bodyStmts, createQueryClauseAssignment(cx, letBindings[0], letResult, clause.GetPosition())...)
 			}
 		case *ast.BLangWhereClause:
 			whereResult := walkExpression(cx, clause.Expression)

@@ -26,7 +26,7 @@ type cellAtomicType struct {
 const (
 	CellMutabilityNone CellMutability = iota
 	CellMutabilityLimited
-	cellMutabilityUnlimited
+	CellMutabilityUnlimited
 )
 
 var _ AtomicType = &cellAtomicType{}

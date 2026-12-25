@@ -50,9 +50,10 @@
           (error-type (position 28:38 28:43))
           (value-type (position 28:43 28:44) null))))
       (block-function-body (position 28:45 29:6))))
-  (variable (position 38:1 38:37) l (position 38:26 38:27) (type
-    (user-defined-type (position 38:10 38:25) FailingListener (position 38:10 38:25))) (expr
-    (new (position 38:30 38:36) ())))
+  (var-def (position 38:1 38:37)
+    (variable (position 38:1 38:37) l (position 38:26 38:27) (type
+      (user-defined-type (position 38:10 38:25) FailingListener (position 38:10 38:25))) (expr
+      (new (position 38:30 38:36) ()))))
   (service (position 40:1 41:2)
     (on
     (simple-var-ref (position 40:12 40:13) l (position 40:12 40:13))))

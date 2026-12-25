@@ -10,12 +10,13 @@
     (array-type (position 23:12 23:18)
       (user-defined-type (position 23:12 23:16) Info (position 23:12 23:16)) dimensions: 1 ([]))
     (attach-point type))
-  (variable (position 25:1 25:20) mut (position 25:7 25:10) (type
-    (array-type (position 25:1 25:6)
-      (value-type (position 25:1 25:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 25:13 25:19)
-      (literal (position 25:14 25:15) 1)
-      (literal (position 25:17 25:18) 2))))
+  (var-def (position 25:1 25:20)
+    (variable (position 25:1 25:20) mut (position 25:7 25:10) (type
+      (array-type (position 25:1 25:6)
+        (value-type (position 25:1 25:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 25:13 25:19)
+        (literal (position 25:14 25:15) 1)
+        (literal (position 25:17 25:18) 2)))))
   (type-definition (position 27:1 30:12) T (position 30:6 30:7)
     (annotation-attachment (position 27:1 27:19) infos (position 27:2 27:7)
       (mapping-constructor-expr (position 27:8 27:19)

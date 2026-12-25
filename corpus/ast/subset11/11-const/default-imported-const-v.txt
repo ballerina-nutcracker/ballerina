@@ -2,12 +2,14 @@
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position 18:1 18:30) ballerina (position 18:8 18:18) lang (position 18:18 18:22) float (position 18:23 18:29) (as float (position 18:23 18:29)))
-  (const (position 21:5 21:8) RED (position 21:5 21:8) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 21:5 21:8) RED)))
-  (const (position 22:5 22:10) GREEN (position 22:5 22:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 22:5 22:10) GREEN)))
+  (var-def (position 21:5 21:8)
+    (const (position 21:5 21:8) RED (position 21:5 21:8) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 21:5 21:8) RED))))
+  (var-def (position 22:5 22:10)
+    (const (position 22:5 22:10) GREEN (position 22:5 22:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 22:5 22:10) GREEN))))
   (type-definition (position 20:1 23:2) Color (position 20:6 20:11) enum
     (union-type (position 20:1 23:2)
       (user-defined-type (position 21:5 21:8) RED (position 21:5 21:8))
@@ -20,9 +22,10 @@
       (field (position 27:5 27:25) pi
         (value-type (position 27:5 27:10) float)
         (simple-var-ref (position 27:16 27:24) float (position 27:16 27:21) PI (position 27:22 27:24)))))
-  (const (position 30:1 30:16) A (position 30:9 30:10) (
-    (user-defined-type (position 30:7 30:8) R (position 30:7 30:8))) (
-    (mapping-constructor-expr (position 30:13 30:15))))
+  (var-def (position 30:1 30:16)
+    (const (position 30:1 30:16) A (position 30:9 30:10) (
+      (user-defined-type (position 30:7 30:8) R (position 30:7 30:8))) (
+      (mapping-constructor-expr (position 30:13 30:15)))))
   (function (position 32:1 35:2) main (position 32:17 32:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

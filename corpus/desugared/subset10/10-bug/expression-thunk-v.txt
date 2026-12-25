@@ -1,12 +1,15 @@
 (package (position unknown)
   (import-package (position 15:1 15:21) ballerina (position 15:8 15:18) io (position 15:18 15:20) (as io (position 15:18 15:20)))
   (import-package (position unknown) ballerina (position 84:34 84:64) lang (position 84:34 84:64) array (position 84:34 84:64) (as lang.array (position 84:34 84:64)))
-  (variable (position 17:1 17:24) conditionCalls (position 17:5 17:19) (type
-    (value-type (position 17:1 17:4) int)))
-  (variable (position 18:1 18:27) optionalBaseCalls (position 18:5 18:22) (type
-    (value-type (position 18:1 18:4) int)))
-  (variable (position 19:1 19:22) defaultCalls (position 19:5 19:17) (type
-    (value-type (position 19:1 19:4) int)))
+  (var-def (position 17:1 17:24)
+    (variable (position 17:1 17:24) conditionCalls (position 17:5 17:19) (type
+      (value-type (position 17:1 17:4) int))))
+  (var-def (position 18:1 18:27)
+    (variable (position 18:1 18:27) optionalBaseCalls (position 18:5 18:22) (type
+      (value-type (position 18:1 18:4) int))))
+  (var-def (position 19:1 19:22)
+    (variable (position 19:1 19:22) defaultCalls (position 19:5 19:17) (type
+      (value-type (position 19:1 19:4) int))))
   (type-definition (position 21:1 23:4) Value (position 21:6 21:11)
     (record-type (position 21:12 23:3)
       (field (position 22:5 22:12) x optional

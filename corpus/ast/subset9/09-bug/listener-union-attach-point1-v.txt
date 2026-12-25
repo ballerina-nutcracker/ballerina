@@ -56,9 +56,10 @@
           (error-type (position 28:38 28:43))
           (value-type (position 28:43 28:44) null))))
       (block-function-body (position 28:45 28:47))))
-  (variable (position 35:1 35:20) l (position 35:12 35:13) (type
-    (user-defined-type (position 35:10 35:11) L (position 35:10 35:11))) (expr
-    (new (position 35:16 35:19) ())))
+  (var-def (position 35:1 35:20)
+    (variable (position 35:1 35:20) l (position 35:12 35:13) (type
+      (user-defined-type (position 35:10 35:11) L (position 35:10 35:11))) (expr
+      (new (position 35:16 35:19) ()))))
   (service (position 37:1 38:2)
     (user-defined-type (position 37:9 37:10) S (position 37:9 37:10))
     (absolute-resource-path foo (position 37:12 37:15))

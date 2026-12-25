@@ -1,9 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 20:1 20:11) value (position 20:5 20:10) (type
-    (value-type (position 20:1 20:4) int)))
-  (variable (position 21:1 21:21) flag (position 21:9 21:13) (type
-    (value-type (position 21:1 21:8) boolean)))
+  (var-def (position 20:1 20:11)
+    (variable (position 20:1 20:11) value (position 20:5 20:10) (type
+      (value-type (position 20:1 20:4) int))))
+  (var-def (position 21:1 21:21)
+    (variable (position 21:1 21:21) flag (position 21:9 21:13) (type
+      (value-type (position 21:1 21:8) boolean))))
   (function (position 23:1 28:2) init (position 23:10 23:14) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

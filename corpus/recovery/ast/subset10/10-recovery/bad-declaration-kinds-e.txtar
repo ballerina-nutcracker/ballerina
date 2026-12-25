@@ -26,21 +26,25 @@ int after = 0; // @error
 (package-id $anon . 0.0.0)
   (type-definition (position 1:1 18:1) T (position 17:6 17:8)
     (value-type (position 17:8 18:1) int))
-  (const (position 18:1 19:1) X (position 18:11 18:13) (
-    (value-type (position 18:7 18:11) int)) (
-    (literal (position 18:15 19:1) 1)))
-  (variable (position 19:1 20:1) global (position 19:5 19:12) (type
-    (value-type (position 19:1 19:5) int)) (expr
-    (literal (position 19:14 20:1) 1)))
-  (variable (position 20:1 21:1) listener1 (position 20:14 20:24) (type
-    (user-defined-type (position 20:10 20:14) Foo (position 20:10 20:14))) (expr
-    (new (position 20:26 21:1) ())))
+  (var-def (position 18:1 19:1)
+    (const (position 18:1 19:1) X (position 18:11 18:13) (
+      (value-type (position 18:7 18:11) int)) (
+      (literal (position 18:15 19:1) 1))))
+  (var-def (position 19:1 20:1)
+    (variable (position 19:1 20:1) global (position 19:5 19:12) (type
+      (value-type (position 19:1 19:5) int)) (expr
+      (literal (position 19:14 20:1) 1))))
+  (var-def (position 20:1 21:1)
+    (variable (position 20:1 21:1) listener1 (position 20:14 20:24) (type
+      (user-defined-type (position 20:10 20:14) Foo (position 20:10 20:14))) (expr
+      (new (position 20:26 21:1) ()))))
   (annotation (position 21:1 22:1) A (position 21:19 21:21)
     (value-type (position 21:12 21:19) string)
     (attach-point type))
-  (variable (position 22:1 23:1) after (position 22:5 22:11) (type
-    (value-type (position 22:1 22:5) int)) (expr
-    (literal (position 22:13 22:14) 0))))
+  (var-def (position 22:1 23:1)
+    (variable (position 22:1 23:1) after (position 22:5 22:11) (type
+      (value-type (position 22:1 22:5) int)) (expr
+      (literal (position 22:13 22:14) 0)))))
 -- stderr --
 error[SYNTAX_ERROR]: missing semicolon token
   --> bad-declaration-kinds-e.bal:18:1

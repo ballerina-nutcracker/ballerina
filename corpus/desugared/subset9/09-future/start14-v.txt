@@ -1,7 +1,8 @@
 (package (position unknown)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 24:1 24:25) c (position 24:17 24:18) (type
-    (user-defined-type (position 24:10 24:16) Client (position 24:10 24:16))))
+  (var-def (position 24:1 24:25)
+    (variable (position 24:1 24:25) c (position 24:17 24:18) (type
+      (user-defined-type (position 24:10 24:16) Client (position 24:10 24:16)))))
   (class-definition (position 18:1 22:2) Client (position 18:23 18:29)
     (function (position 18:1 22:2) init (position <built-in>) () ()
       (block-function-body (position 18:1 22:2)))

@@ -210,9 +210,9 @@ type packageTypeResolver struct {
 
 	// packageConstants maps a constant's symbol ref to its AST node.
 	packageConstants map[model.SymbolRef]*ast.BLangVariable
-	// globalVarNodes indexes declared and inferred module variables whose types
-	// can be requested before their initializers are checked.
-	globalVarNodes map[model.SymbolRef]*ast.BLangVariable
+	// globalVarNodes indexes the definitions of declared and inferred module variables whose types
+	// can be requested before their initializers are checked, by the symbol of each variable they define.
+	globalVarNodes map[model.SymbolRef]*ast.BLangVariableDef
 	// lazyResolutionStatus tracks per-symbol resolution progress (for both
 	// constants and module-level vars) for cycle detection.
 	// Absence means resolution has not started.
@@ -789,7 +789,7 @@ func newPackageTypeResolver(
 		pkg:                  pkg,
 		implicitImports:      make(map[string]ast.BLangImportPackage),
 		packageConstants:     make(map[model.SymbolRef]*ast.BLangVariable),
-		globalVarNodes:       make(map[model.SymbolRef]*ast.BLangVariable),
+		globalVarNodes:       make(map[model.SymbolRef]*ast.BLangVariableDef),
 		lazyResolutionStatus: make(map[model.SymbolRef]resolutionStatus),
 		functionNodes:        make(map[model.SymbolRef]*ast.BLangFunction),
 		typeDefnNodes:        make(map[model.SymbolRef]*ast.BLangTypeDefinition),
@@ -873,8 +873,15 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 			return t.resolveLazyConstant(c)
 		}
 	}
-	if gv, inMap := t.globalVarNodes[ref]; inMap {
-		switch t.lazyResolutionStatus[ref] {
+	if def, inMap := t.globalVarNodes[ref]; inMap {
+		gv := def.Var
+		root := gv.Symbol()
+		if ref != root && t.lazyResolutionStatus[root] != resolutionInProgress {
+			// A binding pattern variable is typed when the pattern is bound against the type of its root. A root
+			// whose pattern failed to bind keeps its type, so its failed status says the variable has none.
+			return t.ensureResolved(root) && t.lazyResolutionStatus[root] != resolutionFailed
+		}
+		switch t.lazyResolutionStatus[root] {
 		case resolutionDone:
 			return true
 		case resolutionFailed:
@@ -884,7 +891,8 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 			if gv.Name != nil {
 				pos = gv.Name.GetPosition()
 			}
-			t.lazyResolutionStatus[ref] = resolutionFailed
+			t.lazyResolutionStatus[root] = resolutionFailed
+			// The reference to ref closes the cycle, so ref names it: the root of a binding pattern has an internal name
 			t.semanticError(fmt.Sprintf("invalid cycle detected for %s", t.symbolName(ref)), pos)
 			return false
 		default:
@@ -895,6 +903,7 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 			} else {
 				_, ok = resolveSimpleVariable(t, nil, gv)
 			}
+			ok = ok && bindDefinitionPattern(t, def)
 			if !ok || t.lazyResolutionStatus[ref] == resolutionFailed {
 				t.lazyResolutionStatus[ref] = resolutionFailed
 				return false
@@ -1237,14 +1246,19 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	for _, classDef := range common.DeclaredNodes(pkg.ClassDefinitions) {
 		t.classDefnNodes[classDef.Symbol()] = classDef
 	}
-	for _, constant := range common.DeclaredNodes(pkg.Constants) {
+	for _, constant := range common.DeclaredVariables(pkg.Constants) {
 		t.packageConstants[constant.Symbol()] = constant
 	}
 	for _, fn := range common.DeclaredNodes(pkg.Functions) {
 		t.functionNodes[fn.Symbol()] = fn
 	}
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
-		t.globalVarNodes[gv.Symbol()] = gv
+	for _, def := range pkg.GlobalVars {
+		if !ast.SymbolIsSet(def.Var) {
+			continue
+		}
+		for _, v := range def.Variables() {
+			t.globalVarNodes[v.Symbol()] = def
+		}
 	}
 
 	// A top-level node that fails to resolve has no type; the rest are still resolved so each reports its own
@@ -1264,7 +1278,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	if pkg.InitFunction != nil {
 		resolveFunctionSignature(t, nil, pkg.InitFunction)
 	}
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() == nil {
 			// An inferred global's type comes from its initializer, resolved
 			// lazily via ensureResolved; this only stamps the name node.
@@ -1276,13 +1290,13 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	for _, xmlns := range common.DeclaredNodes(pkg.XmlnsList) {
 		resolveXMLNS(t, nil, xmlns)
 	}
-	resolvePackageConstants(t, common.DeclaredNodes(pkg.Constants))
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	resolvePackageConstants(t, common.DeclaredVariables(pkg.Constants))
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() == nil {
 			t.ensureResolved(gv.Symbol())
 		}
 	}
-	t.detectGlobalVarInitCycles(common.DeclaredNodes(pkg.GlobalVars))
+	t.detectGlobalVarInitCycles(pkg.GlobalVars)
 	attachPointBound := common.ListenerAttachPointBound(t.typeContext())
 	validateListenerVars(t, pkg, attachPointBound)
 	for i := range pkg.Services {
@@ -1297,7 +1311,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	checkDefaultBodies(t, nil, bodies)
 	resolveTopLevelAnnotationAttachments(t, pkg)
 	t.resolveDeferredAnnotationSites(pkg)
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if gv.TypeNode() != nil {
 			resolveGlobalVarInit(t, gv)
 		}
@@ -1399,13 +1413,13 @@ func resolveTopLevelAnnotationAttachments(t typeResolver, pkg *ast.BLangPackage)
 		resolveInvokableAnnotationAttachments(t, pkg.InitFunction, ast.PointFunction)
 	}
 	for i := range pkg.Constants {
-		resolveAnnotationAttachments(t, pkg.Constants[i], ast.PointConst, nil)
+		resolveAnnotationAttachments(t, pkg.Constants[i].Var, ast.PointConst, nil)
 	}
 	for i := range pkg.GlobalVars {
-		resolveAnnotationAttachments(t, pkg.GlobalVars[i], ast.PointVar, nil)
+		resolveAnnotationAttachments(t, pkg.GlobalVars[i].Var, ast.PointVar, nil)
 	}
 	if initialGlobalCount < len(pkg.GlobalVars) {
-		globals := make([]*ast.BLangVariable, 0, len(pkg.GlobalVars))
+		globals := make([]*ast.BLangVariableDef, 0, len(pkg.GlobalVars))
 		globals = append(globals, pkg.GlobalVars[initialGlobalCount:]...)
 		globals = append(globals, pkg.GlobalVars[:initialGlobalCount]...)
 		pkg.GlobalVars = globals
@@ -1913,7 +1927,9 @@ func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *va
 	global.SetPosition(expr.GetPosition())
 	global.SetSymbol(ref)
 	global.SetInitialExpression(expr)
-	resolver.pkg.GlobalVars = append(resolver.pkg.GlobalVars, global)
+	globalDef := &ast.BLangVariableDef{Var: global}
+	globalDef.SetPosition(expr.GetPosition())
+	resolver.pkg.AddGlobalVariable(globalDef)
 
 	return &values.RuntimeAnnotationValueRef{
 		Organization: resolver.pkg.PackageID.OrgName.Value(),
@@ -2078,6 +2094,8 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		return resolveVariableDefStmt(t, chain, s)
 	case *ast.BLangAssignment:
 		return resolveAssignment(t, chain, s)
+	case *ast.BLangDestructuringAssignment:
+		return resolveDestructuringAssignment(t, chain, s)
 	case *ast.BLangCompoundAssignment:
 		return resolveCompoundAssignment(t, chain, s)
 	case *ast.BLangExpressionStmt:
@@ -2166,6 +2184,9 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 					return defaultStmtEffect(chain), false
 				}
 			}
+		}
+		if !bindDefinitionPattern(t, s.VariableDef) {
+			return defaultStmtEffect(chain), false
 		}
 		// foreach may run zero times, so the post-loop chain starts from the
 		// loop-entry chain. Body completion and any break paths are merged in.
@@ -3879,6 +3900,9 @@ func resolveVariableDefStmt(t typeResolver, chain *binding, s *ast.BLangVariable
 			}
 		}
 	}
+	if !bindDefinitionPattern(t, s) {
+		return defaultStmtEffect(effectChain), false
+	}
 
 	return defaultStmtEffect(effectChain), true
 }
@@ -3894,7 +3918,10 @@ func resolveVariableDefStmt(t typeResolver, chain *binding, s *ast.BLangVariable
 // before any initializer is resolved, so every other cycle is reported here.
 // Globals that failed resolution are left out: their errors are already
 // reported, and leaving out that global breaks a cycle ensureResolved reported.
-func (t *packageTypeResolver) detectGlobalVarInitCycles(globalVars []*ast.BLangVariable) {
+//
+// A module variable with a binding pattern is one node, which every variable of its pattern refers to.
+func (t *packageTypeResolver) detectGlobalVarInitCycles(defs []*ast.BLangVariableDef) {
+	globalVars := common.DeclaredVariables(defs)
 	if len(globalVars) == 0 {
 		return
 	}
@@ -3908,8 +3935,18 @@ func (t *packageTypeResolver) detectGlobalVarInitCycles(globalVars []*ast.BLangV
 		}
 		nodeSet[globalVars[i].Symbol()] = i
 	}
+	for _, def := range defs {
+		if def.Pattern == nil || !ast.SymbolIsSet(def.Var) {
+			continue
+		}
+		if i, ok := nodeSet[def.Var.Symbol()]; ok {
+			for _, v := range ast.BindingPatternVariables(def.Pattern) {
+				nodeSet[v.Symbol()] = i
+			}
+		}
+	}
 
-	deps := make([][]int, len(globalVars))
+	deps := make([][]symbolDep, len(globalVars))
 	for i := range globalVars {
 		gv := globalVars[i]
 		if gv.Expr == nil || !inGraph(gv) {
@@ -3926,12 +3963,14 @@ func (t *packageTypeResolver) detectGlobalVarInitCycles(globalVars []*ast.BLangV
 	)
 	state := make([]int, len(globalVars))
 
-	var visit func(i int) bool
-	visit = func(i int) bool {
+	// visit visits node i, reached through a reference to ref, which closes the cycle when i is in the stack: ref
+	// names the cycle, since the root of a binding pattern has an internal name
+	var visit func(i int, ref model.SymbolRef) bool
+	visit = func(i int, ref model.SymbolRef) bool {
 		switch state[i] {
 		case inStack:
 			t.semanticError(
-				fmt.Sprintf("invalid cycle detected for %s", globalVars[i].Name.GetValue()),
+				fmt.Sprintf("invalid cycle detected for %s", t.symbolName(ref)),
 				globalVars[i].Name.GetPosition(),
 			)
 			return false
@@ -3940,7 +3979,7 @@ func (t *packageTypeResolver) detectGlobalVarInitCycles(globalVars []*ast.BLangV
 		default:
 			state[i] = inStack
 			for _, d := range deps[i] {
-				if !visit(d) {
+				if !visit(d.node, d.ref) {
 					return false
 				}
 			}
@@ -3953,7 +3992,7 @@ func (t *packageTypeResolver) detectGlobalVarInitCycles(globalVars []*ast.BLangV
 		if !inGraph(globalVars[i]) {
 			continue
 		}
-		if !visit(i) {
+		if !visit(i, globalVars[i].Symbol()) {
 			return
 		}
 	}
@@ -4041,7 +4080,7 @@ func resolveServiceAttachedExpressions(t typeResolver, svc *ast.BLangService) bo
 // semantic error otherwise.
 func validateListenerVars(t typeResolver, pkg *ast.BLangPackage, attachPointBound semtypes.SemType) {
 	tyCtx := t.typeContext()
-	for _, gv := range common.DeclaredNodes(pkg.GlobalVars) {
+	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
 		if !gv.IsListener() {
 			continue
 		}
@@ -5893,7 +5932,7 @@ func resolveQueryExpr(
 		}
 
 		updateSymbolType(t, varDef.Var, variableTy)
-		if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) {
+		if !checkDefaultBodies(t, chain, detachDefaultBodies(t, defaultMark)) || !bindDefinitionPattern(t, varDef) {
 			return semtypes.SemType{}, expressionEffect{}, false
 		}
 	}
@@ -6123,23 +6162,37 @@ func queryGroupAggregatedSymbolsBeforeClause(t typeResolver, q *queryResolution,
 	return aggregated, true
 }
 
+// appendQueryVariableInfo appends the variables variableDef defines: its variable, or the variables of its binding
+// pattern, which stand for the pattern's root.
 func appendQueryVariableInfo(
 	variables []queryVariableInfo,
 	seen map[model.SymbolRef]bool,
 	variableDef *ast.BLangVariableDef,
 ) []queryVariableInfo {
-	varDef := variableDef
-	if varDef == nil || varDef.Var == nil || !ast.SymbolIsSet(varDef.Var) {
+	if variableDef == nil {
 		return variables
 	}
-	symbol := varDef.Var.Symbol()
+	if variableDef.Pattern != nil {
+		for _, v := range ast.BindingPatternVariables(variableDef.Pattern) {
+			variables = appendQueryVariable(variables, seen, v)
+		}
+		return variables
+	}
+	return appendQueryVariable(variables, seen, variableDef.Var)
+}
+
+func appendQueryVariable(variables []queryVariableInfo, seen map[model.SymbolRef]bool, variable *ast.BLangVariable) []queryVariableInfo {
+	if variable == nil || !ast.SymbolIsSet(variable) {
+		return variables
+	}
+	symbol := variable.Symbol()
 	if seen[symbol] {
 		return variables
 	}
 	seen[symbol] = true
 	name := ""
-	if varDef.Var.Name != nil {
-		name = varDef.Var.Name.GetValue()
+	if variable.Name != nil {
+		name = variable.Name.GetValue()
 	}
 	return append(variables, queryVariableInfo{
 		name:   name,
@@ -6318,6 +6371,17 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 			if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
 				return nil, false
 			}
+			if clause.IsOuterJoinFlag && varDef.Pattern != nil {
+				// The pattern matches each member; an unmatched row binds every variable of the pattern to ()
+				if !bindPattern(t, varDef.Pattern, elementTy) {
+					return nil, false
+				}
+				for _, v := range ast.BindingPatternVariables(varDef.Pattern) {
+					updateSymbolType(t, v, semtypes.Union(t.symbolType(v.Symbol()), semtypes.Nil))
+				}
+			} else if !bindDefinitionPattern(t, varDef) {
+				return nil, false
+			}
 
 			if clause.OnClause.OnExpr == nil || clause.OnClause.EqualsExpr == nil {
 				t.semanticError("join clause requires an on clause", clause.GetPosition())
@@ -6372,7 +6436,7 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 					}
 				}
 				updateSymbolType(t, varDef.Var, variableTy)
-				if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) {
+				if !checkDefaultBodies(t, currentChain, detachDefaultBodies(t, defaultMark)) || !bindDefinitionPattern(t, varDef) {
 					return nil, false
 				}
 			}
