@@ -1,23 +1,15 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 16:1 18:2) mayFail (position 16:10 16:17) () (
-    (return-type-desc (position 16:28 16:37)
-      (union-type (position 16:28 16:37)
-        (value-type (position 16:28 16:31) int)
-        (error-type (position 16:32 16:37)))))
-    (block-function-body (position 16:38 18:2)
-      (return (position 17:5 17:40)
-        (error-constructor-expr (position 17:12 17:39) (
-          (literal (position 17:18 17:38) module init failed))))))
-  (var-def (position 20:1 20:41)
-    (variable (position 20:1 20:41) moduleValue (position 20:11 20:22) (type
-      (value-type (position 20:7 20:10) int)) (expr
-      (checked-expr (position 20:25 20:40)
-        (invocation (position 20:31 20:40) mayFail (position 20:31 20:38) ())))))
-  (function (position 22:1 24:2) main (position 22:17 22:21) () (
+  (var-def (position 16:1 16:51)
+    (variable (position 16:1 16:51) moduleValue (position 16:11 16:22) (type
+      (value-type (position 16:7 16:10) int)) (expr
+      (checked-expr (position 16:25 16:50)
+        (invocation (position 16:31 16:50) int (position 16:31 16:34) fromString (position 16:35 16:45) (
+          (literal (position 16:46 16:49) x)))))))
+  (function (position 18:1 20:2) main (position 18:17 18:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 22:24 24:2)
-      (assignment (position 23:5 23:21)
-        (wildcard-binding-pattern (position 23:5 23:6))
-        (simple-var-ref (position 23:9 23:20) moduleValue (position 23:9 23:20))))))
+    (block-function-body (position 18:24 20:2)
+      (assignment (position 19:5 19:21)
+        (wildcard-binding-pattern (position 19:5 19:6))
+        (simple-var-ref (position 19:9 19:20) moduleValue (position 19:9 19:20))))))

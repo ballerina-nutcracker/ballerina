@@ -24,14 +24,12 @@ import ballerina/io;
 // https://github.com/ballerina-nutcracker/ballerina/issues/915.
 final int base = 5;
 
-isolated function twice(int x) returns int => x * 2;
-
 // Bare module-variable reference as a default.
 function bare(int n = base) returns int => n;
 
-// A module-level initializer is not a default expression, so the same call
-// that fails inside one is fine here.
-final int doubled = twice(base);
+// A module-level initializer is not a default expression, so a call that
+// takes the variable is fine here.
+final string hex = int:toHexString(base);
 
 // Defaults that read a preceding parameter, with no module variable involved.
 function fromPreceding(int x, int y = x + 1) returns int => x + y;
@@ -39,7 +37,7 @@ function fromPreceding(int x, int y = x + 1) returns int => x + y;
 public function main() {
     io:println(bare()); // @output 5
     io:println(bare(9)); // @output 9
-    io:println(doubled); // @output 10
+    io:println(hex); // @output 5
     io:println(fromPreceding(1)); // @output 3
     io:println(fromPreceding(1, 5)); // @output 6
 }

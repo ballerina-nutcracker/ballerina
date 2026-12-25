@@ -1,26 +1,35 @@
 (main
   (bb0 () ()
-    (expression-stmt (position 33:5 33:24)
-      (invocation (position 33:5 33:23) io (position 33:5 33:7) println (position 33:8 33:15) (
-        (literal (position 33:16 33:22) main))))
-    (var-def (position 34:5 34:32)
-      (variable (position 34:5 34:32) value (position 34:11 34:16) (type
-        (union-type (position 34:5 34:10)
-          (user-defined-type (position 34:5 34:9) Info (position 34:5 34:9))
-          (value-type (position 34:9 34:10) null))) (expr
-        (annot-access-expr (position 34:19 34:31) info (position 34:27 34:31)
-          (simple-var-ref (position 34:19 34:25) Status (position 34:19 34:25))))))
     (expression-stmt (position 35:5 35:23)
       (invocation (position 35:5 35:22) io (position 35:5 35:7) println (position 35:8 35:15) (
-        (simple-var-ref (position 35:16 35:21) value (position 35:16 35:21)))))
+        (simple-var-ref (position 35:16 35:21) calls (position 35:16 35:21)))))
+    (var-def (position 36:5 36:32)
+      (variable (position 36:5 36:32) value (position 36:11 36:16) (type
+        (union-type (position 36:5 36:10)
+          (user-defined-type (position 36:5 36:9) Info (position 36:5 36:9))
+          (value-type (position 36:9 36:10) null))) (expr
+        (annot-access-expr (position 36:19 36:31) info (position 36:27 36:31)
+          (simple-var-ref (position 36:19 36:25) Status (position 36:19 36:25))))))
+    (expression-stmt (position 37:5 37:23)
+      (invocation (position 37:5 37:22) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (simple-var-ref (position 37:16 37:21) value (position 37:16 37:21)))))
   )
 )
-(nextCode
+($anonFunc$_0
   (bb0 () ()
-    (expression-stmt (position 23:5 23:40)
-      (invocation (position 23:5 23:39) io (position 23:5 23:7) println (position 23:8 23:15) (
-        (literal (position 23:16 23:38) annotation evaluated))))
-    (return (position 24:5 24:14)
-      (literal (position 24:12 24:13) 7))
+    (compound-assignment (position 26:9 26:20) +
+      (simple-var-ref (position 26:9 26:14) calls (position 26:9 26:14))
+      (literal (position 26:18 26:19) 1))
+    (return (position 27:9 27:21)
+      (simple-var-ref (position 27:16 27:20) code (position 27:16 27:20)))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (compound-assignment (position 26:9 26:20) +
+      (simple-var-ref (position 26:9 26:14) calls (position 26:9 26:14))
+      (literal (position 26:18 26:19) 1))
+    (return (position 27:9 27:21)
+      (simple-var-ref (position 27:16 27:20) code (position 27:16 27:20)))
   )
 )

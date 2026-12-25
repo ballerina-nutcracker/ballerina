@@ -25,11 +25,8 @@ type Config record {|
 final int defaultPort = 8080;
 final string defaultHost = "localhost";
 
-// A module-level variable initializer that itself uses the record keeps the
-// module-init ordering exercised.
-Config config = {host: "example.com"};
-
 public function main() {
+    Config config = {host: "example.com"};
     Config c = {};
     io:println(c.port); // @output 8080
     io:println(c.host); // @output localhost

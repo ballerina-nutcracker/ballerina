@@ -22,9 +22,6 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-final string PASSWORD_URL = brokerUrl("password");
-
 function connect(string label, string url, string clientId, *mqtt:ClientConfiguration config) returns error? {
     mqtt:Client|mqtt:Error c = new (url, clientId, config);
     if c is mqtt:Error {
@@ -39,7 +36,7 @@ function connect(string label, string url, string clientId, *mqtt:ClientConfigur
 // The CONNACK reason code of a rejected login depends on the broker (Mosquitto sends 135, Not
 // authorized; mochi-mqtt sends 134, Bad User Name or Password), so either message is accepted.
 function login(string label, string clientId, *mqtt:ConnectionConfiguration connectionConfig) returns error? {
-    mqtt:Client|mqtt:Error c = new (PASSWORD_URL, clientId, connectionConfig = connectionConfig);
+    mqtt:Client|mqtt:Error c = new (brokerUrl("password"), clientId, connectionConfig = connectionConfig);
     if c is mqtt:Error {
         boolean loginRejected = c.message() == "Not authorized." || c.message() == "Bad User Name or Password.";
         io:println(label, ": login rejected=", loginRejected, " (mqtt:Error=", c is mqtt:Error, ")");
@@ -84,17 +81,17 @@ public function main() returns error? {
 
     // serverUris replace the constructor URI and are tried in order.
     // @output serverUris: connected
-    check connect("serverUris", "tcp://localhost:1", "connect-v-9", connectionConfig = {serverUris: ["tcp://localhost:2", BROKER_URL]});
+    check connect("serverUris", "tcp://localhost:1", "connect-v-9", connectionConfig = {serverUris: ["tcp://localhost:2", brokerUrl("anon")]});
     // @output serverUris all down: Unable to connect to server (mqtt:Error=true)
-    check connect("serverUris all down", BROKER_URL, "connect-v-10", connectionConfig = {serverUris: ["tcp://localhost:1", "tcp://localhost:2"]});
+    check connect("serverUris all down", brokerUrl("anon"), "connect-v-10", connectionConfig = {serverUris: ["tcp://localhost:1", "tcp://localhost:2"]});
     // @output invalid serverUris: no NetworkModule installed for scheme "http" of URI "http://localhost:1883" (mqtt:Error=true)
-    check connect("invalid serverUris", BROKER_URL, "connect-v-11", connectionConfig = {serverUris: ["http://localhost:1883"]});
+    check connect("invalid serverUris", brokerUrl("anon"), "connect-v-11", connectionConfig = {serverUris: ["http://localhost:1883"]});
     // @output empty serverUris: connected
-    check connect("empty serverUris", BROKER_URL, "connect-v-17", connectionConfig = {serverUris: []});
+    check connect("empty serverUris", brokerUrl("anon"), "connect-v-17", connectionConfig = {serverUris: []});
 
-    check connect("empty client id", BROKER_URL, ""); // @output empty client id: connected
+    check connect("empty client id", brokerUrl("anon"), ""); // @output empty client id: connected
     // @output options: connected
-    check connect("options", BROKER_URL, "connect-v-12", connectionConfig = {
+    check connect("options", brokerUrl("anon"), "connect-v-12", connectionConfig = {
         keepAliveInterval: 10,
         connectionTimeout: 5,
         cleanStart: false,
@@ -102,7 +99,7 @@ public function main() returns error? {
         maxReconnectDelay: 2000
     });
     // @output will: connected
-    check connect("will", BROKER_URL, "connect-v-13", willDetails = {
+    check connect("will", brokerUrl("anon"), "connect-v-13", willDetails = {
         destinationTopic: "connect-v/will",
         willMessage: {payload: "bye".toBytes(), qos: 1, retained: false}
     });
@@ -110,5 +107,5 @@ public function main() returns error? {
     check listen("listener refused", "tcp://localhost:1", "connect-v-14"); // @output listener refused: Unable to connect to server
     // @output listener http scheme: no NetworkModule installed for scheme "http" of URI "http://localhost:1"
     check listen("listener http scheme", "http://localhost:1", "connect-v-15");
-    check listen("listener", BROKER_URL, "connect-v-16"); // @output listener: connected
+    check listen("listener", brokerUrl("anon"), "connect-v-16"); // @output listener: connected
 }

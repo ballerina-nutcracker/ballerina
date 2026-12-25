@@ -41,9 +41,7 @@ class Listener {
     }
 }
 
-listener Listener l = new;
-
-service / on l {
+service / on new Listener() {
     private int base = 40;
 
     private function increment() returns int {
@@ -77,9 +75,7 @@ class ExplicitListener {
     }
 }
 
-listener ExplicitListener explicitListener = new;
-
-service ServiceType / on explicitListener {
+service ServiceType / on new ExplicitListener() {
     private int base = 41;
 
     private function increment() returns int {

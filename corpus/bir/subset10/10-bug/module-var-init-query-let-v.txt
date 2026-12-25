@@ -14,13 +14,6 @@ ro  readonly&[int...];
 s8  int:Signed8;
 tup  [int, string, never...];
 widened  int|string;
-intOrErr() -> int|error{
-  bb0 {
-    %1 = ConstantLoad 5
-    %0 = %1;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %1 = println(doubled) -> bb1;

@@ -24,8 +24,6 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-
 function waitFor(mqtt:Client c, boolean expected) returns boolean|error {
     foreach int _ in 0 ..< 100 {
         boolean connected = check c->isConnected();
@@ -49,9 +47,9 @@ function withoutDisconnectReason(string message) returns string {
 
 public function main() returns error? {
     // The taken-over client reconnects automatically and takes the client ID back.
-    mqtt:Client resilient = check new (BROKER_URL, "reconnect-v-shared",
+    mqtt:Client resilient = check new (brokerUrl("anon"), "reconnect-v-shared",
         connectionConfig = {automaticReconnect: true, maxReconnectDelay: 1000});
-    mqtt:Client intruder = check new (BROKER_URL, "reconnect-v-shared");
+    mqtt:Client intruder = check new (brokerUrl("anon"), "reconnect-v-shared");
     io:println("intruder dropped: ", !check waitFor(intruder, false)); // @output intruder dropped: true
     io:println("resilient connected: ", check waitFor(resilient, true)); // @output resilient connected: true
     mqtt:Error? r = intruder->disconnect();
@@ -62,9 +60,9 @@ public function main() returns error? {
 
     // A gracefulStop that fails while the listener waits to reconnect still stops it, so it does
     // not take the client ID back.
-    mqtt:Listener stopped = check new (BROKER_URL, "reconnect-v-stopped", "reconnect-v/stopped",
+    mqtt:Listener stopped = check new (brokerUrl("anon"), "reconnect-v-stopped", "reconnect-v/stopped",
         connectionConfig = {automaticReconnect: true, maxReconnectDelay: 1000});
-    mqtt:Client usurper = check new (BROKER_URL, "reconnect-v-stopped");
+    mqtt:Client usurper = check new (brokerUrl("anon"), "reconnect-v-stopped");
     runtime:sleep(0.5);
     r = stopped.gracefulStop();
     io:println("stop while reconnecting: ", r is mqtt:Error ? r.message() : "ok"); // @output stop while reconnecting: Client is disconnected
@@ -77,7 +75,7 @@ public function main() returns error? {
     // An empty SUBSCRIBE is a protocol violation; the client sends it like Paho Java does and
     // reports the server-initiated disconnect. The DISCONNECT reason code in the message depends
     // on the broker (Mosquitto sends 129, Malformed packet; mochi-mqtt sends 130, Protocol error).
-    mqtt:Client c = check new (BROKER_URL, "reconnect-v-empty");
+    mqtt:Client c = check new (brokerUrl("anon"), "reconnect-v-empty");
     string[] none = [];
     r = c->subscribe(none);
     // @output empty subscribe: The Server Disconnected the client.

@@ -18,13 +18,9 @@ import ballerina/io;
 
 // The anonymous function reads the pattern variables of the module-level query that encloses it
 int[] sums = from var [a, b] in [[1, 2], [3, 4]]
-    select call(function() returns int {
-        return a + b;
-    });
-
-function call(function () returns int f) returns int {
-    return f();
-}
+    select [1].map(function(int i) returns int {
+        return a * i + b;
+    })[0];
 
 public function main() {
     io:println(sums); // @output [3,7]

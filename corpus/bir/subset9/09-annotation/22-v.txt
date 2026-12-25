@@ -4,16 +4,10 @@ $annotation$1  any;
 $annotation$2  any;
 $annotation$3  any;
 $annotation$4  any;
+runtimeBoolean  boolean;
 runtimeFloat  float;
 runtimeInt  int;
 runtimeList  [int...];
-runtimeBoolean() -> boolean{
-  bb0 {
-    %1 = ConstantLoad true
-    %0 = %1;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %1 = ConstantLoad typedesc

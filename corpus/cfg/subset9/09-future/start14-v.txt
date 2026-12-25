@@ -12,25 +12,34 @@
 )
 (main
   (bb0 () ()
-    (var-def (position 33:5 33:45)
-      (variable (position 33:5 33:45) result (position 33:14 33:20) (type
-        (constrained-type (position 33:5 33:13)
-          (builtin-ref-type (position 33:5 33:13) map)
-          (value-type (position 33:9 33:12) int))) (expr
-        (checked-expr (position 33:23 33:44)
-          (invocation (position 33:29 33:44) valueFromLock (position 33:29 33:42) ())))))
-    (expression-stmt (position 34:5 34:34)
-      (invocation (position 34:5 34:33) io (position 34:5 34:7) println (position 34:8 34:15) (
-        (index-based-access (position 34:16 34:32)
-          (simple-var-ref (position 34:16 34:22) result (position 34:16 34:22))
-          (literal (position 34:23 34:31) answer)))))
+    (var-def (position 35:5 35:45)
+      (variable (position 35:5 35:45) result (position 35:14 35:20) (type
+        (constrained-type (position 35:5 35:13)
+          (builtin-ref-type (position 35:5 35:13) map)
+          (value-type (position 35:9 35:12) int))) (expr
+        (checked-expr (position 35:23 35:44)
+          (invocation (position 35:29 35:44) valueFromLock (position 35:29 35:42) ())))))
+    (expression-stmt (position 36:5 36:34)
+      (invocation (position 36:5 36:33) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (index-based-access (position 36:16 36:32)
+          (simple-var-ref (position 36:16 36:22) result (position 36:16 36:22))
+          (literal (position 36:23 36:31) answer)))))
   )
 )
 (valueFromLock
   (bb0 () ()
-    (return (position 28:9 28:32)
-      (trap-expr (position 28:16 28:31)
-        (remote-method-call (position 28:21 28:31) value (position 28:24 28:29) expr:
-          (simple-var-ref (position 28:21 28:22) c (position 28:21 28:22)) ())))
+    (var-def (position 28:9 28:35)
+      (variable (position 28:9 28:35) current (position 28:16 28:23) (type
+        (user-defined-type (position 28:9 28:15) Client (position 28:9 28:15))) (expr
+        (nil-conditional-expr (position 28:26 28:34)
+          (simple-var-ref (position 28:26 28:27) c (position 28:26 28:27))
+          (new (position 28:31 28:34) ())))))
+    (assignment (position 29:9 29:21)
+      (simple-var-ref (position 29:9 29:10) c (position 29:9 29:10))
+      (simple-var-ref (position 29:13 29:20) current (position 29:13 29:20)))
+    (return (position 30:9 30:38)
+      (trap-expr (position 30:16 30:37)
+        (remote-method-call (position 30:21 30:37) value (position 30:30 30:35) expr:
+          (simple-var-ref (position 30:21 30:28) current (position 30:21 30:28)) ())))
   )
 )

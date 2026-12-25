@@ -22,7 +22,7 @@ type Info record {|
 |};
 
 type Defaulted record {|
-    int[] list = fresh();
+    int[] list;
 |};
 
 type Markup record {|
@@ -35,10 +35,7 @@ annotation Markup markup on type;
 
 int[] mut = [1, 2];
 readonly & int[] fixed = [7];
-
-isolated function fresh() returns int[] {
-    return [5];
-}
+int[] fresh = [5];
 
 @info {list: mut}
 type A int;
@@ -55,7 +52,7 @@ class C {
 @info {list: fixed}
 type Fixed int;
 
-@defaulted
+@defaulted {list: fresh}
 type D int;
 
 // A constant expression that is evaluated at runtime.

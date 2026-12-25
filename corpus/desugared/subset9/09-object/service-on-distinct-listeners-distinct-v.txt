@@ -2,14 +2,8 @@
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) __internal (position unknown) (as lang.__internal (position <built-in>)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
-  (var-def (position 57:1 57:36)
-    (variable (position 57:1 57:36) first (position 57:24 57:29) (type
-      (user-defined-type (position 57:10 57:23) FirstListener (position 57:10 57:23)))))
-  (var-def (position 58:1 58:38)
-    (variable (position 58:1 58:38) second (position 58:25 58:31) (type
-      (user-defined-type (position 58:10 58:24) SecondListener (position 58:10 58:24)))))
-  (var-def (position 57:32 57:35)
-    (variable (position 57:32 57:35) $moduleListeners (position <built-in>)))
+  (var-def (position 57:1 58:2)
+    (variable (position 57:1 58:2) $moduleListeners (position <built-in>)))
   (type-definition (position 18:1 20:3) FirstService (position 18:6 18:18)
     (object-type (position 18:28 20:2) service))
   (type-definition (position 21:1 23:3) SecondService (position 21:6 21:19)
@@ -126,50 +120,54 @@
           (error-type (position 52:38 52:43))
           (value-type (position 52:43 52:44) null))))
       (block-function-body (position 52:45 52:47))))
-  (service (position 60:1 61:2)
+  (service (position 57:1 58:2)
     (on
-    (simple-var-ref (position 60:12 60:17) first (position 60:12 60:17))
-    (simple-var-ref (position 60:19 60:25) second (position 60:19 60:25)))
-    (function (position 60:1 61:2) init (position <built-in>) () ()
-      (block-function-body (position 60:1 61:2))))
-  (function (position 57:32 57:35) init (position <built-in>) () ()
-    (block-function-body (position 57:32 57:35)
-      (assignment (position 57:32 57:35)
-        (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35))
-        (list-constructor-expr (position 57:32 57:35)))
-      (assignment (position 57:32 57:35)
-        (simple-var-ref (position 57:32 57:35) first (position 57:24 57:29))
-        (new (position 57:32 57:35) ()))
-      (expression-stmt (position 57:32 57:35)
-        (invocation (position 57:32 57:35) lang.__internal (position <built-in>) registerListener (position <built-in>) (
-          (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35))
-          (simple-var-ref (position 57:32 57:35) first (position 57:24 57:29)))))
-      (assignment (position 58:34 58:37)
-        (simple-var-ref (position 58:34 58:37) second (position 58:25 58:31))
-        (new (position 58:34 58:37) ()))
-      (expression-stmt (position 58:34 58:37)
-        (invocation (position 58:34 58:37) lang.__internal (position <built-in>) registerListener (position <built-in>) (
-          (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35))
-          (simple-var-ref (position 58:34 58:37) second (position 58:25 58:31)))))
-      (var-def (position 60:1 61:2)
-        (variable (position 60:1 61:2) $desugar$0 (position 60:1 61:2) (expr
-          (service-init (position 60:1 61:2)))))
-      (expression-stmt (position 60:1 61:2)
-        (checked-expr (position 60:1 61:2)
-          (invocation (position 60:1 61:2) attach (position <built-in>) expr:
-            (simple-var-ref (position 60:12 60:17) first (position 60:12 60:17)) (
-            (simple-var-ref (position 60:1 61:2) $desugar$0 (position 60:1 61:2))
-            (literal (position 60:1 61:2) <nil>)))))
-      (expression-stmt (position 60:1 61:2)
-        (checked-expr (position 60:1 61:2)
-          (invocation (position 60:1 61:2) attach (position <built-in>) expr:
-            (simple-var-ref (position 60:19 60:25) second (position 60:19 60:25)) (
-            (simple-var-ref (position 60:1 61:2) $desugar$0 (position 60:1 61:2))
-            (literal (position 60:1 61:2) <nil>)))))))
-  (function (position 63:1 64:2) main (position 63:17 63:21) () (
+    (new (position 57:12 57:31)
+      (user-defined-type (position 57:16 57:29) FirstListener (position 57:16 57:29)) ())
+    (new (position 57:33 57:53)
+      (user-defined-type (position 57:37 57:51) SecondListener (position 57:37 57:51)) ()))
+    (function (position 57:1 58:2) init (position <built-in>) () ()
+      (block-function-body (position 57:1 58:2))))
+  (function (position 57:1 58:2) init (position <built-in>) () ()
+    (block-function-body (position 57:1 58:2)
+      (assignment (position 57:1 58:2)
+        (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2))
+        (list-constructor-expr (position 57:1 58:2)))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$0 (position 57:1 58:2) (expr
+          (service-init (position 57:1 58:2)))))
+      (var-def (position 57:12 57:31)
+        (variable (position 57:12 57:31) $desugar$1 (position 57:12 57:31) (expr
+          (new (position 57:12 57:31)
+            (user-defined-type (position 57:16 57:29) FirstListener (position 57:16 57:29)) ()))))
+      (expression-stmt (position 57:12 57:31)
+        (invocation (position 57:12 57:31) lang.__internal (position <built-in>) registerListener (position <built-in>) (
+          (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2))
+          (simple-var-ref (position 57:12 57:31) $desugar$1 (position 57:12 57:31)))))
+      (expression-stmt (position 57:1 58:2)
+        (checked-expr (position 57:1 58:2)
+          (invocation (position 57:1 58:2) attach (position <built-in>) expr:
+            (simple-var-ref (position 57:12 57:31) $desugar$1 (position 57:12 57:31)) (
+            (simple-var-ref (position 57:1 58:2) $desugar$0 (position 57:1 58:2))
+            (literal (position 57:1 58:2) <nil>)))))
+      (var-def (position 57:33 57:53)
+        (variable (position 57:33 57:53) $desugar$2 (position 57:33 57:53) (expr
+          (new (position 57:33 57:53)
+            (user-defined-type (position 57:37 57:51) SecondListener (position 57:37 57:51)) ()))))
+      (expression-stmt (position 57:33 57:53)
+        (invocation (position 57:33 57:53) lang.__internal (position <built-in>) registerListener (position <built-in>) (
+          (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2))
+          (simple-var-ref (position 57:33 57:53) $desugar$2 (position 57:33 57:53)))))
+      (expression-stmt (position 57:1 58:2)
+        (checked-expr (position 57:1 58:2)
+          (invocation (position 57:1 58:2) attach (position <built-in>) expr:
+            (simple-var-ref (position 57:33 57:53) $desugar$2 (position 57:33 57:53)) (
+            (simple-var-ref (position 57:1 58:2) $desugar$0 (position 57:1 58:2))
+            (literal (position 57:1 58:2) <nil>)))))))
+  (function (position 60:1 61:2) main (position 60:17 60:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 63:24 64:2)))
+    (block-function-body (position 60:24 61:2)))
   (function (position 26:63 26:65) $default$0 (position 26:63 26:65) (
     (variable (position unknown) svc (position <built-in>) (type
       (value-type (position unknown) )))) ()
@@ -182,99 +180,99 @@
     (block-function-body (position 42:64 42:66)
       (return (position 42:64 42:66)
         (literal (position 42:64 42:66) <nil>))))
-  (function (position 57:32 57:35) $gracefulStop (position <built-in>) () ()
-    (block-function-body (position 57:32 57:35)
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$0 (position <built-in>) (expr
-          (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35)))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$1 (position <built-in>) (expr
-          (numeric-literal (position 57:32 57:35) 0))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$2 (position <built-in>) (expr
-          (invocation (position 57:32 57:35) lang.array (position <built-in>) length (position <built-in>) (
-            (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>)))))))
-      (while (position 57:32 57:35)
-        (binary-expr (position 57:32 57:35) <
-          (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-          (simple-var-ref (position 57:32 57:35) $desugar$2 (position <built-in>)))
-        (block-stmt (position 57:32 57:35)
-          (var-def (position 57:32 57:35)
-            (variable (position 57:32 57:35) $listener (position 57:32 57:35) (expr
-              (index-based-access (position 57:32 57:35)
-                (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>))
-                (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))))))
-          (expression-stmt (position 57:32 57:35)
-            (checked-expr (position 57:32 57:35)
-              (invocation (position 57:32 57:35) gracefulStop (position <built-in>) expr:
-                (simple-var-ref (position 57:32 57:35) $listener (position 57:32 57:35)) ())))
-          (assignment (position 57:32 57:35)
-            (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-            (binary-expr (position 57:32 57:35) +
-              (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-              (numeric-literal (position 57:32 57:35) 1))))
-        (on-fail (position 57:32 57:35)))))
-  (function (position 57:32 57:35) $immediateStop (position <built-in>) () ()
-    (block-function-body (position 57:32 57:35)
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$0 (position <built-in>) (expr
-          (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35)))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$1 (position <built-in>) (expr
-          (numeric-literal (position 57:32 57:35) 0))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$2 (position <built-in>) (expr
-          (invocation (position 57:32 57:35) lang.array (position <built-in>) length (position <built-in>) (
-            (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>)))))))
-      (while (position 57:32 57:35)
-        (binary-expr (position 57:32 57:35) <
-          (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-          (simple-var-ref (position 57:32 57:35) $desugar$2 (position <built-in>)))
-        (block-stmt (position 57:32 57:35)
-          (var-def (position 57:32 57:35)
-            (variable (position 57:32 57:35) $listener (position 57:32 57:35) (expr
-              (index-based-access (position 57:32 57:35)
-                (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>))
-                (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))))))
-          (expression-stmt (position 57:32 57:35)
-            (checked-expr (position 57:32 57:35)
-              (invocation (position 57:32 57:35) immediateStop (position <built-in>) expr:
-                (simple-var-ref (position 57:32 57:35) $listener (position 57:32 57:35)) ())))
-          (assignment (position 57:32 57:35)
-            (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-            (binary-expr (position 57:32 57:35) +
-              (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-              (numeric-literal (position 57:32 57:35) 1))))
-        (on-fail (position 57:32 57:35)))))
-  (function (position 57:32 57:35) $start (position <built-in>) () ()
-    (block-function-body (position 57:32 57:35)
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$0 (position <built-in>) (expr
-          (simple-var-ref (position 57:32 57:35) $moduleListeners (position 57:32 57:35)))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$1 (position <built-in>) (expr
-          (numeric-literal (position 57:32 57:35) 0))))
-      (var-def (position 57:32 57:35)
-        (variable (position 57:32 57:35) $desugar$2 (position <built-in>) (expr
-          (invocation (position 57:32 57:35) lang.array (position <built-in>) length (position <built-in>) (
-            (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>)))))))
-      (while (position 57:32 57:35)
-        (binary-expr (position 57:32 57:35) <
-          (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-          (simple-var-ref (position 57:32 57:35) $desugar$2 (position <built-in>)))
-        (block-stmt (position 57:32 57:35)
-          (var-def (position 57:32 57:35)
-            (variable (position 57:32 57:35) $listener (position 57:32 57:35) (expr
-              (index-based-access (position 57:32 57:35)
-                (simple-var-ref (position 57:32 57:35) $desugar$0 (position <built-in>))
-                (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))))))
-          (expression-stmt (position 57:32 57:35)
-            (checked-expr (position 57:32 57:35)
-              (invocation (position 57:32 57:35) start (position <built-in>) expr:
-                (simple-var-ref (position 57:32 57:35) $listener (position 57:32 57:35)) ())))
-          (assignment (position 57:32 57:35)
-            (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-            (binary-expr (position 57:32 57:35) +
-              (simple-var-ref (position 57:32 57:35) $desugar$1 (position <built-in>))
-              (numeric-literal (position 57:32 57:35) 1))))
-        (on-fail (position 57:32 57:35))))))
+  (function (position 57:1 58:2) $gracefulStop (position <built-in>) () ()
+    (block-function-body (position 57:1 58:2)
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2)))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$1 (position <built-in>) (expr
+          (numeric-literal (position 57:1 58:2) 0))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$2 (position <built-in>) (expr
+          (invocation (position 57:1 58:2) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>)))))))
+      (while (position 57:1 58:2)
+        (binary-expr (position 57:1 58:2) <
+          (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+          (simple-var-ref (position 57:1 58:2) $desugar$2 (position <built-in>)))
+        (block-stmt (position 57:1 58:2)
+          (var-def (position 57:1 58:2)
+            (variable (position 57:1 58:2) $listener (position 57:1 58:2) (expr
+              (index-based-access (position 57:1 58:2)
+                (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>))
+                (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))))))
+          (expression-stmt (position 57:1 58:2)
+            (checked-expr (position 57:1 58:2)
+              (invocation (position 57:1 58:2) gracefulStop (position <built-in>) expr:
+                (simple-var-ref (position 57:1 58:2) $listener (position 57:1 58:2)) ())))
+          (assignment (position 57:1 58:2)
+            (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+            (binary-expr (position 57:1 58:2) +
+              (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+              (numeric-literal (position 57:1 58:2) 1))))
+        (on-fail (position 57:1 58:2)))))
+  (function (position 57:1 58:2) $immediateStop (position <built-in>) () ()
+    (block-function-body (position 57:1 58:2)
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2)))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$1 (position <built-in>) (expr
+          (numeric-literal (position 57:1 58:2) 0))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$2 (position <built-in>) (expr
+          (invocation (position 57:1 58:2) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>)))))))
+      (while (position 57:1 58:2)
+        (binary-expr (position 57:1 58:2) <
+          (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+          (simple-var-ref (position 57:1 58:2) $desugar$2 (position <built-in>)))
+        (block-stmt (position 57:1 58:2)
+          (var-def (position 57:1 58:2)
+            (variable (position 57:1 58:2) $listener (position 57:1 58:2) (expr
+              (index-based-access (position 57:1 58:2)
+                (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>))
+                (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))))))
+          (expression-stmt (position 57:1 58:2)
+            (checked-expr (position 57:1 58:2)
+              (invocation (position 57:1 58:2) immediateStop (position <built-in>) expr:
+                (simple-var-ref (position 57:1 58:2) $listener (position 57:1 58:2)) ())))
+          (assignment (position 57:1 58:2)
+            (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+            (binary-expr (position 57:1 58:2) +
+              (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+              (numeric-literal (position 57:1 58:2) 1))))
+        (on-fail (position 57:1 58:2)))))
+  (function (position 57:1 58:2) $start (position <built-in>) () ()
+    (block-function-body (position 57:1 58:2)
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 57:1 58:2) $moduleListeners (position 57:1 58:2)))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$1 (position <built-in>) (expr
+          (numeric-literal (position 57:1 58:2) 0))))
+      (var-def (position 57:1 58:2)
+        (variable (position 57:1 58:2) $desugar$2 (position <built-in>) (expr
+          (invocation (position 57:1 58:2) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>)))))))
+      (while (position 57:1 58:2)
+        (binary-expr (position 57:1 58:2) <
+          (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+          (simple-var-ref (position 57:1 58:2) $desugar$2 (position <built-in>)))
+        (block-stmt (position 57:1 58:2)
+          (var-def (position 57:1 58:2)
+            (variable (position 57:1 58:2) $listener (position 57:1 58:2) (expr
+              (index-based-access (position 57:1 58:2)
+                (simple-var-ref (position 57:1 58:2) $desugar$0 (position <built-in>))
+                (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))))))
+          (expression-stmt (position 57:1 58:2)
+            (checked-expr (position 57:1 58:2)
+              (invocation (position 57:1 58:2) start (position <built-in>) expr:
+                (simple-var-ref (position 57:1 58:2) $listener (position 57:1 58:2)) ())))
+          (assignment (position 57:1 58:2)
+            (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+            (binary-expr (position 57:1 58:2) +
+              (simple-var-ref (position 57:1 58:2) $desugar$1 (position <built-in>))
+              (numeric-literal (position 57:1 58:2) 1))))
+        (on-fail (position 57:1 58:2))))))

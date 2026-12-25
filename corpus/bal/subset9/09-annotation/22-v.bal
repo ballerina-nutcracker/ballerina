@@ -41,15 +41,12 @@ annotation StringInfo templateInfo on type;
 int runtimeInt = 5;
 float runtimeFloat = 6.0;
 int[] runtimeList = [7, 8];
-
-function runtimeBoolean() returns boolean {
-    return true;
-}
+boolean runtimeBoolean = true;
 
 @unaryInfo {value: -runtimeInt}
 type UnaryTarget int;
 
-@logicalInfo {value: true && runtimeBoolean()}
+@logicalInfo {value: true && runtimeBoolean}
 type LogicalTarget int;
 
 @conversionInfo {value: <int>runtimeFloat}

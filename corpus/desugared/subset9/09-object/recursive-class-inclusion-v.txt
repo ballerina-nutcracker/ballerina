@@ -19,17 +19,29 @@
             (simple-var-ref (position 21:18 21:20) self (position <built-in>))
             (literal (position 21:18 21:20) next))
           (literal (position 21:18 21:20) <nil>)))))
-  (class-definition (position 24:1 26:2) Child (position 24:7 24:12)
-    (function (position 24:1 26:2) init (position <built-in>) () ()
-      (block-function-body (position 24:1 26:2))))
-  (function (position 28:1 31:2) main (position 28:17 28:21) () (
+  (class-definition (position 24:1 31:2) Child (position 24:7 24:12)
+    (function (position 27:5 30:6) init (position 27:14 27:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:21 30:6)
+        (assignment (position 28:9 28:21)
+          (index-based-access (position 28:9 28:16)
+            (simple-var-ref (position 28:9 28:13) self (position 28:9 28:13))
+            (literal (position 28:9 28:16) id))
+          (literal (position 28:19 28:20) 2))
+        (assignment (position 29:9 29:24)
+          (index-based-access (position 29:9 29:18)
+            (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13))
+            (literal (position 29:9 29:18) next))
+          (literal (position 29:21 29:23) <nil>)))))
+  (function (position 33:1 36:2) main (position 33:17 33:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 28:24 31:2)
-      (var-def (position 29:5 29:22)
-        (variable (position 29:5 29:22) _ (position 29:11 29:12) (type
-          (user-defined-type (position 29:5 29:10) Child (position 29:5 29:10))) (expr
-          (new (position 29:15 29:21) ()))))
-      (expression-stmt (position 30:5 30:22)
-        (invocation (position 30:5 30:21) io (position 30:5 30:7) println (position 30:8 30:15) (
-          (literal (position 30:16 30:20) ok)))))))
+    (block-function-body (position 33:24 36:2)
+      (var-def (position 34:5 34:22)
+        (variable (position 34:5 34:22) _ (position 34:11 34:12) (type
+          (user-defined-type (position 34:5 34:10) Child (position 34:5 34:10))) (expr
+          (new (position 34:15 34:21) ()))))
+      (expression-stmt (position 35:5 35:22)
+        (invocation (position 35:5 35:21) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (literal (position 35:16 35:20) ok)))))))

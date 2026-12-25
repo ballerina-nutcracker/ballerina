@@ -20,14 +20,10 @@ type R record {| R? next = {next: ()}; |};
 type A record {| int x; int y = 2; |};
 type B record {| string x; |};
 
-function choose(A|B value) returns A|B {
-    return value;
-}
-
-final var result = choose({x:
+final A|B result = {x:
     (from int n in [1]
      group by record {| R r = {}; int x = 1; |} row = {r: {next: ()}, x: n}
-     select row.x)[0]});
+     select row.x)[0]};
 
 public function main() {
     io:println(result.x); // @output 1

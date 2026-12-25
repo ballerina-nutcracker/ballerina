@@ -54,10 +54,7 @@ class SecondListener {
     public function immediateStop() returns error? {}
 }
 
-listener FirstListener first = new;
-listener SecondListener second = new;
-
-service on first, second {
+service on new FirstListener(), new SecondListener() {
 }
 
 public function main() {

@@ -3,6 +3,9 @@ $annotation$0  any;
 $annotation$1  any;
 $annotation$2  any;
 $moduleListeners  [object { public function attach(never, [string...]) returns nil|error; public function detach(never) returns nil|error; public function gracefulStop() returns nil|error; public function immediateStop() returns nil|error; public function start() returns nil|error }|object { public function attach(never, string) returns nil|error; public function detach(never) returns nil|error; public function gracefulStop() returns nil|error; public function immediateStop() returns nil|error; public function start() returns nil|error }|object { public function attach(never, nil) returns nil|error; public function detach(never) returns nil|error; public function gracefulStop() returns nil|error; public function immediateStop() returns nil|error; public function start() returns nil|error }...];
+alphaName  string;
+annotationName  string;
+betaName  string;
 class SimpleListener {
 
   attach(service object,nil|string|[string...]) -> nil{
@@ -80,27 +83,6 @@ class SimpleListener {
       %0 = %6;
       return;
     }
-  }
-}
-annotationName() -> string{
-  bb0 {
-    %1 = ConstantLoad runtime-service
-    %0 = %1;
-    return;
-  }
-}
-alphaName() -> string{
-  bb0 {
-    %1 = ConstantLoad runtime-alpha
-    %0 = %1;
-    return;
-  }
-}
-betaName() -> string{
-  bb0 {
-    %1 = ConstantLoad runtime-beta
-    %0 = %1;
-    return;
   }
 }
 main() -> nil{

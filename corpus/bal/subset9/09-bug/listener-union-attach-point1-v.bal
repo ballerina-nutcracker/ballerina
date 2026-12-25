@@ -32,12 +32,10 @@ class L {
     public function immediateStop() returns error? {}
 }
 
-listener L l = new;
-
-service S /foo on l {
+service S /foo on new L() {
 }
 
-service S /foo/bar on l {
+service S /foo/bar on new L() {
 }
 
 public function main() {

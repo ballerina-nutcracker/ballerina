@@ -1,5 +1,5 @@
 module $anon.. v 0.0.0;
-moduleCalculator  object { public function add(int, int) returns int };
+moduleCalculator  nil|object { public function add(int, int) returns int };
 class CalculatorImpl {
 
   add(int,int) -> int{
@@ -170,72 +170,85 @@ main() -> nil{
     %41 = println(%40) -> bb14;
   }
   bb14 {
-    %42 = ConstantLoad 6
-    $desugar$5 = %42;
-    %44 = $desugar$5;
-    %45 = $default$5(%44) -> bb15;
+    moduleCalculator = calculator;
+    assignedCalculator = moduleCalculator;
+    %43 = assignedCalculator !is nil
+    %43 ? bb15 : bb19;
   }
   bb15 {
-    $desugar$6 = %45;
-    %47 = $desugar$5;
-    %48 = $desugar$6;
-    %49 = moduleCalculator.add(%47,%48) -> bb16;
+    PushScopeFrame 10
+    %0 = ConstantLoad 6
+    $desugar$5 = %0;
+    %2 = $desugar$5;
+    %3 = $default$5(%2) -> bb16;
   }
   bb16 {
-    %50 = %49;
-    %51 = println(%50) -> bb17;
+    $desugar$6 = %3;
+    %5 = $desugar$5;
+    %6 = $desugar$6;
+    %7 = (1, assignedCalculator).add(%5,%6) -> bb17;
   }
   bb17 {
-    %52 = useInline(calculator) -> bb18;
+    %8 = %7;
+    %9 = println(%8) -> bb18;
   }
   bb18 {
-    %53 = %52;
-    %54 = println(%53) -> bb19;
+    PopScopeFrame
+    GOTO bb19;
   }
   bb19 {
-    %55 = returnInline() -> bb20;
+    PushScopeFrame 22
+    %0 = useInline((1, calculator)) -> bb20;
   }
   bb20 {
-    %56 = ConstantLoad 7
-    %57 = %56;
-    %58 = ConstantLoad 4
-    %59 = %58;
-    %60 = %55.add(%57,%59) -> bb21;
+    %1 = %0;
+    %2 = println(%1) -> bb21;
   }
   bb21 {
-    %61 = %60;
-    %62 = println(%61) -> bb22;
+    %3 = returnInline() -> bb22;
   }
   bb22 {
-    %63 = newObject $anon/.:NodeImpl
-    %64 = %63.init() -> bb23;
+    %4 = ConstantLoad 7
+    %5 = %4;
+    %6 = ConstantLoad 4
+    %7 = %6;
+    %8 = %3.add(%5,%7) -> bb23;
   }
   bb23 {
-    %66 = %64 is nil
-    %66 ? bb24 : bb25;
+    %9 = %8;
+    %10 = println(%9) -> bb24;
   }
   bb24 {
-    %65 = %63;
-    GOTO bb26;
+    %11 = newObject $anon/.:NodeImpl
+    %12 = %11.init() -> bb25;
   }
   bb25 {
-    %65 = %64;
-    GOTO bb26;
+    %14 = %12 is nil
+    %14 ? bb26 : bb27;
   }
   bb26 {
-    node = %65;
-    %68 = $default$3() -> bb27;
+    %13 = %11;
+    GOTO bb28;
   }
   bb27 {
-    $desugar$7 = %68;
-    %70 = $desugar$7;
-    %71 = node.value(%70) -> bb28;
+    %13 = %12;
+    GOTO bb28;
   }
   bb28 {
-    %72 = %71;
-    %73 = println(%72) -> bb29;
+    node = %13;
+    %16 = $default$3() -> bb29;
   }
   bb29 {
+    $desugar$7 = %16;
+    %18 = $desugar$7;
+    %19 = node.value(%18) -> bb30;
+  }
+  bb30 {
+    %20 = %19;
+    %21 = println(%20) -> bb31;
+  }
+  bb31 {
+    PopScopeFrame
     return;
   }
 }

@@ -4,19 +4,6 @@ a  int;
 b  int;
 calls  int;
 total  int;
-pair() -> [int, int, never...]{
-  bb0 {
-    %2 = ConstantLoad 1
-    %3 = %2;
-    %1 = + calls %3;
-    calls = %1;
-    %4 = ConstantLoad 10
-    %5 = ConstantLoad 2
-    %6 = newArray [int, int, never...][%5]{calls, %4}
-    %0 = %6;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %1 = println(total) -> bb1;
@@ -25,6 +12,18 @@ main() -> nil{
     %2 = println(calls) -> bb2;
   }
   bb2 {
+    return;
+  }
+}
+$anonFunc$_0(int) -> int{
+  bb0 {
+    %3 = ConstantLoad 1
+    %4 = %3;
+    %2 = + calls %4;
+    calls = %2;
+    %6 = i;
+    %5 = + calls %6;
+    %0 = %5;
     return;
   }
 }

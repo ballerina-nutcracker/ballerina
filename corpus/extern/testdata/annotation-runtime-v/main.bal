@@ -18,20 +18,20 @@ import ballerina/io;
 import annotationruntime.lst;
 import annotationruntime.meta;
 
-function serviceName() returns string {
-    return "runtime-service";
-}
+string serviceName = "runtime-service";
+
+string[] parameterNames = ["runtime-count"];
 
 function parameterName() returns string {
-    return "runtime-count";
+    return parameterNames[0];
 }
 
 listener lst:Listener l = new ();
 
-@meta:serviceMeta {name: serviceName()}
+@meta:serviceMeta {name: serviceName}
 service /annotated on l {
     resource function get items(
-        @meta:parameterMeta {name: parameterName()} int count,
+        @meta:parameterMeta {name: parameterNames[0]} int count,
         @meta:parameterMeta {name: "constant-header"} string header,
         @meta:marker string... extras
     ) returns int {

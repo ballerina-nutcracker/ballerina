@@ -14,41 +14,12 @@
 // specific language governing permissions and limitations
 // under the License.
 
-import ballerina/io;
-
-public class L {
-    private final string name;
-
-    public function init(string name) {
-        self.name = name;
-    }
-
-    public function attach(service object {} s, () attachPoint = ()) returns error? {
-        var _ = s;
-        var _ = attachPoint;
-        io:println("attach ", self.name);
-    }
-
-    public function detach(service object {} s) returns error? {
-        var _ = s;
-    }
-
-    public function 'start() returns error? {
-        io:println("start ", self.name);
-    }
-
-    public function gracefulStop() returns error? {
-        io:println("gracefulStop ", self.name);
-    }
-
-    public function immediateStop() returns error? {
-    }
-}
+import testorg/xmodlistenerregisteredonce.listeners;
 
 // Registered with foo by its listener declaration and again with the root
 // module through `fx`.
-public listener L fl = new ("fl");
-public final L fx = fl;
+public listener listeners:L fl = new ("fl");
+public final listeners:L fx = fl;
 
 // Not a module listener of foo; registered with bar and with the root module.
-public final L gx = new ("gx");
+public final listeners:L gx = new ("gx");

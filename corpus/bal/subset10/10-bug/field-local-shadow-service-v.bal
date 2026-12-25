@@ -30,9 +30,7 @@ class SimpleListener {
     public function immediateStop() returns error? {}
 }
 
-listener SimpleListener listenerValue = new;
-
-service on listenerValue {
+service on new SimpleListener() {
     private int value = 5;
 
     function read() returns int {

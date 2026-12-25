@@ -28,11 +28,11 @@
 )
 (init
   (bb0 () ()
-    (expression-stmt (position 43:9 43:43)
-      (invocation (position 43:9 43:42) io (position 43:9 43:11) println (position 43:12 43:19) (
-        (literal (position 43:20 43:41) service initialized))))
-    (return (position 44:9 44:19)
-      (literal (position 44:16 44:18) <nil>))
+    (expression-stmt (position 41:9 41:43)
+      (invocation (position 41:9 41:42) io (position 41:9 41:11) println (position 41:12 41:19) (
+        (literal (position 41:20 41:41) service initialized))))
+    (return (position 42:9 42:19)
+      (literal (position 42:16 42:18) <nil>))
   )
 )
 (main

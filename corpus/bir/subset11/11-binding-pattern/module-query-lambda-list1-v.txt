@@ -1,14 +1,5 @@
 module $anon.. v 0.0.0;
 sums  [int...];
-call(function() returns int) -> int{
-  bb0 {
-    %2 = f() -> bb1;
-  }
-  bb1 {
-    %0 = %2;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %1 = println(sums) -> bb1;
@@ -17,12 +8,15 @@ main() -> nil{
     return;
   }
 }
-$anonFunc$_0() -> int{
+$anonFunc$_0(int) -> int{
   bb0 {
-    %2 = (2, a);
-    %3 = (2, b);
-    %1 = + %2 %3;
-    %0 = %1;
+    %4 = (2, a);
+    %5 = i;
+    %3 = * %4 %5;
+    %6 = %3;
+    %7 = (2, b);
+    %2 = + %6 %7;
+    %0 = %2;
     return;
   }
 }

@@ -45,7 +45,10 @@ client class RemoteFactory {
     }
 }
 
-var moduleFunction = getFunction();
+ReturnedAlias declaredFunction = function (int implementationArg) returns int {
+    return implementationArg;
+};
+var moduleFunction = declaredFunction;
 
 public function main() {
     var inferred = getFunction();

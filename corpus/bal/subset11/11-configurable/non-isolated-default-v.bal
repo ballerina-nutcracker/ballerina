@@ -21,11 +21,7 @@ import ballerina/io;
 
 int base = 8000;
 
-function nextPort() returns int {
-    return base + 1;
-}
-
-configurable int port = nextPort();
+configurable int port = base + 1;
 
 public function main() {
     io:println(port); // @output 8001

@@ -6,6 +6,7 @@ $annotation$3  any;
 $annotation$4  any;
 $annotation$5  any;
 fixed  readonly&[int...];
+fresh  [int...];
 mut  [int...];
 @$anon/.:0.0.0:info(runtime-ref($anon/.:$annotation$5)) class C {
 
@@ -13,15 +14,6 @@ mut  [int...];
     bb0 {
       return;
     }
-  }
-}
-fresh() -> [int...]{
-  bb0 {
-    %1 = ConstantLoad 5
-    %2 = ConstantLoad 1
-    %3 = newArray [int...][%2]{%1}
-    %0 = %3;
-    return;
   }
 }
 main() -> nil{
@@ -172,15 +164,6 @@ main() -> nil{
 $default$0() -> {| [int...]... |}{
   bb0 {
     %1 = newMap {| [int...]... |}{}
-    %0 = %1;
-    return;
-  }
-}
-$default$1() -> [int...]{
-  bb0 {
-    %1 = fresh() -> bb1;
-  }
-  bb1 {
     %0 = %1;
     return;
   }
