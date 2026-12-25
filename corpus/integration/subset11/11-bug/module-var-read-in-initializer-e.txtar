@@ -1,0 +1,67 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:19:14
+   |
+19 | int before = value; // @error
+   |              ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:22:13
+   |
+22 | int other = value + 1; // @error
+   |             ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:23:15
+   |
+23 | int[] list = [value]; // @error
+   |               ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:25:16
+   |
+25 |     select i + value; // @error
+   |                ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:26:27
+   |
+26 | configurable int config = value; // @error
+   |                           ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:28:61
+   |
+28 | function () returns int stored = function () returns int => value; // @error
+   |                                                             ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:30:12
+   |
+30 |     return value; // @error
+   |            ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:46:11
+   |
+46 | @info {n: count} // @error
+   |           ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:51:16
+   |
+51 |         return count; // @error
+   |                ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:56:11
+   |
+56 | @info {n: count} // @error
+   |           ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> module-var-read-in-initializer-e.bal:60:39
+   |
+60 | function annotatedParameter(@info {n: count} int param) returns int => param; // @error
+   |                                       ^^^^^

@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:25:13
+   |
+25 |             self.show(); // @error
+   |             ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:28:9
+   |
+28 |         self.show(); // @error
+   |         ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:29:25
+   |
+29 |         function () f = self.show; // @error
+   |                         ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:30:20
+   |
+30 |         io:println(self); // @error
+   |                    ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:31:16
+   |
+31 |         report(self); // @error
+   |                ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:33:13
+   |
+33 |             self.show(); // @error
+   |             ^^^^
+
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> class-init-self-use-before-init-e.bal:55:9
+   |
+55 |         self.show(); // @error
+   |         ^^^^
