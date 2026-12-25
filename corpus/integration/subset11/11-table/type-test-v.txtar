@@ -1,0 +1,13 @@
+-- stdout --
+true
+true
+true
+false
+true
+false
+false
+false
+true
+{"id":1,"name":"x"}
+[{"id":1,"name":"x"}]
+-- stderr --

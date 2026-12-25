@@ -1,0 +1,149 @@
+module $anon.. v 0.0.0;
+main() -> nil|error{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad name
+    %4 = ConstantLoad a
+    %5 = newMap {| json... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 2
+    %8 = ConstantLoad name
+    %9 = ConstantLoad b
+    %10 = newMap {| json... |}{%6=%7, %8=%9}
+    %11 = ConstantLoad 2
+    %12 = newArray [json...][%11]{%5, %10}
+    j = %12;
+    %15 = ConstantLoad typedesc
+    %16 = fromJsonWithType(j,%15) -> bb1;
+  }
+  bb1 {
+    %17 = %16 is error
+    %17 ? bb2 : bb3;
+  }
+  bb2 {
+    %0 = %16;
+    return;
+  }
+  bb3 {
+    %14 = %16;
+    GOTO bb4;
+  }
+  bb4 {
+    t = %14;
+    %19 = toBalString(t) -> bb5;
+  }
+  bb5 {
+    %20 = println(%19) -> bb6;
+  }
+  bb6 {
+    %22 = ConstantLoad 2
+    %21 = t[%22];
+    %23 = println(%21) -> bb7;
+  }
+  bb7 {
+    %25 = ConstantLoad typedesc
+    %26 = fromJsonWithType(j,%25) -> bb8;
+  }
+  bb8 {
+    %27 = %26 is error
+    %27 ? bb9 : bb10;
+  }
+  bb9 {
+    %0 = %26;
+    return;
+  }
+  bb10 {
+    %24 = %26;
+    GOTO bb11;
+  }
+  bb11 {
+    ro = %24;
+    roValue = ro;
+    %30 = roValue is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %31 = %30;
+    %32 = println(%31) -> bb12;
+  }
+  bb12 {
+    %34 = ConstantLoad typedesc
+    %35 = fromJsonWithType(j,%34) -> bb13;
+  }
+  bb13 {
+    %36 = %35 is error
+    %36 ? bb14 : bb15;
+  }
+  bb14 {
+    %0 = %35;
+    return;
+  }
+  bb15 {
+    %33 = %35;
+    GOTO bb16;
+  }
+  bb16 {
+    u = %33;
+    %38 = u is [{| id: int, name: string, never... |}...]
+    %39 = %38;
+    %40 = println(%39) -> bb17;
+  }
+  bb17 {
+    %42 = ConstantLoad typedesc
+    %43 = fromJsonWithType(j,%42) -> bb18;
+  }
+  bb18 {
+    %44 = %43 is error
+    %44 ? bb19 : bb20;
+  }
+  bb19 {
+    %0 = %43;
+    return;
+  }
+  bb20 {
+    %41 = %43;
+    GOTO bb21;
+  }
+  bb21 {
+    v = %41;
+    %46 = v is table<{| id: int, name: string, never... |}> key(id)
+    %47 = %46;
+    %48 = println(%47) -> bb22;
+  }
+  bb22 {
+    %49 = ConstantLoad rows
+    %50 = ConstantLoad id
+    %51 = ConstantLoad 3
+    %52 = ConstantLoad name
+    %53 = ConstantLoad c
+    %54 = newMap {| json... |}{%50=%51, %52=%53}
+    %55 = ConstantLoad 1
+    %56 = newArray [json...][%55]{%54}
+    %57 = newMap {| json... |}{%49=%56}
+    nested = %57;
+    %60 = ConstantLoad typedesc
+    %61 = fromJsonWithType(nested,%60) -> bb23;
+  }
+  bb23 {
+    %62 = %61 is error
+    %62 ? bb24 : bb25;
+  }
+  bb24 {
+    %0 = %61;
+    return;
+  }
+  bb25 {
+    %59 = %61;
+    GOTO bb26;
+  }
+  bb26 {
+    n = %59;
+    %65 = ConstantLoad rows
+    %64 = n[%65];
+    %66 = toBalString(%64) -> bb27;
+  }
+  bb27 {
+    %67 = println(%66) -> bb28;
+  }
+  bb28 {
+    return;
+  }
+}

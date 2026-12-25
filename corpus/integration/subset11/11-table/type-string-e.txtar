@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected string, got int|table<{| id: int, never... |}>&¬table<{| id: int, never... |}> key(id)
+  --> type-string-e.bal:30:16
+   |
+30 |     string s = x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected string, got readonly&table<{| id: int, never... |}>
+  --> type-string-e.bal:36:20
+   |
+36 |         string s = r; // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected string, got table<{| id: int, kids: ..., never... |}>
+  --> type-string-e.bal:42:16
+   |
+42 |     string s = n.kids; // @error
+   |                ^^^^^^

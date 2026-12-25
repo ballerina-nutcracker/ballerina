@@ -1,0 +1,37 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:14) v
+        (value-type (position 21:5 21:11) string))))
+  (function (position 26:1 29:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 29:2)
+      (var-def (position 27:5 27:80)
+        (variable (position 27:5 27:80) t (position 27:52 27:53) (type
+          (table-type (position 27:5 27:51)
+            (union-type (position 27:11 27:42)
+              (user-defined-type (position 27:11 27:12) R (position 27:11 27:12))
+              (record-type (position 27:13 27:42)
+                (field (position 27:23 27:30) id
+                  (value-type (position 27:23 27:26) int))
+                (field (position 27:31 27:39) v
+                  (value-type (position 27:31 27:36) never))))
+            (key-specifier id))) (expr
+          (table-constructor-expr (position 27:56 27:79)
+            (mapping-constructor-expr (position 27:63 27:78)
+              (key-value (position 27:64 27:69)
+                (key (position 27:64 27:66)
+                  (literal (position 27:64 27:66) id))
+                (literal (position 27:68 27:69) 1))
+              (key-value (position 27:71 27:77)
+                (key (position 27:71 27:72)
+                  (literal (position 27:71 27:72) v))
+                (literal (position 27:74 27:77) a)))))))
+      (expression-stmt (position 28:5 28:19)
+        (invocation (position 28:5 28:18) io (position 28:5 28:7) println (position 28:8 28:15) (
+          (simple-var-ref (position 28:16 28:17) t (position 28:16 28:17))))))))

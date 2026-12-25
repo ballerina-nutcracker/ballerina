@@ -18,6 +18,7 @@ package values
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 )
@@ -63,4 +64,15 @@ func missingRequiredField(tc semtypes.Context, value BalValue, targetType semtyp
 	sourceTy := SemTypeForValue(value)
 	return newConversionFailure(fmt.Sprintf("'%s' value cannot be converted to '%s': field '%s' not present in value",
 		semtypes.ToString(tc, sourceTy), semtypes.ToString(tc, targetType), fieldName))
+}
+
+// duplicateTableKey reports that row has the same key value as an earlier member of the table converted from value.
+func duplicateTableKey(tc semtypes.Context, value BalValue, targetType semtypes.SemType, keySequence []string, row *Map) *conversionFailure {
+	keyValues := make([]string, len(keySequence))
+	for i, field := range keySequence {
+		keyValue, _ := row.Get(field)
+		keyValues[i] = BalString(keyValue, make(map[uintptr]bool))
+	}
+	return newConversionFailure(fmt.Sprintf("'%s' value cannot be converted to '%s': duplicate key value '%s'",
+		semtypes.ToString(tc, SemTypeForValue(value)), semtypes.ToString(tc, targetType), strings.Join(keyValues, ", ")))
 }

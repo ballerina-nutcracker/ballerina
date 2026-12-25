@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> key-value-e.bal:40:39
+   |
+40 |     return table [{id: 1, name: "a"}, {id: 1, name: "b"}]; // @error
+   |                                       ^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> key-value-e.bal:44:39
+   |
+44 |     return table [{id: 1, name: "a"}, {id: ONE, name: "b"}]; // @error
+   |                                       ^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> key-value-e.bal:48:39
+   |
+48 |     return table [{id: 1, name: "a"}, {id: 0 + 1, name: "b"}]; // @error
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: duplicate key value in table constructor
+  --> key-value-e.bal:52:59
+   |
+52 |     return table [{id: 1, code: "a"}, {id: 2, code: "a"}, {id: 1, code: "a"}]; // @error
+   |                                                           ^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: expression is not a constant expression
+  --> key-value-e.bal:32:24
+   |
+32 |     return table [{id: n, name: "a"}]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: key field 'id' must be a specific field with a constant expression value
+  --> key-value-e.bal:36:19
+   |
+36 |     return table [{...r}]; // @error
+   |                   ^^^^^^

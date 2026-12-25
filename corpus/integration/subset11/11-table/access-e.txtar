@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int, string, never...], got 1
+  --> access-e.bal:34:14
+   |
+34 |     return t[1]; // @error
+   |              ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "1"
+  --> access-e.bal:30:14
+   |
+30 |     return t["1"]; // @error
+   |              ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected never, got 1
+  --> access-e.bal:38:14
+   |
+38 |     return t[1]; // @error
+   |              ^
+
+error[SEMANTIC_ERROR]: incompatible type: expected {| id: int, name: string, never... |}, got nil|{| id: int, name: string, never... |}
+  --> access-e.bal:42:12
+   |
+42 |     return t[1]; // @error
+   |            ^^^^

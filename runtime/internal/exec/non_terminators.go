@@ -96,6 +96,15 @@ func execNewMap(ctx *extern.Context, newMap *bir.NewMap, frame *Frame) {
 	setOperandValue(ctx, newMap.GetLhsOperand(), frame, m)
 }
 
+func execNewGenericTable(ctx *extern.Context, newTable *bir.NewTable, frame *Frame) {
+	rows := make([]*values.Map, len(newTable.Rows))
+	for i, row := range newTable.Rows {
+		rows[i] = getOperandValue(ctx, row, frame).(*values.Map)
+	}
+	table := values.NewGenericTable(newTable.Type, newTable.KeySequence, newTable.IsReadonly, rows)
+	setOperandValue(ctx, newTable.GetLhsOperand(), frame, table)
+}
+
 func execNewError(ctx *extern.Context, newError *bir.NewError, frame *Frame) {
 	msgVal := getOperandValue(ctx, newError.MessageOp, frame)
 	message := msgVal.(string)
@@ -238,6 +247,16 @@ func execXMLLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
 	receiver := getOperandValue(ctx, access.RhsOp, frame).(values.XMLValue)
 	index := getOperandValue(ctx, access.KeyOp, frame).(int64)
 	setOperandValue(ctx, access.LhsOp, frame, values.XMLItemAt(receiver, index))
+}
+
+func execTableLoad(ctx *extern.Context, access *bir.FieldAccess, frame *Frame) {
+	table := getOperandValue(ctx, access.RhsOp, frame).(values.Table)
+	key := getOperandValue(ctx, access.KeyOp, frame)
+	if member, ok := table.Get(key); ok {
+		setOperandValue(ctx, access.LhsOp, frame, member)
+		return
+	}
+	setOperandValue(ctx, access.LhsOp, frame, nil)
 }
 
 func codePointAt(s string, idx int64) (string, bool) {

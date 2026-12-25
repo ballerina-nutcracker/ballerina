@@ -1,0 +1,51 @@
+module $anon.. v 0.0.0;
+class C {
+  next nil|object { nil|... next; table<{| id: int, v: string, never... |}|{| id: string, v: never, never... |}> key(id) t }
+  t table<{| id: int, v: string, never... |}|{| id: string, v: never, never... |}> key(id)
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad <nil>
+      %3 = ConstantLoad next
+      self[%3] = %2;
+      %4 = ConstantLoad id
+      %5 = ConstantLoad 1
+      %6 = ConstantLoad v
+      %7 = ConstantLoad a
+      %8 = newMap {| id: int, v: string, never... |}{%4=%5, %6=%7}
+      %9 = newGenericTable table<{| id: int, v: string, never... |}|{| id: string, v: never, never... |}> key(id) [%8]
+      %10 = ConstantLoad t
+      self[%10] = %9;
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:C
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    c = %3;
+    %7 = ConstantLoad 1
+    %9 = ConstantLoad t
+    %8 = c[%9];
+    %6 = %8[%7];
+    %10 = println(%6) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

@@ -1,0 +1,114 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad name
+    %4 = ConstantLoad a
+    %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
+    %6 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5]
+    t = %6;
+    %8 = clone(t) -> bb1;
+  }
+  bb1 {
+    c = %8;
+    %10 = == c t;
+    %11 = %10;
+    %12 = println(%11) -> bb2;
+  }
+  bb2 {
+    %13 = === c t;
+    %14 = %13;
+    %15 = println(%14) -> bb3;
+  }
+  bb3 {
+    v = c;
+    %17 = v is table<{| id: int, name: string, never... |}> key(id)
+    %18 = %17;
+    %19 = println(%18) -> bb4;
+  }
+  bb4 {
+    $desugar$0 = c;
+    %21 = toArray($desugar$0) -> bb5;
+  }
+  bb5 {
+    $desugar$1 = %21;
+    %23 = ConstantLoad 0
+    $desugar$2 = %23;
+    %25 = length($desugar$1) -> bb6;
+  }
+  bb6 {
+    $desugar$3 = %25;
+    GOTO bb7;
+  }
+  bb7 {
+    %28 = $desugar$2;
+    %29 = $desugar$3;
+    %27 = < %28 %29;
+    %27 ? bb8 : bb9;
+  }
+  bb8 {
+    PushScopeFrame 8
+    %0 = (1, $desugar$1)[(1, $desugar$2)];
+    r = %0;
+    %2 = ConstantLoad changed
+    %3 = ConstantLoad name
+    r[%3] = %2;
+    %5 = (1, $desugar$2);
+    %6 = ConstantLoad 1
+    %7 = %6;
+    %4 = + %5 %7;
+    (1, $desugar$2) = %4;
+    PopScopeFrame
+    GOTO bb7;
+  }
+  bb9 {
+    %30 = println(t) -> bb10;
+  }
+  bb10 {
+    %31 = println(c) -> bb11;
+  }
+  bb11 {
+    %32 = ConstantLoad id
+    %33 = ConstantLoad 2
+    %34 = ConstantLoad name
+    %35 = ConstantLoad b
+    %36 = newMap {| id: int, name: string, never... |}{%32=%33, %34=%35}
+    %37 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%36]
+    ro = %37;
+    %39 = clone(ro) -> bb12;
+  }
+  bb12 {
+    roc = %39;
+    %41 = === roc ro;
+    %42 = %41;
+    %43 = println(%42) -> bb13;
+  }
+  bb13 {
+    %44 = ConstantLoad x
+    %45 = ConstantLoad y
+    %46 = newMap {| table<{| id: int, name: string, never... |}> key(id)... |}{%44=t, %45=t}
+    holder = %46;
+    %48 = clone(holder) -> bb14;
+  }
+  bb14 {
+    holderClone = %48;
+    %52 = ConstantLoad x
+    %51 = holderClone[%52];
+    %54 = ConstantLoad y
+    %53 = holderClone[%54];
+    %50 = === %51 %53;
+    %55 = %50;
+    %56 = println(%55) -> bb15;
+  }
+  bb15 {
+    %59 = ConstantLoad x
+    %58 = holderClone[%59];
+    %57 = === %58 t;
+    %60 = %57;
+    %61 = println(%60) -> bb16;
+  }
+  bb16 {
+    return;
+  }
+}

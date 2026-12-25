@@ -716,6 +716,8 @@ func memberAccessInstructionKinds(tyCtx semtypes.Context, containerType semtypes
 		return bir.InstructionKindStringLoad, bir.InstructionKindMapStore
 	case semtypes.ContainsBasicType(containerType, semtypes.XML) && semtypes.IsSubtype(tyCtx, containerType, semtypes.XML):
 		return bir.InstructionKindXMLLoad, 0
+	case semtypes.IsSubtype(tyCtx, containerType, semtypes.Table):
+		return bir.InstructionKindTableLoad, 0
 	default:
 		return bir.InstructionKindMapLoad, bir.InstructionKindMapStore
 	}
@@ -1154,6 +1156,8 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 		return typeTestExpression(ctx, curBB, expr)
 	case *ast.BLangMappingConstructorExpr:
 		return mappingConstructorExpression(ctx, curBB, expr)
+	case *ast.BLangTableConstructorExpr:
+		return tableConstructorExpression(ctx, curBB, expr)
 	case *ast.BLangAnnotAccessExpr:
 		return annotAccessExpression(ctx, curBB, expr)
 	case *ast.BLangErrorConstructorExpr:
@@ -1657,6 +1661,26 @@ func newMapInstruction(ctx context, curBB *bir.BIRBasicBlock, mapType semtypes.S
 	return expressionEffect{result: resultOperand, block: curBB}
 }
 
+// tableConstructorExpression evaluates the rows in order and builds the table from them. The generic table is the
+// only table implementation so far.
+func tableConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangTableConstructorExpr) (expressionEffect, bool) {
+	rows := make([]*bir.BIROperand, len(expr.Rows))
+	for i, row := range expr.Rows {
+		rowEffect, ok := mappingConstructorExpression(ctx, curBB, row)
+		if !ok {
+			return rowEffect, false
+		}
+		curBB = rowEffect.block
+		rows[i] = rowEffect.result
+	}
+	tableTy := expr.Type()
+	resultOperand := ctx.addTempVar(tableTy)
+	isReadonly := semtypes.IsSubtype(ctx.function().pkgCtx.typeCtx, tableTy, semtypes.ValReadonly)
+	curBB.Instructions = append(curBB.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, resultOperand, tableTy,
+		expr.KeySequence, rows, isReadonly, ctx.function().loc(expr.GetPosition())))
+	return expressionEffect{result: resultOperand, block: curBB}, true
+}
+
 func errorConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangErrorConstructorExpr) (expressionEffect, bool) {
 	// Message is the first positional arg
 	msgEffect, ok := handleActionOrExpression(ctx, curBB, expr.PositionalArgs[0])
@@ -1786,7 +1810,12 @@ func materializeFiller(ctx context, bb *bir.BIRBasicBlock, ty semtypes.SemType, 
 		operand := ctx.addTempVar(f.Type)
 		bb.Instructions = append(bb.Instructions, bir.NewArrayConstructor(f.Type, operand, sizeOperand, memberOperands, restFiller, f.Readonly, pos))
 		return operand, bb, true
-	case semtypes.TableFiller, semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.XMLFiller:
+	case semtypes.TableFiller:
+		operand := ctx.addTempVar(f.Type)
+		bb.Instructions = append(bb.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, operand, f.Type,
+			f.KeySequence, nil, f.Readonly, pos))
+		return operand, bb, true
+	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.XMLFiller:
 		ctx.unimplemented(fmt.Sprintf("filler materialization not implemented for %T", f), sourcePos)
 		return nil, bb, false
 	default:
