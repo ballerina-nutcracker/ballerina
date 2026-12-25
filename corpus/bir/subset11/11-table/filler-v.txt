@@ -6,7 +6,7 @@ main() -> nil{
     %3 = ConstantLoad name
     %4 = ConstantLoad a
     %5 = newMap {| id: int, name: string, never... |}{%1=%2, %3=%4}
-    %6 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5]
+    %6 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5]
     t = %6;
     %8 = ConstantLoad 0
     %9 = newArray [table<{| id: int, name: string, never... |}> key(id)...][%8]{}
@@ -58,7 +58,7 @@ main() -> nil{
     %43 = ConstantLoad name
     %44 = ConstantLoad b
     %45 = newMap {| id: int, name: string, never... |}{%41=%42, %43=%44}
-    %46 = newGenericTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%45]
+    %46 = newHashTable readonly&table<readonly&{| id: int, name: string, never... |}> key(id) [%45]
     %47 = ConstantLoad 1
     d[%47] = %46;
     %49 = ConstantLoad 0

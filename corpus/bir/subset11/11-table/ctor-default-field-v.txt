@@ -20,7 +20,7 @@ main() -> nil{
     %8 = ConstantLoad next
     %9 = ConstantLoad 6
     %10 = newMap {| id: int, next: int, never... |}{%6=%7, %8=%9} defaults{next=$anon/.:$default$4}
-    %11 = newGenericTable table<{| id: int, next: int, never... |}> key(id) [%5, %10]
+    %11 = newHashTable table<{| id: int, next: int, never... |}> key(id) [%5, %10]
     t = %11;
     %13 = println(t) -> bb1;
   }
@@ -29,7 +29,7 @@ main() -> nil{
     %15 = ConstantLoad id
     %16 = ConstantLoad 1
     %17 = newMap {| id: int, next: int, never... |}{%15=%16} defaults{next=$anon/.:$default$0}
-    %18 = newGenericTable table<{| id: int, next: int, never... |}> key(id) [%17]
+    %18 = newHashTable table<{| id: int, next: int, never... |}> key(id) [%17]
     %19 = newMap {| t: table<{| id: int, next: int, never... |}> key(id), never... |}{%14=%18}
     o = %19;
     %21 = println(o) -> bb2;
