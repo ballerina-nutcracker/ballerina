@@ -1,0 +1,96 @@
+module $anon.. v 0.0.0;
+cond() -> boolean{
+  bb0 {
+    %1 = ConstantLoad true
+    %0 = %1;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %3 = ConstantLoad a
+    %4 = ConstantLoad 1
+    %5 = ConstantLoad b
+    %6 = ConstantLoad 2
+    %7 = ConstantLoad c
+    %8 = ConstantLoad 3
+    %9 = newMap {| a: int, b: int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}{%3=%4, %5=%6, %7=%8}
+    $desugar$0 = %9;
+    %12 = ConstantLoad a
+    %11 = $desugar$0[%12];
+    a = %11;
+    %14 = ConstantLoad b
+    %13 = $desugar$0[%14];
+    b = %13;
+    %15 = a;
+    %16 = ConstantLoad  
+    %17 = b;
+    %18 = println(%15,%16,%17) -> bb1;
+  }
+  bb1 {
+    %20 = ConstantLoad 3
+    %21 = ConstantLoad a
+    %22 = ConstantLoad 4
+    %23 = ConstantLoad b
+    %24 = ConstantLoad 5
+    %25 = newMap {| a: int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}{%21=%22, %23=%24}
+    %26 = ConstantLoad 2
+    %27 = newArray [int, {| a: int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}, never...][%26]{%20, %25}
+    $desugar$1 = %27;
+    %30 = ConstantLoad 0
+    %29 = $desugar$1[%30];
+    x = %29;
+    %32 = ConstantLoad 1
+    %31 = $desugar$1[%32];
+    $desugar$2 = %31;
+    %35 = ConstantLoad a
+    %34 = $desugar$2[%35];
+    a = %34;
+    %36 = x;
+    %37 = ConstantLoad  
+    %38 = a;
+    %39 = println(%36,%37,%38) -> bb2;
+  }
+  bb2 {
+    %41 = cond() -> bb3;
+  }
+  bb3 {
+    %41 ? bb4 : bb5;
+  }
+  bb4 {
+    %42 = ConstantLoad a
+    %43 = ConstantLoad 6
+    %44 = ConstantLoad b
+    %45 = ConstantLoad 7
+    %46 = ConstantLoad c
+    %47 = ConstantLoad 8
+    %48 = newMap {| a: int, b: int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}{%42=%43, %44=%45, %46=%47}
+    %40 = %48;
+    GOTO bb6;
+  }
+  bb5 {
+    %49 = ConstantLoad a
+    %50 = ConstantLoad 9
+    %51 = ConstantLoad b
+    %52 = ConstantLoad 10
+    %53 = newMap {| a: int, b: int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object... |}{%49=%50, %51=%52}
+    %40 = %53;
+    GOTO bb6;
+  }
+  bb6 {
+    $desugar$3 = %40;
+    %56 = ConstantLoad a
+    %55 = $desugar$3[%56];
+    a = %55;
+    %58 = ConstantLoad b
+    %57 = $desugar$3[%58];
+    b = %57;
+    %59 = a;
+    %60 = ConstantLoad  
+    %61 = b;
+    %62 = println(%59,%60,%61) -> bb7;
+  }
+  bb7 {
+    return;
+  }
+}

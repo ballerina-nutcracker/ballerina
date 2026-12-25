@@ -1,0 +1,38 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 
+    n = %1;
+    %3 = ConstantLoad age
+    %4 = ConstantLoad 0
+    %5 = ConstantLoad city
+    %6 = ConstantLoad 
+    %7 = newMap {| age: int, city: string, never... |}{%3=%4, %5=%6}
+    rest = %7;
+    %9 = ConstantLoad name
+    %10 = ConstantLoad Ann
+    %11 = ConstantLoad age
+    %12 = ConstantLoad 30
+    %13 = ConstantLoad city
+    %14 = ConstantLoad Oslo
+    %15 = newMap {| age: int, city: string, name: string, never... |}{%9=%10, %11=%12, %13=%14}
+    p = %15;
+    $desugar$0 = p;
+    %19 = ConstantLoad name
+    %18 = $desugar$0[%19];
+    n = %18;
+    %20 = ConstantLoad name
+    %21 = ConstantLoad 1
+    %22 = newArray [string...][%21]{%20}
+    %23 = ConstantLoad typedesc
+    %24 = mappingRest($desugar$0,%22,%23) -> bb1;
+  }
+  bb1 {
+    rest = %24;
+    %25 = ConstantLoad  
+    %26 = println(n,%25,rest) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

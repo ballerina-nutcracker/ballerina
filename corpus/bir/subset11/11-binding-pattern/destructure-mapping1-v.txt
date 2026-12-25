@@ -1,0 +1,27 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 
+    n = %1;
+    %3 = ConstantLoad 0
+    a = %3;
+    %5 = ConstantLoad name
+    %6 = ConstantLoad Ann
+    %7 = ConstantLoad age
+    %8 = ConstantLoad 30
+    %9 = newMap {| age: int, name: string, never... |}{%5=%6, %7=%8}
+    p = %9;
+    $desugar$0 = p;
+    %13 = ConstantLoad name
+    %12 = $desugar$0[%13];
+    n = %12;
+    %15 = ConstantLoad age
+    %14 = $desugar$0[%15];
+    a = %14;
+    %16 = a;
+    %17 = println(n,%16) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}

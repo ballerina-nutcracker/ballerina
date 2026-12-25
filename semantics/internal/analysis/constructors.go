@@ -177,7 +177,7 @@ func validateMappingConstructor(cx scope.Context, e *ast.BLangMappingConstructor
 			}
 			seen[keyName] = struct{}{}
 			_, isDeclared := declared[keyName]
-			if kv.Key.Kind == ast.MappingKeyIdentifier && len(fieldNames) > 0 && !isDeclared {
+			if kv.Key.Kind == ast.MappingKeyIdentifier && len(fieldNames) > 0 && !isDeclared && !scope.PatternImplied(cx, e) {
 				cx.SemanticErr(strings.Join([]string{"identifier '", keyName, "' cannot be used as a key for a rest field; use a string literal instead"}, ""), kv.Key.GetPosition())
 				return scope.NoFacts, false
 			}

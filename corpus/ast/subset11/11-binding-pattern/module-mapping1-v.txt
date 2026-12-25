@@ -1,0 +1,36 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
+    (record-type (position 19:13 22:3)
+      (field (position 20:5 20:17) name
+        (value-type (position 20:5 20:11) string))
+      (field (position 21:5 21:13) age
+        (value-type (position 21:5 21:8) int))))
+  (var-def (position 24:1 24:51)
+    (variable (position 24:1 24:51) $bp$0 (position 24:14 24:25) (type
+      (user-defined-type (position 24:7 24:13) Person (position 24:7 24:13))) (expr
+      (mapping-constructor-expr (position 24:28 24:50)
+        (key-value (position 24:29 24:40)
+          (key (position 24:29 24:33)
+            (literal (position 24:29 24:33) name))
+          (literal (position 24:35 24:40) Ann))
+        (key-value (position 24:42 24:49)
+          (key (position 24:42 24:45)
+            (literal (position 24:42 24:45) age))
+          (literal (position 24:47 24:49) 30)))))
+    (mapping-binding-pattern (position 24:14 24:25)
+      (field-binding-pattern (position 24:15 24:19) name (position 24:15 24:19)
+        (capture-binding-pattern (position 24:15 24:19)
+          (variable (position 24:15 24:19) name (position 24:15 24:19))))
+      (field-binding-pattern (position 24:21 24:24) age (position 24:21 24:24)
+        (capture-binding-pattern (position 24:21 24:24)
+          (variable (position 24:21 24:24) age (position 24:21 24:24))))))
+  (function (position 26:1 28:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 28:2)
+      (expression-stmt (position 27:5 27:27)
+        (invocation (position 27:5 27:26) io (position 27:5 27:7) println (position 27:8 27:15) (
+          (simple-var-ref (position 27:16 27:20) name (position 27:16 27:20))
+          (simple-var-ref (position 27:22 27:25) age (position 27:22 27:25))))))))
