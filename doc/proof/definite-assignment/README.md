@@ -56,16 +56,32 @@ models it as code that may read `rdOf κ .holder`, every field, and the check ne
 method every field is in the starting set, so it costs nothing (`selfRef_checked_in_method`); in a class `init` it
 means that `self` may be used as a value only after the last field is assigned.
 
-A function call, a method call, a method reference, a `start`, a `new` and a client action say where
-their target is defined: in this module (`here`) or in an imported one (`imported`). A call through a
-function value is its own kind, `functionValueCallExpr`, whose target is `unknown`: the function it runs is not
-known where it is called. `G` does not run the target's
-body. It models the call as code that may read any one variable of `rdOf κ t`, where `t` is where the target is
+A call of a named function, a `start` of one and a `new` say where their target is defined: in this module (`here`)
+or in an imported one (`imported`). The target of a call through a function value, `functionValueCallExpr`, is
+`unknown`: the function it runs is not known where it is called. So is the target of every method call,
+`methodCallExpr`, whatever the static type of the object, and of a method reference, a client action and a `start` of a
+method or a function value. `G` does not run the target's body. It models the call as code that may read any one variable of `rdOf κ t`, where `t` is where the target is
 defined, the same way a read is modelled: for each such variable that has no value, there is a run that reads it.
 `G` takes the declaration table `κ`, not a free parameter, so what code may read at runtime is fixed by the
 declarations. The check requires every variable of `rdOf κ t` to be in the set where the call runs. For a function
 body, `rdOf κ .here` is every variable that is neither local nor a field and `rdOf κ .imported` is other modules'
 variables, so the requirement holds.
+
+An object type says which methods an object has, not which class it is of, and a method of an imported class can still
+run code of this module: the `start` of a listener runs the methods of the services attached to it. Before this change a
+method call was classified by the class of the static type, with target `imported` for an imported class. With only
+`G` changed, `F_sound` still held and `checked_safe` failed, at a method call and at iteration over an object. The
+check now asks for the variables of `rdOf κ .unknown` there too. The two calls of a method that the compiler makes itself
+keep a known target: `attach` of a service declaration and `shouldRetry` of a `retry`. A `method-call-expr` on a value
+that is not an object or a stream, such as `[1].map(f)`, calls a function of the language library, so it is a
+`functionCallImported`.
+
+| Theorem | What it proves |
+|---|---|
+| `methodsImported_unsound` | The check that takes a method call to run only imported code accepts `int b; int a = m:obj().m(); function init() { b = 1; }`, which has a run that reads `b` with no value. |
+| `viaMethod_not_checked` | The check rejects that module. |
+| `methodLast_checked` | `b = 1; a = 1; m:obj().m();` as the body of `init` passes: once every module variable is assigned, any method may be called. |
+| `viaValue_not_checked`, `viaStartValue_not_checked` | The check rejects the module with `m:pick()()`, a call of a function value, or `start m:pick()()` in place of the method call. |
 
 A `mapping-constructor-expr` that builds a record is classified by the defaults that run: those of the fields it
 leaves out.
@@ -136,18 +152,16 @@ the old value at a declaration passed every theorem once two proof steps were re
 
 An `object-constructor-expr` runs code of this module: its field initializers are its parts, and building the
 object runs its `init`, so it is code with target `here`. `foreach` over an iterable object calls the object's
-`iterator()` method and then the iterator's `next()` before each iteration. It is a construct of its own for where
-the object's class is defined, `foreachObjectHere` or `foreachObjectImported`, and both calls are modelled as code
-that may read `rdOf κ t`. `iter_reads_unassigned` shows that `foreach` over an object of this module has a run that
-reads a module variable with no value, and `iter_not_checked` that the check rejects it.
-`from` and `join` clauses over an iterable object are modelled the same way, as `fromObjectHere`,
-`fromObjectImported`, `joinObjectHere` and `joinObjectImported`; `from_reads_unassigned` and
-`join_reads_unassigned` show the read. In module init, `viaFromObject_reads_unassigned` shows such a read before
-`init` assigns `b`, and the imports-only rule rejects `from` and `join` over an object of this module
-(`viaFromObject_not_importsOnly`, `viaJoinObject_not_importsOnly`). Before this change both passed it.
+`iterator()` method and then the iterator's `next()` before each iteration. It is a construct of its own,
+`foreachObject`, and both calls are modelled as method calls, code that may read `rdOf κ .unknown`. Iterating a stream
+calls the `next()` of the object that generates it, so it is a `foreachObject` too. `iter_reads_unassigned` shows that
+`foreach` over an object has a run that reads a module variable with no value, and `iter_not_checked` that the check
+rejects it. `from` and `join` clauses over an iterable object or a stream are modelled the same way, as `fromObject` and
+`joinObject`; `from_reads_unassigned` and `join_reads_unassigned` show the read. In module init, `viaFromObject_reads_unassigned` shows such a read before
+`init` assigns `b`, and the imports-only rule rejects `from` and `join` over an object (`viaFromObject_not_importsOnly`, `viaJoinObject_not_importsOnly`). Before this change both passed it.
 
 In module init, `viaObject_reads_unassigned` and `viaIter_reads_unassigned` show that an object constructor whose
-`init` reads `b`, and `foreach` over an object of this module whose `iterator()` reads `b`, each have a run that
+`init` reads `b`, and `foreach` over an object whose `iterator()` reads `b`, each have a run that
 reads `b` before `init` assigns it; the imports-only rule rejects both. Before this change both modules passed the
 imports-only rule, because `G` ran no code for either.
 
@@ -166,7 +180,7 @@ rules accepted the first module.
 `retry<T>(args) { body }` builds its retry manager first, as `new T(args)`, which runs the `init` of `T`. After each
 attempt that fails it calls the manager's `shouldRetry`, and then runs the body again or fails. Both are
 constructs of their own in `retryStmt manager shouldRetry body`, so they are calls with a target like any other:
-`newHere` and `methodCallHere` when `T` is a class of this module, the imported ones otherwise. The check checks
+`newHere` and `shouldRetryHere` when `T` is a class of this module, the imported ones otherwise. The check checks
 `shouldRetry` from the failure set of the body.
 
 In module init, `viaRetry_reads_unassigned` shows that `int b; int a = 1; function init() { retry<R> () { b = 1; } }`,
@@ -381,8 +395,8 @@ of this module may run only where every one has a value.
 | `ignoring_here_unsound` | A check that takes code of this module to read nothing accepts `int a = f();` and `R a = {};`, and each has a run that reads `b` with no value. |
 | `weakInit_unsound` | The weak rule, which counts every variable with an initializer as assigned, accepts a module that reads `b` with no value. |
 
-The imports-only rule: no call, method call, method reference, function reference, `start`, `new` or client action
-has a target in this module, no call goes through a function value, and no record and no error's detail record runs
+The imports-only rule: no call, function reference, `start` or `new` has a target in this module, there is no method
+call, method reference, client action or call through a function value, and no record and no error's detail record runs
 a default of this module that is not a constant expression. Under it, the module passes the
 check that takes code of this module to read nothing.
 
@@ -398,6 +412,7 @@ check that takes code of this module to read nothing.
 | `int b; type R record {\| int x = 5; \|}; R a = {}; function init() { b = 1; }` | | | accepts | accepts | |
 | `int b; int a = m:f(); function init() { b = 1; }`, `m:f` imported | | | accepts | accepts | |
 | `int b; int a = m:pick()(); function init() { b = 1; }`, a call through a function value | | accepts | rejects | rejects | a run of the value's function reads `b` |
+| `int b; int a = m:obj().m(); function init() { b = 1; }`, a method call | | accepts | rejects | rejects | a run of the method reads `b` |
 
 ## Two stages and the order of the initializers
 
@@ -477,7 +492,7 @@ scope in a field initializer, so none can name a field, in an anonymous function
 | `callsFieldValue_checked` | `self.x = 1; self.g = function () returns int { return self.x; }; self.y = self.g();` passes (#2087). |
 | `handsClosureOn_checked` | `self.x = 1; self.y = run(function () returns int { return self.x; });` passes: `run` holds a closure over the object, which reads only `x`. |
 | `callsFieldValueEarly_reads_unassigned`, `callsFieldValueEarly_not_checked` | With the function made before `x` is assigned, a run reads `x` with no value, and the check rejects it where the function is made. |
-| `callsImported_importsOnly` | With a method of an imported object instead, the rule accepts it. |
+| `callsImported_importsOnly` | With a call of an imported function instead, the rule accepts it. |
 | `importsOnlyClass_sound` | The imports-only rule gives no unassigned read and every field assigned. Its proof uses the rule. |
 | `method_safe_after_init` | A method body checked from a method's starting set is safe after `init`. |
 
@@ -509,7 +524,7 @@ that they run may read any module variable, so it needs every module variable to
 | `viaHelper_reads_unassigned`, `viaHelper_not_checked` | `int p = helper();` refers to no variable, yet a run of `helper` reads `port`; the rule rejects it. |
 | `methods_matter`, `methodRead_not_checked` | Restricting only the fields, `init` and `on` is unsound: an ordinary method that reads `port` can run early. |
 | `hereListener_not_checked` | A listener class of this module needs an initializer on every module variable. |
-| `startsEarly_imported_passes`, `startsEarly_unknown_not_checked` | A call of a listener's `start` in `init`, taken as a call of imported code, passes, and a request then reads `port` with no value; with an unknown target it is rejected. |
+| `startsEarly_imported_passes`, `startsEarly_not_checked` | A call of a listener's `start` in `init`, taken as a call of imported code, passes, and a request then reads `port` with no value. As the method call it is, it is rejected. |
 
 ## Parameter defaults
 
@@ -598,7 +613,7 @@ proves this about the program `int v; if cond { v = 1; } else { } use(v);`:
 | `program_not_checked` | The real check rejects the program. |
 | `fixedProgram_checked` | With `v = 1` on every path, the real check accepts it. |
 
-`mutation_test.py` makes one rule wrong in a temporary copy of the project and runs the build. It covers 102 wrong
+`mutation_test.py` makes one rule wrong in a temporary copy of the project and runs the build. It covers 105 wrong
 rules, in `if-else`, conditions, declarations, both match constructs, expressions that never complete, `while`,
 `foreach`, `trap`, the failure set, `on fail`, `return`, scope exit, each kind of reference, a bare `self`, compound
 assignment, calls, function references, module initialization, services, record and error defaults, annotation values,
@@ -622,8 +637,8 @@ python3 mutation_test.py
   fields have one before a method runs follows from `CheckedClass`, by `method_safe_after_init`. `final` variables
   are treated as ordinary variables.
 - That a listener dispatches no request before the module's `init` ends is taken as given for remote and resource
-  methods. The runtime starts listeners after every module has initialized, but a call of `start` in `init` must be
-  classified as a call of an unknown target, and an imported function that starts a listener is not covered.
+  methods. The runtime starts listeners after every module has initialized. A call of `start` in `init` is a method call,
+  so it needs every module variable, but an imported function that starts a listener is not covered.
 - `CheckedInit` and the imports-only rule do not cover `service` declarations; only the two-stage rule does.
 - During module initialization the imports-only rule forbids `new` of a class of this module and an
   `object-constructor-expr`, so no `init` of this module's classes runs then.

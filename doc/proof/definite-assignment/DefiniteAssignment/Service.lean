@@ -365,7 +365,7 @@ def decls : List (Decl SV) := [⟨.port, none⟩, ⟨.q, some one⟩]
 def mod (s : ServiceUnit SV) : ModuleUnit SV := ⟨⟨decls, .moduleAssign .port one⟩, [s]⟩
 
 /-- `on new m:Listener(<arg>)`, with an imported listener class. -/
-def onImported (arg : C SV) : C SV := .operation .methodCallImported (.operation .newImported arg)
+def onImported (arg : C SV) : C SV := .operation .attachImported (.operation .newImported arg)
 
 /-- `service on new m:Listener() { int p = <e>; <ms> }` -/
 def withField (e : C SV) (ms : List (List SV × C SV)) : ServiceUnit SV :=
@@ -559,7 +559,7 @@ theorem onRead_not_checked : ¬ TwoStageModule κS (mod onRead) := fun h => by
   · cases h with | tail _ h => cases h
 
 /-- `service on new Lst() { }`, with a listener class of this module. -/
-def hereListener : ServiceUnit SV := ⟨[], .none, [], .operation .methodCallHere (.operation .newHere .none)⟩
+def hereListener : ServiceUnit SV := ⟨[], .none, [], .operation .attachHere (.operation .newHere .none)⟩
 
 /-- **A listener class of this module needs every module variable to have an initializer**: its `init` and `attach`
 are code of this module. -/
@@ -576,10 +576,11 @@ function init() { <call>; port = 1; }`, where `call` is `l.start()` and `l` has 
 def startsEarly (call : Operation) : ModuleUnit SV :=
   ⟨⟨decls, .sequence (.operation call .none) (.moduleAssign .port one)⟩, [withField one []]⟩
 
-/-- **`l.start()` is more than a call of imported code.** Taken as one, the module passes. But a request can arrive as
-soon as it runs, and the remote method, checked as a method body, then reads `port` with no value. -/
+/-- **`l.start()` is more than a call of imported code.** Taken as one, here a call of an imported function, the
+module passes. But a request can arrive as soon as it runs, and the remote method, checked as a method body, then reads
+`port` with no value. -/
 theorem startsEarly_imported_passes :
-    TwoStageModule κS (startsEarly .methodCallImported) ∧
+    TwoStageModule κS (startsEarly .functionCallImported) ∧
       ReadsUnassigned κS (.moduleRef .port) built := by
   refine ⟨⟨⟨(mod_twoStage fieldRead).1, ⟨⟨trivial, fun t ht v hv => ?_⟩, fun _ h => by
     simp [one, Unchanged.target] at h⟩, ?_, ?_⟩, fun s hs => ?_⟩, ⟨_, Or.inr ⟨rfl, port_not_built⟩, rfl⟩⟩
@@ -590,7 +591,7 @@ theorem startsEarly_imported_passes :
     rw [F_moduleAssign]
     cases v with
     | port => exact Or.inr List.mem_cons_self
-    | q => exact Or.inl (Fx_ext one _ .normal _ (Fx_ext (.operation .methodCallImported .none) _ .normal _
+    | q => exact Or.inl (Fx_ext one _ .normal _ (Fx_ext (.operation .functionCallImported .none) _ .normal _
         (Or.inr (List.mem_cons_self (a := SV.q) (l := [])))))
     | p => rcases hv with h | h | h <;> cases h
   · intro v _
@@ -600,9 +601,9 @@ theorem startsEarly_imported_passes :
     exact withField_checked _ one [] (fun _ h => by simp [one, Unchanged.target] at h)
       (fun _ => by simp [one, Fx, Fs.leave, Unchanged.target]) (fun _ h => by cases h)
 
-/-- With an unknown target, as a call through a function value has, `l.start()` needs every module variable assigned,
-and the module is rejected. -/
-theorem startsEarly_unknown_not_checked : ¬ TwoStageModule κS (startsEarly .functionValueCallExpr) := fun h => by
+/-- **The rule rejects the module**: the target of a method call is not known, so `l.start()` needs every module
+variable assigned. -/
+theorem startsEarly_not_checked : ¬ TwoStageModule κS (startsEarly .methodCallExpr) := fun h => by
   have := h.1.2.1.1.2 .unknown rfl .port ⟨(by decide), (by decide)⟩
   rcases this with h | h
   · rcases h with h | h <;> cases h

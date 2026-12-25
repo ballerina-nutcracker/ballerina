@@ -613,24 +613,33 @@ must be in the failure set of the `retry` body. If the body has no check, `shoul
 
 | If the construct is | then these must be definitely assigned |
 |---|---|
-| a call or `start` of a function or method of this module, including client remote method calls and resource access | every variable of this module |
+| a call or `start` of a function of this module | every variable of this module |
+| a method call on an object or a stream, a client remote method call or a client resource access, or a `start` of one | every variable of this module |
 | `new` of a class of this module, or an object constructor | every variable of this module |
 | a mapping or error constructor that leaves out a field whose default is defined in this module and is not a constant expression | every variable of this module |
-| `foreach`, `from` or `join` over an object whose class is in this module (it calls `iterator` and `next`) | every variable of this module |
+| `foreach`, `from` or `join` over an object or a stream, other than a range expression (it calls methods such as `iterator` and `next`) | every variable of this module |
 | `retry<T>` where T is a class of this module (it calls `init` and `shouldRetry`) | every variable of this module |
-| a call through a function value | every variable of this module |
-| a function or method of this module used as a value, such as `f` in `xs.map(f)` | every variable of this module |
+| a call or `start` of a function value | every variable of this module |
+| a function of this module used as a value, such as `f` in `xs.map(f)`, or a method of any object used as a value | every variable of this module |
 | `self` used for anything other than `self.x`, such as `f(self)`, `self.m()` or `return self` | every field of the object |
 | `t.@a` where t is a typedesc value, not the name of a type | every annotation value of this module that is not constant |
-| a call, `new` or default that runs only code of an imported module | nothing more: imported code reads only variables of other modules, which are always definitely assigned |
+| a call or `start` of an imported function, `new` of an imported class, or a default defined in an imported module | nothing more: imported code reads only variables of other modules, which are always definitely assigned |
+
+The rule for a method call does not depend on the static type of the object. That type says which methods the object has,
+not which class it is of, and a method of an imported class can run code of this module: `start` of a listener runs the
+methods of the services attached to it. It is the same for a function value, which can be any function. A method call on
+any other value, such as `xs.map(f)` where `xs` is a list, calls a function of the language library, so it is a call of
+an imported function.
 
 A call that is not on `self` does not require the fields to be definitely assigned, because the called code has no
 reference to the object.
 
 Lean: `rdOf`, `Operation.target`, `Unchanged.target` in
 [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean); `Checked` in
-[References.lean](../proof/definite-assignment/DefiniteAssignment/References.lean); `no_field_read_without_escape`
-in [Escape.lean](../proof/definite-assignment/DefiniteAssignment/Escape.lean).
+[References.lean](../proof/definite-assignment/DefiniteAssignment/References.lean); `methodsImported_unsound`,
+`viaMethod_not_checked`, `viaValue_not_checked` in
+[Init.lean](../proof/definite-assignment/DefiniteAssignment/Init.lean); `no_field_read_without_escape` in
+[Escape.lean](../proof/definite-assignment/DefiniteAssignment/Escape.lean).
 
 ### 5.2 Default expressions
 
@@ -703,13 +712,14 @@ var g = function () returns int
 ```
 
 **Consequence.** A module-level initializer cannot run code of this module, use one of its functions as a value, or
-call through a function value. By 5.1, that requires every variable of this module to be definitely assigned,
+call a function value or a method of an object. By 5.1, that requires every variable of this module to be definitely assigned,
 including v itself. v is never definitely assigned before its own initializer: naming v in E is a cycle.
 
 ```ballerina
 int a = f();                 // error, f of this module
 final C c = new;             // error, C of this module
 int[] n = [1].map(f);        // error, f of this module
+int o = obj.size();          // error, a method call
 int k = m:f();               // OK, m is imported
 int[] q = [1].map(function (int i) returns int => i);  // OK
 ```
@@ -721,7 +731,7 @@ no theorem that states it in general.
 
 - A variable x of this module is definitely assigned before B iff x has an initializer.
 - Section 5.1 applies in B: until every variable of this module is definitely assigned, B cannot run code of this
-  module.
+  module, call a function value or call a method of an object.
 - It is an error if a variable of this module is not definitely assigned after B, or not definitely assigned after E
   in a `return E;` whose static type is not a subtype of `error`.
 - Nothing is required at a `return E;` whose static type is a subtype of `error`, at a failed `check` that leaves B,
@@ -849,11 +859,12 @@ Lean: `F_sound`, `failureSet_sound` in [Sound.lean](../proof/definite-assignment
   defaults, marked as a proposal, which is not used here.
 - **Typedesc values given to imported code.** Imported code can run a default, or read an annotation value, of this
   module through one. The model does not cover this.
-- **Starting a listener inside `init`.** The rules hold only if such a call is treated as a call through a function
-  value. An imported function that starts a listener is not covered.
+- **Starting a listener inside `init`.** Calling the listener's `start` is a method call, so it needs every variable of
+  this module. An imported function that starts a listener is not covered.
 
 How the wording was checked: Lean 4.20.0 builds the proof, without `sorry`. The rules of sections 2 to 4 and the
 requirements of 5.1 were coded as worded here and compared with a hand transcription of the Lean rules on random
 programs: 200,000 for all rules before the failure set was added, and 100,000 with the failure set and the present
-`trap` rule. There were no differences. The starting points in section 5 were compared with the Lean definitions by
+`trap` rule. There were no differences. That comparison was made before the rule for method calls stopped depending on
+the class of the object. The starting points in section 5 were compared with the Lean definitions by
 reading.

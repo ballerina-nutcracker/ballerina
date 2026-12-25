@@ -39,7 +39,8 @@ inductive Defined where
   | here
   /-- In a module that this module imports. -/
   | imported
-  /-- Not known: the target of a call through a function value, which is whatever function the value holds. -/
+  /-- Not known: the target of a call through a function value, which is whatever function the value holds, and of a
+  method call, which is a method of whatever object it is called on. -/
   | unknown
   /-- Any code that holds a reference to `self`: a method of its class, or whatever code `self` is given to. No
   call has it as its target; a bare `self`, the construct `selfRef`, does. -/
@@ -165,19 +166,30 @@ inductive Operation where
   native code can look up a function of this module by name and call it, and the call runs the defaults of the
   parameters it leaves out. -/
   | functionCallHere
-  /-- `function-call-expr` of a function of an imported module. -/
+  /-- `function-call-expr` of a function of an imported module, and `method-call-expr` on a value that is not an
+  object or a stream, which calls a function of the language library. -/
   | functionCallImported
-  /-- `method-call-expr` of a method of a class of this module. -/
-  | methodCallHere
-  /-- `method-call-expr` of a method of a class of an imported module. -/
-  | methodCallImported
+  /-- `method-call-expr` on an object, whatever its static type, or on a stream, which calls the `next` or `close` of
+  the object that generates it. The code it runs is not known where it is called, as for a function value. An object
+  type says which methods an object has, not which class it is of. A method of an imported class can run code of this
+  module too: the `start` of a listener runs the methods of the services attached to it. -/
+  | methodCallExpr
+  /-- The call of a listener's `attach` that a service declaration makes, for a listener class of this module. -/
+  | attachHere
+  /-- The call of a listener's `attach` that a service declaration makes, for an imported listener class. `attach`
+  keeps the service and runs none of its remote or resource methods. -/
+  | attachImported
+  /-- The call of `shouldRetry` that a `retry-stmt` makes, for a retry manager class of this module. The statement
+  names the class, so it is known. -/
+  | shouldRetryHere
+  /-- The call of `shouldRetry` that a `retry-stmt` makes, for an imported retry manager class. -/
+  | shouldRetryImported
   /-- A `function-call-expr` whose function is a value, such as a variable of a function type: the function it
   runs is not known where it is called. -/
   | functionValueCallExpr
-  /-- A `field-access-expr` that names a method of a class of this module, giving a function value. -/
-  | methodReferenceHere
-  /-- A `field-access-expr` that names a method of a class of an imported module, giving a function value. -/
-  | methodReferenceImported
+  /-- A `field-access-expr` that names a method of an object, giving a function value. As for a method call, the code
+  that it gives is not known. -/
+  | methodReferenceExpr
   /-- `error-constructor-expr` that runs no default: the detail type has none, or the named arguments give every
   field that has one. -/
   | errorConstructorExpr
@@ -217,10 +229,12 @@ inductive Operation where
   | xmlFilterExpr
   /-- `xml-step-expr`. -/
   | xmlStepExpr
-  /-- `start-action` of a function or method of this module. -/
+  /-- `start-action` of a function of this module. -/
   | startHere
-  /-- `start-action` of a function or method of an imported module. -/
+  /-- `start-action` of a function of an imported module. -/
   | startImported
+  /-- `start-action` of a method of an object, or of a function value. -/
+  | startUnknown
   /-- `wait-action`: single, multiple and alternate. -/
   | waitAction
   /-- `send-action`: synchronous and asynchronous. -/
@@ -229,14 +243,10 @@ inductive Operation where
   | receiveAction
   /-- `flush-action`. -/
   | flushAction
-  /-- `client-remote-method-call-action` of a method of a class of this module. -/
-  | clientRemoteMethodCallHere
-  /-- `client-remote-method-call-action` of a method of a class of an imported module. -/
-  | clientRemoteMethodCallImported
-  /-- `client-resource-access-action` of a resource method of a class of this module. -/
-  | clientResourceAccessHere
-  /-- `client-resource-access-action` of a resource method of a class of an imported module. -/
-  | clientResourceAccessImported
+  /-- `client-remote-method-call-action`, a method call. -/
+  | clientRemoteMethodCallAction
+  /-- `client-resource-access-action`, a method call. -/
+  | clientResourceAccessAction
   /-- `commit-action`. -/
   | commitAction
   /-- `rollback-stmt`. -/
@@ -290,16 +300,17 @@ def Operation.target : Operation → Option Defined
   | .functionCallHere => some .here
   | .functionCallImported => some .imported
   | .functionValueCallExpr => some .unknown
-  | .methodCallHere => some .here
-  | .methodCallImported => some .imported
-  | .methodReferenceHere => some .here
-  | .methodReferenceImported => some .imported
+  | .methodCallExpr => some .unknown
+  | .attachHere => some .here
+  | .attachImported => some .imported
+  | .shouldRetryHere => some .here
+  | .shouldRetryImported => some .imported
+  | .methodReferenceExpr => some .unknown
   | .startHere => some .here
   | .startImported => some .imported
-  | .clientRemoteMethodCallHere => some .here
-  | .clientRemoteMethodCallImported => some .imported
-  | .clientResourceAccessHere => some .here
-  | .clientResourceAccessImported => some .imported
+  | .startUnknown => some .unknown
+  | .clientRemoteMethodCallAction => some .unknown
+  | .clientResourceAccessAction => some .unknown
   | .recordImported => some .imported
   | .recordHereWithDefaults => some .here
   | .recordConstDefaults => none
@@ -362,15 +373,11 @@ inductive C (V : Type) : Type where
   | letClause (vs : List V) (e rest : C V)
   /-- `join-clause`: `join vs in e on l equals r`. -/
   | joinClause (vs : List V) (e l r rest : C V)
-  /-- `from-clause` over an iterable object of a class of this module: it calls the object's `iterator()`, then
-  the iterator's `next()` before each member. -/
-  | fromObjectHere (vs : List V) (e rest : C V)
-  /-- `from-clause` over an iterable object of a class of an imported module. -/
-  | fromObjectImported (vs : List V) (e rest : C V)
-  /-- `join-clause` over an iterable object of a class of this module, calling `iterator()` and `next()`. -/
-  | joinObjectHere (vs : List V) (e l r rest : C V)
-  /-- `join-clause` over an iterable object of a class of an imported module. -/
-  | joinObjectImported (vs : List V) (e l r rest : C V)
+  /-- `from-clause` over an iterable object or a stream: it calls the object's `iterator()`, then the iterator's
+  `next()` before each member. Both are method calls, so what they run is not known (`methodCallExpr`). -/
+  | fromObject (vs : List V) (e rest : C V)
+  /-- `join-clause` over an iterable object or a stream, calling `iterator()` and `next()`. -/
+  | joinObject (vs : List V) (e l r rest : C V)
   /-- A `group by` clause, declaring `vs` for its keys. The compiler accepts it; the specification does not
   have it. -/
   | groupByClause (vs : List V) (keys rest : C V)
@@ -405,13 +412,13 @@ inductive C (V : Type) : Type where
   | matchClause (vs : List V) (guard body rest : C V)
   /-- The empty list of `match-clause`s, which ends every list of them. It has no clause to run. -/
   | noClause
-  /-- `foreach-stmt`, declaring `vs`, over a list, map, table, string, XML value, stream or range. -/
+  /-- `foreach-stmt`, declaring `vs`, over a list, map, table, string, XML value or range. -/
   | foreachStmt (vs : List V) (e body : C V)
-  /-- `foreach-stmt` over an object of a class of this module that is iterable: it calls the object's
-  `iterator()` method, then the iterator's `next()` method before each iteration. -/
-  | foreachObjectHere (vs : List V) (e body : C V)
-  /-- `foreach-stmt` over an iterable object of a class of an imported module. -/
-  | foreachObjectImported (vs : List V) (e body : C V)
+  /-- `foreach-stmt` over an iterable object: it calls the object's `iterator()` method, then the iterator's
+  `next()` method before each iteration. Both are method calls, so what they run is not known. A stream is iterated in
+  the same way, with the `next()` of the object that generates it. The object that a `range-expr` gives is not one of
+  these: its methods are the language library's. -/
+  | foreachObject (vs : List V) (e body : C V)
   /-- `while-stmt`. -/
   | whileStmt (e body : C V)
   /-- `break-stmt`. -/
@@ -431,7 +438,7 @@ inductive C (V : Type) : Type where
   /-- `retry-stmt`. `manager` builds the retry manager of its `retry-spec`, as the `new` of the manager's class
   with the spec's arguments, so it runs that class's `init`. `shouldRetry` is the call of the manager's
   `shouldRetry` method, which runs after each attempt that fails. Each is the construct for where the class is
-  defined: `newHere` and `methodCallHere` for a class of this module, the imported ones otherwise. -/
+  defined: `newHere` and `shouldRetryHere` for a class of this module, the imported ones otherwise. -/
   | retryStmt (manager shouldRetry body : C V)
   /-- `retry-transaction-stmt`, with `manager` and `shouldRetry` as for `retry-stmt`. -/
   | retryTransactionStmt (manager shouldRetry body : C V)
@@ -488,10 +495,8 @@ def mayFail : C V → Bool
   | .whereClause e rest => mayFail e || mayFail rest
   | .letClause _ e rest => mayFail e || mayFail rest
   | .joinClause _ _ _ _ _ => true
-  | .fromObjectHere _ _ _ => true
-  | .fromObjectImported _ _ _ => true
-  | .joinObjectHere _ _ _ _ _ => true
-  | .joinObjectImported _ _ _ _ _ => true
+  | .fromObject _ _ _ => true
+  | .joinObject _ _ _ _ _ => true
   | .groupByClause _ keys rest => mayFail keys || mayFail rest
   | .localInitVarDeclStmt _ e rest => mayFail e || mayFail rest
   | .localNoInitVarDeclStmt _ rest => mayFail rest
@@ -508,8 +513,7 @@ def mayFail : C V → Bool
   | .matchClause _ guard body rest => mayFail guard || mayFail body || mayFail rest
   | .noClause => false
   | .foreachStmt _ _ _ => true
-  | .foreachObjectHere _ _ _ => true
-  | .foreachObjectImported _ _ _ => true
+  | .foreachObject _ _ _ => true
   | .whileStmt e body => mayFail e || mayFail body
   | .breakStmt => false
   | .continueStmt => false
@@ -559,11 +563,8 @@ def Fx : C V → VSet V → Fs V
       (Fx e s).bind .normal fun n =>
         .each vs n fun m =>
           ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p
-  | .fromObjectHere vs e rest, s => .overObject (Fx e s) vs (Fx rest)
-  | .fromObjectImported vs e rest, s => .overObject (Fx e s) vs (Fx rest)
-  | .joinObjectHere vs e l r rest, s =>
-      .overObject (Fx e s) vs fun m => ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p
-  | .joinObjectImported vs e l r rest, s =>
+  | .fromObject vs e rest, s => .overObject (Fx e s) vs (Fx rest)
+  | .joinObject vs e l r rest, s =>
       .overObject (Fx e s) vs fun m => ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p
   | .groupByClause vs keys rest, s => (Fx keys s).op.bind .normal fun n => .bound vs n (Fx rest)
   | .localInitVarDeclStmt vs e rest, s =>
@@ -589,8 +590,7 @@ def Fx : C V → VSet V → Fs V
         (((Fs.bound vs s (Fx guard)).optional s).bind .normal (Fx rest))
   | .noClause, _ => fun _ => univ
   | .foreachStmt vs e body, s => (Fx e s).bind .normal fun n => .each vs n (Fx body)
-  | .foreachObjectHere vs e body, s => .overObject (Fx e s) vs (Fx body)
-  | .foreachObjectImported vs e body, s => .overObject (Fx e s) vs (Fx body)
+  | .foreachObject vs e body, s => .overObject (Fx e s) vs (Fx body)
   | .whileStmt e body, s => .loop (condOf e) (Fx e s) (Fx body ((condOf e).onTrue (Fx e s .normal)))
   | .breakStmt, s => .leave .brk s
   | .continueStmt, s => .leave .cont s
@@ -646,10 +646,8 @@ def failureSet : C V → VSet V → VSet V
       leaveScope vs s (firstOf (mayFail e) (failureSet e (s \ ofList vs)) (Fx e (s \ ofList vs))
         (failureSet rest (Fx e (s \ ofList vs) .normal ∪ ofList vs)))
   | .joinClause _ e _ _ _, s => failureSet e s
-  | .fromObjectHere _ e _, s => failureSet e s
-  | .fromObjectImported _ e _, s => failureSet e s
-  | .joinObjectHere _ e _ _ _, s => failureSet e s
-  | .joinObjectImported _ e _ _ _, s => failureSet e s
+  | .fromObject _ e _, s => failureSet e s
+  | .joinObject _ e _ _ _, s => failureSet e s
   | .groupByClause vs keys rest, s =>
       firstOf (mayFail keys) (failureSet keys s) (Fx keys s)
         (leaveScope vs (Fx keys s .normal) (failureSet rest ((Fx keys s .normal \ ofList vs) ∪ ofList vs)))
@@ -688,8 +686,7 @@ def failureSet : C V → VSet V → VSet V
           (failureSet rest ((Fs.bound vs s (Fx guard)).optional s .normal))
   | .noClause, _ => univ
   | .foreachStmt _ e _, s => failureSet e s
-  | .foreachObjectHere _ e _, s => failureSet e s
-  | .foreachObjectImported _ e _, s => failureSet e s
+  | .foreachObject _ e _, s => failureSet e s
   | .whileStmt e body, s =>
       firstOf (mayFail e) (failureSet e s) (Fx e s)
         (failureSet body ((condOf e).onTrue (Fx e s .normal)) ∩
@@ -716,7 +713,8 @@ def attemptSet (body : C V) (n : VSet V) : VSet V := pick (mayFail body) (failur
 
 /-- **What code may read, by the kinds of the variables.** `κ` gives the kind of each variable, from its
 declaration. Code of this module may read this module's variables and other modules' variables; code of an
-imported module only variables of other modules, since imports have no cycles; a function value may hold either.
+imported module only variables of other modules, since imports have no cycles; a function value may hold either,
+and a method called on an object may run either.
 An annotation access through a typedesc value may read any annotation value of this module.
 
 None of them reads a field of the object being built, because none has a reference to it before a bare `self`
@@ -775,13 +773,9 @@ def Gx (κ : V → VarKind) : C V → VSet V → Gs V
       (Gx κ e x).bind .normal fun y =>
         .each vs y fun m =>
           ((Gx κ l m).bind .normal (Gx κ r)).op.bind .normal fun p => (Gx κ rest p).optional p
-  | .fromObjectHere vs e rest, x => .overObject (rdOf κ .here) (Gx κ e x) vs (Gx κ rest)
-  | .fromObjectImported vs e rest, x => .overObject (rdOf κ .imported) (Gx κ e x) vs (Gx κ rest)
-  | .joinObjectHere vs e l r rest, x =>
-      .overObject (rdOf κ .here) (Gx κ e x) vs fun m =>
-        ((Gx κ l m).bind .normal (Gx κ r)).op.bind .normal fun p => (Gx κ rest p).optional p
-  | .joinObjectImported vs e l r rest, x =>
-      .overObject (rdOf κ .imported) (Gx κ e x) vs fun m =>
+  | .fromObject vs e rest, x => .overObject (rdOf κ .unknown) (Gx κ e x) vs (Gx κ rest)
+  | .joinObject vs e l r rest, x =>
+      .overObject (rdOf κ .unknown) (Gx κ e x) vs fun m =>
         ((Gx κ l m).bind .normal (Gx κ r)).op.bind .normal fun p => (Gx κ rest p).optional p
   | .groupByClause vs keys rest, x => (Gx κ keys x).op.bind .normal fun y => .bound vs y (Gx κ rest)
   | .localInitVarDeclStmt vs e rest, x =>
@@ -807,8 +801,7 @@ def Gx (κ : V → VarKind) : C V → VSet V → Gs V
         (((Gs.bound vs x (Gx κ guard)).optional x).bind .normal (Gx κ rest))
   | .noClause, _ => fun _ _ => False
   | .foreachStmt vs e body, x => (Gx κ e x).bind .normal fun y => .each vs y (Gx κ body)
-  | .foreachObjectHere vs e body, x => .overObject (rdOf κ .here) (Gx κ e x) vs (Gx κ body)
-  | .foreachObjectImported vs e body, x => .overObject (rdOf κ .imported) (Gx κ e x) vs (Gx κ body)
+  | .foreachObject vs e body, x => .overObject (rdOf κ .unknown) (Gx κ e x) vs (Gx κ body)
   | .whileStmt e body, x => .loop (runCond e) (Gx κ e) (Gx κ body) x
   | .breakStmt, x => .leave .brk x
   | .continueStmt, x => .leave .cont x

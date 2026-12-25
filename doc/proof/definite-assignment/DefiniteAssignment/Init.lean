@@ -205,12 +205,9 @@ def SortEdge (v : V) : C V → Prop
   | .matchClause _ guard body rest => SortEdge v guard ∨ SortEdge v body ∨ SortEdge v rest
   | .noClause => False
   | .foreachStmt _ e body => SortEdge v e ∨ SortEdge v body
-  | .foreachObjectHere _ e body => SortEdge v e ∨ SortEdge v body
-  | .foreachObjectImported _ e body => SortEdge v e ∨ SortEdge v body
-  | .fromObjectHere _ e rest => SortEdge v e ∨ SortEdge v rest
-  | .fromObjectImported _ e rest => SortEdge v e ∨ SortEdge v rest
-  | .joinObjectHere _ e l r rest => SortEdge v e ∨ SortEdge v l ∨ SortEdge v r ∨ SortEdge v rest
-  | .joinObjectImported _ e l r rest => SortEdge v e ∨ SortEdge v l ∨ SortEdge v r ∨ SortEdge v rest
+  | .foreachObject _ e body => SortEdge v e ∨ SortEdge v body
+  | .fromObject _ e rest => SortEdge v e ∨ SortEdge v rest
+  | .joinObject _ e l r rest => SortEdge v e ∨ SortEdge v l ∨ SortEdge v r ∨ SortEdge v rest
   | .whileStmt e body => SortEdge v e ∨ SortEdge v body
   | .breakStmt => False
   | .continueStmt => False
@@ -414,9 +411,9 @@ theorem asLocals_drops (body : C V) :
 
 /-! ## The imports-only rule for module initialization -/
 
-/-- No code in `c` that is defined in this module runs or is referred to, and no call goes through a function
-value: every call, method call, method reference, function reference, `start`, client action and `new` has an
-imported target, and no record and no error's detail record runs a default of this module that is not a constant.
+/-- No code in `c` that is defined in this module runs or is referred to, and no code runs whose module is not
+known: every call, function reference, `start` and `new` has an imported target, there is no method call, method
+reference, client action or call through a function value, and no record and no error's detail record runs a default of this module that is not a constant.
 A function reference runs nothing, but whatever holds the value, imported code included, may call it. An anonymous
 function is allowed, and its body is under the same rule. -/
 def ImportsOnly : C V → Prop
@@ -459,12 +456,9 @@ def ImportsOnly : C V → Prop
   | .matchClause _ guard body rest => ImportsOnly guard ∧ ImportsOnly body ∧ ImportsOnly rest
   | .noClause => True
   | .foreachStmt _ e body => ImportsOnly e ∧ ImportsOnly body
-  | .foreachObjectHere _ _ _ => False
-  | .foreachObjectImported _ e body => ImportsOnly e ∧ ImportsOnly body
-  | .fromObjectHere _ _ _ => False
-  | .fromObjectImported _ e rest => ImportsOnly e ∧ ImportsOnly rest
-  | .joinObjectHere _ _ _ _ _ => False
-  | .joinObjectImported _ e l r rest => ImportsOnly e ∧ ImportsOnly l ∧ ImportsOnly r ∧ ImportsOnly rest
+  | .foreachObject _ _ _ => False
+  | .fromObject _ _ _ => False
+  | .joinObject _ _ _ _ _ => False
   | .whileStmt e body => ImportsOnly e ∧ ImportsOnly body
   | .breakStmt => True
   | .continueStmt => True
@@ -503,12 +497,6 @@ theorem checked_of_importsOnly (rd : Defined → VSet V) (c : C V) :
     | holder => exact hc.2 .holder ht
     | annotation => exact hc.2 .annotation ht
   case selfRef => exact hc
-  case foreachObjectImported vs e body ihe ihb =>
-    exact ⟨ihe s hi.1 hc.1, hc.2.1, ihb _ hi.2 hc.2.2⟩
-  case fromObjectImported vs e rest ihe ihr =>
-    exact ⟨ihe s hi.1 hc.1, hc.2.1, ihr _ hi.2 hc.2.2⟩
-  case joinObjectImported vs e l r rest ihe ihl ihr ihrest =>
-    exact ⟨ihe s hi.1 hc.1, hc.2.1, ihl _ hi.2.1 hc.2.2.1, ihr _ hi.2.2.1 hc.2.2.2.1, ihrest _ hi.2.2.2 hc.2.2.2.2⟩
   all_goals simp_all [ImportsOnly, Checked]
 
 /-- **The imports-only rule for a module.** The initializers and `init` run and refer to no code of this module
@@ -737,6 +725,23 @@ theorem viaValue_reads_unassigned : ReadsUnassigned κM viaValue.toC empty :=
       Or.inl (Or.inr ⟨empty, ⟨rfl, rfl⟩, ⟨Or.inl rfl, rfl⟩⟩),
       ⟨Or.inr ⟨rfl, .b, ⟨(fun h => by cases h), (fun h => by cases h)⟩, id⟩, rfl⟩⟩)⟩⟩⟩⟩
 
+/-- **The check rejects it.** -/
+theorem viaValue_not_checked : ¬ CheckedInit κM viaValue :=
+  fun h => init_no_unassigned_read κM viaValue empty (fun _ h => by rcases h with h | h <;> cases h) h
+    viaValue_reads_unassigned
+
+/-- `int b; future<int> a = start m:pick()(); function init() { b = 1; }`: a `start` of a function value. -/
+def viaStartValue : InitUnit MV :=
+  withInit (.operation .startUnknown (.operation .functionCallImported .none))
+
+/-- The started function has a run that reads `b` before `init` assigns it. -/
+theorem viaStartValue_reads_unassigned : ReadsUnassigned κM viaStartValue.toC empty := viaValue_reads_unassigned
+
+/-- **The check rejects it.** -/
+theorem viaStartValue_not_checked : ¬ CheckedInit κM viaStartValue :=
+  fun h => init_no_unassigned_read κM viaStartValue empty (fun _ h => by rcases h with h | h <;> cases h) h
+    viaStartValue_reads_unassigned
+
 theorem viaValue_ret (s : VSet MV) :
     Fx (.operation .functionValueCallExpr (.operation .functionCallImported .none)) s .ret = univ := by
   simp [Fx, Fs.op, Fs.bind, Fs.leave, Fs.read, Operation.target, univ_inter_univ]
@@ -754,6 +759,59 @@ theorem ignoring_value_calls_unsound :
 /-- The imports-only rule rejects it: init may make no call through a function value. -/
 theorem viaValue_not_importsOnly : ¬ ImportsOnlyInit κM viaValue :=
   fun h => h.1.2.1.2.1 rfl
+
+/-- `int b; int a = m:obj().m(); function init() { b = 1; }`: `a`'s initializer calls a method of the object that the
+imported `m:obj` returns. -/
+def viaMethod : InitUnit MV :=
+  withInit (.operation .methodCallExpr (.operation .functionCallImported .none))
+
+/-- The method call has a run that reads `b` before `init` assigns it. -/
+theorem viaMethod_reads_unassigned : ReadsUnassigned κM viaMethod.toC empty := viaValue_reads_unassigned
+
+/-- The read sets before this rule for a method of an imported class: a method call reads only what imported code
+reads. -/
+def methodsImported (rd : Defined → VSet V) : Defined → VSet V
+  | .unknown => rd .imported
+  | t => rd t
+
+/-- **Taking a method call to run only imported code is unsound.** That check accepts the module, which has a run that
+reads `b` with no value. -/
+theorem methodsImported_unsound :
+    CheckedInitWith (methodsImported rdM) κM viaMethod ∧ ReadsUnassigned κM viaMethod.toC empty := by
+  refine ⟨withInit_checked _ _ ?_ viaValue_ret, viaMethod_reads_unassigned⟩
+  intro s
+  refine ⟨⟨trivial, fun t ht v hv => ?_⟩, fun t ht v hv => ?_⟩ <;> cases ht <;> cases hv
+
+/-- **The check rejects it.** -/
+theorem viaMethod_not_checked : ¬ CheckedInit κM viaMethod :=
+  fun h => init_no_unassigned_read κM viaMethod empty (fun _ h => by rcases h with h | h <;> cases h) h
+    viaMethod_reads_unassigned
+
+/-- `int b; int a; function init() { b = 1; a = 1; m:obj().m(); }` -/
+def methodLast : InitUnit MV :=
+  ⟨[⟨.b, none⟩, ⟨.a, none⟩],
+    .sequence initB (.sequence (.moduleAssign .a one)
+      (.operation .methodCallExpr (.operation .functionCallImported .none)))⟩
+
+/-- **Once every module variable is assigned, `init` may call any method.** -/
+theorem methodLast_checked : CheckedInit κM methodLast := by
+  refine ⟨?_, ?_, ?_⟩
+  · refine ⟨trivial, trivial, lit_ok _ _, lit_ok _ _, ⟨trivial, fun t ht v hv => ?_⟩, fun t ht v _ => ?_⟩
+    · cases ht; cases hv
+    · cases ht
+      refine Fx_ext (.operation .functionCallImported .none) _ .normal v ?_
+      cases v with
+      | a => exact Or.inr (List.mem_singleton.mpr rfl)
+      | b => exact Or.inl (Fx_ext one _ .normal _ (Or.inr (List.mem_singleton.mpr rfl)))
+  · intro v _
+    refine Fx_ext (.operation .methodCallExpr (.operation .functionCallImported .none)) _ .normal v ?_
+    cases v with
+    | a => exact Or.inr (List.mem_singleton.mpr rfl)
+    | b => exact Or.inl (Fx_ext one _ .normal _ (Or.inr (List.mem_singleton.mpr rfl)))
+  · intro v _
+    simp [methodLast, InitUnit.toC, runAll, Decl.run, Fx, Fs.op, Fs.bind, Fs.leave, Fs.read, initB, one,
+      Unchanged.target, Operation.target]
+    repeat' constructor
 
 /-- `int a = c;`, where `c` is a variable of this module that no declaration lists and nothing assigns. -/
 inductive MC where
@@ -941,7 +999,7 @@ theorem viaFnRef_not_importsOnly : ¬ ImportsOnlyInit κM viaFnRef :=
 
 /-- `int b; int[] a = [1].map(f); function init() { b = 1; }`, where `f` is a function of this module. -/
 def viaHandOver : InitUnit MV :=
-  ⟨[⟨.b, none⟩, ⟨.a, some (.operation .methodCallImported (.unchanged .functionReferenceHere))⟩], initB⟩
+  ⟨[⟨.b, none⟩, ⟨.a, some (.operation .functionCallImported (.unchanged .functionReferenceHere))⟩], initB⟩
 
 /-- `map` has a run in which it calls `f`, and `f` reads `b` before `init` assigns it. -/
 theorem viaHandOver_reads_unassigned : ReadsUnassigned κM viaHandOver.toC empty :=
@@ -959,7 +1017,7 @@ theorem viaHandOver_not_importsOnly : ¬ ImportsOnlyInit κM viaHandOver :=
 /-- `int b; int[] a = [1].map(function (int x) returns int { return 1; }); function init() { b = 1; }`: the same
 call with an anonymous function that reads no variable of the module. -/
 def viaLiteral : InitUnit MV :=
-  withInit (.operation .methodCallImported (.deferred .explicitAnonymousFunctionExpr [] (.returnStmt one)))
+  withInit (.operation .functionCallImported (.deferred .explicitAnonymousFunctionExpr [] (.returnStmt one)))
 
 /-- **An anonymous function can be handed over at any time**: its body is checked where it appears. -/
 theorem viaLiteral_importsOnly : ImportsOnlyInit κM viaLiteral := by
@@ -975,7 +1033,7 @@ theorem viaLiteral_importsOnly : ImportsOnlyInit κM viaLiteral := by
 module, whose `init` may read `b`. -/
 def viaRetry : InitUnit MV :=
   ⟨[⟨.b, none⟩, ⟨.a, some one⟩],
-    .retryStmt (.operation .newHere .none) (.operation .methodCallHere .none) initB⟩
+    .retryStmt (.operation .newHere .none) (.operation .shouldRetryHere .none) initB⟩
 
 /-- Building `R` has a run that reads `b` before the body of the `retry` assigns it. -/
 theorem viaRetry_reads_unassigned : ReadsUnassigned κM viaRetry.toC empty := by
@@ -993,7 +1051,7 @@ theorem viaRetry_not_importsOnly : ¬ ImportsOnlyInit κM viaRetry :=
 /-- The same with a retry manager class of an imported module. -/
 def viaRetryImported : InitUnit MV :=
   ⟨[⟨.b, none⟩, ⟨.a, some one⟩],
-    .retryStmt (.operation .newImported .none) (.operation .methodCallImported .none) initB⟩
+    .retryStmt (.operation .newImported .none) (.operation .shouldRetryImported .none) initB⟩
 
 theorem viaRetryImported_importsOnly : ImportsOnlyInit κM viaRetryImported := by
   refine ⟨by simp [ImportsOnly, viaRetryImported, InitUnit.toC, runAll, Decl.run, one, initB, Operation.target,
@@ -1098,10 +1156,9 @@ theorem viaObject_reads_unassigned : ReadsUnassigned κM viaObject.toC empty :=
 theorem viaObject_not_importsOnly : ¬ ImportsOnlyInit κM viaObject :=
   fun h => h.1.2.1.1 rfl
 
-/-- `int b; int a = 1; function init() { foreach var _ in a { } b = 1; }`, iterating over an object of a class
-of this module, whose `iterator()` may read `b`. -/
+/-- `int b; int a = 1; function init() { foreach var _ in a { } b = 1; }`, iterating over an object, whose `iterator()` may read `b`. -/
 def viaIter : InitUnit MV :=
-  ⟨[⟨.b, none⟩, ⟨.a, some one⟩], .sequence (.foreachObjectHere [] (.moduleRef .a) .none) initB⟩
+  ⟨[⟨.b, none⟩, ⟨.a, some one⟩], .sequence (.foreachObject [] (.moduleRef .a) .none) initB⟩
 
 /-- The call of `iterator()` has a run that reads `b` before `init` assigns it. -/
 theorem viaIter_reads_unassigned : ReadsUnassigned κM viaIter.toC empty := by
@@ -1113,13 +1170,13 @@ theorem viaIter_reads_unassigned : ReadsUnassigned κM viaIter.toC empty := by
   · cases h with
     | tail _ h => cases h
 
-/-- The imports-only rule rejects it: the object's class is of this module. -/
+/-- The imports-only rule rejects it: iterating calls methods. -/
 theorem viaIter_not_importsOnly : ¬ ImportsOnlyInit κM viaIter :=
   fun h => h.1.2.2.1.elim
 
 /-- `int b; int[] a = from var _ in obj select 1; function init() { b = 1; }`, where `obj` is an iterable object
-of a class of this module whose `iterator()` may read `b`. -/
-def viaFromObject : InitUnit MV := withInit (.fromObjectHere [] one .none)
+whose `iterator()` may read `b`. -/
+def viaFromObject : InitUnit MV := withInit (.fromObject [] one .none)
 
 /-- The call of `iterator()` has a run that reads `b` before `init` assigns it. -/
 theorem viaFromObject_reads_unassigned : ReadsUnassigned κM viaFromObject.toC empty :=
@@ -1132,7 +1189,7 @@ theorem viaFromObject_not_importsOnly : ¬ ImportsOnlyInit κM viaFromObject :=
   fun h => h.1.2.1.elim
 
 /-- The same with `join var _ in obj on 1 equals 1` in the query. -/
-def viaJoinObject : InitUnit MV := withInit (.fromClause [] one (.joinObjectHere [] one one one .none))
+def viaJoinObject : InitUnit MV := withInit (.fromClause [] one (.joinObject [] one one one .none))
 
 /-- The imports-only rule rejects it. -/
 theorem viaJoinObject_not_importsOnly : ¬ ImportsOnlyInit κM viaJoinObject :=

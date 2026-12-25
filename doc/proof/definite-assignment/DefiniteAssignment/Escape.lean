@@ -290,7 +290,7 @@ theorem callsFieldValueEarly_not_checked : ¬ CheckedClass κH callsFieldValueEa
 def callsMethodLast : ClassUnit HV :=
   ⟨[⟨.x, none⟩, ⟨.y, none⟩, ⟨.g, none⟩], [],
     .sequence (.fieldAssign .x one) (.sequence (.fieldAssign .y one) (.sequence (.fieldAssign .g one)
-      (.operation .methodCallHere .selfRef)))⟩
+      (.operation .methodCallExpr .selfRef)))⟩
 
 /-- **Once every field is assigned, `init` may use `self` freely.** -/
 theorem callsMethodLast_checked : CheckedClass κH callsMethodLast := by

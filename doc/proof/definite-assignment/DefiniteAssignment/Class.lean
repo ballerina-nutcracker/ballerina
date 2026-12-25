@@ -37,9 +37,9 @@ Code of this module reads fields only through a reference to the object, so a ba
 `selfRef`, must find every field assigned, and `self.m()` with it, since `self` is its receiver. A call that is
 not on `self`, such as `helper()` or `new C()`, needs no field: what it may read, `rdOf κ .here`, is `fieldStart`,
 which every field initializer and `init` start from. `Escape.lean` has the argument and the examples. So the check
-needs no imports-only rule for class init. The one below is still sound, and rejects more: calls, method calls,
-method references, `new`, `start`, client actions and records built with defaults may target only imported
-modules, and no call goes through a function value.
+needs no imports-only rule for class init. The one below is still sound, and rejects more: calls, `new`,
+`start` and records built with defaults may target only imported modules, and there is no method call, method
+reference, client action or call through a function value.
 
 The fields in `κ` are those of the one object being built. A class whose object is built inside `init`, by `new`
 or by an object constructor, is a unit of its own with its own table, and a `self` in its methods is not the
@@ -289,7 +289,7 @@ this class that may read `self.y`. The receiver is a part of the call: a bare `s
 object to `m`. -/
 def callsMethod : ClassUnit FV :=
   ⟨[⟨.x, none⟩, ⟨.y, none⟩], [],
-    .sequence (.fieldAssign .x one) (.sequence (.operation .methodCallHere .selfRef) (.fieldAssign .y one))⟩
+    .sequence (.fieldAssign .x one) (.sequence (.operation .methodCallExpr .selfRef) (.fieldAssign .y one))⟩
 
 /-- `self.m()` has a run that reads `self.y` before `init` assigns it. -/
 theorem callsMethod_reads_unassigned : ReadsUnassigned κF callsMethod.toC none' := by
@@ -304,7 +304,7 @@ theorem callsMethod_reads_unassigned : ReadsUnassigned κF callsMethod.toC none'
 
 /-- The imports-only rule rejects it: `self.m()` calls a method of this class. -/
 theorem callsMethod_not_importsOnly : ¬ ImportsOnlyClass κF callsMethod :=
-  fun h => h.1.2.2.2.2.1.1 rfl
+  fun h => h.1.2.2.2.2.1.2.1 rfl
 
 /-- The check rejects it too. -/
 theorem callsMethod_not_checked : ¬ CheckedClass κF callsMethod := fun h =>
@@ -333,10 +333,10 @@ theorem callsMethod_passes_ignoring_self : CheckedClassWith (noSelf (noHere (rdO
     repeat' constructor
     all_goals exact fun h => by cases h
 
-/-- The same `init` calling a method of an imported object instead: `self.x = 1; m:obj.m(); self.y = 1;`. -/
+/-- The same `init` calling an imported function instead: `self.x = 1; m:f(); self.y = 1;`. -/
 def callsImported : ClassUnit FV :=
   ⟨[⟨.x, none⟩, ⟨.y, none⟩], [],
-    .sequence (.fieldAssign .x one) (.sequence (.operation .methodCallImported .none) (.fieldAssign .y one))⟩
+    .sequence (.fieldAssign .x one) (.sequence (.operation .functionCallImported .none) (.fieldAssign .y one))⟩
 
 /-- The imports-only rule accepts it. -/
 theorem callsImported_importsOnly : ImportsOnlyClass κF callsImported := by
