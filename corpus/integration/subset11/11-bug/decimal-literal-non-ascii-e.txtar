@@ -1,0 +1,67 @@
+-- stdout --
+-- stderr --
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:20:14
+   |
+20 |     int _ = 1٣; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:21:14
+   |
+21 |     int _ = 1१; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:22:14
+   |
+22 |     int _ = 1５; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:23:18
+   |
+23 |     float _ = 1.5٣; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:25:17
+   |
+25 |     float _ = 1e٣; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:26:19
+   |
+26 |     float _ = 1.5e٣; // @error
+   |
+
+error[SYNTAX_ERROR]: missing binary operator
+  --> decimal-literal-non-ascii-e.bal:27:19
+   |
+27 |     float _ = 0x1p٣; // @error
+   |
+
+error[SYNTAX_ERROR]: missing digit after exponent indicator
+  --> decimal-literal-non-ascii-e.bal:25:15
+   |
+25 |     float _ = 1e٣; // @error
+   |               ^^
+
+error[SYNTAX_ERROR]: missing digit after exponent indicator
+  --> decimal-literal-non-ascii-e.bal:26:15
+   |
+26 |     float _ = 1.5e٣; // @error
+   |               ^^^^
+
+error[SYNTAX_ERROR]: missing digit after exponent indicator
+  --> decimal-literal-non-ascii-e.bal:27:15
+   |
+27 |     float _ = 0x1p٣; // @error
+   |               ^^^^
+
+error[SYNTAX_ERROR]: missing identifier
+  --> decimal-literal-non-ascii-e.bal:24:15
+   |
+24 |     float _ = .٣; // @error
+   |
