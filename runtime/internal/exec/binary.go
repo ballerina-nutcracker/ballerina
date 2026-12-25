@@ -299,7 +299,7 @@ func refEqual(op1, op2 values.BalValue) bool {
 	}
 	if f1, ok := op1.(*values.Function); ok {
 		if f2, ok := op2.(*values.Function); ok {
-			return f1.LookupKey == f2.LookupKey
+			return f1.LookupKey == f2.LookupKey && f1.Receiver == f2.Receiver
 		}
 		return false
 	}
