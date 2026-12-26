@@ -1,0 +1,21 @@
+(main
+  (bb0 () ()
+    (var-def (position 22:5 25:19)
+      (variable (position 22:5 25:19) o (position 25:7 25:8) (type
+        (object-type (position 22:5 25:6)
+          (field (position 23:9 23:15) a
+            (value-type (position 23:9 23:12) int))
+          (field (position 24:9 24:15) b
+            (value-type (position 24:9 24:12) int)))) (expr
+        (new (position 25:11 25:18)
+          (user-defined-type (position 25:15 25:16) C (position 25:15 25:16)) ()))))
+    (assignment (position 26:5 26:13)
+      (field-based-access (position 26:5 26:8) a (position 26:7 26:8)
+        (simple-var-ref (position 26:5 26:6) o (position 26:5 26:6)))
+      (literal (position 26:11 26:12) 3))
+    (assignment (position 27:5 27:13)
+      (field-based-access (position 27:5 27:8) b (position 27:7 27:8)
+        (simple-var-ref (position 27:5 27:6) o (position 27:5 27:6)))
+      (literal (position 27:11 27:12) 4))
+  )
+)

@@ -17,18 +17,18 @@ class Iso {
 }
 class Holder {
   f isolated function(int) returns int
-  td typedesc<int>
   maybe nil|isolated object { isolated function id() returns int }
   none nil|isolated object { isolated function id() returns int }
+  td typedesc<int>
 
   init() -> nil{
     bb0 {
       %2 = fp $anon/.:double
       %3 = ConstantLoad f
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       %4 = ConstantLoad typedesc
       %5 = ConstantLoad td
-      self[%5] = %4;
+      self[%5] = %4 (unsafe);
       %6 = newObject $anon/.:Iso
       %7 = %6.init() -> bb1;
     }
@@ -46,10 +46,10 @@ class Holder {
     }
     bb4 {
       %10 = ConstantLoad maybe
-      self[%10] = %8;
+      self[%10] = %8 (unsafe);
       %11 = ConstantLoad <nil>
       %12 = ConstantLoad none
-      self[%12] = %11;
+      self[%12] = %11 (unsafe);
       return;
     }
   }

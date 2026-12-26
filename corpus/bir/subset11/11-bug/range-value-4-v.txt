@@ -15,7 +15,7 @@ class Holder {
     }
     bb1 {
       %9 = ConstantLoad r
-      self[%9] = %8;
+      self[%9] = %8 (unsafe);
       return;
     }
   }
@@ -36,7 +36,7 @@ class Holder {
     }
     bb2 {
       %7 = ConstantLoad r
-      (1, self)[%7] = %6;
+      (1, self)[%7] = %6 (unsafe);
       PopScopeFrame
       lock-end "$anon/.:Holder.r" GOTO bb3;
     }

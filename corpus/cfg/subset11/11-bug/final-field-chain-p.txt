@@ -1,0 +1,13 @@
+(main
+  (bb0 () ()
+    (var-def (position 25:5 25:20)
+      (variable (position 25:5 25:20) h (position 25:12 25:13) (type
+        (user-defined-type (position 25:5 25:11) Holder (position 25:5 25:11))) (expr
+        (new (position 25:16 25:19) ()))))
+    (assignment (position 26:5 26:15)
+      (field-based-access (position 26:5 26:10) a (position 26:9 26:10)
+        (field-based-access (position 26:5 26:8) c (position 26:7 26:8)
+          (simple-var-ref (position 26:5 26:6) h (position 26:5 26:6))))
+      (literal (position 26:13 26:14) 2))
+  )
+)

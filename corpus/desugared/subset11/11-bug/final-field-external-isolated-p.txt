@@ -1,0 +1,24 @@
+(package (position unknown)
+  (class-definition (position 16:1 18:2) C (position 16:16 16:17)
+    (variable (position 17:5 17:28) a (position 17:22 17:23) (type
+      (value-type (position 17:18 17:21) int)))
+    (function (position 16:1 18:2) init (position <built-in>) () ()
+      (block-function-body (position 16:1 18:2)
+        (assignment (position 17:26 17:27)
+          (index-based-access (position 17:26 17:27)
+            (simple-var-ref (position 17:26 17:27) self (position <built-in>))
+            (literal (position 17:26 17:27) a))
+          (literal (position 17:26 17:27) 1)))))
+  (function (position 20:1 23:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 23:2)
+      (var-def (position 21:5 21:15)
+        (variable (position 21:5 21:15) c (position 21:7 21:8) (type
+          (user-defined-type (position 21:5 21:6) C (position 21:5 21:6))) (expr
+          (new (position 21:11 21:14) ()))))
+      (assignment (position 22:5 22:13)
+        (index-based-access (position 22:5 22:8)
+          (simple-var-ref (position 22:5 22:6) c (position 22:5 22:6))
+          (literal (position 22:5 22:8) a))
+        (literal (position 22:11 22:12) 2)))))

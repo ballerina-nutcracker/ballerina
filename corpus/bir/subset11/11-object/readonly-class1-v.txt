@@ -6,12 +6,13 @@ class ReadonlyPoint {
     bb0 {
       %2 = ConstantLoad 7
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
 }
 class ReadonlyList {
+  items [int...]
   values readonly&[int...]
 
   init(readonly&[int...]) -> nil{
@@ -21,9 +22,9 @@ class ReadonlyList {
       %5 = ConstantLoad 2
       %6 = newArray [int...][%5]{%3, %4}
       %7 = ConstantLoad values
-      self[%7] = %6;
+      self[%7] = %6 (unsafe);
       %8 = ConstantLoad items
-      self[%8] = items;
+      self[%8] = items (unsafe);
       return;
     }
   }
@@ -68,7 +69,7 @@ class IsolatedReadonlyPoint {
     bb0 {
       %2 = ConstantLoad 4
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
@@ -80,7 +81,7 @@ class MutablePoint {
     bb0 {
       %2 = ConstantLoad 1
       %3 = ConstantLoad x
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
