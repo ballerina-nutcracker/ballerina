@@ -39,6 +39,7 @@ type birWriter struct {
 	localDclList []*bir.BIRLocalVariableDcl
 }
 
+//funcusage:test-hook roundtrip tests serialize single packages; production code uses MarshalProgram
 func Marshal(tyEnv semtypes.Env, pkg *bir.BIRPackage) ([]byte, error) {
 	writer := &birWriter{
 		cp:  newConstantPool(),

@@ -16,6 +16,30 @@ The BIR binary file has the following structure:
 
 All multi-byte values are stored in **big-endian** byte order.
 
+## Program Payload Format
+
+A compiled program, the BIR of a root package and all its dependencies, is stored as a sequence of BIR files. `MarshalProgram` writes it and `UnmarshalProgram` reads it.
+
+```
++------------------+
+| Package Count    | uint32 (at least 1)
++------------------+
+| Packages...      | Package Count entries
++------------------+
+```
+
+Each package entry:
+
+```
++------------------+
+| Length           | uint32 (number of bytes in BIR File)
++------------------+
+| BIR File         | One BIR file, as described above
++------------------+
+```
+
+Packages are in dependency order: each package follows every package it depends on, so the runtime initializes them in payload order. No bytes follow the last package.
+
 ## Constant Pool Format
 
 The constant pool is written before the package data and contains deduplicated entries for strings, packages, and shapes.
