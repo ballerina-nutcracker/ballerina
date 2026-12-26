@@ -1,0 +1,40 @@
+(A
+  (init
+    (bb0 () ()
+      (assignment (position 25:9 25:20)
+        (field-based-access (position 25:9 25:15) x (position 25:14 25:15)
+          (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+        (literal (position 25:18 25:19) 3))
+      (assignment (position 26:9 28:11)
+        (field-based-access (position 26:9 26:15) g (position 26:14 26:15)
+          (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+        (lambda (position 26:18 28:10)
+          (function (position 26:18 28:10) $anonFunc$_0 (position <built-in>) () (
+            (return-type-desc (position 26:38 26:41)
+              (value-type (position 26:38 26:41) int)))
+            (block-function-body (position 26:42 28:10)
+              (return (position 27:13 27:27)
+                (field-based-access (position 27:20 27:26) x (position 27:25 27:26)
+                  (simple-var-ref (position 27:20 27:24) self (position 27:20 27:24))))))))
+      (assignment (position 29:9 29:27)
+        (field-based-access (position 29:9 29:15) y (position 29:14 29:15)
+          (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
+        (invocation (position 29:18 29:26) g (position 29:23 29:24) expr:
+          (simple-var-ref (position 29:18 29:22) self (position 29:18 29:22)) ()))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 35:5 35:22)
+      (invocation (position 35:5 35:21) io (position 35:5 35:7) println (position 35:8 35:15) (
+        (literal (position 35:16 35:20) ok))))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (return (position 27:13 27:27)
+      (field-based-access (position 27:20 27:26) x (position 27:25 27:26)
+        (simple-var-ref (position 27:20 27:24) self (position 27:20 27:24))))
+  )
+)

@@ -240,19 +240,30 @@ func (c *checker) variableReference(before varSet, ref *ast.BLangVarRef) {
 
 // selfField returns the field that e names, if e is `self.x` for a field x (fieldRef).
 func (c *checker) selfField(e *ast.BLangFieldBaseAccess) (model.SymbolRef, bool) {
-	ref, ok := e.Expr.(*ast.BLangVarRef)
-	if !ok || c.object == nil || e.PkgAlias != nil || c.ctx.UnnarrowedSymbol(ref.Symbol()) != c.object.self {
+	if e.PkgAlias != nil {
 		return model.SymbolRef{}, false
 	}
-	field, ok := c.object.byName[e.Field.GetValue()]
+	return c.fieldOfSelf(e.Expr, e.Field.GetValue())
+}
+
+func (c *checker) fieldOfSelf(object ast.BLangActionOrExpression, name string) (model.SymbolRef, bool) {
+	ref, ok := object.(*ast.BLangVarRef)
+	if !ok || c.object == nil || c.ctx.UnnarrowedSymbol(ref.Symbol()) != c.object.self {
+		return model.SymbolRef{}, false
+	}
+	field, ok := c.object.byName[name]
 	return field, ok
+}
+
+func (c *checker) fieldReference(before varSet, field model.SymbolRef, name string, node ast.Node) {
+	if !before.contains(field) {
+		c.ctx.SemanticError("field '"+name+"' may not be initialized", node.GetPosition())
+	}
 }
 
 func (c *checker) fieldAccess(before varSet, e *ast.BLangFieldBaseAccess) varSet {
 	if field, ok := c.selfField(e); ok {
-		if !before.contains(field) {
-			c.ctx.SemanticError("field '"+e.Field.GetValue()+"' may not be initialized", e.GetPosition())
-		}
+		c.fieldReference(before, field, e.Field.GetValue(), e)
 		return before
 	}
 	errors := c.moduleCodeErrors
@@ -335,6 +346,13 @@ func (c *checker) fieldDefaults(before varSet, errorsBefore int, node ast.Node, 
 func (c *checker) invocation(before varSet, e *ast.BLangInvocation) varSet {
 	errors := c.moduleCodeErrors
 	if e.Expr != nil {
+		if field, ok := c.fieldOfSelf(e.Expr, e.Name.GetValue()); ok {
+			// functionValueCallExpr: `self.g()` calls the function that the field g holds, and does not pass it self.
+			c.fieldReference(before, field, e.Name.GetValue(), e)
+			after := expressionOperands(c, before, e.ArgExprs)
+			c.requireModuleVars(after, errors, e, functionValueMessage)
+			return after
+		}
 		after := expressionOperands(c, c.expression(before, e.Expr).after, e.ArgExprs)
 		if ast.IsStreamOperation(e) || semtypes.IsSubtype(c.tyCtx, e.Expr.Type(), semtypes.Object) {
 			// methodCallExpr

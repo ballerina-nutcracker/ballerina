@@ -145,11 +145,11 @@ func branches(cond ast.BLangActionOrExpression, after varSet) (onTrue, onFalse v
 
 // variableDef checks a variable declaration (localInitVarDeclStmt, localNoInitVarDeclStmt).
 func (c *checker) variableDef(before varSet, def *ast.BLangVariableDef) varSet {
-	if ty := def.Var.TypeNode(); ty != nil {
-		c.typeDescriptor(before, ty)
-	}
 	vars := definedVariables(def)
 	declared := before.minus(vars...)
+	if ty := def.Var.TypeNode(); ty != nil {
+		c.typeDescriptor(declared, ty)
+	}
 	if def.Var.Expr == nil {
 		return declared
 	}
@@ -167,10 +167,11 @@ func definedVariables(def *ast.BLangVariableDef) []model.SymbolRef {
 
 // iterationVariables declares the variables that a foreach statement, from clause or join clause binds to each member.
 func (c *checker) iterationVariables(before varSet, def *ast.BLangVariableDef) varSet {
+	vars := definedVariables(def)
 	if ty := def.Var.TypeNode(); ty != nil {
-		c.typeDescriptor(before, ty)
+		c.typeDescriptor(before.minus(vars...), ty)
 	}
-	return before.union(definedVariables(def)...)
+	return before.union(vars...)
 }
 
 func (c *checker) assignment(before varSet, s *ast.BLangAssignment) varSet {

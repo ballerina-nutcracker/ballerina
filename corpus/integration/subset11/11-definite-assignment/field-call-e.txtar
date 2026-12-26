@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> field-call-e.bal:27:27
+   |
+27 |         int late = self.h(self); // @error self is passed before y is assigned
+   |                           ^^^^
+
+error[SEMANTIC_ERROR]: field 'g' may not be initialized
+  --> field-call-e.bal:25:21
+   |
+25 |         int early = self.g(); // @error g has no value
+   |                     ^^^^^^^^

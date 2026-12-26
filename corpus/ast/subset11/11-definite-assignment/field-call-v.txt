@@ -1,0 +1,42 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (class-definition (position 19:1 31:2) A (position 19:7 19:8)
+    (variable (position 20:5 20:31) g (position 20:29 20:30) (type
+      (function-type (position 20:5 20:28) () (
+        (value-type (position 20:25 20:28) int)))))
+    (variable (position 21:5 21:11) x (position 21:9 21:10) (type
+      (value-type (position 21:5 21:8) int)))
+    (variable (position 22:5 22:11) y (position 22:9 22:10) (type
+      (value-type (position 22:5 22:8) int)))
+    (function (position 24:5 30:6) init (position 24:14 24:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:21 30:6)
+        (assignment (position 25:9 25:20)
+          (field-based-access (position 25:9 25:15) x (position 25:14 25:15)
+            (simple-var-ref (position 25:9 25:13) self (position 25:9 25:13)))
+          (literal (position 25:18 25:19) 3))
+        (assignment (position 26:9 28:11)
+          (field-based-access (position 26:9 26:15) g (position 26:14 26:15)
+            (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13)))
+          (lambda (position 26:18 28:10)
+            (function (position 26:18 28:10) $anonFunc$_0 (position <built-in>) () (
+              (return-type-desc (position 26:38 26:41)
+                (value-type (position 26:38 26:41) int)))
+              (block-function-body (position 26:42 28:10)
+                (return (position 27:13 27:27)
+                  (field-based-access (position 27:20 27:26) x (position 27:25 27:26)
+                    (simple-var-ref (position 27:20 27:24) self (position 27:20 27:24))))))))
+        (assignment (position 29:9 29:27)
+          (field-based-access (position 29:9 29:15) y (position 29:14 29:15)
+            (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
+          (invocation (position 29:18 29:26) g (position 29:23 29:24) expr:
+            (simple-var-ref (position 29:18 29:22) self (position 29:18 29:22)) ())))))
+  (function (position 34:1 36:2) main (position 34:17 34:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 34:24 36:2)
+      (expression-stmt (position 35:5 35:22)
+        (invocation (position 35:5 35:21) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (literal (position 35:16 35:20) ok)))))))
