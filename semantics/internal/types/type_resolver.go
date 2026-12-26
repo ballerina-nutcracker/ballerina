@@ -1262,7 +1262,6 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	t.resolution.collectingModuleTypes = false
 	bodies := detachDefaultBodies(t, 0)
 	checkDefaultBodies(t, nil, bodies)
-	t.finalizeConstructorDefaults()
 	resolveTopLevelAnnotationAttachments(t, pkg)
 	t.resolveDeferredAnnotationSites(pkg)
 	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {
@@ -5131,6 +5130,7 @@ func finishMappingConstructor(t typeResolver, chain *binding, e *ast.BLangMappin
 	var fieldDefaults []model.FieldDefault
 	if defaults, found := t.mappingDefaults(candidate.atom); found {
 		fieldDefaults = append([]model.FieldDefault(nil), defaults...)
+		classifyConstructorDefaults(t, fieldDefaults)
 	}
 	t.setMappingConstructorInherentType(e, *candidate.atom, fieldDefaults)
 	inherentTy := candidate.alt.Type()
@@ -6708,7 +6708,9 @@ func resolveErrorConstructorExpr(t typeResolver, chain *binding, expr *ast.BLang
 	errorTy = contextualErrorType(t, errorTy, expectedType)
 
 	t.setNodeType(expr, errorTy)
-	t.setErrorConstructorDefaults(expr, errorDetailDefaults(t, errorTy, expr.NamedArgs))
+	defaults := errorDetailDefaults(t, errorTy, expr.NamedArgs)
+	classifyConstructorDefaults(t, defaults)
+	t.setErrorConstructorDefaults(expr, defaults)
 
 	for _, arg := range expr.PositionalArgs {
 		argResult, ok := resolveActionOrExpression(t, chain, arg, semtypes.SemType{})

@@ -30,8 +30,8 @@ type typeResolutionContext struct {
 	constantDefaults      map[model.SymbolRef]constantOutcome
 	valueStatus           map[model.SymbolRef]resolutionStatus
 	mappingDeclarations   []declaredMappingDefaults
-	// constructorDefaults holds the defaults of the constructors that are resolved while module types are collected,
-	// when it is not known yet which defaults are constant.
+	// constructorDefaults holds the defaults of the constructors that were resolved before it was known which of them
+	// are constant.
 	constructorDefaults [][]model.FieldDefault
 }
 

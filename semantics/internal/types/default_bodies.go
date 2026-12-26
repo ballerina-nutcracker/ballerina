@@ -17,6 +17,8 @@
 package types
 
 import (
+	"slices"
+
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -157,6 +159,11 @@ func finalizeMappingDefaults(t typeResolver) {
 		markConstantDefaults(t, declaration.defaults)
 		t.setMappingDefaults(declaration.atom, declaration.defaults)
 	}
+	ctx := t.resolutionContext()
+	ctx.constructorDefaults = slices.DeleteFunc(ctx.constructorDefaults, func(defaults []model.FieldDefault) bool {
+		markConstantDefaults(t, defaults)
+		return unclassifiedDefaultOwner(t, defaults) == nil
+	})
 }
 
 // markConstantDefaults records in defaults the value of each default that is known to be constant.
@@ -174,18 +181,29 @@ func markConstantDefaults(t typeResolver, defaults []model.FieldDefault) {
 	}
 }
 
-// deferConstructorDefaults keeps the defaults of a constructor to mark the constant ones once module types are collected.
-func (t *packageTypeResolver) deferConstructorDefaults(defaults []model.FieldDefault) {
-	if t.resolution.collectingModuleTypes && len(defaults) != 0 {
-		t.resolution.constructorDefaults = append(t.resolution.constructorDefaults, defaults)
+// classifyConstructorDefaults marks the constant ones of the defaults of a constructor. If that is not known yet for one
+// of them, finalizeMappingDefaults does it for the resolver that declares it.
+func classifyConstructorDefaults(t typeResolver, defaults []model.FieldDefault) {
+	markConstantDefaults(t, defaults)
+	if owner := unclassifiedDefaultOwner(t, defaults); owner != nil {
+		ctx := owner.resolutionContext()
+		ctx.constructorDefaults = append(ctx.constructorDefaults, defaults)
 	}
 }
 
-func (t *packageTypeResolver) finalizeConstructorDefaults() {
-	for _, defaults := range t.resolution.constructorDefaults {
-		markConstantDefaults(t, defaults)
+// unclassifiedDefaultOwner returns the resolver that declares the first of defaults that is not known yet to be constant
+// or not, or nil if there is none.
+func unclassifiedDefaultOwner(t typeResolver, defaults []model.FieldDefault) typeResolver {
+	for i := range defaults {
+		owner, declaration := recordDefaultDeclarationFor(t, defaults[i].FnRef)
+		if declaration == nil {
+			continue
+		}
+		if _, found := owner.resolutionContext().constantDefaults[defaults[i].FnRef]; !found {
+			return owner
+		}
 	}
-	t.resolution.constructorDefaults = nil
+	return nil
 }
 
 func constantDefaultValue(t typeResolver, chain *binding, ref model.SymbolRef) constantOutcome {
