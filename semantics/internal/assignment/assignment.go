@@ -97,7 +97,7 @@ func classFields(ctx *context.CompilerContext, class *ast.BLangClassDefinition, 
 	fields := newObjectFields(class.Scope(), class.Fields, class.Name.GetPosition(), vars)
 	for _, member := range ctx.SymbolMembers(class.Symbol()) {
 		if field, ok := member.(*model.FieldDescriptor); ok && fields.byName[field.MemberName()].IsEmpty() {
-			sym := fields.add(class.Scope(), field.MemberName(), field.HasDefault(), vars)
+			sym := fields.add(class.Scope(), field.MemberName(), false, vars)
 			fields.included = append(fields.included, sym)
 		}
 	}

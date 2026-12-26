@@ -356,10 +356,9 @@ func (c *checker) invocation(before varSet, e *ast.BLangInvocation) varSet {
 			return after
 		}
 		after := expressionOperands(c, c.expression(before, e.Expr).after, e.ArgExprs)
-		if ast.IsStreamOperation(e) || semtypes.IsSubtype(c.tyCtx, e.Expr.Type(), semtypes.Object) {
-			// methodCallExpr
-			c.requireModuleVars(after, errors, e, moduleCallMessage)
-		}
+		// methodCallExpr. The type resolver turned a method call on a value that is not an object or a stream into a call
+		// of a language library function, which has no receiver.
+		c.requireModuleVars(after, errors, e, moduleCallMessage)
 		return after
 	}
 	after := expressionOperands(c, before, e.ArgExprs)
