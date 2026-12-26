@@ -125,6 +125,7 @@ func (t *packageTypeResolver) setNewExpressionResult(node *ast.BLangNewExpressio
 }
 
 func (t *packageTypeResolver) setErrorConstructorDefaults(node *ast.BLangErrorConstructorExpr, defaults []model.FieldDefault) {
+	t.deferConstructorDefaults(defaults)
 	node.FieldDefaults = defaults
 }
 
@@ -137,6 +138,7 @@ func (t *packageTypeResolver) mappingConstructorFieldDefaults(node *ast.BLangMap
 }
 
 func (t *packageTypeResolver) setMappingConstructorInherentType(node *ast.BLangMappingConstructorExpr, atom semtypes.MappingAtomicType, defaults []model.FieldDefault) {
+	t.deferConstructorDefaults(defaults)
 	node.SelectedAtomicType = atom
 	node.FieldDefaults = defaults
 }

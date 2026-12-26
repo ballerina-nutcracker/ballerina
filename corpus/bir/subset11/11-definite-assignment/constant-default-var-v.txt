@@ -1,0 +1,52 @@
+module $anon.. v 0.0.0;
+count  int;
+failure  error<readonly&{| size: int, never... |}>;
+makeOptions  function() returns {| size: int, never... |};
+sizes  [int...];
+main() -> nil{
+  bb0 {
+    %1 = makeOptions() -> bb1;
+  }
+  bb1 {
+    %2 = println(%1,count) -> bb2;
+  }
+  bb2 {
+    %3 = println(sizes) -> bb3;
+  }
+  bb3 {
+    %4 = message(failure) -> bb4;
+  }
+  bb4 {
+    %5 = println(%4) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}
+$anonFunc$_0() -> {| size: int, never... |}{
+  bb0 {
+    %1 = newMap {| size: int, never... |}{} defaults{size=$anon/.:$default$0}
+    %0 = %1;
+    return;
+  }
+}
+$anonFunc$_1(int) -> int{
+  bb0 {
+    %2 = newMap {| size: int, never... |}{} defaults{size=$anon/.:$default$0}
+    o = %2;
+    %6 = ConstantLoad size
+    %5 = o[%6];
+    %7 = %5;
+    %8 = i;
+    %4 = + %7 %8;
+    %0 = %4;
+    return;
+  }
+}
+$default$0() -> int{
+  bb0 {
+    %1 = ConstantLoad 10
+    %0 = %1;
+    return;
+  }
+}

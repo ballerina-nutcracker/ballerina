@@ -154,19 +154,38 @@ func checkDefaultBodies(t typeResolver, chain *binding, bodies []defaultBody) bo
 
 func finalizeMappingDefaults(t typeResolver) {
 	for _, declaration := range t.resolutionContext().mappingDeclarations {
-		for i := range declaration.defaults {
-			field := &declaration.defaults[i]
-			owner, provider := recordDefaultDeclarationFor(t, field.FnRef)
-			if provider == nil {
-				continue
-			}
-			if outcome, found := owner.resolutionContext().constantDefaults[field.FnRef]; found && outcome.kind == constantValue {
-				field.IsConst = true
-				field.Value = outcome.value
-			}
-		}
+		markConstantDefaults(t, declaration.defaults)
 		t.setMappingDefaults(declaration.atom, declaration.defaults)
 	}
+}
+
+// markConstantDefaults records in defaults the value of each default that is known to be constant.
+func markConstantDefaults(t typeResolver, defaults []model.FieldDefault) {
+	for i := range defaults {
+		field := &defaults[i]
+		owner, provider := recordDefaultDeclarationFor(t, field.FnRef)
+		if provider == nil {
+			continue
+		}
+		if outcome, found := owner.resolutionContext().constantDefaults[field.FnRef]; found && outcome.kind == constantValue {
+			field.IsConst = true
+			field.Value = outcome.value
+		}
+	}
+}
+
+// deferConstructorDefaults keeps the defaults of a constructor to mark the constant ones once module types are collected.
+func (t *packageTypeResolver) deferConstructorDefaults(defaults []model.FieldDefault) {
+	if t.resolution.collectingModuleTypes && len(defaults) != 0 {
+		t.resolution.constructorDefaults = append(t.resolution.constructorDefaults, defaults)
+	}
+}
+
+func (t *packageTypeResolver) finalizeConstructorDefaults() {
+	for _, defaults := range t.resolution.constructorDefaults {
+		markConstantDefaults(t, defaults)
+	}
+	t.resolution.constructorDefaults = nil
 }
 
 func constantDefaultValue(t typeResolver, chain *binding, ref model.SymbolRef) constantOutcome {

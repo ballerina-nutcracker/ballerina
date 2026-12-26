@@ -1262,6 +1262,7 @@ func (t *packageTypeResolver) resolveTopLevelTypes(pkg *ast.BLangPackage) {
 	t.resolution.collectingModuleTypes = false
 	bodies := detachDefaultBodies(t, 0)
 	checkDefaultBodies(t, nil, bodies)
+	t.finalizeConstructorDefaults()
 	resolveTopLevelAnnotationAttachments(t, pkg)
 	t.resolveDeferredAnnotationSites(pkg)
 	for _, gv := range common.DeclaredVariables(pkg.GlobalVars) {

@@ -1,0 +1,34 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 38:5 38:38)
+      (invocation (position 38:5 38:37) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (invocation (position 38:16 38:29) makeOptions (position 38:16 38:27) ())
+        (simple-var-ref (position 38:31 38:36) count (position 38:31 38:36)))))
+    (expression-stmt (position 39:5 39:23)
+      (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (simple-var-ref (position 39:16 39:21) sizes (position 39:16 39:21)))))
+    (expression-stmt (position 40:5 40:35)
+      (invocation (position 40:5 40:34) io (position 40:5 40:7) println (position 40:8 40:15) (
+        (invocation (position 40:16 40:33) lang.error (position 40:16 40:33) message (position 40:24 40:31) (
+          (simple-var-ref (position 40:16 40:23) failure (position 40:16 40:23)))))))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (return (position 29:5 29:15)
+      (mapping-constructor-expr (position 29:12 29:14)))
+  )
+)
+($anonFunc$_1
+  (bb0 () ()
+    (var-def (position 32:5 32:20)
+      (variable (position 32:5 32:20) o (position 32:13 32:14) (type
+        (user-defined-type (position 32:5 32:12) Options (position 32:5 32:12))) (expr
+        (mapping-constructor-expr (position 32:17 32:19)))))
+    (return (position 33:5 33:23)
+      (binary-expr (position 33:12 33:22) +
+        (field-based-access (position 33:12 33:18) size (position 33:14 33:18)
+          (simple-var-ref (position 33:12 33:13) o (position 33:12 33:13)))
+        (simple-var-ref (position 33:21 33:22) i (position 33:21 33:22))))
+  )
+)

@@ -1,0 +1,66 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 21:4) Options (position 19:6 19:13)
+    (record-type (position 19:14 21:3)
+      (field (position 20:5 20:19) size
+        (value-type (position 20:5 20:8) int)
+        (literal (position 20:16 20:18) 10))))
+  (type-definition (position 23:1 23:29) Failure (position 23:6 23:13)
+    (error-type (position 23:14 23:28)
+      (user-defined-type (position 23:20 23:27) Options (position 23:20 23:27))))
+  (var-def (position 27:1 27:15)
+    (variable (position 27:1 27:15) count (position 27:5 27:10) (type
+      (value-type (position 27:1 27:4) int)) (expr
+      (literal (position 27:13 27:14) 3))))
+  (var-def (position 28:1 30:3)
+    (variable (position 28:1 30:3) makeOptions (position 28:5 28:16) (expr
+      (lambda (position 28:19 30:2)
+        (function (position 28:19 30:2) $anonFunc$_0 (position <built-in>) () (
+          (return-type-desc (position 28:39 28:46)
+            (user-defined-type (position 28:39 28:46) Options (position 28:39 28:46))))
+          (block-function-body (position 28:47 30:2)
+            (return (position 29:5 29:15)
+              (mapping-constructor-expr (position 29:12 29:14)))))))))
+  (var-def (position 31:1 34:4)
+    (variable (position 31:1 34:4) sizes (position 31:5 31:10) (expr
+      (invocation (position 31:13 34:3) map (position 31:20 31:23) expr:
+        (list-constructor-expr (position 31:13 31:19)
+          (literal (position 31:14 31:15) 1)
+          (literal (position 31:17 31:18) 2)) (
+        (lambda (position 31:24 34:2)
+          (function (position 31:24 34:2) $anonFunc$_1 (position <built-in>) (
+            (variable (position 31:34 31:39) i (position 31:38 31:39) (type
+              (value-type (position 31:34 31:37) int)))) (
+            (return-type-desc (position 31:49 31:52)
+              (value-type (position 31:49 31:52) int)))
+            (block-function-body (position 31:53 34:2)
+              (var-def (position 32:5 32:20)
+                (variable (position 32:5 32:20) o (position 32:13 32:14) (type
+                  (user-defined-type (position 32:5 32:12) Options (position 32:5 32:12))) (expr
+                  (mapping-constructor-expr (position 32:17 32:19)))))
+              (return (position 33:5 33:23)
+                (binary-expr (position 33:12 33:22) +
+                  (field-based-access (position 33:12 33:18) size (position 33:14 33:18)
+                    (simple-var-ref (position 33:12 33:13) o (position 33:12 33:13)))
+                  (simple-var-ref (position 33:21 33:22) i (position 33:21 33:22))))))))))))
+  (var-def (position 35:1 35:39)
+    (variable (position 35:1 35:39) failure (position 35:5 35:12) (expr
+      (error-constructor-expr (position 35:15 35:38)
+        (user-defined-type (position 35:21 35:28) Failure (position 35:21 35:28)) (
+        (literal (position 35:29 35:37) failed))))))
+  (function (position 37:1 41:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 41:2)
+      (expression-stmt (position 38:5 38:38)
+        (invocation (position 38:5 38:37) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:29) makeOptions (position 38:16 38:27) ())
+          (simple-var-ref (position 38:31 38:36) count (position 38:31 38:36)))))
+      (expression-stmt (position 39:5 39:23)
+        (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:21) sizes (position 39:16 39:21)))))
+      (expression-stmt (position 40:5 40:35)
+        (invocation (position 40:5 40:34) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:33) message (position 40:24 40:31) expr:
+            (simple-var-ref (position 40:16 40:23) failure (position 40:16 40:23)) ())))))))

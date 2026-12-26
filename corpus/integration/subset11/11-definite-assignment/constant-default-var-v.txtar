@@ -1,0 +1,5 @@
+-- stdout --
+{"size":10}3
+[11,12]
+failed
+-- stderr --
