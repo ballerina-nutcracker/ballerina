@@ -1,0 +1,52 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable x (type
+          (array-type
+            (value-type anydata) dimensions: 1 ([]))) (expr
+          (list-constructor-expr))))
+      (expression-stmt
+        (invocation push expr:
+          (simple-var-ref x) (
+          (simple-var-ref x))))
+      (expression-stmt
+        (invocation push expr:
+          (simple-var-ref x) (
+          (literal 5))))
+      (expression-stmt
+        (invocation push expr:
+          (simple-var-ref x) (
+          (literal tail))))
+      (expression-stmt
+        (invocation io println (
+          (invocation length expr:
+            (simple-var-ref x) ()))))
+      (expression-stmt
+        (invocation io println (
+          (invocation toBalString expr:
+            (simple-var-ref x) ()))))
+      (expression-stmt
+        (invocation io println (
+          (invocation toString expr:
+            (simple-var-ref x) ()))))
+      (var-def
+        (variable child (type
+          (array-type
+            (value-type anydata) dimensions: 1 ([]))) (expr
+          (list-constructor-expr
+            (literal 1)))))
+      (var-def
+        (variable shared (type
+          (array-type
+            (value-type anydata) dimensions: 1 ([]))) (expr
+          (list-constructor-expr
+            (simple-var-ref child)
+            (simple-var-ref child)))))
+      (expression-stmt
+        (invocation io println (
+          (invocation toBalString expr:
+            (simple-var-ref shared) ())))))))
