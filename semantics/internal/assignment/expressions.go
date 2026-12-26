@@ -171,7 +171,8 @@ func (c *checker) expressionInner(before varSet, expr ast.BLangActionOrExpressio
 		}
 		return after
 	case *ast.BLangStartAction:
-		return c.expression(before, e.Call).after
+		// startHere, startUnknown: the call runs on another strand, so the start completes even if its type is never.
+		return c.expressionInner(before, e.Call)
 	case *ast.BLangSingleWaitAction:
 		return c.expression(before, e.FutureExpr).after
 	case *ast.BLangAlternateWaitAction:
