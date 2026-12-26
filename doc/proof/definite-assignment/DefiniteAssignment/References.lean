@@ -59,16 +59,14 @@ def Checked (rd : Defined → VSet V) : C V → VSet V → Prop
   | .whereClause e rest, s => Checked rd e s ∧ Checked rd rest (F e s)
   | .letClause vs e rest, s =>
       Checked rd e (s \ ofList vs) ∧ Checked rd rest (F e (s \ ofList vs) ∪ ofList vs)
-  | .joinClause vs e l r rest, s =>
-      Checked rd e s ∧ Checked rd l ((F e s \ ofList vs) ∪ ofList vs) ∧
-        Checked rd r (F l ((F e s \ ofList vs) ∪ ofList vs)) ∧
-        Checked rd rest (F r (F l ((F e s \ ofList vs) ∪ ofList vs)))
+  | .joinClause vs e r rest, s =>
+      Checked rd e s ∧ Checked rd r ((F e s \ ofList vs) ∪ ofList vs) ∧
+        Checked rd rest (F r ((F e s \ ofList vs) ∪ ofList vs))
   | .fromObject vs e rest, s =>
       Checked rd e s ∧ rd .unknown ⊆ F e s ∧ Checked rd rest ((F e s \ ofList vs) ∪ ofList vs)
-  | .joinObject vs e l r rest, s =>
-      Checked rd e s ∧ rd .unknown ⊆ F e s ∧ Checked rd l ((F e s \ ofList vs) ∪ ofList vs) ∧
-        Checked rd r (F l ((F e s \ ofList vs) ∪ ofList vs)) ∧
-        Checked rd rest (F r (F l ((F e s \ ofList vs) ∪ ofList vs)))
+  | .joinObject vs e r rest, s =>
+      Checked rd e s ∧ rd .unknown ⊆ F e s ∧ Checked rd r ((F e s \ ofList vs) ∪ ofList vs) ∧
+        Checked rd rest (F r ((F e s \ ofList vs) ∪ ofList vs))
   | .groupByClause vs keys rest, s =>
       Checked rd keys s ∧ Checked rd rest ((F keys s \ ofList vs) ∪ ofList vs)
   | .localInitVarDeclStmt vs e rest, s =>
@@ -360,49 +358,47 @@ theorem checked_safe (c : C V) : ∀ s x, s ⊆ x → Checked (rdOf κ) c s → 
     have hd := diff_sub_diff (ofList vs) h
     exact Safe.restore vs x (Safe.bind (ihe _ _ hd hc.1) fun y hy =>
       ihr _ _ (union_sub_union _ (Fx_sound e _ _ hd .normal y hy)) hc.2)
-  | joinClause vs e l r rest ihe ihl ihr ihrest =>
+  | joinClause vs e r rest ihe ihr ihrest =>
     intro s x h hc
     refine Safe.bind (ihe s x h hc.1) fun y hy =>
       Safe.each vs
-        (kF := fun m => ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p)
+        (kF := fun m => (Fx r m).op.bind .normal fun p => (Fx rest p).optional p)
         ?_ ?_ ?_ (Fx_sound e s x h .normal y hy)
     · intro m
-      exact Ext.bind .normal (Ext.op (Ext.bind .normal (Fx_ext l m) (Fx_ext r _)))
+      exact Ext.bind .normal (Ext.op (Fx_ext r m))
         (Ext.optional (sub_refl _) (Fx_ext rest _))
     · intro s' x' h'
       exact Sound.bind .normal
-        (Sound.op (Sound.bind .normal (Fx_sound (κ := κ) l s' x' h') fun y₂ hy₂ => Fx_sound r _ y₂ hy₂))
+        (Sound.op (Fx_sound (κ := κ) r s' x' h'))
         fun p hp => Sound.optional hp (Fx_sound rest _ p hp)
     · intro x' hx'
-      have hlr := Sound.op (Sound.bind .normal (Fx_sound (κ := κ) l _ x' hx') fun y₂ hy₂ => Fx_sound (κ := κ) r _ y₂ hy₂)
+      have hlr := Sound.op (Fx_sound (κ := κ) r _ x' hx')
       refine Safe.bind
-        (Safe.op (Safe.bind (ihl _ x' hx' hc.2.1) fun y₂ hy₂ =>
-          ihr _ y₂ (Fx_sound (κ := κ) l _ x' hx' .normal y₂ hy₂) hc.2.2.1))
-        fun p hp => Safe.optional p (ihrest _ p ?_ hc.2.2.2)
+        (Safe.op (ihr _ x' hx' hc.2.1))
+        fun p hp => Safe.optional p (ihrest _ p ?_ hc.2.2)
       have := hlr .normal p hp
       simpa [F, Fs.op, Fs.bind] using this
   | fromObject vs e rest ihe ihr =>
     intro s x h hc
     exact Safe.overObject vs (Fx_sound e s x h) (ihe s x h hc.1) hc.2.1 (Fx_ext rest) (Fx_sound rest)
       (fun x' hx' => ihr _ x' hx' hc.2.2)
-  | joinObject vs e l r rest ihe ihl ihr ihrest =>
+  | joinObject vs e r rest ihe ihr ihrest =>
     intro s x h hc
     refine Safe.overObject vs
-        (kF := fun m => ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p)
+        (kF := fun m => (Fx r m).op.bind .normal fun p => (Fx rest p).optional p)
         (Fx_sound e s x h) (ihe s x h hc.1) hc.2.1 ?_ ?_ ?_
     · intro m
-      exact Ext.bind .normal (Ext.op (Ext.bind .normal (Fx_ext l m) (Fx_ext r _)))
+      exact Ext.bind .normal (Ext.op (Fx_ext r m))
         (Ext.optional (sub_refl _) (Fx_ext rest _))
     · intro s' x' h'
       exact Sound.bind .normal
-        (Sound.op (Sound.bind .normal (Fx_sound (κ := κ) l s' x' h') fun y₂ hy₂ => Fx_sound r _ y₂ hy₂))
+        (Sound.op (Fx_sound (κ := κ) r s' x' h'))
         fun p hp => Sound.optional hp (Fx_sound rest _ p hp)
     · intro x' hx'
-      have hlr := Sound.op (Sound.bind .normal (Fx_sound (κ := κ) l _ x' hx') fun y₂ hy₂ => Fx_sound (κ := κ) r _ y₂ hy₂)
+      have hlr := Sound.op (Fx_sound (κ := κ) r _ x' hx')
       refine Safe.bind
-        (Safe.op (Safe.bind (ihl _ x' hx' hc.2.2.1) fun y₂ hy₂ =>
-          ihr _ y₂ (Fx_sound (κ := κ) l _ x' hx' .normal y₂ hy₂) hc.2.2.2.1))
-        fun p hp => Safe.optional p (ihrest _ p ?_ hc.2.2.2.2)
+        (Safe.op (ihr _ x' hx' hc.2.2.1))
+        fun p hp => Safe.optional p (ihrest _ p ?_ hc.2.2.2)
       have := hlr .normal p hp
       simpa [F, Fs.op, Fs.bind] using this
   | groupByClause vs keys rest ihk ihr =>
@@ -655,7 +651,7 @@ theorem from_reads_unassigned :
 
 /-- And so does `join var _ in obj on l equals r`. -/
 theorem join_reads_unassigned :
-    ReadsUnassigned (fun _ => .module) (.joinObject [] .none .none .none .none : C Unit) noVars :=
+    ReadsUnassigned (fun _ => .module) (.joinObject [] .none .none .none : C Unit) noVars :=
   ⟨_, Or.inl ⟨by decide, Or.inl (Or.inr ⟨_, ⟨rfl, rfl⟩, ⟨Or.inr ⟨rfl, (), ⟨(fun h => by cases h), (fun h => by cases h)⟩, id⟩, rfl⟩⟩)⟩⟩
 
 end IterExample

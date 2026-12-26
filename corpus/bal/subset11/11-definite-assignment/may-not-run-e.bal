@@ -50,6 +50,23 @@ function limitAfterWhere(int[] nums) {
     io:println(first);
 }
 
+function joinOn(int[] nums) {
+    int x;
+    // The expression after `on` is evaluated before the collection.
+    int[] joined = from int i in nums
+        join int j in checkpanic error("stop") on x equals j // @error
+        select i;
+    io:println(joined);
+}
+
+function outerJoinWithoutMatch(int[] nums) {
+    int x;
+    int[] joined = from int i in nums
+        outer join var j in nums on i equals [stop() is int].length()
+        select j is () ? x : i; // @error
+    io:println(joined);
+}
+
 function memberAssignment(int[] nums) {
     int x;
     // The value is evaluated before the index.
@@ -61,5 +78,7 @@ public function main() {
     querySelect([]);
     collectAfterWhere([]);
     limitAfterWhere([]);
+    joinOn([]);
+    outerJoinWithoutMatch([]);
     memberAssignment([1]);
 }

@@ -189,7 +189,7 @@ def SortEdge (v : V) : C V → Prop
   | .fromClause _ e rest => SortEdge v e ∨ SortEdge v rest
   | .whereClause e rest => SortEdge v e ∨ SortEdge v rest
   | .letClause _ e rest => SortEdge v e ∨ SortEdge v rest
-  | .joinClause _ e l r rest => SortEdge v e ∨ SortEdge v l ∨ SortEdge v r ∨ SortEdge v rest
+  | .joinClause _ e r rest => SortEdge v e ∨ SortEdge v r ∨ SortEdge v rest
   | .groupByClause _ keys rest => SortEdge v keys ∨ SortEdge v rest
   | .localInitVarDeclStmt _ e rest => SortEdge v e ∨ SortEdge v rest
   | .localNoInitVarDeclStmt _ rest => SortEdge v rest
@@ -208,7 +208,7 @@ def SortEdge (v : V) : C V → Prop
   | .foreachStmt _ e body => SortEdge v e ∨ SortEdge v body
   | .foreachObject _ e body => SortEdge v e ∨ SortEdge v body
   | .fromObject _ e rest => SortEdge v e ∨ SortEdge v rest
-  | .joinObject _ e l r rest => SortEdge v e ∨ SortEdge v l ∨ SortEdge v r ∨ SortEdge v rest
+  | .joinObject _ e r rest => SortEdge v e ∨ SortEdge v r ∨ SortEdge v rest
   | .whileStmt e body => SortEdge v e ∨ SortEdge v body
   | .breakStmt => False
   | .continueStmt => False
@@ -441,7 +441,7 @@ def ImportsOnly : C V → Prop
   | .fromClause _ e rest => ImportsOnly e ∧ ImportsOnly rest
   | .whereClause e rest => ImportsOnly e ∧ ImportsOnly rest
   | .letClause _ e rest => ImportsOnly e ∧ ImportsOnly rest
-  | .joinClause _ e l r rest => ImportsOnly e ∧ ImportsOnly l ∧ ImportsOnly r ∧ ImportsOnly rest
+  | .joinClause _ e r rest => ImportsOnly e ∧ ImportsOnly r ∧ ImportsOnly rest
   | .groupByClause _ keys rest => ImportsOnly keys ∧ ImportsOnly rest
   | .localInitVarDeclStmt _ e rest => ImportsOnly e ∧ ImportsOnly rest
   | .localNoInitVarDeclStmt _ rest => ImportsOnly rest
@@ -460,7 +460,7 @@ def ImportsOnly : C V → Prop
   | .foreachStmt _ e body => ImportsOnly e ∧ ImportsOnly body
   | .foreachObject _ _ _ => False
   | .fromObject _ _ _ => False
-  | .joinObject _ _ _ _ _ => False
+  | .joinObject _ _ _ _ => False
   | .whileStmt e body => ImportsOnly e ∧ ImportsOnly body
   | .breakStmt => True
   | .continueStmt => True
@@ -1191,7 +1191,7 @@ theorem viaFromObject_not_importsOnly : ¬ ImportsOnlyInit κM viaFromObject :=
   fun h => h.1.2.1.elim
 
 /-- The same with `join var _ in obj on 1 equals 1` in the query. -/
-def viaJoinObject : InitUnit MV := withInit (.fromClause [] one (.joinObject [] one one one .none))
+def viaJoinObject : InitUnit MV := withInit (.fromClause [] one (.joinObject [] (.sequence one one) one .none))
 
 /-- The imports-only rule rejects it. -/
 theorem viaJoinObject_not_importsOnly : ¬ ImportsOnlyInit κM viaJoinObject :=

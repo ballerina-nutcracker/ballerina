@@ -244,12 +244,17 @@ Lean: `letClause` in [Constructs.lean](../proof/definite-assignment/DefiniteAssi
 
 #### If a clause has the form `join T P in E1 on E2 equals E3`
 
-- x is definitely assigned before E1 iff x is definitely assigned before the clause.
-- x is definitely assigned before E2 iff x is declared by P or x is definitely assigned after E1.
-- x is definitely assigned before E3 iff x is definitely assigned after E2.
-- x is definitely assigned before the next clause iff x is definitely assigned after E3.
+The compiler evaluates E2 before E1.
 
-Lean: `joinClause` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
+- x is definitely assigned before E2 iff x is definitely assigned before the clause.
+- x is definitely assigned before E1 iff x is definitely assigned after E2.
+- x is definitely assigned before E3 iff x is declared by P or x is definitely assigned after E1.
+- x is definitely assigned before the next clause iff x is definitely assigned after E3. For an `outer join`, iff x is
+  definitely assigned before E3, since E3 is not evaluated when E1 has no member, and the next clause still runs.
+
+Lean: `joinClause` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean);
+`joinedOn_not_checked`, `joinedOuter_not_checked` in
+[Never.lean](../proof/definite-assignment/DefiniteAssignment/Never.lean).
 
 #### If a clause has the form `group by K`
 

@@ -377,13 +377,16 @@ inductive C (V : Type) : Type where
   | whereClause (e rest : C V)
   /-- `let-clause` and `let-action-clause` with one declaration, which declares `vs`. -/
   | letClause (vs : List V) (e rest : C V)
-  /-- `join-clause`: `join vs in e on l equals r`. -/
-  | joinClause (vs : List V) (e l r rest : C V)
+  /-- `join-clause`: `join vs in e₁ on l equals r`. The compiler evaluates `l` before the collection, so `e` is
+  `sequence l e₁`. In an `outer join`, `r` may not run before the clauses that follow, so it is
+  `nilConditionalExpr none r₁`. -/
+  | joinClause (vs : List V) (e r rest : C V)
   /-- `from-clause` over an iterable object or a stream: it calls the object's `iterator()`, then the iterator's
   `next()` before each member. Both are method calls, so what they run is not known (`methodCallExpr`). -/
   | fromObject (vs : List V) (e rest : C V)
-  /-- `join-clause` over an iterable object or a stream, calling `iterator()` and `next()`. -/
-  | joinObject (vs : List V) (e l r rest : C V)
+  /-- `join-clause` over an iterable object or a stream, calling `iterator()` and `next()`. Its parts are
+  those of `joinClause`. -/
+  | joinObject (vs : List V) (e r rest : C V)
   /-- A `group by` clause, declaring `vs` for its keys. The compiler accepts it; the specification does not
   have it. -/
   | groupByClause (vs : List V) (keys rest : C V)
@@ -501,9 +504,9 @@ def mayFail : C V → Bool
   | .fromClause _ _ _ => true
   | .whereClause e rest => mayFail e || mayFail rest
   | .letClause _ e rest => mayFail e || mayFail rest
-  | .joinClause _ _ _ _ _ => true
+  | .joinClause _ _ _ _ => true
   | .fromObject _ _ _ => true
-  | .joinObject _ _ _ _ _ => true
+  | .joinObject _ _ _ _ => true
   | .groupByClause _ keys rest => mayFail keys || mayFail rest
   | .localInitVarDeclStmt _ e rest => mayFail e || mayFail rest
   | .localNoInitVarDeclStmt _ rest => mayFail rest
@@ -567,13 +570,13 @@ def Fx : C V → VSet V → Fs V
   | .whereClause e rest, s => (Fx e s).bind .normal fun n => (Fx rest n).optional n
   | .letClause vs e rest, s =>
       ((Fx e (s \ ofList vs)).bind .normal fun n => Fx rest (n ∪ ofList vs)).restore vs s
-  | .joinClause vs e l r rest, s =>
+  | .joinClause vs e r rest, s =>
       (Fx e s).bind .normal fun n =>
         .each vs n fun m =>
-          ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p
+          (Fx r m).op.bind .normal fun p => (Fx rest p).optional p
   | .fromObject vs e rest, s => .overObject (Fx e s) vs (Fx rest)
-  | .joinObject vs e l r rest, s =>
-      .overObject (Fx e s) vs fun m => ((Fx l m).bind .normal (Fx r)).op.bind .normal fun p => (Fx rest p).optional p
+  | .joinObject vs e r rest, s =>
+      .overObject (Fx e s) vs fun m => (Fx r m).op.bind .normal fun p => (Fx rest p).optional p
   | .groupByClause vs keys rest, s => (Fx keys s).op.bind .normal fun n => .bound vs n (Fx rest)
   | .localInitVarDeclStmt vs e rest, s =>
       ((Fx e (s \ ofList vs)).bind .normal fun n => Fx rest (n ∪ ofList vs)).restore vs s
@@ -655,9 +658,9 @@ def failureSet : C V → VSet V → VSet V
   | .letClause vs e rest, s =>
       leaveScope vs s (firstOf (mayFail e) (failureSet e (s \ ofList vs)) (Fx e (s \ ofList vs))
         (failureSet rest (Fx e (s \ ofList vs) .normal ∪ ofList vs)))
-  | .joinClause _ e _ _ _, s => failureSet e s
+  | .joinClause _ e _ _, s => failureSet e s
   | .fromObject _ e _, s => failureSet e s
-  | .joinObject _ e _ _ _, s => failureSet e s
+  | .joinObject _ e _ _, s => failureSet e s
   | .groupByClause vs keys rest, s =>
       firstOf (mayFail keys) (failureSet keys s) (Fx keys s)
         (leaveScope vs (Fx keys s .normal) (failureSet rest ((Fx keys s .normal \ ofList vs) ∪ ofList vs)))
@@ -780,14 +783,14 @@ def Gx (κ : V → VarKind) : C V → VSet V → Gs V
   | .whereClause e rest, x => (Gx κ e x).bind .normal fun y => (Gx κ rest y).optional y
   | .letClause vs e rest, x =>
       ((Gx κ e (x \ ofList vs)).bind .normal fun y => Gx κ rest (y ∪ ofList vs)).restore vs x
-  | .joinClause vs e l r rest, x =>
+  | .joinClause vs e r rest, x =>
       (Gx κ e x).bind .normal fun y =>
         .each vs y fun m =>
-          ((Gx κ l m).bind .normal (Gx κ r)).op.bind .normal fun p => (Gx κ rest p).optional p
+          (Gx κ r m).op.bind .normal fun p => (Gx κ rest p).optional p
   | .fromObject vs e rest, x => .overObject (rdOf κ .unknown) (Gx κ e x) vs (Gx κ rest)
-  | .joinObject vs e l r rest, x =>
+  | .joinObject vs e r rest, x =>
       .overObject (rdOf κ .unknown) (Gx κ e x) vs fun m =>
-        ((Gx κ l m).bind .normal (Gx κ r)).op.bind .normal fun p => (Gx κ rest p).optional p
+        (Gx κ r m).op.bind .normal fun p => (Gx κ rest p).optional p
   | .groupByClause vs keys rest, x => (Gx κ keys x).op.bind .normal fun y => .bound vs y (Gx κ rest)
   | .localInitVarDeclStmt vs e rest, x =>
       ((Gx κ e (x \ ofList vs)).bind .normal fun y => Gx κ rest (y ∪ ofList vs)).restore vs x

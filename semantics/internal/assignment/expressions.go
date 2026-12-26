@@ -424,8 +424,14 @@ func (c *checker) queryClause(before varSet, clause ast.BLangNode) varSet {
 		return c.iterationVariables(c.collection(before, clause.Collection), clause.VariableDefinitionNode)
 	case *ast.BLangJoinClause:
 		// joinClause, joinObject
-		start := c.iterationVariables(c.collection(before, clause.Collection), clause.VariableDefinitionNode)
-		return c.operands(start, clause.OnClause.OnExpr, clause.OnClause.EqualsExpr)
+		on := c.expression(before, clause.OnClause.OnExpr).after
+		member := c.iterationVariables(c.collection(on, clause.Collection), clause.VariableDefinitionNode)
+		equals := c.expression(member, clause.OnClause.EqualsExpr).after
+		if clause.IsOuterJoinFlag {
+			// The next clause also runs when the joined collection has no member.
+			return member
+		}
+		return equals
 	case *ast.BLangLetClause:
 		// letClause
 		after := before

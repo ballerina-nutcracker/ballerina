@@ -25,7 +25,19 @@ error[SEMANTIC_ERROR]: variable may not be initialized
    |               ^
 
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> may-not-run-e.bal:56:35
+  --> may-not-run-e.bal:57:51
    |
-56 |     nums[stop() is int ? 0 : 1] = x; // @error
+57 |         join int j in checkpanic error("stop") on x equals j // @error
+   |                                                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:66:26
+   |
+66 |         select j is () ? x : i; // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:73:35
+   |
+73 |     nums[stop() is int ? 0 : 1] = x; // @error
    |                                   ^

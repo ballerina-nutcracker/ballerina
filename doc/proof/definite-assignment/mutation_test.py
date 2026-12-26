@@ -299,9 +299,9 @@ MUTATIONS = [
         "join over an object: method reads not checked",
         "the check of a `join` clause over an object ignores what `iterator()` and `next()` read",
         "DefiniteAssignment/References.lean",
-        """  | .joinObject vs e l r rest, s =>
+        """  | .joinObject vs e r rest, s =>
       Checked rd e s ∧ rd .unknown ⊆ F e s ∧""",
-        """  | .joinObject vs e l r rest, s =>
+        """  | .joinObject vs e r rest, s =>
       Checked rd e s ∧ True ∧""",
     ),
     (
@@ -588,9 +588,9 @@ MUTATIONS = [
         "the imports-only rule lets a query iterate over an object",
         "DefiniteAssignment/Init.lean",
         """  | .fromObject _ _ _ => False
-  | .joinObject _ _ _ _ _ => False""",
+  | .joinObject _ _ _ _ => False""",
         """  | .fromObject _ e rest => ImportsOnly e ∧ ImportsOnly rest
-  | .joinObject _ e l r rest => ImportsOnly e ∧ ImportsOnly l ∧ ImportsOnly r ∧ ImportsOnly rest""",
+  | .joinObject _ e r rest => ImportsOnly e ∧ ImportsOnly r ∧ ImportsOnly rest""",
     ),
     (
         "parameter default: later parameters",

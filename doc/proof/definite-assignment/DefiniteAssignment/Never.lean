@@ -188,6 +188,35 @@ theorem collected_reads_unassigned : ReadsUnassigned κL collected empty := by
 theorem collected_not_checked : ¬ Checked (rdOf κL) collected empty :=
   fun h => no_unassigned_read _ empty empty (sub_refl _) h collected_reads_unassigned
 
+/-- `int x; from var _ in items join var _ in fatal() on x equals 1`. -/
+def joinedOn : C Unit :=
+  .localNoInitVarDeclStmt x (.fromClause [] (.unchanged .literal)
+    (.joinClause [] (.sequence (.localRef x) stopCall) (.unchanged .literal) .none))
+
+/-- The compiler evaluates what follows `on` before the collection, so the program reads `x` with no value although
+the collection never completes, and the check rejects it. -/
+theorem joinedOn_not_checked : ¬ Checked (rdOf κL) joinedOn empty := by
+  intro h
+  rcases h.2.1.1 with h | h
+  · exact h.1.1
+  · cases h
+
+/-- `int x; from var _ in items outer join var _ in items on 1 equals fatal() select x`. -/
+def joinedOuter : C Unit :=
+  .localNoInitVarDeclStmt x (.fromClause [] (.unchanged .literal)
+    (.joinClause [] (.sequence (.unchanged .literal) (.unchanged .literal))
+      (.nilConditionalExpr .none stopCall) (.operation .selectClause (.localRef x))))
+
+/-- The clauses after an outer join run for a member that matches nothing, even if the joined collection is empty and
+`fatal()` never runs, so the check rejects the program. -/
+theorem joinedOuter_not_checked : ¬ Checked (rdOf κL) joinedOuter empty := by
+  intro h
+  rcases h.2.2.2.1.2 with h | h
+  · rcases h.1 with h | h
+    · exact h.1.1
+    · cases h
+  · cases h
+
 end NeverExample
 
 /-- **What the compiler must guarantee.** If `e` has no run that completes, then `neverExpr e` has exactly the runs

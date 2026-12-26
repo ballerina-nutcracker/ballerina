@@ -256,6 +256,8 @@ Every other way of leaving is that of `e`, so `trap fatal()` still completes, wh
 | `trapped_reads_unassigned`, `trapped_not_checked` | `int x; error e = trap fatal(); return x;` reads `x` with no value, and the check rejects it. |
 | `stepped_reads_unassigned`, `stepped_not_checked` | `int x; xml r = items/*.get(fatal()); return x;` reads `x` with no value when `items` is empty, since the argument runs once for each item, and the check rejects it. |
 | `collected_reads_unassigned`, `collected_not_checked` | `int x; from var _ in items where fatal() collect x;` reads `x` with no value when `items` is empty, since a `collect` clause runs once whatever the members, and the check rejects it. |
+| `joinedOn_not_checked` | The check rejects `int x; from var _ in items join var _ in fatal() on x equals 1`, since the compiler evaluates `x` before the collection. |
+| `joinedOuter_not_checked` | It also rejects `int x; from var _ in items outer join var _ in items on 1 equals fatal() select x`, since `select` runs even if no member is joined and `fatal()` never runs. |
 | `Gx_never_check`, `Fx_never_check` | An always-failing `check e` is `fail e`, at runtime and in the rule. |
 | `Gx_never_checkpanic`, `Fx_never_checkpanic` | An always-failing `checkpanic e` is `panic e`. |
 | `neverExpr_exact` | If `e` has no run that completes, `neverExpr e` has exactly its runs. |
