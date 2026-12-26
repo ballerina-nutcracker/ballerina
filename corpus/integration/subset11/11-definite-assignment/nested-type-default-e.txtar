@@ -1,31 +1,37 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> nested-type-default-e.bal:21:23
+  --> nested-type-default-e.bal:26:16
    |
-21 |     record {| int a = x; |}[] inArray = []; // @error
+26 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> nested-type-default-e.bal:32:23
+   |
+32 |     record {| int a = x; |}[] inArray = []; // @error
    |                       ^
 
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> nested-type-default-e.bal:22:27
+  --> nested-type-default-e.bal:33:27
    |
-22 |     map<record {| int a = x; |}> inMap = {}; // @error
+33 |     map<record {| int a = x; |}> inMap = {}; // @error
    |                           ^
 
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> nested-type-default-e.bal:23:29
+  --> nested-type-default-e.bal:34:29
    |
-23 |     table<record {| int a = x; |}> inTable = table []; // @error
+34 |     table<record {| int a = x; |}> inTable = table []; // @error
    |                             ^
 
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> nested-type-default-e.bal:24:30
+  --> nested-type-default-e.bal:35:30
    |
-24 |     stream<record {| int a = x; |}>? inStream = (); // @error
+35 |     stream<record {| int a = x; |}>? inStream = (); // @error
    |                              ^
 
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> nested-type-default-e.bal:25:29
+  --> nested-type-default-e.bal:36:29
    |
-25 |     error<record {| int a = x; |}>? inError = (); // @error
+36 |     error<record {| int a = x; |}>? inError = (); // @error
    |                             ^

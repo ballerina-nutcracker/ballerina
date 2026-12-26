@@ -16,6 +16,17 @@
 
 import ballerina/io;
 
+type Reader isolated function () returns int;
+
+isolated function call(Reader read) returns int => read();
+
+const record {|
+    int a = call(isolated function () returns int {
+        int x;
+        return x; // @error
+    });
+|} CONSTANT = {a: 1};
+
 public function main() {
     final int x;
     record {| int a = x; |}[] inArray = []; // @error
@@ -23,6 +34,6 @@ public function main() {
     table<record {| int a = x; |}> inTable = table []; // @error
     stream<record {| int a = x; |}>? inStream = (); // @error
     error<record {| int a = x; |}>? inError = (); // @error
-    io:println(inArray, inMap, inTable, inStream is (), inError is ());
+    io:println(inArray, inMap, inTable, inStream is (), inError is (), CONSTANT);
     x = 1;
 }

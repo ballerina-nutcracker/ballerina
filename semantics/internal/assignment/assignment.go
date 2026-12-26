@@ -157,6 +157,12 @@ func Analyze(ctx *context.CompilerContext, pkg *ast.BLangPackage, parent context
 	for _, service := range pkg.Services {
 		a.service(service)
 	}
+	for _, def := range pkg.Constants {
+		// The value of a constant refers to no variable, but its type can have defaults.
+		if ty := def.Var.TypeNode(); ty != nil {
+			a.start(def.Var.Name.GetValue(), a.vars, nil, func(c *checker) { c.typeDescriptor(varSet{}, ty) })
+		}
+	}
 	for _, defn := range pkg.TypeDefinitions {
 		if ty, ok := defn.GetTypeData().TypeDescriptor.(ast.BType); ok {
 			a.start(defn.Name.GetValue(), a.vars, nil, func(c *checker) { c.typeDescriptor(varSet{}, ty) })
