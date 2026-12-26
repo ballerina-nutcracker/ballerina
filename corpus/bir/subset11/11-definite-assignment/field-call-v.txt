@@ -12,11 +12,17 @@ class A {
       %4 = closure_fp $anon/.:$anonFunc$_0
       %5 = ConstantLoad g
       self[%5] = %4;
-      %6 = self.g() -> bb1;
+      %7 = self.g() -> bb1;
     }
     bb1 {
-      %7 = ConstantLoad y
-      self[%7] = %6;
+      %8 = %7;
+      %9 = self.g() -> bb2;
+    }
+    bb2 {
+      %10 = %9;
+      %6 = + %8 %10;
+      %11 = ConstantLoad y
+      self[%11] = %6;
       return;
     }
   }

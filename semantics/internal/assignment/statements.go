@@ -238,17 +238,11 @@ func (c *checker) match(before varSet, s *ast.BLangMatchStatement) statementEffe
 
 // collection checks the collection of a foreach statement, from clause or join clause. Iterating over an object or a
 // stream calls methods. A range expression gives an object of the language library, whose methods run no other code.
+// The type resolver does not accept a stream here yet, but the rules cover it.
 func (c *checker) collection(before varSet, collection ast.BLangActionOrExpression) varSet {
 	errors := c.moduleCodeErrors
 	after := c.expression(before, collection).after
-	source := collection
-	for {
-		group, ok := source.(*ast.BLangGroupExpr)
-		if !ok {
-			break
-		}
-		source = group.Expression
-	}
+	source := ungrouped(collection)
 	if binary, ok := source.(*ast.BLangBinaryExpr); ok && common.IsRangeExpr(binary) {
 		return after
 	}

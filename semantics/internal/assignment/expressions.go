@@ -51,11 +51,7 @@ func (c *checker) expression(before varSet, expr ast.BLangActionOrExpression) ex
 
 // operands checks expressions that are evaluated in order.
 func (c *checker) operands(before varSet, exprs ...ast.BLangActionOrExpression) varSet {
-	after := before
-	for _, expr := range exprs {
-		after = c.expression(after, expr).after
-	}
-	return after
+	return expressionOperands(c, before, exprs)
 }
 
 func expressionOperands[E ast.BLangActionOrExpression](c *checker, before varSet, exprs []E) varSet {
@@ -244,8 +240,19 @@ func (c *checker) selfField(e *ast.BLangFieldBaseAccess) (model.SymbolRef, bool)
 	return c.fieldOfSelf(e.Expr, e.Field.GetValue())
 }
 
+// ungrouped returns the expression inside the parentheses around expr, if there are any.
+func ungrouped(expr ast.BLangActionOrExpression) ast.BLangActionOrExpression {
+	for {
+		group, ok := expr.(*ast.BLangGroupExpr)
+		if !ok {
+			return expr
+		}
+		expr = group.Expression
+	}
+}
+
 func (c *checker) fieldOfSelf(object ast.BLangActionOrExpression, name string) (model.SymbolRef, bool) {
-	ref, ok := object.(*ast.BLangVarRef)
+	ref, ok := ungrouped(object).(*ast.BLangVarRef)
 	if !ok || c.object == nil || c.ctx.UnnarrowedSymbol(ref.Symbol()) != c.object.self {
 		return model.SymbolRef{}, false
 	}

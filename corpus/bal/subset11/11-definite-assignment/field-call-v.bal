@@ -26,7 +26,7 @@ class A {
         self.g = function () returns int {
             return self.x;
         };
-        self.y = self.g();
+        self.y = self.g() + (self).g();
     }
 }
 

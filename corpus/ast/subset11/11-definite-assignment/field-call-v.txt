@@ -28,11 +28,15 @@
                 (return (position 27:13 27:27)
                   (field-based-access (position 27:20 27:26) x (position 27:25 27:26)
                     (simple-var-ref (position 27:20 27:24) self (position 27:20 27:24))))))))
-        (assignment (position 29:9 29:27)
+        (assignment (position 29:9 29:40)
           (field-based-access (position 29:9 29:15) y (position 29:14 29:15)
             (simple-var-ref (position 29:9 29:13) self (position 29:9 29:13)))
-          (invocation (position 29:18 29:26) g (position 29:23 29:24) expr:
-            (simple-var-ref (position 29:18 29:22) self (position 29:18 29:22)) ())))))
+          (binary-expr (position 29:18 29:39) +
+            (invocation (position 29:18 29:26) g (position 29:23 29:24) expr:
+              (simple-var-ref (position 29:18 29:22) self (position 29:18 29:22)) ())
+            (invocation (position 29:29 29:39) g (position 29:36 29:37) expr:
+              (group-expr (position 29:29 29:35)
+                (simple-var-ref (position 29:30 29:34) self (position 29:30 29:34))) ()))))))
   (function (position 34:1 36:2) main (position 34:17 34:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
