@@ -30,7 +30,7 @@ type QuotedQualifiedIncluded record {|
 |};
 
 public function main() {
-    '_ quotedValue = 1; // @error
-    io:'_ quotedQualifiedValue = 1; // @error
-    transaction:'_ quotedTransactionValue = 1; // @error
+    '_ quotedValue = 1; // @error // @warn
+    io:'_ quotedQualifiedValue = 1; // @error // @warn
+    transaction:'_ quotedTransactionValue = 1; // @error // @warn
 }

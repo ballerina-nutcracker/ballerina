@@ -1,0 +1,10 @@
+(main
+  (bb0 () ()
+    (var-def (position 19:5 19:22)
+      (variable (position 19:5 19:22) arr (position 19:11 19:14) (type
+        (array-type (position 19:5 19:10)
+          (value-type (position 19:5 19:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 19:17 19:21)
+          (literal (position 19:18 19:20) 10)))))
+  )
+)

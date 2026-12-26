@@ -1,0 +1,10 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (variable (position 21:1 21:30) port (position 21:18 21:22) (type
+    (value-type (position 21:14 21:17) int)) (expr
+    (configurable-default (position 21:25 21:29)
+      (literal (position 21:25 21:29) 9090))))
+  (function (position 23:1 24:2) main (position 23:17 23:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 23:24 24:2))))

@@ -1,0 +1,46 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
+  (function (position 20:1 30:2) main (position 20:17 20:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 20:24 30:2)
+      (var-def (position 21:5 21:47)
+        (variable (position 21:5 21:47) values (position 21:19 21:25) (type
+          (array-type (position 21:5 21:18)
+            (union-type (position 21:6 21:15)
+              (value-type (position 21:6 21:9) int)
+              (error-type (position 21:10 21:15))) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 21:28 21:46)
+            (literal (position 21:29 21:30) 1)
+            (error-constructor-expr (position 21:32 21:45) (
+              (literal (position 21:38 21:44) boom)))))))
+      (foreach (position 22:5 25:6)
+        (var-def (position 22:13 22:18)
+          (variable (position 22:13 22:18) v (position 22:17 22:18)))
+        (simple-var-ref (position 22:22 22:28) values (position 22:22 22:28))
+        (block-stmt (position 22:29 25:6)
+          (expression-stmt (position 23:9 23:28)
+            (invocation (position 23:9 23:27) io (position 23:9 23:11) println (position 23:12 23:19) (
+              (literal (position 23:20 23:26) item))))))
+      (var-def (position 26:5 28:24)
+        (variable (position 26:5 28:24) r (position 26:11 26:12) (type
+          (array-type (position 26:5 26:10)
+            (value-type (position 26:5 26:8) int) dimensions: 1 ([]))) (expr
+          (query-expr (position 26:15 28:23)
+            (from-clause (position 26:15 26:35)
+              (var-def (position 26:20 26:25)
+                (variable (position 26:20 26:25) w (position 26:24 26:25)))
+              (simple-var-ref (position 26:29 26:35) values (position 26:29 26:35)))
+            (join-clause (position 27:15 27:49)
+              (var-def (position 27:20 27:25)
+                (variable (position 27:20 27:25) j (position 27:24 27:25)))
+              (simple-var-ref (position 27:29 27:35) values (position 27:29 27:35))
+              (on-clause (position 27:36 27:49)
+                (literal (position 27:39 27:40) 1)
+                (literal (position 27:48 27:49) 1)))
+            (select-clause (position 28:15 28:23)
+              (literal (position 28:22 28:23) 0))))))
+      (expression-stmt (position 29:5 29:19)
+        (invocation (position 29:5 29:18) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (simple-var-ref (position 29:16 29:17) r (position 29:16 29:17))))))))
