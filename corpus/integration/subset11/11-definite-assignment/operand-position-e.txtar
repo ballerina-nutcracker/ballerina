@@ -1,0 +1,49 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:26:16
+   |
+26 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:33:35
+   |
+33 |         join int m in nums on n + x equals m // @error
+   |                                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:36:44
+   |
+36 |         join int m in nums on n equals m + x // @error
+   |                                            ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:39:32
+   |
+39 |         group by int key = n + x // @error
+   |                                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:42:18
+   |
+42 |         group by x // @error
+   |                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:45:18
+   |
+45 |         collect [x, [n]]; // @error
+   |                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:48:21
+   |
+48 |         on conflict e; // @error
+   |                     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-position-e.bal:54:10
+   |
+54 |     nums[i] = 1; // @error
+   |          ^
