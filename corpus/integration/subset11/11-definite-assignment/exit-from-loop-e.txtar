@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'value' is not initialized
+  --> exit-from-loop-e.bal:22:5
+   |
+22 |     int value; // @error the return in the while body leaves it unassigned
+   |     ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: variable 'first' is not initialized
+  --> exit-from-loop-e.bal:19:5
+   |
+19 | int first; // @error the return in the foreach body leaves it unassigned
+   |     ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> exit-from-loop-e.bal:56:16
+   |
+56 |     io:println(x); // @error
+   |                ^
