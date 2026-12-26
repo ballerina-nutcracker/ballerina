@@ -714,10 +714,47 @@ func walkListConstructorExpr(cx *functionContext, expr *ast.BLangListConstructor
 	}
 
 	if expr.HasSpreadMembers() {
+		// Members cannot be pushed to a read-only list.
+		if semtypes.IsSubtype(cx.typeCtx(), expr.Type(), semtypes.ValReadonly) {
+			return expandListSpreads(cx, expr)
+		}
 		return desugarListConstructorWithSpread(cx, expr, nil)
 	}
 
 	return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
+}
+
+// expandListSpreads replaces each spread operand of expr, which must have a fixed length, with its members.
+func expandListSpreads(cx *functionContext, expr *ast.BLangListConstructorExpr) desugaredNode[ast.BLangActionOrExpression] {
+	var initStmts []ast.StatementNode
+	var members []ast.BLangExpression
+	for i, member := range expr.Exprs {
+		pos := member.GetPosition()
+		memberDef, memberRef := assignToLocal(cx, member, pos)
+		initStmts = append(initStmts, memberDef)
+		if !expr.IsSpreadMember(i) {
+			members = append(members, memberRef)
+			continue
+		}
+		length, ok := semtypes.FixedListLength(cx.typeCtx(), member.Type())
+		if !ok {
+			cx.internalError("spread member without a fixed length; semantic analysis should have rejected this", pos)
+			return desugaredNode[ast.BLangActionOrExpression]{replacementNode: expr}
+		}
+		for j := range length {
+			access := &ast.BLangIndexBasedAccess{IndexExpr: createIntLiteral(int64(j))}
+			access.Expr = memberRef
+			access.Ty = semtypes.ListProj(cx.typeCtx(), member.Type(), semtypes.IntConst(int64(j)))
+			setPositionIfMissing(access, pos)
+			// A later member may modify the operand, so its members are read before that member is evaluated.
+			accessDef, accessRef := assignToLocal(cx, access, pos)
+			initStmts = append(initStmts, accessDef)
+			members = append(members, accessRef)
+		}
+	}
+	expr.Exprs = members
+	expr.SpreadMembers = nil
+	return desugaredNode[ast.BLangActionOrExpression]{initStmts: initStmts, replacementNode: expr}
 }
 
 func desugarListConstructorWithSpread(
@@ -748,11 +785,38 @@ func desugarListConstructorWithSpread(
 		initStmts = appendSpreadListPushStmts(cx, initStmts, resultRef, memberExpr, pos)
 	}
 
+	if fillers := omittedListMembers(cx, expr); fillers != nil {
+		initStmts = appendSpreadListPushStmts(cx, initStmts, resultRef, fillers, pos)
+	}
+
 	resultRef.Ty = expr.Type()
 	return desugaredNode[ast.BLangActionOrExpression]{
 		initStmts:       initStmts,
 		replacementNode: resultRef,
 	}
+}
+
+// omittedListMembers returns a list constructor for the fixed members expr does not supply, or nil if it supplies
+// them all.
+func omittedListMembers(cx *functionContext, expr *ast.BLangListConstructorExpr) *ast.BLangListConstructorExpr {
+	fixedLength := expr.AtomicType.FixedLength()
+	supplied := 0
+	for i, member := range expr.Exprs {
+		if expr.IsSpreadMember(i) {
+			supplied = semtypes.ListSpreadEnd(cx.typeCtx(), &expr.AtomicType, supplied, member.Type())
+		} else {
+			supplied = min(supplied+1, fixedLength)
+		}
+	}
+	if supplied == fixedLength {
+		return nil
+	}
+	// BIR generation supplies the filler values.
+	fillers := &ast.BLangListConstructorExpr{Exprs: []ast.BLangExpression{}}
+	fillers.Ty = expr.AtomicType.Slice(cx.typeEnv(), supplied, fixedLength)
+	fillers.AtomicType = *semtypes.ToListAtomicType(cx.typeEnv(), fillers.Ty)
+	setPositionIfMissing(fillers, expr.GetPosition())
+	return fillers
 }
 
 func appendSpreadListPushStmts(

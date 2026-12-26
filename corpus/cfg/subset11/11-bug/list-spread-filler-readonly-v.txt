@@ -1,0 +1,93 @@
+(main
+  (bb0 () ()
+    (var-def
+      (variable t (type
+        (tuple-type
+          (value-type int)
+          (value-type int))) (expr
+        (list-constructor-expr
+          (literal 1)
+          (literal 2)))))
+    (var-def
+      (variable filled (type
+        (intersection-type
+          (value-type readonly)
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (value-type int)))) (expr
+        (list-constructor-expr
+          (simple-var-ref t)))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref filled))))
+    (var-def
+      (variable value (type
+        (value-type any)) (expr
+        (simple-var-ref filled))))
+    (expression-stmt
+      (invocation io println (
+        (type-test-expr is
+          (simple-var-ref value)
+          (value-type readonly)))))
+    (var-def
+      (variable exact (type
+        (intersection-type
+          (value-type readonly)
+          (tuple-type
+            (value-type int)
+            (value-type int)))) (expr
+        (list-constructor-expr
+          (simple-var-ref t)))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref exact))))
+    (var-def
+      (variable open (type
+        (intersection-type
+          (array-type
+            (value-type int) dimensions: 1 ([]))
+          (value-type readonly))) (expr
+        (list-constructor-expr
+          (literal 0)
+          (simple-var-ref t)
+          (simple-var-ref BASE)))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref open))))
+    (var-def
+      (variable ordered (type
+        (intersection-type
+          (value-type readonly)
+          (array-type
+            (value-type int) dimensions: 1 ([
+            (literal 5)])))) (expr
+        (list-constructor-expr
+          (simple-var-ref t)
+          (invocation replaceFirst (
+            (simple-var-ref t)))
+          (simple-var-ref t)))))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref ordered))))
+    (assignment
+      (index-based-access
+        (simple-var-ref t)
+        (literal 1))
+      (literal 50))
+    (expression-stmt
+      (invocation io println (
+        (simple-var-ref filled))))
+  )
+)
+(replaceFirst
+  (bb0 () ()
+    (assignment
+      (index-based-access
+        (simple-var-ref items)
+        (literal 0))
+      (literal 99))
+    (return
+      (literal 3))
+  )
+)

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "a"
+  --> list-spread-longest-e.bal:18:39
+   |
+18 |     [int, int...] _ = [0, ...longest, "a"]; // @error
+   |                                       ^^^

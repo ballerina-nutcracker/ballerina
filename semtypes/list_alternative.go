@@ -140,3 +140,32 @@ func ListAlternativeAllowsMembers(cx Context, alt ListAlternative, members []Lis
 
 	return true
 }
+
+// ListSpreadEnd returns the index in atomic that follows the members a spread operand of type operandTy supplies
+// from index start on, capped at the fixed length of atomic. An operand without a fixed length is taken to supply
+// every remaining fixed member.
+func ListSpreadEnd(cx Context, atomic *ListAtomicType, start int, operandTy SemType) int {
+	length, ok := FixedListLength(cx, operandTy)
+	if !ok {
+		return atomic.FixedLength()
+	}
+	return start + min(length, atomic.FixedLength()-start)
+}
+
+// FixedListLength returns the length shared by every list in t, if there is one. Parts of t that are not lists are
+// ignored.
+func FixedListLength(cx Context, t SemType) (int, bool) {
+	lists := Intersect(t, List)
+	length := -1
+	for _, alt := range ListAlternatives(cx, lists) {
+		// Narrowing can leave an alternative that no list in t belongs to.
+		if IsEmpty(cx, Intersect(lists, alt.Type())) {
+			continue
+		}
+		if alt.pos == nil || !IsNever(alt.pos.Rest()) || (length != -1 && alt.pos.FixedLength() != length) {
+			return 0, false
+		}
+		length = alt.pos.FixedLength()
+	}
+	return length, length != -1
+}

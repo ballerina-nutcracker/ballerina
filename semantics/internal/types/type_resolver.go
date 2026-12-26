@@ -6400,13 +6400,13 @@ func listSpreadMembers(chain *binding, expr *ast.BLangListConstructorExpr) []boo
 }
 
 func finishListConstructor(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) (expressionResult, bool) {
-	members, chain, ok := resolveListConstructorMembers(t, chain, expr, spread, candidate)
+	supplied, chain, ok := resolveListConstructorMembers(t, chain, expr, spread, candidate)
 	if !ok {
 		return expressionResult{}, false
 	}
 	// Inside a trial the constructor must fit the candidate, so that an outer trial can tell candidates apart by an
-	// inner constructor. Outside a trial a misfit is reported by semantic analysis at the member.
-	if t.isEphemeral() && !semtypes.ListAlternativeAllowsMembers(t.typeContext(), candidate.alt, members) {
+	// inner constructor. Outside a trial semantic analysis reports a missing member that has no filler value.
+	if t.isEphemeral() && !candidate.atom.FixedMembersHaveFillersFrom(t.typeContext(), supplied) {
 		return expressionResult{}, false
 	}
 	setListConstructorInherentType(t, expr, *candidate.atom, spread)
@@ -6414,46 +6414,53 @@ func finishListConstructor(t typeResolver, chain *binding, expr *ast.BLangListCo
 	return expressionResult{ty: candidate.alt.Type(), effect: defaultExpressionEffect(chain)}, true
 }
 
-// resolveListConstructorMembers resolves each member against the candidate's member type at its index. From the
-// first spread member on, the index is the candidate's fixed length, for which the candidate yields its rest type.
-func resolveListConstructorMembers(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) ([]semtypes.ListMemberInfo, *binding, bool) {
-	members := make([]semtypes.ListMemberInfo, len(expr.Exprs))
+// resolveListConstructorMembers resolves each member against the candidate's member type at its index, and each
+// spread operand against the candidate's remaining members. It returns how many of the candidate's fixed members are
+// supplied. A member that does not fit fails a trial. Outside a trial semantic analysis reports it.
+func resolveListConstructorMembers(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, spread []bool, candidate listCandidate) (int, *binding, bool) {
+	fixedLength := candidate.atom.FixedLength()
 	index := 0
 	for i, memberExpr := range expr.Exprs {
-		if spread[i] {
-			index = max(index, candidate.atom.FixedLength())
-		}
 		required := candidate.atom.MemberAtInnerVal(index)
-		if semtypes.IsNever(required) {
-			if spread[i] {
-				t.semanticError("aggregated variable reference cannot be used as a spread member for a fixed-length list constructor", memberExpr.GetPosition())
-			} else {
-				t.semanticError("too many members in list constructor", expr.GetPosition())
-			}
-			return nil, chain, false
-		}
 		if spread[i] {
-			required = queryAggregatedListType(t.typeEnv(), required, false)
+			// An aggregated variable, unlike an explicit spread member, never has a fixed length.
+			if !expr.IsSpreadMember(i) && semtypes.IsNever(candidate.atom.Rest()) {
+				t.semanticError("aggregated variable reference cannot be used as a spread member for a fixed-length list constructor", memberExpr.GetPosition())
+				return 0, chain, false
+			}
+			required = candidate.atom.Slice(t.typeEnv(), index, fixedLength)
+			if i < len(expr.Exprs)-1 {
+				// With fixed members in its expected type, an operand could be filled in ahead of the later members.
+				required = queryAggregatedListType(t.typeEnv(), semtypes.ListProj(t.typeContext(), required, semtypes.Int), false)
+			}
+		} else if semtypes.IsNever(required) {
+			t.semanticError("too many members in list constructor", expr.GetPosition())
+			return 0, chain, false
 		}
 		result, ok := resolveActionOrExpression(t, chain, memberExpr, required)
 		if !ok {
-			return nil, chain, false
+			return 0, chain, false
 		}
 		chain = sequentialChain(t, result.effect)
-		memberTy := result.ty
-		if spread[i] {
-			// A spread operand that is not a list fits no candidate. Outside a trial semantic analysis reports it.
-			if t.isEphemeral() && !semtypes.IsSubtypeSimple(result.ty, semtypes.List) {
-				return nil, chain, false
+		if !spread[i] {
+			if t.isEphemeral() && !semtypes.IsSubtype(t.typeContext(), result.ty, required) {
+				return 0, chain, false
 			}
-			memberTy = semtypes.ListProj(t.typeContext(), semtypes.Intersect(result.ty, semtypes.List), semtypes.Int)
+			index = min(index+1, fixedLength)
+			continue
 		}
-		members[i] = semtypes.ListMemberInfo{Index: index, ValueType: memberTy}
-		if index < candidate.atom.FixedLength() {
-			index++
+		if _, ok := semtypes.FixedListLength(t.typeContext(), result.ty); !ok && i < len(expr.Exprs)-1 && index < fixedLength && semtypes.IsNever(candidate.atom.Rest()) {
+			// Left to semantic analysis, this would surface as a later member being one too many.
+			t.semanticError(common.FormatIncompatibleTypeMessage(t.typeContext(), candidate.atom.Slice(t.typeEnv(), index, fixedLength), result.ty), memberExpr.GetPosition())
+			return 0, chain, false
 		}
+		end := semtypes.ListSpreadEnd(t.typeContext(), candidate.atom, index, result.ty)
+		if t.isEphemeral() && !semtypes.IsSubtype(t.typeContext(), result.ty, candidate.atom.Slice(t.typeEnv(), index, end)) {
+			return 0, chain, false
+		}
+		index = end
 	}
-	return members, chain, true
+	return index, chain, true
 }
 
 func resolveListConstructorInner(t typeResolver, chain *binding, expr *ast.BLangListConstructorExpr, readonlyValue bool) (expressionResult, bool) {

@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: ambiguous inherent type for list constructor
+  --> list-union-filler-e.bal:20:26
+   |
+20 |     [int]|[int, int] _ = [1]; // @error
+   |                          ^^^
+
+error[SEMANTIC_ERROR]: ambiguous inherent type for list constructor
+  --> list-union-filler-e.bal:21:26
+   |
+21 |     int[]|[int, int] _ = [1]; // @error
+   |                          ^^^
+
+error[SEMANTIC_ERROR]: ambiguous inherent type for list constructor
+  --> list-union-filler-e.bal:22:36
+   |
+22 |     [int, int]|[int, int, int] _ = [...t]; // @error
+   |                                    ^^^^^^
+
+error[SEMANTIC_ERROR]: no applicable inherent type for list constructor
+  --> list-union-filler-e.bal:23:31
+   |
+23 |     [int, error]|[string] _ = [1]; // @error
+   |                               ^^^

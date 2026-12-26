@@ -1,0 +1,348 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (const BASE (
+    (array-type
+      (value-type int) dimensions: 1 ([
+      (literal 2)]))) (
+    (list-constructor-expr
+      (literal 1)
+      (literal 2))))
+  (const FILLED (
+    (array-type
+      (value-type int) dimensions: 1 ([
+      (literal 4)]))) (
+    (list-constructor-expr
+      (simple-var-ref BASE))))
+  (function pair () (
+    (tuple-type
+      (value-type int)
+      (value-type string)))
+    (block-function-body
+      (expression-stmt
+        (invocation io println (
+          (literal pair))))
+      (return
+        (list-constructor-expr
+          (literal 1)
+          (literal a)))))
+  (function last () (
+    (value-type boolean))
+    (block-function-body
+      (expression-stmt
+        (invocation io println (
+          (literal last))))
+      (return
+        (literal true))))
+  (type-definition Pair
+    (intersection-type
+      (value-type readonly)
+      (union-type
+        (tuple-type
+          (value-type int)
+          (value-type int))
+        (tuple-type
+          (value-type string)
+          (value-type int)
+          (value-type int)))))
+  (function fillNarrowed (
+    (variable pair (type
+      (user-defined-type Pair)))) (
+    (value-type null))
+    (block-function-body
+      (if
+        (type-test-expr !is
+          (simple-var-ref pair)
+          (tuple-type
+            (value-type string)
+            (value-type int)
+            (value-type int)))
+        (block-stmt
+          (var-def
+            (variable x (type
+              (tuple-type
+                (value-type int)
+                (value-type int)
+                (value-type int))) (expr
+              (list-constructor-expr
+                (simple-var-ref pair)))))
+          (expression-stmt
+            (invocation io println (
+              (simple-var-ref x))))) ())
+      (block-stmt)))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (expression-stmt
+        (invocation fillNarrowed (
+          (list-constructor-expr
+            (literal 1)
+            (literal 2)))))
+      (var-def
+        (variable t (type
+          (tuple-type
+            (value-type int)
+            (value-type int))) (expr
+          (list-constructor-expr
+            (literal 1)
+            (literal 2)))))
+      (var-def
+        (variable tuple (type
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (value-type int))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref tuple))))
+      (var-def
+        (variable array (type
+          (array-type
+            (value-type int) dimensions: 1 ([
+            (literal 5)]))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)
+            (literal 3)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref array))))
+      (var-def
+        (variable several (type
+          (array-type
+            (value-type int) dimensions: 1 ([
+            (literal 5)]))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref several))))
+      (var-def
+        (variable open (type
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (value-type string) (rest
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref open))))
+      (expression-stmt
+        (invocation push expr:
+          (simple-var-ref open) (
+          (literal 7))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref open))))
+      (var-def
+        (variable ordered (type
+          (tuple-type
+            (value-type int)
+            (value-type string)
+            (value-type boolean)
+            (union-type
+              (value-type float)
+              (value-type null)))) (expr
+          (list-constructor-expr
+            (invocation pair ())
+            (invocation last ())))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref ordered))))
+      (var-def
+        (variable middle (type
+          (tuple-type
+            (value-type string)
+            (value-type int)
+            (value-type string)
+            (value-type boolean))) (expr
+          (list-constructor-expr
+            (literal x)
+            (invocation pair ())))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref middle))))
+      (var-def
+        (variable literal (type
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (value-type int))) (expr
+          (list-constructor-expr
+            (list-constructor-expr
+              (literal 4))))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref literal))))
+      (var-def
+        (variable inner (type
+          (array-type
+            (value-type byte) dimensions: 1 ([]))) (expr
+          (list-constructor-expr
+            (list-constructor-expr
+              (literal 1)
+              (literal 2))
+            (literal 3)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref inner))))
+      (var-def
+        (variable sameLength (type
+          (union-type
+            (tuple-type
+              (value-type int)
+              (value-type int))
+            (tuple-type
+              (value-type string)
+              (value-type string)))) (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable fromUnion (type
+          (tuple-type
+            (union-type
+              (value-type int)
+              (value-type string))
+            (union-type
+              (value-type int)
+              (value-type string))
+            (value-type int))) (expr
+          (list-constructor-expr
+            (simple-var-ref sameLength)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref fromUnion))))
+      (var-def
+        (variable structured (type
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (array-type
+              (value-type int) dimensions: 1 ([]))
+            (array-type
+              (value-type int) dimensions: 1 ([]))
+            (constrained-type
+              (builtin-ref-type map)
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation push expr:
+          (index-based-access
+            (simple-var-ref structured)
+            (literal 2)) (
+          (literal 5))))
+      (assignment
+        (index-based-access
+          (index-based-access
+            (simple-var-ref structured)
+            (literal 4))
+          (literal k))
+        (literal 6))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref structured))))
+      (var-def
+        (variable exact (type
+          (tuple-type
+            (value-type int)
+            (value-type int)
+            (value-type int))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)
+            (literal 3)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref exact))))
+      (var-def
+        (variable p (type
+          (tuple-type
+            (value-type int)
+            (value-type string))) (expr
+          (list-constructor-expr
+            (literal 1)
+            (literal a)))))
+      (var-def
+        (variable rest (type
+          (tuple-type
+            (value-type int) (rest
+              (value-type string)))) (expr
+          (list-constructor-expr
+            (simple-var-ref p)
+            (literal b)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref rest))))
+      (var-def
+        (variable atLeastOne (type
+          (tuple-type
+            (value-type int) (rest
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (literal 8)
+            (literal 9)))))
+      (var-def
+        (variable enough (type
+          (tuple-type
+            (value-type int)
+            (value-type int) (rest
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (literal 7)
+            (simple-var-ref atLeastOne)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref enough))))
+      (var-def
+        (variable selected (type
+          (union-type
+            (tuple-type
+              (value-type string))
+            (tuple-type
+              (value-type int)
+              (value-type int)
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)
+            (literal 3)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref selected))))
+      (var-def
+        (variable selectedOpen (type
+          (union-type
+            (tuple-type
+              (value-type int)
+              (value-type string))
+            (tuple-type
+              (value-type int)
+              (value-type int)
+              (value-type int) (rest
+                (value-type int))))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref selectedOpen))))
+      (var-def
+        (variable selectedFilled (type
+          (union-type
+            (tuple-type
+              (value-type int)
+              (value-type int)
+              (value-type int))
+            (tuple-type
+              (value-type string)
+              (value-type string)))) (expr
+          (list-constructor-expr
+            (simple-var-ref t)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref selectedFilled))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref FILLED)))))))

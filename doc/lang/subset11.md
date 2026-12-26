@@ -84,6 +84,7 @@
     - An explicitly typed [anonymous function](https://ballerina.io/spec/lang/master/#anonymous-function-expr) nested inside an [anonymous function with inferred parameter types](https://ballerina.io/spec/lang/master/#infer-anonymous-function-expr) is checked from its signature only during candidate selection, so errors in its body that depend on the candidate don't rule that candidate out.
 - [List constructor](https://ballerina.io/spec/lang/master/#list-constructor-expr)
   - When selecting among multiple candidate inherent types, resolving the members has the same restrictions as resolving the arguments of a new expression that selects among candidate object types (see New expression above).
+  - A spread member of a list constructor whose inherent type is read-only is supported only when the static type of its operand has a fixed length. This also applies to a reference to a variable that a `collect` or `group by` clause aggregates.
 - [Mapping constructor](https://ballerina.io/spec/lang/master/#mapping-constructor-expr)
   - When selecting among multiple candidate inherent types, resolving the field values has the same restrictions as resolving the arguments of a new expression that selects among candidate object types (see New expression above).
   - [spread-field](https://ballerina.io/spec/lang/master/#spread-field) is supported

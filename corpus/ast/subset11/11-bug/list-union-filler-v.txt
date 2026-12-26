@@ -1,0 +1,48 @@
+(compilation-unit
+(package-id $anon . 0.0.0)
+  (import-package ballerina io (as io))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable filled (type
+          (union-type
+            (tuple-type
+              (value-type int)
+              (value-type int)
+              (value-type int))
+            (tuple-type
+              (value-type string)
+              (value-type string)))) (expr
+          (list-constructor-expr
+            (literal 1)
+            (literal 2)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref filled))))
+      (var-def
+        (variable array (type
+          (union-type
+            (array-type
+              (value-type int) dimensions: 1 ([
+              (literal 3)]))
+            (array-type
+              (value-type string) dimensions: 1 ([])))) (expr
+          (list-constructor-expr
+            (literal 1)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref array))))
+      (var-def
+        (variable single (type
+          (union-type
+            (tuple-type
+              (value-type int))
+            (tuple-type
+              (value-type int)
+              (error-type)))) (expr
+          (list-constructor-expr
+            (literal 1)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref single)))))))
