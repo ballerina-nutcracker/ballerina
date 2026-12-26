@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'count' is not initialized
+  --> included-field-module-var-e.bal:25:7
+   |
+25 | class Unassigned { // @error the field count
+   |       ^^^^^^^^^^
