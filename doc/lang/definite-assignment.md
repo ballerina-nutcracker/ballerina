@@ -892,6 +892,13 @@ Lean: `F_sound`, `failureSet_sound` in [Sound.lean](../proof/definite-assignment
 
 - **The compiler.** The theorems relate the rules to a model of execution written in Lean. They do not show that the
   model matches the interpreter, or that the compiler computes these rules.
+- **Known evaluation order bugs.** The rules evaluate operands in the order of the language specification. The compiler
+  evaluates the key of a member access before the container
+  ([#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634),
+  [#1789](https://github.com/ballerina-nutcracker/ballerina/issues/1789)), and the arguments of a method call that omits
+  a defaultable argument before the receiver
+  ([#2083](https://github.com/ballerina-nutcracker/ballerina/issues/2083)). Until those are fixed, a program can read x
+  with no value in `E1[x]` or `E1.m(x)` when E1 has an operand of type `never`.
 - **Constant conditions.** `if` and `while` treat only the literals `true` and `false` specially. A condition such
   as `(true)`, or a constant whose type is the singleton `true`, is an ordinary condition in the proof.
 - **Facts from the type checker.** The proof takes as given that a match is exhaustive, that an expression has type
