@@ -1,0 +1,74 @@
+(isReadonly
+  (bb0 () ()
+    (return (position 20:5 20:30)
+      (type-test-expr is (position 20:12 20:29)
+        (simple-var-ref (position 20:12 20:17) value (position 20:12 20:17))
+        (value-type (position 20:21 20:29) readonly)))
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 24:5 24:26)
+      (variable (position 24:5 24:26) items (position 24:11 24:16) (type
+        (array-type (position 24:5 24:10)
+          (value-type (position 24:5 24:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 24:19 24:25)
+          (literal (position 24:20 24:21) 1)
+          (literal (position 24:23 24:24) 2)))))
+    (var-def (position 25:5 25:45)
+      (variable (position 25:5 25:45) spread (position 25:22 25:28) (type
+        (intersection-type (position 25:5 25:21)
+          (array-type (position 25:5 25:10)
+            (value-type (position 25:5 25:8) int) dimensions: 1 ([]))
+          (value-type (position 25:13 25:21) readonly))) (expr
+        (list-constructor-expr (position 25:31 25:44)
+          (simple-var-ref (position 25:35 25:40) items (position 25:35 25:40))
+          (literal (position 25:42 25:43) 3)))))
+    (expression-stmt (position 26:5 26:19)
+      (invocation (position 26:5 26:18) lang.array (position 26:5 26:18) push (position 26:11 26:15) (
+        (simple-var-ref (position 26:5 26:10) items (position 26:5 26:10))
+        (literal (position 26:16 26:17) 4))))
+    (expression-stmt (position 27:5 27:44)
+      (invocation (position 27:5 27:43) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (invocation (position 27:16 27:34) isReadonly (position 27:16 27:26) (
+          (simple-var-ref (position 27:27 27:33) spread (position 27:27 27:33))))
+        (simple-var-ref (position 27:36 27:42) spread (position 27:36 27:42)))))
+    (var-def (position 29:5 29:67)
+      (variable (position 29:5 29:67) collected (position 29:22 29:31) (type
+        (intersection-type (position 29:5 29:21)
+          (array-type (position 29:5 29:10)
+            (value-type (position 29:5 29:8) int) dimensions: 1 ([]))
+          (value-type (position 29:13 29:21) readonly))) (expr
+        (query-expr (position 29:34 29:66)
+          (from-clause (position 29:34 29:54)
+            (var-def (position 29:39 29:44)
+              (variable (position 29:39 29:44) x (position 29:43 29:44) (type
+                (value-type (position 29:39 29:42) int))))
+            (list-constructor-expr (position 29:48 29:54)
+              (literal (position 29:49 29:50) 1)
+              (literal (position 29:52 29:53) 2)))
+          (collect-clause (position 29:55 29:66)
+            (list-constructor-expr (position 29:63 29:66)
+              (simple-var-ref (position 29:64 29:65) x (position 29:64 29:65))))))))
+    (expression-stmt (position 30:5 30:50)
+      (invocation (position 30:5 30:49) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (invocation (position 30:16 30:37) isReadonly (position 30:16 30:26) (
+          (simple-var-ref (position 30:27 30:36) collected (position 30:27 30:36))))
+        (simple-var-ref (position 30:39 30:48) collected (position 30:39 30:48)))))
+    (var-def (position 32:5 32:32)
+      (variable (position 32:5 32:32) mutable (position 32:11 32:18) (type
+        (array-type (position 32:5 32:10)
+          (value-type (position 32:5 32:8) int) dimensions: 1 ([]))) (expr
+        (list-constructor-expr (position 32:21 32:31)
+          (simple-var-ref (position 32:25 32:30) items (position 32:25 32:30))))))
+    (expression-stmt (position 33:5 33:21)
+      (invocation (position 33:5 33:20) lang.array (position 33:5 33:20) push (position 33:13 33:17) (
+        (simple-var-ref (position 33:5 33:12) mutable (position 33:5 33:12))
+        (literal (position 33:18 33:19) 5))))
+    (expression-stmt (position 34:5 34:46)
+      (invocation (position 34:5 34:45) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (invocation (position 34:16 34:35) isReadonly (position 34:16 34:26) (
+          (simple-var-ref (position 34:27 34:34) mutable (position 34:27 34:34))))
+        (simple-var-ref (position 34:37 34:44) mutable (position 34:37 34:44)))))
+  )
+)
