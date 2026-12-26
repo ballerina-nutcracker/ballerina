@@ -244,6 +244,9 @@ type (
 		BadTopLevelNodes []*BLangBadTopLevelNode
 		PackageID        *model.PackageID
 		Scope            model.Scope
+		// AnnotationValueVars holds the variables among GlobalVars that the type resolver adds, one for each annotation
+		// value that is evaluated while the module is initialized.
+		AnnotationValueVars []model.SymbolRef
 	}
 	BLangXMLNS struct {
 		bLangNodeBase

@@ -24,7 +24,6 @@
 package assignment
 
 import (
-	"strings"
 	"sync"
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
@@ -49,7 +48,7 @@ type moduleVars struct {
 	annotations bitset.BitSet
 }
 
-func newModuleVars(ctx *context.CompilerContext, pkg *ast.BLangPackage, vars variables) *moduleVars {
+func newModuleVars(pkg *ast.BLangPackage, vars variables) *moduleVars {
 	module := &moduleVars{all: bitset.BitSet{}, uninitialized: bitset.BitSet{}, annotations: bitset.BitSet{}}
 	for _, def := range pkg.GlobalVars {
 		for _, v := range def.Variables() {
@@ -59,9 +58,9 @@ func newModuleVars(ctx *context.CompilerContext, pkg *ast.BLangPackage, vars var
 		if def.Var.Expr == nil {
 			module.uninitialized.Set(vars.positions.Intern(sym))
 		}
-		if strings.HasPrefix(ctx.SymbolName(sym), common.AnnotationVarPrefix) {
-			module.annotations.Set(vars.positions.Intern(sym))
-		}
+	}
+	for _, v := range pkg.AnnotationValueVars {
+		module.annotations.Set(vars.positions.Intern(v))
 	}
 	return module
 }
@@ -141,7 +140,7 @@ func Analyze(ctx *context.CompilerContext, pkg *ast.BLangPackage, parent context
 	a := &moduleChecker{
 		ctx:    ctx,
 		vars:   vars,
-		module: newModuleVars(ctx, pkg, vars),
+		module: newModuleVars(pkg, vars),
 		pkg:    model.PackageIdentifierFromID(pkg.PackageID),
 		parent: parent,
 	}

@@ -1863,7 +1863,7 @@ func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *va
 	}
 	var name string
 	for {
-		name = fmt.Sprintf("%s%d", common.AnnotationVarPrefix, resolver.annotationGlobalCount)
+		name = fmt.Sprintf("$annotation$%d", resolver.annotationGlobalCount)
 		resolver.annotationGlobalCount++
 		if _, exists := resolver.scope.GetSymbol(name); !exists {
 			break
@@ -1883,6 +1883,7 @@ func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *va
 	globalDef := &ast.BLangVariableDef{Var: global}
 	globalDef.SetPosition(expr.GetPosition())
 	resolver.pkg.AddGlobalVariable(globalDef)
+	resolver.pkg.AnnotationValueVars = append(resolver.pkg.AnnotationValueVars, ref)
 
 	return &values.RuntimeAnnotationValueRef{
 		Organization: resolver.pkg.PackageID.OrgName.Value(),
