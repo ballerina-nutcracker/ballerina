@@ -1,0 +1,22 @@
+(init
+  (bb0 () (bb1 bb2)
+    (simple-var-ref (position 24:8 24:16) failInit (position 24:8 24:16))
+  )
+  (bb1 (bb0) ()
+    (return (position 25:9 25:29)
+      (error-constructor-expr (position 25:16 25:28) (
+        (literal (position 25:22 25:27) neg))))
+  )
+  (bb2 (bb0) ()
+    (assignment (position 27:5 27:11)
+      (simple-var-ref (position 27:5 27:6) x (position 27:5 27:6))
+      (literal (position 27:9 27:10) 1))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 31:5 31:19)
+      (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+        (simple-var-ref (position 31:16 31:17) x (position 31:16 31:17)))))
+  )
+)
