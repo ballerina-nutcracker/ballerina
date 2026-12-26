@@ -6,14 +6,13 @@
         (list-constructor-expr (position 33:22 33:28)
           (literal (position 33:23 33:24) 1)
           (literal (position 33:26 33:27) 2)))))
-    (var-def (position 34:5 34:60)
-      (variable (position 34:5 34:60) ad (position 34:13 34:15) (type
+    (var-def (position 34:5 34:53)
+      (variable (position 34:5 34:53) ad (position 34:13 34:15) (type
         (value-type (position 34:5 34:12) anydata)) (expr
-        (checked-expr (position 34:18 34:59)
-          (invocation (position 34:24 34:59) lang.value (position 34:24 34:59) fromJsonWithType (position 34:34 34:50) (
+        (checked-expr (position 34:18 34:52)
+          (invocation (position 34:24 34:52) lang.value (position 34:24 34:52) fromJsonWithType (position 34:34 34:50) (
             (simple-var-ref (position 34:24 34:33) arrForAny (position 34:24 34:33))
-            (typedesc-expr (position 34:51 34:58)
-              (value-type (position 34:51 34:58) anydata))))))))
+            (typedesc-expr (position 34:24 34:52))))))))
     (expression-stmt (position 35:5 35:20)
       (invocation (position 35:5 35:19) io (position 35:5 35:7) println (position 35:8 35:15) (
         (simple-var-ref (position 35:16 35:18) ad (position 35:16 35:18)))))
@@ -21,36 +20,33 @@
       (variable (position 38:5 38:21) num (position 38:10 38:13) (type
         (builtin-ref-type (position 38:5 38:9) json)) (expr
         (literal (position 38:16 38:20) 2022))))
-    (var-def (position 39:5 39:45)
-      (variable (position 39:5 39:45) n (position 39:9 39:10) (type
+    (var-def (position 39:5 39:42)
+      (variable (position 39:5 39:42) n (position 39:9 39:10) (type
         (value-type (position 39:5 39:8) int)) (expr
-        (checked-expr (position 39:13 39:44)
-          (invocation (position 39:19 39:44) lang.value (position 39:19 39:44) fromJsonWithType (position 39:23 39:39) (
+        (checked-expr (position 39:13 39:41)
+          (invocation (position 39:19 39:41) lang.value (position 39:19 39:41) fromJsonWithType (position 39:23 39:39) (
             (simple-var-ref (position 39:19 39:22) num (position 39:19 39:22))
-            (typedesc-expr (position 39:40 39:43)
-              (value-type (position 39:40 39:43) int))))))))
+            (typedesc-expr (position 39:19 39:41))))))))
     (expression-stmt (position 40:5 40:19)
       (invocation (position 40:5 40:18) io (position 40:5 40:7) println (position 40:8 40:15) (
         (simple-var-ref (position 40:16 40:17) n (position 40:16 40:17)))))
-    (var-def (position 42:5 42:54)
-      (variable (position 42:5 42:54) b (position 42:13 42:14) (type
+    (var-def (position 42:5 42:47)
+      (variable (position 42:5 42:47) b (position 42:13 42:14) (type
         (value-type (position 42:5 42:12) boolean)) (expr
-        (checked-expr (position 42:17 42:53)
-          (invocation (position 42:23 42:53) lang.value (position 42:23 42:53) fromJsonWithType (position 42:28 42:44) (
+        (checked-expr (position 42:17 42:46)
+          (invocation (position 42:23 42:46) lang.value (position 42:23 42:46) fromJsonWithType (position 42:28 42:44) (
             (literal (position 42:23 42:27) true)
-            (typedesc-expr (position 42:45 42:52)
-              (value-type (position 42:45 42:52) boolean))))))))
+            (typedesc-expr (position 42:23 42:46))))))))
     (expression-stmt (position 43:5 43:19)
       (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
         (simple-var-ref (position 43:16 43:17) b (position 43:16 43:17)))))
-    (var-def (position 44:5 44:55)
-      (variable (position 44:5 44:55) f (position 44:13 44:14) (type
+    (var-def (position 44:5 44:48)
+      (variable (position 44:5 44:48) f (position 44:13 44:14) (type
         (value-type (position 44:5 44:12) boolean)) (expr
-        (checked-expr (position 44:17 44:54)
-          (invocation (position 44:23 44:54) lang.value (position 44:23 44:54) fromJsonWithType (position 44:29 44:45) (
+        (checked-expr (position 44:17 44:47)
+          (invocation (position 44:23 44:47) lang.value (position 44:23 44:47) fromJsonWithType (position 44:29 44:45) (
             (literal (position 44:23 44:28) false)
-            (typedesc-expr (position 44:46 44:53)
-              (value-type (position 44:46 44:53) boolean))))))))
+            (typedesc-expr (position 44:23 44:47))))))))
     (expression-stmt (position 45:5 45:19)
       (invocation (position 45:5 45:18) io (position 45:5 45:7) println (position 45:8 45:15) (
         (simple-var-ref (position 45:16 45:17) f (position 45:16 45:17)))))
@@ -58,14 +54,13 @@
       (variable (position 47:5 47:27) strVal (position 47:10 47:16) (type
         (builtin-ref-type (position 47:5 47:9) json)) (expr
         (literal (position 47:19 47:26) hello))))
-    (var-def (position 48:5 48:54)
-      (variable (position 48:5 48:54) s (position 48:12 48:13) (type
+    (var-def (position 48:5 48:48)
+      (variable (position 48:5 48:48) s (position 48:12 48:13) (type
         (value-type (position 48:5 48:11) string)) (expr
-        (checked-expr (position 48:16 48:53)
-          (invocation (position 48:22 48:53) lang.value (position 48:22 48:53) fromJsonWithType (position 48:29 48:45) (
+        (checked-expr (position 48:16 48:47)
+          (invocation (position 48:22 48:47) lang.value (position 48:22 48:47) fromJsonWithType (position 48:29 48:45) (
             (simple-var-ref (position 48:22 48:28) strVal (position 48:22 48:28))
-            (typedesc-expr (position 48:46 48:52)
-              (value-type (position 48:46 48:52) string))))))))
+            (typedesc-expr (position 48:22 48:47))))))))
     (expression-stmt (position 49:5 49:19)
       (invocation (position 49:5 49:18) io (position 49:5 49:7) println (position 49:8 49:15) (
         (simple-var-ref (position 49:16 49:17) s (position 49:16 49:17)))))
@@ -73,14 +68,13 @@
       (variable (position 54:5 54:22) plainInt (position 54:9 54:17) (type
         (value-type (position 54:5 54:8) int)) (expr
         (literal (position 54:20 54:21) 7))))
-    (var-def (position 55:5 55:55)
-      (variable (position 55:5 55:55) viaInt (position 55:9 55:15) (type
+    (var-def (position 55:5 55:52)
+      (variable (position 55:5 55:52) viaInt (position 55:9 55:15) (type
         (value-type (position 55:5 55:8) int)) (expr
-        (checked-expr (position 55:18 55:54)
-          (invocation (position 55:24 55:54) lang.value (position 55:24 55:54) fromJsonWithType (position 55:33 55:49) (
+        (checked-expr (position 55:18 55:51)
+          (invocation (position 55:24 55:51) lang.value (position 55:24 55:51) fromJsonWithType (position 55:33 55:49) (
             (simple-var-ref (position 55:24 55:32) plainInt (position 55:24 55:32))
-            (typedesc-expr (position 55:50 55:53)
-              (value-type (position 55:50 55:53) int))))))))
+            (typedesc-expr (position 55:24 55:51))))))))
     (expression-stmt (position 56:5 56:24)
       (invocation (position 56:5 56:23) io (position 56:5 56:7) println (position 56:8 56:15) (
         (simple-var-ref (position 56:16 56:22) viaInt (position 56:16 56:22)))))

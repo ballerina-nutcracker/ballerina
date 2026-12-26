@@ -16,6 +16,9 @@
 
 import ballerina/io;
 
+type Bool boolean;
+type Int int;
+
 type IntArray int[];
 type StringArray string[];
 type IntMap map<int>;
@@ -47,7 +50,7 @@ type IntOrBoolean int|boolean;
 
 public function main() returns error? {
     json badBool = "2022";
-    io:println(badBool.fromJsonWithType(boolean) is error); // @output true
+    io:println(badBool.fromJsonWithType(Bool) is error); // @output true
 
     json badArr = ["a", "b"];
     io:println(badArr.fromJsonWithType(IntArray) is error); // @output true
@@ -56,7 +59,7 @@ public function main() returns error? {
     io:println(badNumArr.fromJsonWithType(StringArray) is error); // @output true
 
     json badString = "foobar";
-    io:println(badString.fromJsonWithType(int) is error); // @output true
+    io:println(badString.fromJsonWithType(Int) is error); // @output true
 
     json missingField = {"name": "Alice"};
     io:println(missingField.fromJsonWithType(Person) is error); // @output true
@@ -85,11 +88,11 @@ public function main() returns error? {
 
     // null to non-nilable scalar
     json nullVal = ();
-    io:println(nullVal.fromJsonWithType(int) is error); // @output true
+    io:println(nullVal.fromJsonWithType(Int) is error); // @output true
 
     // number to boolean
     json numBool = 42;
-    io:println(numBool.fromJsonWithType(boolean) is error); // @output true
+    io:println(numBool.fromJsonWithType(Bool) is error); // @output true
 
     // array where map expected
     json arrForMap = [1, 2];

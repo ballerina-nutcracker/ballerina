@@ -1,23 +1,24 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (function (position 17:1 20:2) main (position 17:17 17:21) () (
+  (type-definition (position 17:1 17:14) Int (position 17:6 17:9)
+    (value-type (position 17:10 17:13) int))
+  (function (position 19:1 22:2) main (position 19:17 19:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 17:24 20:2)
-      (var-def (position 18:5 18:32)
-        (variable (position 18:5 18:32) ta (position 18:23 18:25) (type
-          (constrained-type (position 18:5 18:22)
-            (value-type (position 18:5 18:22) typedesc)
-            (value-type (position 18:14 18:21) anydata))) (expr
-          (typedesc-expr (position 18:28 18:31)
-            (value-type (position 18:28 18:31) int)))))
-      (var-def (position 19:5 19:47)
-        (variable (position 19:5 19:47) _ (position 19:22 19:23) (type
-          (constrained-type (position 19:5 19:21)
-            (value-type (position 19:5 19:21) typedesc)
-            (value-type (position 19:14 19:20) string))) (expr
-          (type-conversion-expr (position 19:26 19:46)
-            (simple-var-ref (position 19:44 19:46) ta (position 19:44 19:46))
-            (constrained-type (position 19:27 19:43)
-              (value-type (position 19:27 19:43) typedesc)
-              (value-type (position 19:36 19:42) string)))))))))
+    (block-function-body (position 19:24 22:2)
+      (var-def (position 20:5 20:32)
+        (variable (position 20:5 20:32) ta (position 20:23 20:25) (type
+          (constrained-type (position 20:5 20:22)
+            (value-type (position 20:5 20:22) typedesc)
+            (value-type (position 20:14 20:21) anydata))) (expr
+          (simple-var-ref (position 20:28 20:31) Int (position 20:28 20:31)))))
+      (var-def (position 21:5 21:47)
+        (variable (position 21:5 21:47) _ (position 21:22 21:23) (type
+          (constrained-type (position 21:5 21:21)
+            (value-type (position 21:5 21:21) typedesc)
+            (value-type (position 21:14 21:20) string))) (expr
+          (type-conversion-expr (position 21:26 21:46)
+            (simple-var-ref (position 21:44 21:46) ta (position 21:44 21:46))
+            (constrained-type (position 21:27 21:43)
+              (value-type (position 21:27 21:43) typedesc)
+              (value-type (position 21:36 21:42) string)))))))))
