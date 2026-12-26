@@ -350,7 +350,7 @@ MUTATIONS = [
         "call: code of this module reads nothing",
         "the declaration table gives code of this module no variable to read, as a free `rd` could",
         "DefiniteAssignment/Constructs.lean",
-        "  | .here => fun v => κ v ≠ .local",
+        "  | .here => fun v => κ v ≠ .local ∧ κ v ≠ .field",
         "  | .here => fun _ => False",
     ),
     (
@@ -846,7 +846,10 @@ def main() -> int:
                 continue
             target.write_text(source.replace(old, new), encoding="utf-8")
             ok, output = build(project)
-        if ok:
+        if re.search(r"unknown identifier|unexpected token", output):
+            print(f"{name}: BROKEN, the mutated text is not valid Lean")
+            failed = True
+        elif ok:
             print(f"{name}: NOT CAUGHT, the build still passes with: {meaning}")
             failed = True
         else:
