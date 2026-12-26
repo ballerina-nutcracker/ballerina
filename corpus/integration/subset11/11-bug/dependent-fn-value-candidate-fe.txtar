@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+fatal[UNIMPLEMENTED_ERROR]: 'clone' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:46:21
+   |
+46 |     One|Two n = {a: value:clone}; // @error langlib function used as a value
+   |                     ^^^^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'clone' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:46:21
+   |
+46 |     One|Two n = {a: value:clone}; // @error langlib function used as a value
+   |                     ^^^^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:40:21
+   |
+40 |     One|Two m = {a: inferred}; // @error dependently-typed function used as a value
+   |                     ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:40:21
+   |
+40 |     One|Two m = {a: inferred}; // @error dependently-typed function used as a value
+   |                     ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:42:27
+   |
+42 |     [any]|[any, int] l = [inferred]; // @error dependently-typed function used as a value
+   |                           ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:42:27
+   |
+42 |     [any]|[any, int] l = [inferred]; // @error dependently-typed function used as a value
+   |                           ^^^^^^^^
+
+fatal[UNIMPLEMENTED_ERROR]: 'inferred' cannot be used as a function value
+  --> dependent-fn-value-candidate-fe.bal:44:21
+   |
+44 |     Holder h = new (inferred); // @error dependently-typed function used as a value
+   |                     ^^^^^^^^
