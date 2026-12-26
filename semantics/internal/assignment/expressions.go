@@ -397,13 +397,21 @@ func (c *checker) xmlStep(before varSet, e *ast.BLangXMLStepExpression) varSet {
 }
 
 // query checks a query expression. A clause after the first from or join runs once for each member, possibly never, so
-// what is assigned after the query is what is assigned after its first collection.
+// what it assigns does not count after the query. The expressions of limit and collect clauses run once for the whole
+// query, so they are checked from what is assigned after the first collection, and what they assign counts.
 func (c *checker) query(before varSet, e *ast.BLangQueryExpr) varSet {
 	from := e.QueryClauseList[0].(*ast.BLangFromClause)
 	after := c.collection(before, from.Collection)
 	current := c.iterationVariables(after, from.VariableDefinitionNode)
 	for _, clause := range e.QueryClauseList[1:] {
-		current = c.queryClause(current, clause)
+		switch clause := clause.(type) {
+		case *ast.BLangLimitClause:
+			after = c.expression(after, clause.Expression).after
+		case *ast.BLangCollectClause:
+			after = c.expression(after, clause.Expression).after
+		default:
+			current = c.queryClause(current, clause)
+		}
 	}
 	return after
 }
@@ -445,11 +453,7 @@ func (c *checker) queryClause(before varSet, clause ast.BLangNode) varSet {
 			after = c.expression(after, clause.OrderByKeyList[i].Expression).after
 		}
 		return after
-	case *ast.BLangLimitClause:
-		return c.expression(before, clause.Expression).after
 	case *ast.BLangSelectClause:
-		return c.expression(before, clause.Expression).after
-	case *ast.BLangCollectClause:
 		return c.expression(before, clause.Expression).after
 	case *ast.BLangOnConflictClause:
 		return c.expression(before, clause.Expression).after

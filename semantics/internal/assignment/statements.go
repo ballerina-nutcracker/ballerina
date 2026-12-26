@@ -186,10 +186,11 @@ func (c *checker) assignment(before varSet, s *ast.BLangAssignment) varSet {
 			// fieldAssign
 			return c.vars.union(c.expression(before, s.Expr).after, field)
 		}
-		return c.operands(before, target.Expr, s.Expr)
+		// memberAssignmentStmt: the value is evaluated before the target.
+		return c.operands(before, s.Expr, target.Expr)
 	case *ast.BLangIndexBasedAccess:
 		// memberAssignmentStmt
-		return c.operands(before, target.Expr, target.IndexExpr, s.Expr)
+		return c.operands(before, s.Expr, target.Expr, target.IndexExpr)
 	default:
 		c.ctx.InternalError("unexpected assignment target", s.GetPosition())
 		return before

@@ -251,15 +251,18 @@ inductive Operation where
   /-- `rollback-stmt`. -/
   | rollbackStmt
   /-- `assignment-stmt` and `compound-assignment-stmt` whose `lvexpr` is a `member-access-lvexpr`, or a
-  `field-access-lvexpr` that is not a field of `self`. They assign to no variable. -/
+  `field-access-lvexpr` that is not a field of `self`. They assign to no variable. An assignment evaluates its value
+  before its target, so its parts are in that order. A compound assignment reads the target first. -/
   | memberAssignmentStmt
   /-- `order-by-clause`. -/
   | orderByClause
-  /-- `limit-clause`. -/
+  /-- `limit-clause`. Its expression runs once for the query, not for each member, so it is not part of `rest` of the
+  `fromClause`, but follows the `fromClause` in a `sequence`. -/
   | limitClause
   /-- `select-clause` and `select-action-clause`, with the `on-conflict-clause`. -/
   | selectClause
-  /-- A `collect` clause, which the compiler accepts but the specification does not have. -/
+  /-- `collect-clause`. Like `limitClause`, it runs once, so it follows the `fromClause` in a `sequence`. The variables
+  that the query declares have a value in it, so they are declared by a `letExpr` around it. -/
   | collectClause
   deriving Repr
 

@@ -209,14 +209,14 @@ Lean: `operation`, `sequence` in [Constructs.lean](../proof/definite-assignment/
 ### 2.1 Query expressions and query actions
 
 Let Q be a query. Its clauses run in order, and those after a `from` or `join` run once for each member, possibly
-zero times.
+zero times. The expressions of `limit` and `collect` clauses are the exception: they run once.
 
 #### If Q has the form `from T P in E1 …`
 
 - x is definitely assigned before E1 iff x is definitely assigned before the `from` clause.
 - x is definitely assigned before the next clause iff x is declared by P or x is definitely assigned after E1.
-- x is definitely assigned after Q iff x is definitely assigned after E1. Nothing that a later clause assigns
-  counts.
+- x is definitely assigned after Q iff x is definitely assigned after E1, or after a `limit` or `collect` clause of
+  Q. Nothing that another clause assigns counts.
 
 Lean: `fromClause` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
 
@@ -264,8 +264,26 @@ Lean: `groupByClause` in [Constructs.lean](../proof/definite-assignment/Definite
 
 Lean: `wrapper` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
 
-`order by`, `limit`, `select`, `collect` and `on conflict` follow the last rule of section 2: their expressions are
-evaluated in order.
+#### If a clause has the form `limit E1` or `collect E1`
+
+E1 is evaluated once, whatever the members, so what the clauses before it assign does not count.
+
+- x is definitely assigned before E1 iff x is declared by a clause of Q before it, or x is definitely assigned after the
+  collection of the first `from` clause of Q, or after an earlier `limit` clause of Q.
+
+Lean: `limitClause`, `collectClause` in
+[Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean); `collected_not_checked` in
+[Never.lean](../proof/definite-assignment/DefiniteAssignment/Never.lean).
+
+```ballerina
+int x;
+int[] ys = from int i in xs
+    where check error("stop") // type never
+    limit x     // error: evaluated even if xs is empty
+    select i;
+```
+
+`order by`, `select` and `on conflict` follow the last rule of section 2: their expressions are evaluated in order.
 
 ## 3. Statements
 
@@ -341,10 +359,10 @@ x += 1;         // error
 
 ### If S has the form `E1[E2] = E3;` or `E1.f = E3;`, where E1 is not `self`
 
-- No variable is assigned. The operands follow the last rule of section 2, so a variable in E1 must be definitely
-  assigned.
+- No variable is assigned. The operands follow the last rule of section 2, in the order E3, E1, E2, since the value is
+  evaluated before the target. So a variable in E1 must be definitely assigned.
 
-Lean: `operation` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
+Lean: `memberAssignmentStmt` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
 
 ```ballerina
 int[] a;

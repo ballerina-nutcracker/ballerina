@@ -11,3 +11,21 @@ error[SEMANTIC_ERROR]: variable may not be initialized
    |
 33 |     io:println(pairs, x); // @error
    |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:40:24
+   |
+40 |         collect [[i], [x]]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:48:15
+   |
+48 |         limit x // @error
+   |               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:56:35
+   |
+56 |     nums[stop() is int ? 0 : 1] = x; // @error
+   |                                   ^

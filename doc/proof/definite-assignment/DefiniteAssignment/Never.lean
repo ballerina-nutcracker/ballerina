@@ -169,6 +169,25 @@ theorem stepped_reads_unassigned : ReadsUnassigned κL stepped empty := by
 theorem stepped_not_checked : ¬ Checked (rdOf κL) stepped empty :=
   fun h => no_unassigned_read _ empty empty (sub_refl _) h stepped_reads_unassigned
 
+/-- `int x; from var _ in items where fatal() collect x;`. The `collect` clause runs once, whatever the members. -/
+def collected : C Unit :=
+  .localNoInitVarDeclStmt x (.sequence
+    (.fromClause [] (.unchanged .literal) (.whereClause stopCall .none)) (.operation .collectClause (.localRef x)))
+
+/-- **A `collect` clause runs even when there is no member**, or none that the clauses before it let through. `fatal()`
+never completes, but it does not run when `items` is empty, and the clause reads `x` with no value. The same holds for
+a `limit` clause. -/
+theorem collected_reads_unassigned : ReadsUnassigned κL collected empty := by
+  refine ⟨_, empty, ?_, rfl⟩
+  show Gx κL (.sequence _ (.operation .collectClause (.localRef x))) (empty \ ofList [x]) .unassignedRead empty
+  rw [empty_diff]
+  exact Or.inr ⟨empty, Or.inr ⟨empty, ⟨rfl, rfl⟩, Gs.loop.done (by decide) ⟨Or.inl rfl, rfl⟩⟩,
+    Or.inl ⟨Or.inr ⟨rfl, id⟩, rfl⟩⟩
+
+/-- So the check rejects it. -/
+theorem collected_not_checked : ¬ Checked (rdOf κL) collected empty :=
+  fun h => no_unassigned_read _ empty empty (sub_refl _) h collected_reads_unassigned
+
 end NeverExample
 
 /-- **What the compiler must guarantee.** If `e` has no run that completes, then `neverExpr e` has exactly the runs

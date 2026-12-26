@@ -33,7 +33,33 @@ function querySelect(int[] nums) {
     io:println(pairs, x); // @error
 }
 
+function collectAfterWhere(int[] nums) {
+    int x;
+    int[][] all = from int i in nums
+        where stop() is int
+        collect [[i], [x]]; // @error
+    io:println(all);
+}
+
+function limitAfterWhere(int[] nums) {
+    int x;
+    int[] first = from int i in nums
+        where stop() is int
+        limit x // @error
+        select i;
+    io:println(first);
+}
+
+function memberAssignment(int[] nums) {
+    int x;
+    // The value is evaluated before the index.
+    nums[stop() is int ? 0 : 1] = x; // @error
+}
+
 public function main() {
     xmlStep(xml ``);
     querySelect([]);
+    collectAfterWhere([]);
+    limitAfterWhere([]);
+    memberAssignment([1]);
 }
