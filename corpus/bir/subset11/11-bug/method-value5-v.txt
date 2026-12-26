@@ -1,0 +1,71 @@
+module $anon.. v 0.0.0;
+class C {
+
+  get(int|string) -> int{
+    bb0 {
+      %4 = x is int
+      %4 ? bb1 : bb2;
+    }
+    bb1 {
+      %3 = x;
+      GOTO bb3;
+    }
+    bb2 {
+      %5 = ConstantLoad 5
+      %3 = %5;
+      GOTO bb3;
+    }
+    bb3 {
+      %0 = %3;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:C
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    c = %3;
+    %6 = method_value c.get
+    narrow = %6;
+    %8 = method_value c.get
+    wide = %8;
+    %10 = ConstantLoad 1
+    %11 = %10;
+    %12 = narrow(%11) -> bb5;
+  }
+  bb5 {
+    %13 = %12;
+    %14 = println(%13) -> bb6;
+  }
+  bb6 {
+    %15 = ConstantLoad s
+    %16 = wide(%15) -> bb7;
+  }
+  bb7 {
+    %17 = println(%16) -> bb8;
+  }
+  bb8 {
+    return;
+  }
+}

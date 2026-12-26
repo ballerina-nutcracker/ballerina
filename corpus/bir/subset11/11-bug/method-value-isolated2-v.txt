@@ -1,0 +1,163 @@
+module $anon.. v 0.0.0;
+class Tagged {
+  tag int
+
+  get() -> int{
+    bb0 {
+      %3 = ConstantLoad tag
+      %2 = self[%3];
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 1
+      %3 = ConstantLoad tag
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+class B {
+
+  get() -> int{
+    bb0 {
+      %2 = ConstantLoad 2
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+}
+class C {
+  get isolated function() returns int
+
+  init() -> nil{
+    bb0 {
+      %2 = fp $anon/.:$anonFunc$_0
+      %3 = ConstantLoad get
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+run(isolated function() returns int) -> int{
+  bb0 {
+    %2 = f() -> bb1;
+  }
+  bb1 {
+    %0 = %2;
+    return;
+  }
+}
+getUntagged(object { isolated function get() returns int; int tag }|isolated object { isolated function get() returns int }|object { isolated function() returns int get }) -> int{
+  bb0 {
+    %2 = x !is object { isolated function get() returns int; int tag }
+    %2 ? bb1 : bb3;
+  }
+  bb1 {
+    PushScopeFrame 2
+    %0 = method_value (1, x).get
+    %1 = run(%0) -> bb2;
+  }
+  bb2 {
+    (1, %0) = %1;
+    PopScopeFrame
+    return;
+  }
+  bb3 {
+    PushScopeFrame 1
+    %0 = ConstantLoad 0
+    (1, %0) = %0;
+    PopScopeFrame
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:B
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = getUntagged(%3) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = println(%6) -> bb6;
+  }
+  bb6 {
+    %8 = newObject $anon/.:C
+    %9 = %8.init() -> bb7;
+  }
+  bb7 {
+    %11 = %9 is nil
+    %11 ? bb8 : bb9;
+  }
+  bb8 {
+    %10 = %8;
+    GOTO bb10;
+  }
+  bb9 {
+    %10 = %9;
+    GOTO bb10;
+  }
+  bb10 {
+    %12 = getUntagged(%10) -> bb11;
+  }
+  bb11 {
+    %13 = %12;
+    %14 = println(%13) -> bb12;
+  }
+  bb12 {
+    %15 = newObject $anon/.:Tagged
+    %16 = %15.init() -> bb13;
+  }
+  bb13 {
+    %18 = %16 is nil
+    %18 ? bb14 : bb15;
+  }
+  bb14 {
+    %17 = %15;
+    GOTO bb16;
+  }
+  bb15 {
+    %17 = %16;
+    GOTO bb16;
+  }
+  bb16 {
+    %19 = getUntagged(%17) -> bb17;
+  }
+  bb17 {
+    %20 = %19;
+    %21 = println(%20) -> bb18;
+  }
+  bb18 {
+    return;
+  }
+}
+$anonFunc$_0() -> int{
+  bb0 {
+    %1 = ConstantLoad 3
+    %0 = %1;
+    return;
+  }
+}
