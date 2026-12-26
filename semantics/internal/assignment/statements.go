@@ -77,7 +77,7 @@ func (c *checker) statement(before varSet, stmt ast.StatementNode) statementEffe
 		// destructuringAssignmentStmt
 		after := c.expression(before, s.Expr).after
 		for _, ref := range ast.BindingPatternRefs(s.Pattern) {
-			after = after.union(c.ctx.UnnarrowedSymbol(ref.Symbol()))
+			after = c.vars.union(after, c.ctx.UnnarrowedSymbol(ref.Symbol()))
 		}
 		return completes(after)
 	case *ast.BLangCompoundAssignment:
@@ -146,14 +146,14 @@ func branches(cond ast.BLangActionOrExpression, after varSet) (onTrue, onFalse v
 // variableDef checks a variable declaration (localInitVarDeclStmt, localNoInitVarDeclStmt).
 func (c *checker) variableDef(before varSet, def *ast.BLangVariableDef) varSet {
 	vars := definedVariables(def)
-	declared := before.minus(vars...)
+	declared := c.vars.minus(before, vars...)
 	if ty := def.Var.TypeNode(); ty != nil {
 		c.typeDescriptor(declared, ty)
 	}
 	if def.Var.Expr == nil {
 		return declared
 	}
-	return c.expression(declared, def.Var.Expr).after.union(vars...)
+	return c.vars.union(c.expression(declared, def.Var.Expr).after, vars...)
 }
 
 func definedVariables(def *ast.BLangVariableDef) []model.SymbolRef {
@@ -169,9 +169,9 @@ func definedVariables(def *ast.BLangVariableDef) []model.SymbolRef {
 func (c *checker) iterationVariables(before varSet, def *ast.BLangVariableDef) varSet {
 	vars := definedVariables(def)
 	if ty := def.Var.TypeNode(); ty != nil {
-		c.typeDescriptor(before.minus(vars...), ty)
+		c.typeDescriptor(c.vars.minus(before, vars...), ty)
 	}
-	return before.union(vars...)
+	return c.vars.union(before, vars...)
 }
 
 func (c *checker) assignment(before varSet, s *ast.BLangAssignment) varSet {
@@ -180,11 +180,11 @@ func (c *checker) assignment(before varSet, s *ast.BLangAssignment) varSet {
 		return c.expression(before, s.Expr).after
 	case *ast.BLangVarRef:
 		// localAssign, moduleAssign
-		return c.expression(before, s.Expr).after.union(c.ctx.UnnarrowedSymbol(target.Symbol()))
+		return c.vars.union(c.expression(before, s.Expr).after, c.ctx.UnnarrowedSymbol(target.Symbol()))
 	case *ast.BLangFieldBaseAccess:
 		if field, ok := c.selfField(target); ok {
 			// fieldAssign
-			return c.expression(before, s.Expr).after.union(field)
+			return c.vars.union(c.expression(before, s.Expr).after, field)
 		}
 		return c.operands(before, target.Expr, s.Expr)
 	case *ast.BLangIndexBasedAccess:
@@ -200,12 +200,12 @@ func (c *checker) compoundAssignment(before varSet, s *ast.BLangCompoundAssignme
 	switch target := s.VarRef.(type) {
 	case *ast.BLangVarRef:
 		// localCompound, moduleCompound
-		return c.operands(before, target, s.Expr).union(c.ctx.UnnarrowedSymbol(target.Symbol()))
+		return c.vars.union(c.operands(before, target, s.Expr), c.ctx.UnnarrowedSymbol(target.Symbol()))
 	case *ast.BLangFieldBaseAccess:
 		after := c.operands(before, target, s.Expr)
 		if field, ok := c.selfField(target); ok {
 			// fieldCompound
-			return after.union(field)
+			return c.vars.union(after, field)
 		}
 		return after
 	case *ast.BLangIndexBasedAccess:

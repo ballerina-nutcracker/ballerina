@@ -17,8 +17,7 @@
 package assignment
 
 import (
-	"slices"
-
+	"github.com/ballerina-nutcracker/ballerina/common/bitset"
 	"github.com/ballerina-nutcracker/ballerina/model"
 )
 
@@ -26,39 +25,61 @@ import (
 // finitely many variables, so it is held as the variables that are missing from it. The zero value is the universal
 // set. A varSet is never modified: each operation returns a new one.
 type varSet struct {
-	missing []model.SymbolRef // without duplicates
-}
-
-func (s varSet) contains(v model.SymbolRef) bool {
-	return !slices.Contains(s.missing, v)
-}
-
-func (s varSet) union(vs ...model.SymbolRef) varSet {
-	if !slices.ContainsFunc(s.missing, func(v model.SymbolRef) bool { return slices.Contains(vs, v) }) {
-		return s
-	}
-	var missing []model.SymbolRef
-	for _, v := range s.missing {
-		if !slices.Contains(vs, v) {
-			missing = append(missing, v)
-		}
-	}
-	return varSet{missing: missing}
-}
-
-func (s varSet) minus(vs ...model.SymbolRef) varSet {
-	missing := slices.Clip(s.missing)
-	for _, v := range vs {
-		if !slices.Contains(missing, v) {
-			missing = append(missing, v)
-		}
-	}
-	return varSet{missing: missing}
+	missing bitset.BitSet
 }
 
 func (s varSet) intersect(o varSet) varSet {
-	if len(s.missing) == 0 || slices.Equal(s.missing, o.missing) {
+	if s.missing.IsEmpty() {
 		return o
 	}
-	return s.minus(o.missing...)
+	if o.missing.IsEmpty() {
+		return s
+	}
+	missing := s.missing.Clone()
+	missing.Or(&o.missing)
+	return varSet{missing: missing}
+}
+
+// lacksAnyOf reports whether a variable of vars is not in s.
+func (s varSet) lacksAnyOf(vars bitset.BitSet) bool {
+	return s.missing.Intersects(&vars)
+}
+
+// variables assigns the bit positions of variables in the sets of a checker.
+type variables struct {
+	positions *bitset.Context[model.SymbolRef]
+}
+
+func newVariables() variables {
+	return variables{positions: bitset.NewContext[model.SymbolRef]()}
+}
+
+// extend returns variables that keep the positions of vs, for sets that start from those of vs.
+func (vs variables) extend() variables {
+	return variables{positions: vs.positions.Extend()}
+}
+
+func (vs variables) contains(s varSet, v model.SymbolRef) bool {
+	// A variable without a position was never removed from a set.
+	pos, ok := vs.positions.Lookup(v)
+	return !ok || !s.missing.Has(pos)
+}
+
+func (vs variables) union(s varSet, added ...model.SymbolRef) varSet {
+	for _, v := range added {
+		if pos, ok := vs.positions.Lookup(v); ok && s.missing.Has(pos) {
+			missing := s.missing.Clone()
+			missing.Clear(pos)
+			s = varSet{missing: missing}
+		}
+	}
+	return s
+}
+
+func (vs variables) minus(s varSet, removed ...model.SymbolRef) varSet {
+	missing := s.missing.Clone()
+	for _, v := range removed {
+		missing.Set(vs.positions.Intern(v))
+	}
+	return varSet{missing: missing}
 }

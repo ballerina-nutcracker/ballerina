@@ -222,15 +222,12 @@ func (c *checker) binary(before varSet, e *ast.BLangBinaryExpr) varSet {
 func (c *checker) variableReference(before varSet, ref *ast.BLangVarRef) {
 	sym := c.ctx.UnnarrowedSymbol(ref.Symbol())
 	if c.object != nil && sym == c.object.self {
-		for _, field := range c.object.uninitialized {
-			if !before.contains(field) {
-				c.ctx.SemanticError("cannot use 'self' before every field is initialized", ref.GetPosition())
-				return
-			}
+		if before.lacksAnyOf(c.object.all) {
+			c.ctx.SemanticError("cannot use 'self' before every field is initialized", ref.GetPosition())
 		}
 		return
 	}
-	if !before.contains(sym) {
+	if !c.vars.contains(before, sym) {
 		c.ctx.SemanticError("variable may not be initialized", ref.GetPosition())
 	}
 	if c.ctx.SymbolKind(sym) == model.SymbolKindFunction && c.inThisModule(sym) {
@@ -256,7 +253,7 @@ func (c *checker) fieldOfSelf(object ast.BLangActionOrExpression, name string) (
 }
 
 func (c *checker) fieldReference(before varSet, field model.SymbolRef, name string, node ast.Node) {
-	if !before.contains(field) {
+	if !c.vars.contains(before, field) {
 		c.ctx.SemanticError("field '"+name+"' may not be initialized", node.GetPosition())
 	}
 }
@@ -289,11 +286,8 @@ func (c *checker) annotationAccess(before varSet, e *ast.BLangAnnotAccessExpr) v
 	if ref, ok := e.Expr.(ast.BNodeWithSymbol); ok && c.ctx.SymbolKind(ref.Symbol()) == model.SymbolKindType {
 		return after
 	}
-	for _, v := range c.module.annotations {
-		if !after.contains(v) {
-			c.ctx.SemanticError(annotationMessage, e.GetPosition())
-			break
-		}
+	if after.lacksAnyOf(c.module.annotations) {
+		c.ctx.SemanticError(annotationMessage, e.GetPosition())
 	}
 	return after
 }
@@ -365,7 +359,7 @@ func (c *checker) invocation(before varSet, e *ast.BLangInvocation) varSet {
 	switch {
 	case c.ctx.SymbolKind(sym) != model.SymbolKindFunction:
 		// functionValueCallExpr
-		if !before.contains(sym) {
+		if !c.vars.contains(before, sym) {
 			c.ctx.SemanticError("variable may not be initialized", e.GetPosition())
 		}
 		c.requireModuleVars(after, errors, e, functionValueMessage)
@@ -458,20 +452,14 @@ func (c *checker) queryClause(before varSet, clause ast.BLangNode) varSet {
 // inThisModule reports whether sym is declared in the module being checked. A dependently-typed function is
 // instantiated in the module that calls it, but belongs to the module of the function that it instantiates.
 func (c *checker) inThisModule(sym model.SymbolRef) bool {
-	return c.ctx.SymbolPackage(c.ctx.PolymorphicSymbol(sym)) == c.module.pkg
+	return c.ctx.SymbolPackage(c.ctx.PolymorphicSymbol(sym)) == c.pkg
 }
 
 // requireModuleVars reports node, which runs code that may be of this module, unless every module variable is in before.
 // errorsBefore is the value of moduleCodeErrors before the operands of node were checked.
 func (c *checker) requireModuleVars(before varSet, errorsBefore int, node ast.Node, message string) {
-	if c.moduleCodeErrors != errorsBefore {
-		return
-	}
-	for _, v := range before.missing {
-		if c.module.all[v] {
-			c.ctx.SemanticError(message, node.GetPosition())
-			c.moduleCodeErrors++
-			return
-		}
+	if c.moduleCodeErrors == errorsBefore && before.lacksAnyOf(c.module.all) {
+		c.ctx.SemanticError(message, node.GetPosition())
+		c.moduleCodeErrors++
 	}
 }
