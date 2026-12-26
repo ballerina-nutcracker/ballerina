@@ -227,8 +227,6 @@ inductive Operation where
   | checkpanicExpr
   /-- `xml-filter-expr`. -/
   | xmlFilterExpr
-  /-- `xml-step-expr`. -/
-  | xmlStepExpr
   /-- `start-action` of a function of this module. Its operands are those of the call. The call itself is not one, since
   it runs on another strand, so a call that returns `never` does not make `start` one. -/
   | startHere
@@ -358,6 +356,10 @@ inductive C (V : Type) : Type where
   | nilConditionalExpr (a b : C V)
   /-- `ternary-conditional-expr`: `c ? a : b`. -/
   | ternaryConditionalExpr (c a b : C V)
+  /-- `xml-step-expr` `e/*` with a step extension: `e/*[i]` or `e/*.m(a)`. `extension` is what is evaluated for each
+  item of `e`: for `.m(a)`, a call of a language library method with the argument `a`. If `e` has no item, nothing in it
+  runs. Without an extension it is `none`. -/
+  | xmlStepExpr (e extension : C V)
   /-- `checking-expr` and `checking-action-or-expr` with `check`. -/
   | checkExpr (e : C V)
   /-- `trap-expr` and `trap-action-or-expr`. -/
@@ -489,6 +491,7 @@ def mayFail : C V → Bool
   | .logicalExpr a b => mayFail a || mayFail b
   | .nilConditionalExpr a b => mayFail a || mayFail b
   | .ternaryConditionalExpr c a b => mayFail c || mayFail a || mayFail b
+  | .xmlStepExpr e extension => mayFail e || mayFail extension
   | .checkExpr _ => true
   | .trapExpr e => mayFail e
   | .neverExpr e => mayFail e
@@ -553,6 +556,7 @@ def Fx : C V → VSet V → Fs V
   | .logicalExpr a b, s => (Fx a s).bind .normal fun n => (Fx b n).optional n
   | .nilConditionalExpr a b, s => (Fx a s).bind .normal fun n => (Fx b n).optional n
   | .ternaryConditionalExpr c a b, s => (Fx c s).bind .normal fun n => (Fx a n).meet (Fx b n)
+  | .xmlStepExpr e extension, s => (Fx e s).bind .normal fun n => .loop .any (.leave .normal n) (Fx extension n)
   | .checkExpr e, s => (Fx e s).check
   | .trapExpr e, s => (Fx e s).trapped s
   | .neverExpr e, s => (Fx e s).never
@@ -637,6 +641,8 @@ def failureSet : C V → VSet V → VSet V
   | .ternaryConditionalExpr c a b, s =>
       firstOf (mayFail c) (failureSet c s) (Fx c s)
         (failureSet a (Fx c s .normal) ∩ failureSet b (Fx c s .normal))
+  | .xmlStepExpr e extension, s =>
+      firstOf (mayFail e) (failureSet e s) (Fx e s) (failureSet extension (Fx e s .normal) ∩ Fx e s .normal)
   | .checkExpr e, s => failureSet e s
   | .trapExpr _, s => s
   | .neverExpr e, s => firstOf (mayFail e) (failureSet e s) (Fx e s) univ
@@ -763,6 +769,7 @@ def Gx (κ : V → VarKind) : C V → VSet V → Gs V
   | .logicalExpr a b, x => (Gx κ a x).bind .normal fun y => (Gx κ b y).optional y
   | .nilConditionalExpr a b, x => (Gx κ a x).bind .normal fun y => (Gx κ b y).optional y
   | .ternaryConditionalExpr c a b, x => (Gx κ c x).bind .normal fun y => (Gx κ a y).join (Gx κ b y)
+  | .xmlStepExpr e extension, x => (Gx κ e x).bind .normal (.loop .any (.leave .normal) (Gx κ extension))
   | .checkExpr e, x => (Gx κ e x).check
   | .trapExpr e, x => (Gx κ e x).bind .panic (.leave .normal)
   | .neverExpr e, x => (Gx κ e x).never

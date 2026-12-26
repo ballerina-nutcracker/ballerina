@@ -151,6 +151,24 @@ theorem trapped_reads_unassigned : ReadsUnassigned κL trapped empty := by
 theorem trapped_not_checked : ¬ Checked (rdOf κL) trapped empty :=
   fun h => no_unassigned_read _ empty empty (sub_refl _) h trapped_reads_unassigned
 
+/-- `int x; items/*.get(fatal()); return x;` -/
+def stepped : C Unit :=
+  .localNoInitVarDeclStmt x (.sequence
+    (.xmlStepExpr (.unchanged .literal) (.operation .functionCallImported stopCall)) (.returnStmt (.localRef x)))
+
+/-- **An XML step completes when there is no item.** `fatal()` never completes, but it runs once for each item, so the
+step completes when `items` is empty, and the program reads `x` with no value. -/
+theorem stepped_reads_unassigned : ReadsUnassigned κL stepped empty := by
+  refine ⟨_, empty, ?_, rfl⟩
+  show Gx κL (.sequence _ (.returnStmt (.localRef x))) (empty \ ofList [x]) .unassignedRead empty
+  rw [empty_diff]
+  exact Or.inr ⟨empty, Or.inr ⟨empty, ⟨rfl, rfl⟩, Gs.loop.done (by decide) ⟨rfl, rfl⟩⟩,
+    Or.inl ⟨by decide, Or.inr ⟨rfl, id⟩, rfl⟩⟩
+
+/-- So the check rejects it. -/
+theorem stepped_not_checked : ¬ Checked (rdOf κL) stepped empty :=
+  fun h => no_unassigned_read _ empty empty (sub_refl _) h stepped_reads_unassigned
+
 end NeverExample
 
 /-- **What the compiler must guarantee.** If `e` has no run that completes, then `neverExpr e` has exactly the runs

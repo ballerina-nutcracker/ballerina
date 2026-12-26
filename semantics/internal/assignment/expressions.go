@@ -378,14 +378,17 @@ func (c *checker) invocation(before varSet, e *ast.BLangInvocation) varSet {
 	return after
 }
 
+// xmlStep checks an XML step expression. Its extensions run once for each item, possibly never, so what is assigned
+// after it is what is assigned after the XML value.
 func (c *checker) xmlStep(before varSet, e *ast.BLangXMLStepExpression) varSet {
 	after := c.expression(before, e.Expression).after
+	current := after
 	for _, extension := range e.Extensions {
 		switch extension := extension.(type) {
 		case *ast.BLangXMLStepIndexExtend:
-			after = c.expression(after, extension.Expression).after
+			current = c.expression(current, extension.Expression).after
 		case *ast.BLangXMLStepMethodCallExtend:
-			after = expressionOperands(c, after, extension.Invocation.ArgExprs)
+			current = expressionOperands(c, current, extension.Invocation.ArgExprs)
 		case *ast.BLangXMLStepFilterExtend:
 		default:
 			c.ctx.InternalError("unexpected xml step extension", extension.GetPosition())

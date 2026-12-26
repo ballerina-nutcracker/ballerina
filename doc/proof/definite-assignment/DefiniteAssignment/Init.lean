@@ -181,6 +181,7 @@ def SortEdge (v : V) : C V → Prop
   | .letExpr _ value body => SortEdge v value ∨ SortEdge v body
   | .logicalExpr a b => SortEdge v a ∨ SortEdge v b
   | .nilConditionalExpr a b => SortEdge v a ∨ SortEdge v b
+  | .xmlStepExpr e extension => SortEdge v e ∨ SortEdge v extension
   | .ternaryConditionalExpr c a b => SortEdge v c ∨ SortEdge v a ∨ SortEdge v b
   | .checkExpr e => SortEdge v e
   | .trapExpr e => SortEdge v e
@@ -432,6 +433,7 @@ def ImportsOnly : C V → Prop
   | .letExpr _ value body => ImportsOnly value ∧ ImportsOnly body
   | .logicalExpr a b => ImportsOnly a ∧ ImportsOnly b
   | .nilConditionalExpr a b => ImportsOnly a ∧ ImportsOnly b
+  | .xmlStepExpr e extension => ImportsOnly e ∧ ImportsOnly extension
   | .ternaryConditionalExpr c a b => ImportsOnly c ∧ ImportsOnly a ∧ ImportsOnly b
   | .checkExpr e => ImportsOnly e
   | .trapExpr e => ImportsOnly e

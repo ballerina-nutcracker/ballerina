@@ -254,6 +254,7 @@ Every other way of leaving is that of `e`, so `trap fatal()` still completes, wh
 | `stopCheck_checked`, `stopCall_checked` | The check accepts both. |
 | `mayStop_reads_unassigned`, `mayStop_not_checked` | With `check g()`, where `g` returns `error?`, the program reads `x` with no value, and the check rejects it. |
 | `trapped_reads_unassigned`, `trapped_not_checked` | `int x; error e = trap fatal(); return x;` reads `x` with no value, and the check rejects it. |
+| `stepped_reads_unassigned`, `stepped_not_checked` | `int x; xml r = items/*.get(fatal()); return x;` reads `x` with no value when `items` is empty, since the argument runs once for each item, and the check rejects it. |
 | `Gx_never_check`, `Fx_never_check` | An always-failing `check e` is `fail e`, at runtime and in the rule. |
 | `Gx_never_checkpanic`, `Fx_never_checkpanic` | An always-failing `checkpanic e` is `panic e`. |
 | `neverExpr_exact` | If `e` has no run that completes, `neverExpr e` has exactly its runs. |
@@ -614,9 +615,9 @@ proves this about the program `int v; if cond { v = 1; } else { } use(v);`:
 | `program_not_checked` | The real check rejects the program. |
 | `fixedProgram_checked` | With `v = 1` on every path, the real check accepts it. |
 
-`mutation_test.py` makes one rule wrong in a temporary copy of the project and runs the build. It covers 105 wrong
+`mutation_test.py` makes one rule wrong in a temporary copy of the project and runs the build. It covers 107 wrong
 rules, in `if-else`, conditions, declarations, both match constructs, expressions that never complete, `while`,
-`foreach`, `trap`, the failure set, `on fail`, `return`, scope exit, each kind of reference, a bare `self`, compound
+`foreach`, XML steps, `trap`, the failure set, `on fail`, `return`, scope exit, each kind of reference, a bare `self`, compound
 assignment, calls, function references, module initialization, services, record and error defaults, annotation values,
 configurable defaults, the imports-only rule and parameter defaults, and the build rejects all of them. Dropping a
 restriction from the imports-only rule breaks `importsOnly_sound` or `checked_of_importsOnly` itself. A failed build

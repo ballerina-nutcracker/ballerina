@@ -50,6 +50,7 @@ def Checked (rd : Defined → VSet V) : C V → VSet V → Prop
       Checked rd value (s \ ofList vs) ∧ Checked rd body (F value (s \ ofList vs) ∪ ofList vs)
   | .logicalExpr a b, s => Checked rd a s ∧ Checked rd b (F a s)
   | .nilConditionalExpr a b, s => Checked rd a s ∧ Checked rd b (F a s)
+  | .xmlStepExpr e extension, s => Checked rd e s ∧ Checked rd extension (F e s)
   | .ternaryConditionalExpr c a b, s => Checked rd c s ∧ Checked rd a (F c s) ∧ Checked rd b (F c s)
   | .checkExpr e, s => Checked rd e s
   | .trapExpr e, s => Checked rd e s
@@ -334,6 +335,12 @@ theorem checked_safe (c : C V) : ∀ s x, s ⊆ x → Checked (rdOf κ) c s → 
     exact Safe.bind (ihc s x h hc.1) fun y hy =>
       have hsy := Fx_sound c s x h .normal y hy
       Safe.join (iha _ y hsy hc.2.1) (ihb _ y hsy hc.2.2)
+  | xmlStepExpr e extension ihe ihx =>
+    intro s x h hc
+    exact Safe.bind (ihe s x h hc.1) fun y hy =>
+      Safe.loop (k := .any) (A := .leave .normal (F e s)) (sub_refl _) (Fx_ext extension _)
+        (fun _ hx' => Sound.leave .normal hx') (Fx_sound extension _) (fun x' _ => Safe.leave x' (by decide))
+        (fun x' hx' => ihx (F e s) x' hx' hc.2) y (Fx_sound e s x h .normal y hy)
   | checkExpr e ih => intro s x h hc; exact Safe.check (ih s x h hc)
   | trapExpr e ih =>
     intro s x h hc

@@ -170,6 +170,26 @@ var f = function () returns int
 x = 1;          // too late for f
 ```
 
+### If E is an XML step with an extension, `E1/*[E2]` or `E1/*.m(E2, …, En)`
+
+- x is definitely assigned before E1 iff x is definitely assigned before E.
+- x is definitely assigned before E2 iff x is definitely assigned after E1, and before Ei iff x is definitely assigned
+  after Ei-1, for i in 3, …, n.
+- x is definitely assigned after E iff x is definitely assigned after E1. (E2, …, En are evaluated for each item that E1
+  gives, and there may be none.)
+
+The same rule applies to the steps `/<n>` and `/**/<n>`, and to a step with several extensions, whose operands are
+evaluated in order.
+
+Lean: `xmlStepExpr` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean);
+`stepped_not_checked` in [Never.lean](../proof/definite-assignment/DefiniteAssignment/Never.lean).
+
+```ballerina
+int x;
+xml r = items/*.get(fatal()); // fatal returns never
+_ = x;          // error: items may be empty
+```
+
 ### If E has any other form with operands E1, …, En
 
 - x is definitely assigned before E1 iff x is definitely assigned before E.
@@ -179,7 +199,7 @@ x = 1;          // too late for f
 
 This covers list, mapping, table, object and error constructors, templates, member and field access, calls, `new`,
 method references, type casts, `typeof`, `is`, `checkpanic`, the arithmetic, bitwise, shift, range, relational,
-equality and unary operators, XML navigation, `start`, `wait`, send, receive, `flush` and `commit`.
+equality and unary operators, XML filters, XML steps without an extension, `start`, `wait`, send, receive, `flush` and `commit`.
 
 The operands of `start f(E1, …, En)` are those of the call, not the call itself. The call runs on another strand, so
 that its static type is `never` does not matter.

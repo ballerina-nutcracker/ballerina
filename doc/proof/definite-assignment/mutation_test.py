@@ -191,6 +191,20 @@ MUTATIONS = [
         "| .foreachStmt vs e body, s => (Fx e s).bind .normal fun n => .bound vs n (Fx body)",
     ),
     (
+        "xml step: the extension always runs",
+        "what the extension of an XML step assigns counts after the step, as if the XML value always had an item",
+        "DefiniteAssignment/Constructs.lean",
+        "  | .xmlStepExpr e extension, s => (Fx e s).bind .normal fun n => .loop .any (.leave .normal n) (Fx extension n)",
+        "  | .xmlStepExpr e extension, s => (Fx e s).bind .normal (Fx extension)",
+    ),
+    (
+        "xml step: the extension is not checked",
+        "an extension of an XML step may read any variable",
+        "DefiniteAssignment/References.lean",
+        "  | .xmlStepExpr e extension, s => Checked rd e s ∧ Checked rd extension (F e s)",
+        "  | .xmlStepExpr e _, s => Checked rd e s",
+    ),
+    (
         "trap: ignores the panic",
         "after `trap e`, everything e assigns before its end counts as assigned",
         "DefiniteAssignment/Constructs.lean",

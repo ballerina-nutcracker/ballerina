@@ -108,6 +108,10 @@ theorem Fx_and_failureSet_ext (c : C V) : (∀ s, Ext s (Fx c s)) ∧ ∀ s, s �
     refine ⟨?_, ?_⟩
     · intro s; exact Ext.bind .normal (ihc.1 s) (Ext.meet (iha.1 _) (ihb.1 _))
     · intro s; exact sub_firstOf (ihc.1 s) (ihc.2 s) (sub_trans (ihc.1 s .normal) (sub_inter (iha.2 _) (ihb.2 _)))
+  | xmlStepExpr e extension ihe ihx =>
+    refine ⟨?_, ?_⟩
+    · intro s; exact Ext.bind .normal (ihe.1 s) (Ext.loop .any (Ext.leave .normal _) (ihx.1 _))
+    · intro s; exact sub_firstOf (ihe.1 s) (ihe.2 s) (sub_trans (ihe.1 s .normal) (sub_inter (ihx.2 _) (sub_refl _)))
   | checkExpr e ih =>
     refine ⟨?_, ?_⟩
     · intro s; exact Ext.check (ih.1 s)
@@ -355,6 +359,10 @@ theorem failureSet_under (c : C V) : ∀ s, Under (failureSet c s) (Fx c s) := b
   | ternaryConditionalExpr c a b ihc iha ihb =>
     intro s
     exact Under.first (ihc s) (Ext.meet (Fx_ext _ _) (Fx_ext _ _)) (Under.meet (iha _) (ihb _))
+  | xmlStepExpr e extension ihe ihx =>
+    intro s
+    exact Under.first (ihe s) (Ext.loop .any (Ext.leave .normal _) (Fx_ext _ _))
+      ⟨fun v hv => ⟨trivial, (ihx _).1 v hv.1⟩, fun v hv => hv.2⟩
   | checkExpr e ih =>
     intro s
     exact Under.check (ih s)
@@ -564,6 +572,10 @@ theorem Fx_sound (c : C V) : ∀ s x, s ⊆ x → Sound (Fx c s) (Gx κ c x) := 
   | ternaryConditionalExpr c a b ihc iha ihb =>
     intro s x h
     exact Sound.bind .normal (ihc s x h) fun y hy => Sound.meet (iha _ y hy) (ihb _ y hy)
+  | xmlStepExpr e extension ihe ihx =>
+    intro s x h
+    exact Sound.bind .normal (ihe s x h) fun y hy =>
+      Sound.loop (sub_refl _) (Fx_ext extension _) (fun _ hx' => Sound.leave .normal hx') (ihx _) y hy
   | checkExpr e ih => intro s x h; exact Sound.check (ih s x h)
   | trapExpr e ih =>
     intro s x h; exact Sound.trapped (Fx_ext e s) (ih s x h)

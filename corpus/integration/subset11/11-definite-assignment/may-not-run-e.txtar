@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:26:26
+   |
+26 |     io:println(selected, x); // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:33:23
+   |
+33 |     io:println(pairs, x); // @error
+   |                       ^
