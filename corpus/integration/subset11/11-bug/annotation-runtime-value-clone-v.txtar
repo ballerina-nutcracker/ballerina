@@ -1,0 +1,17 @@
+-- stdout --
+{"list":[1,2],"nested":{}}
+true
+true
+true
+{"list":[1,2],"nested":{"a":[1,2],"b":[2]}}
+true
+true
+{"list":[1,2],"nested":{}}
+true
+true
+true
+{"list":[5]}
+true
+true
+[1,2,3]
+-- stderr --
