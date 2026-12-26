@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> deferred-panic-e.bal:24:16
+   |
+24 |     io:println(x); // @error
+   |                ^
