@@ -57,7 +57,7 @@ class Greeter {
     }
   }
 
-  resource get greeting Greeter.$resource$get$0() -> string{
+  resource get greeting Greeter.$resource$get$greeting() -> string{
     bb0 {
       %2 = createLatch() -> bb1;
     }
@@ -131,7 +131,7 @@ main() -> nil{
   bb11 {
     greeter = %16;
     %19 = ConstantLoad greeting
-    %20 = greeter->[%19].get() -> bb12;
+    %20 = greeter->[%19].$resource$get$greeting() -> bb12;
   }
   bb12 {
     greeting = %20;

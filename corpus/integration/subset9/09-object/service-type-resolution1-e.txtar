@@ -6,11 +6,11 @@ error[SEMANTIC_ERROR]: cannot derive a service type satisfying all listeners
 57 | service on intValueListener, stringValueListener { // @error listener service types have an empty intersection
    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-error[SEMANTIC_ERROR]: resource path parameter type must be a subtype of anydata
-  --> service-type-resolution1-e.bal:63:33
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'any'
+  --> service-type-resolution1-e.bal:63:34
    |
-63 |     resource function get items/[any path]() { // @error resource path parameter is not anydata
-   |                                 ^^^^^^^^^^
+63 |     resource function get items/[any path]() { // @error resource path parameter type is not a subtype of int|string|float|boolean|decimal
+   |                                  ^^^
 
 error[SEMANTIC_ERROR]: service definition is empty
   --> service-type-resolution1-e.bal:67:1

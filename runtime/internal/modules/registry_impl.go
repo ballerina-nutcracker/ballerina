@@ -73,6 +73,7 @@ func buildClassTemplate(def *bir.BIRClassDef) *ClassTemplate {
 				segs[j] = values.ResourcePathSegmentDef{Ty: seg.Ty}
 			}
 			copied[i] = values.ResourceEntry{
+				MemberName:        entry.MemberName,
 				PathSegments:      segs,
 				RestSegmentTy:     entry.RestSegmentTy,
 				FunctionLookupKey: entry.Fn.FunctionLookupKey,

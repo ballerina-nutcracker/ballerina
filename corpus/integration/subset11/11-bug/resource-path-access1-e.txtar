@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: no matching resource method 'get'
+  --> resource-path-access1-e.bal:23:13
+   |
+23 |     int a = c->/missing; // @error
+   |             ^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: no matching resource method 'get'
+  --> resource-path-access1-e.bal:24:13
+   |
+24 |     int b = c->/items/["x"]; // @error
+   |             ^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: no matching resource method 'get'
+  --> resource-path-access1-e.bal:25:14
+   |
+25 |     int c2 = c->/items/[300]; // @error
+   |              ^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: no matching resource method 'put'
+  --> resource-path-access1-e.bal:26:13
+   |
+26 |     int e = c->/items.put(1); // @error
+   |             ^^^^^^^^^^^^^^^^

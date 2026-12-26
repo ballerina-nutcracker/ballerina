@@ -80,6 +80,8 @@ After the constant pool, the package data follows:
 +------------------+
 | Global Variables | See Global Variables
 +------------------+
+| Class Defs       | See Class Definitions
++------------------+
 | Functions        | See Functions
 +------------------+
 ```
@@ -97,6 +99,33 @@ After the constant pool, the package data follows:
 |   Flags          | int64
 |   Origin         | uint8
 |   Type CP        | int32 (currently -1, not implemented)
++------------------+
+```
+
+### Class Definitions
+
+```
++------------------+
+| Count            | int64 (number of class definitions)
++------------------+
+| For each class:  |
+|   Name CP        | int32
+|   Lookup Key CP  | int32
+|   Annotations    | annotation values
+|   Field Count    | int64
+|   For each field: name CP (int32), type
+|   Method Count   | int64 (VTable, sorted by name)
+|   For each method: name CP (int32), function
+|   Accessor Count | int64 (RTable, sorted by accessor)
+|   For each accessor: |
+|     Accessor CP  | int32
+|     Entry Count  | int64
+|     For each resource method: |
+|       Member Name CP | int32 (object member name, semtypes.ResourceMemberName)
+|       Segment Count  | int64
+|       Segment Types  | type per path segment
+|       Rest Type      | type (never when there is no rest segment)
+|       Function       | function
 +------------------+
 ```
 
@@ -349,7 +378,7 @@ Calls and start actions contain a concrete call-data struct. Its kind enum selec
 +-----------------------+
 ```
 
-Function, function-pointer, and method variant data contains the callee package, call name, and function lookup key. Function-pointer calls also contain the function-value operand, while method calls contain the receiver operand. Resource-call variant data contains the receiver operand, method name, and resource path operands.
+Function, function-pointer, and method variant data contains the callee package, call name, and function lookup key. Function-pointer calls also contain the function-value operand, while method calls contain the receiver operand. Resource-call variant data contains the receiver operand, method name (the accessor), the member name of the statically selected resource method (`semtypes.ResourceMemberName`), and resource path operands. The runtime dispatches a resource call to the receiver's resource method with that member name.
 
 A synchronous call terminator contains this struct followed by an optional result operand and continuation block. `ASYNC_CALL` contains the same struct followed by the isolated flag, future result operand, and continuation block.
 

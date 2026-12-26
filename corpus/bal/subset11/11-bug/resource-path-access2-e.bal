@@ -14,16 +14,14 @@
 // specific language governing permissions and limitations
 // under the License.
 
-type ClientObject client object {
-    resource function get name() returns string;
+type Items client object {
+    resource function get items/[byte id]() returns int;
 };
 
-client class Impl { // @error implementing included resource declarations is not implemented
-    *ClientObject;
-
-    resource function get name() returns string {
-        return "x";
-    }
+// The result of a client resource access through an object type is the resource's return type.
+function use(Items c) {
+    string d = c->/items/[1]; // @error
+    _ = d;
 }
 
 public function main() {

@@ -1,0 +1,32 @@
+(C
+  (C.$resource$get$0
+    (bb0 () ()
+      (var-def (position 19:9 19:27)
+        (variable (position 19:9 19:27) values (position 19:15 19:21) (type
+          (array-type (position 19:9 19:14)
+            (value-type (position 19:9 19:12) int) dimensions: 1 ([]))) (expr
+          (list-constructor-expr (position 19:24 19:26)))))
+      (return (position 20:9 20:27)
+        (index-based-access (position 20:16 20:26)
+          (simple-var-ref (position 20:16 20:22) values (position 20:16 20:22))
+          (simple-var-ref (position 20:23 20:25) id (position 20:23 20:25))))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 26:5 26:15)
+      (variable (position 26:5 26:15) c (position 26:7 26:8) (type
+        (user-defined-type (position 26:5 26:6) C (position 26:5 26:6))) (expr
+        (new (position 26:11 26:14) ()))))
+    (var-def (position 27:5 27:26)
+      (variable (position 27:5 27:26) v (position 27:9 27:10) (type
+        (value-type (position 27:5 27:8) int)) (expr
+        (client-resource-access (position 27:13 27:25) get expr:
+          (simple-var-ref (position 27:13 27:14) c (position 27:13 27:14)) name:boom (position 27:17 27:21) computed: (position 27:22 27:25)
+          (literal (position 27:23 27:24) 1)))))
+    (assignment (position 28:5 28:11)
+      (wildcard-binding-pattern (position 28:5 28:6))
+      (simple-var-ref (position 28:9 28:10) v (position 28:9 28:10)))
+  )
+)

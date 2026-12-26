@@ -633,10 +633,10 @@ func TestObjectResourceMethod(t *testing.T) {
 	od := NewObjectDefinition()
 	methodTy := funcHelper(env, createTupleType(env), Nil)
 	ty := od.Define(env, ObjectQualifiersFrom(false, false, NetworkQualifierService), []Member{
-		{Name: "get", ValueType: methodTy, Kind: MemberKindResourceMethod, Visibility: VisibilityPublic, Immutable: true},
+		{Name: ResourceMemberName("get", nil), ValueType: methodTy, Kind: MemberKindResourceMethod, Visibility: VisibilityPublic, Immutable: true},
 	})
 	actual := ToString(cx, ty)
-	expected := "service object { public resource function get() returns nil }"
+	expected := "service object { public resource function get .() returns nil }"
 	if actual != expected {
 		t.Errorf("got %q expected %q", actual, expected)
 	}
