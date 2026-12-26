@@ -1,0 +1,40 @@
+(main
+  (bb0 () ()
+    (var-def (position 33:5 33:37)
+      (variable (position 33:5 33:37) t (position 33:9 33:10) (type
+        (user-defined-type (position 33:5 33:8) Tbl (position 33:5 33:8))) (expr
+        (table-constructor-expr (position 33:13 33:36)
+          (mapping-constructor-expr (position 33:20 33:35)
+            (key-value (position 33:21 33:26)
+              (key (position 33:21 33:23)
+                (literal (position 33:21 33:23) id))
+              (literal (position 33:25 33:26) 1))
+            (key-value (position 33:28 33:34)
+              (key (position 33:28 33:29)
+                (literal (position 33:28 33:29) v))
+              (literal (position 33:31 33:34) a)))))))
+    (expression-stmt (position 34:5 34:22)
+      (invocation (position 34:5 34:21) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (index-based-access (position 34:16 34:20)
+          (simple-var-ref (position 34:16 34:17) t (position 34:16 34:17))
+          (literal (position 34:18 34:19) 1)))))
+    (var-def (position 35:5 35:32)
+      (variable (position 35:5 35:32) n (position 35:10 35:11) (type
+        (user-defined-type (position 35:5 35:9) Node (position 35:5 35:9))) (expr
+        (mapping-constructor-expr (position 35:14 35:31)
+          (key-value (position 35:15 35:27)
+            (key (position 35:15 35:23)
+              (literal (position 35:15 35:23) children))
+            (list-constructor-expr (position 35:25 35:27)))
+          (key-value (position 35:29 35:30)
+            (key (position 35:29 35:30)
+              (literal (position 35:29 35:30) t))
+            (simple-var-ref (position 35:29 35:30) t (position 35:29 35:30)))))))
+    (expression-stmt (position 36:5 36:24)
+      (invocation (position 36:5 36:23) io (position 36:5 36:7) println (position 36:8 36:15) (
+        (index-based-access (position 36:16 36:22)
+          (field-based-access (position 36:16 36:19) t (position 36:18 36:19)
+            (simple-var-ref (position 36:16 36:17) n (position 36:16 36:17)))
+          (literal (position 36:20 36:21) 1)))))
+  )
+)

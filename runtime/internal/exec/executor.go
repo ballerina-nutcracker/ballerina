@@ -189,6 +189,13 @@ func execInstruction(ctx *extern.Context, inst bir.BIRNonTerminator, frame *Fram
 		execNewArray(ctx, v, frame)
 	case *bir.NewMap:
 		execNewMap(ctx, v, frame)
+	case *bir.NewTable:
+		switch v.Kind {
+		case bir.InstructionKindNewGenericTable:
+			execNewGenericTable(ctx, v, frame)
+		default:
+			panic(fmt.Sprintf("unexpected table instruction kind %d", v.Kind))
+		}
 	case *bir.NewError:
 		execNewError(ctx, v, frame)
 	case *bir.NewObject:
@@ -221,6 +228,8 @@ func execInstruction(ctx *extern.Context, inst bir.BIRNonTerminator, frame *Fram
 			execStringLoad(ctx, v, frame)
 		case bir.InstructionKindXMLLoad:
 			execXMLLoad(ctx, v, frame)
+		case bir.InstructionKindTableLoad:
+			execTableLoad(ctx, v, frame)
 		default:
 			fmt.Printf("UNKNOWN_FIELD_ACCESS_KIND(%d)\n", v.GetKind())
 		}

@@ -43,6 +43,10 @@ func clone(value BalValue, seen map[BalValue]BalValue) BalValue {
 		if v.isReadonly {
 			return v
 		}
+	case Table:
+		if v.IsReadonly() {
+			return v
+		}
 	case XMLValue:
 		if v.Readonly() {
 			return v
@@ -58,6 +62,8 @@ func clone(value BalValue, seen map[BalValue]BalValue) BalValue {
 		return cloneMap(v, seen)
 	case *List:
 		return cloneList(v, seen)
+	case Table:
+		return cloneTable(v, seen)
 	default:
 		return cloneXML(v.(XMLValue), seen)
 	}
@@ -79,6 +85,16 @@ func cloneList(l *List, seen map[BalValue]BalValue) *List {
 	cloned.elems = make([]BalValue, len(l.elems))
 	for i, elem := range l.elems {
 		cloned.elems[i] = clone(elem, seen)
+	}
+	return cloned
+}
+
+func cloneTable(t Table, seen map[BalValue]BalValue) Table {
+	rows := make([]*Map, t.Len())
+	cloned := t.withRows(rows)
+	seen[t] = cloned
+	for i := range rows {
+		rows[i] = clone(t.Member(i), seen).(*Map)
 	}
 	return cloned
 }

@@ -1,0 +1,10 @@
+-- stdout --
+{"id":1,"name":"a"}
+true
+{"id":2,"name":"b"}
+{"id":2,"name":"b"}
+{"id":1,"code":"y","name":"q"}
+true
+{"id":1,"code":"x","name":"p"}
+[{"id":1,"name":"a"},{"id":2,"name":"changed"}]
+-- stderr --

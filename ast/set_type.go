@@ -62,6 +62,8 @@ func SetType(node BLangActionOrExpression, ty semtypes.SemType) {
 		n.Ty = ty
 	case *BLangMappingConstructorExpr:
 		n.Ty = ty
+	case *BLangTableConstructorExpr:
+		n.Ty = ty
 	case *BLangErrorConstructorExpr:
 		n.Ty = ty
 	case *BLangNewExpression:

@@ -1,0 +1,172 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
+  (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) table (position unknown) (as lang.table (position <built-in>)))
+  (import-package (position unknown) ballerina (position 28:26 28:35) lang (position 28:26 28:35) value (position 28:26 28:35) (as lang.value (position 28:26 28:35)))
+  (type-definition (position 19:1 22:4) R (position 19:6 19:7)
+    (record-type (position 19:8 22:3)
+      (field (position 20:5 20:21) id readonly
+        (value-type (position 20:14 20:17) int))
+      (field (position 21:5 21:17) name
+        (value-type (position 21:5 21:11) string))))
+  (function (position 26:1 48:2) main (position 26:17 26:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 26:24 48:2)
+      (var-def (position 27:5 27:53)
+        (variable (position 27:5 27:53) t (position 27:22 27:23) (type
+          (table-type (position 27:5 27:21)
+            (user-defined-type (position 27:11 27:12) R (position 27:11 27:12))
+            (key-specifier id))) (expr
+          (table-constructor-expr (position 27:26 27:52)
+            (mapping-constructor-expr (position 27:33 27:51)
+              (key-value (position 27:34 27:39)
+                (key (position 27:34 27:36)
+                  (literal (position 27:34 27:36) id))
+                (literal (position 27:38 27:39) 1))
+              (key-value (position 27:41 27:50)
+                (key (position 27:41 27:45)
+                  (literal (position 27:41 27:45) name))
+                (literal (position 27:47 27:50) a)))))))
+      (var-def (position 28:5 28:36)
+        (variable (position 28:5 28:36) c (position 28:22 28:23) (type
+          (table-type (position 28:5 28:21)
+            (user-defined-type (position 28:11 28:12) R (position 28:11 28:12))
+            (key-specifier id))) (expr
+          (invocation (position 28:26 28:35) lang.value (position 28:26 28:35) clone (position 28:28 28:33) (
+            (simple-var-ref (position 28:26 28:27) t (position 28:26 28:27)))))))
+      (expression-stmt (position 29:5 29:24)
+        (invocation (position 29:5 29:23) io (position 29:5 29:7) println (position 29:8 29:15) (
+          (binary-expr (position 29:16 29:22) ==
+            (simple-var-ref (position 29:16 29:17) c (position 29:16 29:17))
+            (simple-var-ref (position 29:21 29:22) t (position 29:21 29:22))))))
+      (expression-stmt (position 30:5 30:25)
+        (invocation (position 30:5 30:24) io (position 30:5 30:7) println (position 30:8 30:15) (
+          (binary-expr (position 30:16 30:23) ===
+            (simple-var-ref (position 30:16 30:17) c (position 30:16 30:17))
+            (simple-var-ref (position 30:22 30:23) t (position 30:22 30:23))))))
+      (var-def (position 31:5 31:15)
+        (variable (position 31:5 31:15) v (position 31:9 31:10) (type
+          (value-type (position 31:5 31:8) any)) (expr
+          (simple-var-ref (position 31:13 31:14) c (position 31:13 31:14)))))
+      (expression-stmt (position 32:5 32:39)
+        (invocation (position 32:5 32:38) io (position 32:5 32:7) println (position 32:8 32:15) (
+          (type-test-expr is (position 32:16 32:37)
+            (simple-var-ref (position 32:16 32:17) v (position 32:16 32:17))
+            (table-type (position 32:21 32:37)
+              (user-defined-type (position 32:27 32:28) R (position 32:27 32:28))
+              (key-specifier id))))))
+      (var-def (position 34:20 34:21)
+        (variable (position 34:20 34:21) $desugar$0 (position <built-in>) (expr
+          (simple-var-ref (position 34:20 34:21) c (position 34:20 34:21)))))
+      (var-def (position 34:20 34:21)
+        (variable (position 34:20 34:21) $desugar$1 (position <built-in>) (expr
+          (invocation (position 34:20 34:21) lang.table (position <built-in>) toArray (position <built-in>) (
+            (simple-var-ref (position 34:20 34:21) $desugar$0 (position <built-in>)))))))
+      (var-def (position 34:20 34:21)
+        (variable (position 34:20 34:21) $desugar$2 (position <built-in>) (expr
+          (numeric-literal (position 34:20 34:21) 0))))
+      (var-def (position 34:20 34:21)
+        (variable (position 34:20 34:21) $desugar$3 (position <built-in>) (expr
+          (invocation (position 34:20 34:21) lang.array (position <built-in>) length (position <built-in>) (
+            (simple-var-ref (position 34:20 34:21) $desugar$1 (position <built-in>)))))))
+      (while (position 34:20 34:21)
+        (binary-expr (position 34:20 34:21) <
+          (simple-var-ref (position 34:20 34:21) $desugar$2 (position <built-in>))
+          (simple-var-ref (position 34:20 34:21) $desugar$3 (position <built-in>)))
+        (block-stmt (position 34:22 36:6)
+          (var-def (position 34:13 34:16)
+            (variable (position 34:13 34:16) r (position 34:15 34:16) (type
+              (user-defined-type (position 34:13 34:14) R (position 34:13 34:14))) (expr
+              (index-based-access (position 34:20 34:21)
+                (simple-var-ref (position 34:20 34:21) $desugar$1 (position <built-in>))
+                (simple-var-ref (position 34:20 34:21) $desugar$2 (position <built-in>))))))
+          (assignment (position 35:9 35:28)
+            (index-based-access (position 35:9 35:15)
+              (simple-var-ref (position 35:9 35:10) r (position 35:9 35:10))
+              (literal (position 35:9 35:15) name))
+            (literal (position 35:18 35:27) changed))
+          (assignment (position 34:20 34:21)
+            (simple-var-ref (position 34:20 34:21) $desugar$2 (position <built-in>))
+            (binary-expr (position 34:20 34:21) +
+              (simple-var-ref (position 34:20 34:21) $desugar$2 (position <built-in>))
+              (numeric-literal (position 34:20 34:21) 1))))
+        (on-fail (position 34:20 34:21)))
+      (expression-stmt (position 37:5 37:19)
+        (invocation (position 37:5 37:18) io (position 37:5 37:7) println (position 37:8 37:15) (
+          (simple-var-ref (position 37:16 37:17) t (position 37:16 37:17)))))
+      (expression-stmt (position 38:5 38:19)
+        (invocation (position 38:5 38:18) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:17) c (position 38:16 38:17)))))
+      (var-def (position 40:5 40:65)
+        (variable (position 40:5 40:65) ro (position 40:33 40:35) (type
+          (intersection-type (position 40:5 40:32)
+            (value-type (position 40:5 40:13) readonly)
+            (table-type (position 40:16 40:32)
+              (user-defined-type (position 40:22 40:23) R (position 40:22 40:23))
+              (key-specifier id)))) (expr
+          (table-constructor-expr (position 40:38 40:64)
+            (mapping-constructor-expr (position 40:45 40:63)
+              (key-value (position 40:46 40:51)
+                (key (position 40:46 40:48)
+                  (literal (position 40:46 40:48) id))
+                (literal (position 40:50 40:51) 2))
+              (key-value (position 40:53 40:62)
+                (key (position 40:53 40:57)
+                  (literal (position 40:53 40:57) name))
+                (literal (position 40:59 40:62) b)))))))
+      (var-def (position 41:5 41:50)
+        (variable (position 41:5 41:50) roc (position 41:33 41:36) (type
+          (intersection-type (position 41:5 41:32)
+            (value-type (position 41:5 41:13) readonly)
+            (table-type (position 41:16 41:32)
+              (user-defined-type (position 41:22 41:23) R (position 41:22 41:23))
+              (key-specifier id)))) (expr
+          (invocation (position 41:39 41:49) lang.value (position 41:39 41:49) clone (position 41:42 41:47) (
+            (simple-var-ref (position 41:39 41:41) ro (position 41:39 41:41)))))))
+      (expression-stmt (position 42:5 42:28)
+        (invocation (position 42:5 42:27) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (binary-expr (position 42:16 42:26) ===
+            (simple-var-ref (position 42:16 42:19) roc (position 42:16 42:19))
+            (simple-var-ref (position 42:24 42:26) ro (position 42:24 42:26))))))
+      (var-def (position 44:5 44:49)
+        (variable (position 44:5 44:49) holder (position 44:27 44:33) (type
+          (constrained-type (position 44:5 44:26)
+            (builtin-ref-type (position 44:5 44:26) map)
+            (table-type (position 44:9 44:25)
+              (user-defined-type (position 44:15 44:16) R (position 44:15 44:16))
+              (key-specifier id)))) (expr
+          (mapping-constructor-expr (position 44:36 44:48)
+            (key-value (position 44:37 44:41)
+              (key (position 44:37 44:38)
+                (literal (position 44:37 44:38) x))
+              (simple-var-ref (position 44:40 44:41) t (position 44:40 44:41)))
+            (key-value (position 44:43 44:47)
+              (key (position 44:43 44:44)
+                (literal (position 44:43 44:44) y))
+              (simple-var-ref (position 44:46 44:47) t (position 44:46 44:47)))))))
+      (var-def (position 45:5 45:56)
+        (variable (position 45:5 45:56) holderClone (position 45:27 45:38) (type
+          (constrained-type (position 45:5 45:26)
+            (builtin-ref-type (position 45:5 45:26) map)
+            (table-type (position 45:9 45:25)
+              (user-defined-type (position 45:15 45:16) R (position 45:15 45:16))
+              (key-specifier id)))) (expr
+          (invocation (position 45:41 45:55) lang.value (position 45:41 45:55) clone (position 45:48 45:53) (
+            (simple-var-ref (position 45:41 45:47) holder (position 45:41 45:47)))))))
+      (expression-stmt (position 46:5 46:55)
+        (invocation (position 46:5 46:54) io (position 46:5 46:7) println (position 46:8 46:15) (
+          (binary-expr (position 46:16 46:53) ===
+            (index-based-access (position 46:16 46:32)
+              (simple-var-ref (position 46:16 46:27) holderClone (position 46:16 46:27))
+              (literal (position 46:28 46:31) x))
+            (index-based-access (position 46:37 46:53)
+              (simple-var-ref (position 46:37 46:48) holderClone (position 46:37 46:48))
+              (literal (position 46:49 46:52) y))))))
+      (expression-stmt (position 47:5 47:40)
+        (invocation (position 47:5 47:39) io (position 47:5 47:7) println (position 47:8 47:15) (
+          (binary-expr (position 47:16 47:38) ===
+            (index-based-access (position 47:16 47:32)
+              (simple-var-ref (position 47:16 47:27) holderClone (position 47:16 47:27))
+              (literal (position 47:28 47:31) x))
+            (simple-var-ref (position 47:37 47:38) t (position 47:37 47:38)))))))))
