@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: invalid cycle detected for type definition Y
+  --> type-def-xml-cycle1-e.bal:19:1
+   |
+19 | type Y xml:Element|xml<Y>; // @error
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^
