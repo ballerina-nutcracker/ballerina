@@ -12,46 +12,45 @@
           (array-type (position 21:9 21:14)
             (value-type (position 21:9 21:12) int) dimensions: 1 ([])))
         (mapping-constructor-expr (position 21:25 21:27)))))
-  (type-definition (position 24:1 26:4) Defaulted (position 24:6 24:15)
-    (record-type (position 24:16 26:3)
-      (field (position 25:5 25:16) list
+  (type-definition (position 24:1 27:4) Defaulted (position 24:6 24:15)
+    (record-type (position 24:16 27:3)
+      (field (position 25:5 25:17) given
         (array-type (position 25:5 25:10)
-          (value-type (position 25:5 25:8) int) dimensions: 1 ([])))))
-  (type-definition (position 28:1 30:4) Markup (position 28:6 28:12)
-    (record-type (position 28:13 30:3)
-      (field (position 29:5 29:17) content
-        (value-type (position 29:5 29:8) xml))))
-  (annotation (position 32:1 32:37) info (position 32:17 32:21)
-    (user-defined-type (position 32:12 32:16) Info (position 32:12 32:16))
+          (value-type (position 25:5 25:8) int) dimensions: 1 ([])))
+      (field (position 26:5 26:22) list
+        (array-type (position 26:5 26:10)
+          (value-type (position 26:5 26:8) int) dimensions: 1 ([]))
+        (list-constructor-expr (position 26:18 26:21)
+          (literal (position 26:19 26:20) 5)))))
+  (type-definition (position 29:1 31:4) Markup (position 29:6 29:12)
+    (record-type (position 29:13 31:3)
+      (field (position 30:5 30:17) content
+        (value-type (position 30:5 30:8) xml))))
+  (annotation (position 33:1 33:37) info (position 33:17 33:21)
+    (user-defined-type (position 33:12 33:16) Info (position 33:12 33:16))
     (attach-point class)
     (attach-point type))
-  (annotation (position 33:1 33:40) defaulted (position 33:22 33:31)
-    (user-defined-type (position 33:12 33:21) Defaulted (position 33:12 33:21))
+  (annotation (position 34:1 34:40) defaulted (position 34:22 34:31)
+    (user-defined-type (position 34:12 34:21) Defaulted (position 34:12 34:21))
     (attach-point type))
-  (annotation (position 34:1 34:34) markup (position 34:19 34:25)
-    (user-defined-type (position 34:12 34:18) Markup (position 34:12 34:18))
+  (annotation (position 35:1 35:34) markup (position 35:19 35:25)
+    (user-defined-type (position 35:12 35:18) Markup (position 35:12 35:18))
     (attach-point type))
-  (var-def (position 36:1 36:20)
-    (variable (position 36:1 36:20) mut (position 36:7 36:10) (type
-      (array-type (position 36:1 36:6)
-        (value-type (position 36:1 36:4) int) dimensions: 1 ([]))) (expr
-      (list-constructor-expr (position 36:13 36:19)
-        (literal (position 36:14 36:15) 1)
-        (literal (position 36:17 36:18) 2)))))
-  (var-def (position 37:1 37:30)
-    (variable (position 37:1 37:30) fixed (position 37:18 37:23) (type
-      (intersection-type (position 37:1 37:17)
-        (value-type (position 37:1 37:9) readonly)
-        (array-type (position 37:12 37:17)
-          (value-type (position 37:12 37:15) int) dimensions: 1 ([])))) (expr
-      (list-constructor-expr (position 37:26 37:29)
-        (literal (position 37:27 37:28) 7)))))
-  (var-def (position 38:1 38:19)
-    (variable (position 38:1 38:19) fresh (position 38:7 38:12) (type
-      (array-type (position 38:1 38:6)
-        (value-type (position 38:1 38:4) int) dimensions: 1 ([]))) (expr
-      (list-constructor-expr (position 38:15 38:18)
-        (literal (position 38:16 38:17) 5)))))
+  (var-def (position 37:1 37:20)
+    (variable (position 37:1 37:20) mut (position 37:7 37:10) (type
+      (array-type (position 37:1 37:6)
+        (value-type (position 37:1 37:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 37:13 37:19)
+        (literal (position 37:14 37:15) 1)
+        (literal (position 37:17 37:18) 2)))))
+  (var-def (position 38:1 38:30)
+    (variable (position 38:1 38:30) fixed (position 38:18 38:23) (type
+      (intersection-type (position 38:1 38:17)
+        (value-type (position 38:1 38:9) readonly)
+        (array-type (position 38:12 38:17)
+          (value-type (position 38:12 38:15) int) dimensions: 1 ([])))) (expr
+      (list-constructor-expr (position 38:26 38:29)
+        (literal (position 38:27 38:28) 7)))))
   (type-definition (position 40:1 41:12) A (position 41:6 41:7)
     (annotation-attachment (position 40:1 40:18) info (position 40:2 40:6)
       (mapping-constructor-expr (position 40:7 40:18)
@@ -100,12 +99,12 @@
           (simple-var-ref (position 52:14 52:19) fixed (position 52:14 52:19)))))
     (value-type (position 53:12 53:15) int))
   (type-definition (position 55:1 56:12) D (position 56:6 56:7)
-    (annotation-attachment (position 55:1 55:25) defaulted (position 55:2 55:11)
-      (mapping-constructor-expr (position 55:12 55:25)
-        (key-value (position 55:13 55:24)
-          (key (position 55:13 55:17)
-            (literal (position 55:13 55:17) list))
-          (simple-var-ref (position 55:19 55:24) fresh (position 55:19 55:24)))))
+    (annotation-attachment (position 55:1 55:24) defaulted (position 55:2 55:11)
+      (mapping-constructor-expr (position 55:12 55:24)
+        (key-value (position 55:13 55:23)
+          (key (position 55:13 55:18)
+            (literal (position 55:13 55:18) given))
+          (simple-var-ref (position 55:20 55:23) mut (position 55:20 55:23)))))
     (value-type (position 56:8 56:11) int))
   (type-definition (position 59:1 60:12) M (position 60:6 60:7)
     (annotation-attachment (position 59:1 59:34) markup (position 59:2 59:8)
@@ -116,10 +115,10 @@
           (xml-element-literal (position 59:24 59:32) a
             (xml-text-literal (position 59:27 59:28) b)))))
     (value-type (position 60:8 60:11) int))
-  (function (position 62:1 101:2) main (position 62:17 62:21) () (
+  (function (position 62:1 104:2) main (position 62:17 62:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 62:24 101:2)
+    (block-function-body (position 62:24 104:2)
       (expression-stmt (position 63:5 63:17)
         (invocation (position 63:5 63:16) push (position 63:9 63:13) expr:
           (simple-var-ref (position 63:5 63:8) mut (position 63:5 63:8)) (
@@ -150,7 +149,7 @@
                 (field-based-access (position 69:20 69:26) list (position 69:22 69:26)
                   (simple-var-ref (position 69:20 69:21) a (position 69:20 69:21)))
                 (value-type (position 69:30 69:38) readonly)))))) ())
-      (block-stmt (position 71:5 101:2)
+      (block-stmt (position 71:5 104:2)
         (expression-stmt (position 71:5 71:31)
           (invocation (position 71:5 71:30) io (position 71:5 71:7) println (position 71:8 71:15) (
             (binary-expr (position 71:16 71:29) ===
@@ -186,7 +185,7 @@
                     (field-based-access (position 78:31 78:39) nested (position 78:33 78:39)
                       (simple-var-ref (position 78:31 78:32) n (position 78:31 78:32)))
                     (literal (position 78:40 78:43) a))))))) ())
-        (block-stmt (position 81:5 101:2)
+        (block-stmt (position 81:5 104:2)
           (var-def (position 81:5 81:23)
             (variable (position 81:5 81:23) c (position 81:11 81:12) (type
               (union-type (position 81:5 81:10)
@@ -225,7 +224,7 @@
                     (field-based-access (position 89:20 89:26) list (position 89:22 89:26)
                       (simple-var-ref (position 89:20 89:21) f (position 89:20 89:21)))
                     (simple-var-ref (position 89:31 89:36) fixed (position 89:31 89:36))))))) ())
-          (block-stmt (position 92:5 101:2)
+          (block-stmt (position 92:5 104:2)
             (var-def (position 92:5 92:33)
               (variable (position 92:5 92:33) d (position 92:16 92:17) (type
                 (union-type (position 92:5 92:15)
@@ -241,18 +240,30 @@
                 (type-test-expr is (position 94:16 94:29)
                   (simple-var-ref (position 94:16 94:17) d (position 94:16 94:17))
                   (value-type (position 94:21 94:29) readonly)))))
-            (var-def (position 96:5 96:27)
-              (variable (position 96:5 96:27) m (position 96:13 96:14) (type
-                (union-type (position 96:5 96:12)
-                  (user-defined-type (position 96:5 96:11) Markup (position 96:5 96:11))
-                  (value-type (position 96:11 96:12) null))) (expr
-                (annot-access-expr (position 96:17 96:26) markup (position 96:20 96:26)
-                  (simple-var-ref (position 96:17 96:18) M (position 96:17 96:18))))))
-            (expression-stmt (position 97:5 97:31)
-              (invocation (position 97:5 97:30) io (position 97:5 97:7) println (position 97:8 97:15) (
-                (type-test-expr is (position 97:16 97:29)
-                  (simple-var-ref (position 97:16 97:17) m (position 97:16 97:17))
-                  (value-type (position 97:21 97:29) readonly)))))
-            (expression-stmt (position 100:5 100:21)
-              (invocation (position 100:5 100:20) io (position 100:5 100:7) println (position 100:8 100:15) (
-                (simple-var-ref (position 100:16 100:19) mut (position 100:16 100:19)))))))))))
+            (if (position 95:5 97:6)
+              (type-test-expr is (position 95:8 95:22)
+                (simple-var-ref (position 95:8 95:9) d (position 95:8 95:9))
+                (user-defined-type (position 95:13 95:22) Defaulted (position 95:13 95:22)))
+              (block-stmt (position 95:23 97:6)
+                (expression-stmt (position 96:9 96:40)
+                  (invocation (position 96:9 96:39) io (position 96:9 96:11) println (position 96:12 96:19) (
+                    (type-test-expr is (position 96:20 96:38)
+                      (field-based-access (position 96:20 96:26) list (position 96:22 96:26)
+                        (simple-var-ref (position 96:20 96:21) d (position 96:20 96:21)))
+                      (value-type (position 96:30 96:38) readonly)))))) ())
+            (block-stmt (position 99:5 104:2)
+              (var-def (position 99:5 99:27)
+                (variable (position 99:5 99:27) m (position 99:13 99:14) (type
+                  (union-type (position 99:5 99:12)
+                    (user-defined-type (position 99:5 99:11) Markup (position 99:5 99:11))
+                    (value-type (position 99:11 99:12) null))) (expr
+                  (annot-access-expr (position 99:17 99:26) markup (position 99:20 99:26)
+                    (simple-var-ref (position 99:17 99:18) M (position 99:17 99:18))))))
+              (expression-stmt (position 100:5 100:31)
+                (invocation (position 100:5 100:30) io (position 100:5 100:7) println (position 100:8 100:15) (
+                  (type-test-expr is (position 100:16 100:29)
+                    (simple-var-ref (position 100:16 100:17) m (position 100:16 100:17))
+                    (value-type (position 100:21 100:29) readonly)))))
+              (expression-stmt (position 103:5 103:21)
+                (invocation (position 103:5 103:20) io (position 103:5 103:7) println (position 103:8 103:15) (
+                  (simple-var-ref (position 103:16 103:19) mut (position 103:16 103:19))))))))))))

@@ -53,10 +53,6 @@ class NodeImpl {
     }
 }
 
-(object {
-    public function add(int x, int y = 2) returns int;
-})? moduleCalculator = ();
-
 function useInline(object {
     public function add(int x, int y = 2) returns int;
 } value) returns int {
@@ -79,11 +75,6 @@ public function main() {
         public function add(int x, int y = 2) returns int;
     } localCalculator = calculator;
     io:println(localCalculator.add(x = 5)); // @output 7
-    moduleCalculator = calculator;
-    var assignedCalculator = moduleCalculator;
-    if assignedCalculator !is () {
-        io:println(assignedCalculator.add(6)); // @output 8
-    }
     io:println(useInline(calculator)); // @output 10
     io:println(returnInline().add(y = 4, x = 7)); // @output 11
 

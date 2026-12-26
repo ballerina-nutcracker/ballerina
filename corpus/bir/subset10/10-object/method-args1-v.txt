@@ -1,5 +1,4 @@
 module $anon.. v 0.0.0;
-moduleCalculator  nil|object { public function add(int, int) returns int };
 class CalculatorImpl {
 
   add(int,int) -> int{
@@ -60,7 +59,7 @@ useInline(object { public function add(int, int) returns int }) -> int{
     %2 = ConstantLoad 8
     $desugar$0 = %2;
     %4 = $desugar$0;
-    %5 = $default$6(%4) -> bb1;
+    %5 = $default$5(%4) -> bb1;
   }
   bb1 {
     $desugar$1 = %5;
@@ -151,7 +150,7 @@ main() -> nil{
     %28 = println(%27) -> bb11;
   }
   bb11 {
-    %30 = fp $anon/.:$default$8
+    %30 = fp $anon/.:$default$7
     $desugar$2 = %30;
     localCalculator = calculator;
     %32 = ConstantLoad 5
@@ -170,85 +169,56 @@ main() -> nil{
     %41 = println(%40) -> bb14;
   }
   bb14 {
-    moduleCalculator = calculator;
-    assignedCalculator = moduleCalculator;
-    %43 = assignedCalculator !is nil
-    %43 ? bb15 : bb19;
+    %42 = useInline(calculator) -> bb15;
   }
   bb15 {
-    PushScopeFrame 10
-    %0 = ConstantLoad 6
-    $desugar$5 = %0;
-    %2 = $desugar$5;
-    %3 = $default$5(%2) -> bb16;
+    %43 = %42;
+    %44 = println(%43) -> bb16;
   }
   bb16 {
-    $desugar$6 = %3;
-    %5 = $desugar$5;
-    %6 = $desugar$6;
-    %7 = (1, assignedCalculator).add(%5,%6) -> bb17;
+    %45 = returnInline() -> bb17;
   }
   bb17 {
-    %8 = %7;
-    %9 = println(%8) -> bb18;
+    %46 = ConstantLoad 7
+    %47 = %46;
+    %48 = ConstantLoad 4
+    %49 = %48;
+    %50 = %45.add(%47,%49) -> bb18;
   }
   bb18 {
-    PopScopeFrame
-    GOTO bb19;
+    %51 = %50;
+    %52 = println(%51) -> bb19;
   }
   bb19 {
-    PushScopeFrame 22
-    %0 = useInline((1, calculator)) -> bb20;
+    %53 = newObject $anon/.:NodeImpl
+    %54 = %53.init() -> bb20;
   }
   bb20 {
-    %1 = %0;
-    %2 = println(%1) -> bb21;
+    %56 = %54 is nil
+    %56 ? bb21 : bb22;
   }
   bb21 {
-    %3 = returnInline() -> bb22;
+    %55 = %53;
+    GOTO bb23;
   }
   bb22 {
-    %4 = ConstantLoad 7
-    %5 = %4;
-    %6 = ConstantLoad 4
-    %7 = %6;
-    %8 = %3.add(%5,%7) -> bb23;
+    %55 = %54;
+    GOTO bb23;
   }
   bb23 {
-    %9 = %8;
-    %10 = println(%9) -> bb24;
+    node = %55;
+    %58 = $default$3() -> bb24;
   }
   bb24 {
-    %11 = newObject $anon/.:NodeImpl
-    %12 = %11.init() -> bb25;
+    $desugar$5 = %58;
+    %60 = $desugar$5;
+    %61 = node.value(%60) -> bb25;
   }
   bb25 {
-    %14 = %12 is nil
-    %14 ? bb26 : bb27;
+    %62 = %61;
+    %63 = println(%62) -> bb26;
   }
   bb26 {
-    %13 = %11;
-    GOTO bb28;
-  }
-  bb27 {
-    %13 = %12;
-    GOTO bb28;
-  }
-  bb28 {
-    node = %13;
-    %16 = $default$3() -> bb29;
-  }
-  bb29 {
-    $desugar$7 = %16;
-    %18 = $desugar$7;
-    %19 = node.value(%18) -> bb30;
-  }
-  bb30 {
-    %20 = %19;
-    %21 = println(%20) -> bb31;
-  }
-  bb31 {
-    PopScopeFrame
     return;
   }
 }
@@ -302,13 +272,6 @@ $default$6(int) -> int{
   }
 }
 $default$7(int) -> int{
-  bb0 {
-    %2 = ConstantLoad 2
-    %0 = %2;
-    return;
-  }
-}
-$default$8(int) -> int{
   bb0 {
     %2 = ConstantLoad 2
     %0 = %2;

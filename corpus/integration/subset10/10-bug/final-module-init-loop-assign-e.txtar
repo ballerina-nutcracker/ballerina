@@ -1,7 +1,13 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: cannot assign a value to potentially initialized final 'value'
-  --> final-module-init-loop-assign-e.bal:21:9
+  --> final-module-init-loop-assign-e.bal:20:9
    |
-21 |         value = i; // @error assigned again on the next iteration
+20 |         value = i; // @error assigned again on the next iteration
    |         ^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to potentially initialized final 'value'
+  --> final-module-init-loop-assign-e.bal:22:5
+   |
+22 |     value = 3; // @error assigned already if the loop body ran
+   |     ^^^^^

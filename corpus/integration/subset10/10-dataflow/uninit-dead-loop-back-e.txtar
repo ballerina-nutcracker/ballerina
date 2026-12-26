@@ -1,7 +1,7 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: variable may not be initialized
-  --> uninit-dead-loop-back-e.bal:32:19
+  --> uninit-dead-loop-back-e.bal:34:19
    |
-32 |     io:println(x, y); // @error
+34 |     io:println(x, y); // @error
    |                   ^

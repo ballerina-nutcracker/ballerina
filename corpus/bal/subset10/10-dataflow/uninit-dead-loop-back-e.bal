@@ -16,6 +16,8 @@
 
 import ballerina/io;
 
+// The unreachable code is not reported here, because that check runs only if this one finds no error (see
+// unreachable-dead-branch-e).
 function f(boolean c) {
     int x;
     x = 0;

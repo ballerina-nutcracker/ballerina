@@ -16,7 +16,8 @@
 
 import ballerina/io;
 
-// x is declared in code that never runs, after more variables than a machine word has bits.
+// x is declared in code that never runs, after more variables than a machine word has bits. The unreachable code is not
+// reported here, because that check runs only if this one finds no error (see unreachable-dead-branch-e).
 function f(boolean c) {
     io:println(c);
     int v0 = 0;

@@ -16,14 +16,10 @@
 final int value;
 
 function init() {
-    int i = 0;
-    while true {
+    foreach int i in 0 ..< 3 {
         value = i; // @error assigned again on the next iteration
-        i += 1;
-        if i == 3 {
-            break;
-        }
     }
+    value = 3; // @error assigned already if the loop body ran
 }
 
 public function main() {

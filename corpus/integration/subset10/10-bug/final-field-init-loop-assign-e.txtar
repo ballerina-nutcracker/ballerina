@@ -1,7 +1,13 @@
 -- stdout --
 -- stderr --
 error[SEMANTIC_ERROR]: cannot assign a value to potentially initialized final field 'value'
-  --> final-field-init-loop-assign-e.bal:24:13
+  --> final-field-init-loop-assign-e.bal:23:13
    |
-24 |             self.value = i; // @error assigned again on the next iteration
+23 |             self.value = i; // @error assigned again on the next iteration
    |             ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot assign a value to potentially initialized final field 'value'
+  --> final-field-init-loop-assign-e.bal:25:9
+   |
+25 |         self.value = 3; // @error assigned already if the loop body ran
+   |         ^^^^^^^^^^
