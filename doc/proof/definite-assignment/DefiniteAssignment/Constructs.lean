@@ -229,7 +229,8 @@ inductive Operation where
   | xmlFilterExpr
   /-- `xml-step-expr`. -/
   | xmlStepExpr
-  /-- `start-action` of a function of this module. -/
+  /-- `start-action` of a function of this module. Its operands are those of the call. The call itself is not one, since
+  it runs on another strand, so a call that returns `never` does not make `start` one. -/
   | startHere
   /-- `start-action` of a function of an imported module. -/
   | startImported

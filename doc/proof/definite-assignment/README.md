@@ -84,7 +84,8 @@ that is not an object or a stream, such as `[1].map(f)`, calls a function of the
 | `viaValue_not_checked`, `viaStartValue_not_checked` | The check rejects the module with `m:pick()()`, a call of a function value, or `start m:pick()()` in place of the method call. |
 
 A `mapping-constructor-expr` that builds a record is classified by the defaults that run: those of the fields it
-leaves out.
+leaves out. A spread leaves out a field when its static type has no such field, or has it as an optional one, whether
+or not the value has the field when the program runs.
 
 | Construct | Defaults of the fields left out | Modelled as |
 |---|---|---|

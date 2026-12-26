@@ -181,6 +181,9 @@ This covers list, mapping, table, object and error constructors, templates, memb
 method references, type casts, `typeof`, `is`, `checkpanic`, the arithmetic, bitwise, shift, range, relational,
 equality and unary operators, XML navigation, `start`, `wait`, send, receive, `flush` and `commit`.
 
+The operands of `start f(E1, …, En)` are those of the call, not the call itself. The call runs on another strand, so
+that its static type is `never` does not matter.
+
 Lean: `operation`, `sequence` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
 
 ### 2.1 Query expressions and query actions
@@ -616,7 +619,7 @@ must be in the failure set of the `retry` body. If the body has no check, `shoul
 | a call or `start` of a function of this module | every variable of this module |
 | a method call on an object or a stream, a client remote method call or a client resource access, or a `start` of one | every variable of this module |
 | `new` of a class of this module, or an object constructor | every variable of this module |
-| a mapping or error constructor that leaves out a field whose default is defined in this module and is not a constant expression | every variable of this module |
+| a mapping or error constructor that leaves out, or has a spread that may leave out, a field whose default is defined in this module and is not a constant expression | every variable of this module |
 | `foreach`, `from` or `join` over an object or a stream, other than a range expression (it calls methods such as `iterator` and `next`) | every variable of this module |
 | `retry<T>` where T is a class of this module (it calls `init` and `shouldRetry`) | every variable of this module |
 | a call or `start` of a function value | every variable of this module |

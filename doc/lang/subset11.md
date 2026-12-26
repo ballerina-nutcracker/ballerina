@@ -199,7 +199,7 @@ These are intentional departures from the [language specification](https://balle
   - a call through a function value, whatever function it holds; referring to a variable that holds one is allowed
   - a method call, remote method call, client resource access action or method value on any object or stream, and iteration over an object or a stream other than a range expression, whatever module defines the type, since the value can run code of this module
   - a `new` expression that constructs an object of a class of this module. In particular, the class of a [module listener](https://ballerina.io/spec/lang/master/#section_8.3.1) must be from another module; `service on new L()` may use a class of this module when every module variable has an initializer
-  - a mapping or error constructor that leaves out a field whose default is defined in this module and is not a constant expression
+  - a mapping or error constructor that leaves out, or has a spread that may leave out, a field whose default is defined in this module and is not a constant expression
   - an annotation access on a `typedesc` value, rather than on the name of a type, while an annotation value of this module that is evaluated at run time may not be initialized
   - any of these inside an anonymous function or named worker defined at that point, even when it runs only after the variable is assigned
 

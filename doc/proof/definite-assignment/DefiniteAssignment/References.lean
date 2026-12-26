@@ -629,8 +629,8 @@ namespace IterExample
 /-- No variable has a value. -/
 def noVars : VSet Unit := fun _ => False
 
-/-- **`foreach` over an object calls its methods.** `foreach var _ in obj { }`, where `obj` is an object of a
-class of this module and the module's one variable has no value: the call of `iterator()` has a run that reads it.
+/-- **`foreach` over an object calls its methods.** `foreach var _ in obj { }`, where `obj` is an object of any
+class and the module's one variable has no value: the call of `iterator()` has a run that reads it.
 -/
 theorem iter_reads_unassigned :
     ReadsUnassigned (fun _ => .module) (.foreachObject [] .none .none : C Unit) noVars :=
@@ -641,7 +641,7 @@ theorem iter_not_checked :
     ¬ Checked (rdOf (fun _ => .module)) (.foreachObject [] .none .none : C Unit) noVars :=
   fun h => no_unassigned_read _ noVars noVars (fun _ h => h) h iter_reads_unassigned
 
-/-- `from var _ in obj` over an object of a class of this module calls `iterator()` too. -/
+/-- `from var _ in obj` over an object of any class calls `iterator()` too. -/
 theorem from_reads_unassigned :
     ReadsUnassigned (fun _ => .module) (.fromObject [] .none .none : C Unit) noVars :=
   ⟨_, Or.inl ⟨by decide, Or.inl (Or.inr ⟨_, ⟨rfl, rfl⟩, ⟨Or.inr ⟨rfl, (), ⟨(fun h => by cases h), (fun h => by cases h)⟩, id⟩, rfl⟩⟩)⟩⟩
