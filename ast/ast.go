@@ -247,6 +247,9 @@ type (
 		// AnnotationValueVars holds the variables among GlobalVars that the type resolver adds, one for each annotation
 		// value that is evaluated while the module is initialized.
 		AnnotationValueVars []model.SymbolRef
+		// UnkeptAnnotationValues holds the annotation values that are not constant and that the type resolver does not keep,
+		// so they are never evaluated.
+		UnkeptAnnotationValues []BLangExpression
 	}
 	BLangXMLNS struct {
 		bLangNodeBase

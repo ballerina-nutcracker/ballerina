@@ -269,6 +269,8 @@ type packageTypeResolver struct {
 	// xmlStepCounters holds the next index per owner name; a lambda resolver shares its enclosing body's table.
 	xmlStepCounters       map[string]int
 	annotationGlobalCount int
+	// unkeptAnnotationValuesMu guards the UnkeptAnnotationValues of pkg, which concurrently resolved bodies add to.
+	unkeptAnnotationValuesMu sync.Mutex
 	// annotationSitesDeferred is set while the top-level types are resolved.
 	// Annotation declarations and constants are resolved after them, so the
 	// annotations found inside type descriptors and anonymous functions until
@@ -1685,6 +1687,8 @@ func resolveAnnotationAttachments(
 				if expr, ok := immutableCloneCall(t, ann.Expr); ok {
 					sink(key, createRuntimeAnnotationGlobal(t, expr))
 				}
+			} else {
+				recordUnkeptAnnotationValue(t, ann.Expr)
 			}
 			continue
 		}
@@ -1853,6 +1857,27 @@ func immutableCloneCall(t typeResolver, expr ast.BLangExpression) (ast.BLangExpr
 	t.setInvocationResolvedSymbol(call, callee)
 	t.setNodeType(call, t.functionTypedSignature(callee).ReturnType)
 	return call, true
+}
+
+// recordUnkeptAnnotationValue adds the value of an annotation attachment to the values of the package that are never
+// evaluated. A loop resolves its body more than once, so the value may be there already.
+func recordUnkeptAnnotationValue(t typeResolver, value ast.BLangExpression) {
+	if t.inTrial() {
+		return
+	}
+	for t.parent() != nil {
+		t = t.parent()
+	}
+	resolver, ok := t.(*packageTypeResolver)
+	if !ok {
+		t.internalError("an annotation value is not in a package resolver", value.GetPosition())
+		return
+	}
+	resolver.unkeptAnnotationValuesMu.Lock()
+	defer resolver.unkeptAnnotationValuesMu.Unlock()
+	if !slices.Contains(resolver.pkg.UnkeptAnnotationValues, value) {
+		resolver.pkg.UnkeptAnnotationValues = append(resolver.pkg.UnkeptAnnotationValues, value)
+	}
 }
 
 func createRuntimeAnnotationGlobal(t typeResolver, expr ast.BLangExpression) *values.RuntimeAnnotationValueRef {

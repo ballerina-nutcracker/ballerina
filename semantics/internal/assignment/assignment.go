@@ -167,6 +167,9 @@ func Analyze(ctx *context.CompilerContext, pkg *ast.BLangPackage, parent context
 			a.start(annotation.Name.GetValue(), a.vars, nil, func(c *checker) { c.typeDescriptor(varSet{}, ty) })
 		}
 	}
+	for _, value := range pkg.UnkeptAnnotationValues {
+		a.start("annotation", a.vars, nil, func(c *checker) { c.expression(varSet{}, value) })
+	}
 	a.wg.Wait()
 }
 
@@ -216,6 +219,9 @@ func (a *moduleChecker) service(service *ast.BLangService) {
 	vars := a.vars.extend()
 	fields := newObjectFields(service.Scope(), service.Fields, service.GetPosition(), vars)
 	built := varSet{missing: a.module.uninitialized}
+	if ty, ok := service.GetTypeData().TypeDescriptor.(ast.BType); ok {
+		a.start(name, a.vars, nil, func(c *checker) { c.typeDescriptor(varSet{}, ty) })
+	}
 	a.start(name, vars, fields, func(c *checker) { c.objectInit(built, service.InitFunction) })
 	a.start(name, a.vars, nil, func(c *checker) {
 		before := built
