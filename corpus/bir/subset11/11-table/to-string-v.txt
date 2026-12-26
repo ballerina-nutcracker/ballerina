@@ -39,7 +39,7 @@ main() -> nil{
     %22 = println(%21) -> bb8;
   }
   bb8 {
-    %23 = newGenericTable table<{| code: string, id: int, name: string, never... |}> key(id) []
+    %23 = newHashTable table<{| code: string, id: int, name: string, never... |}> key(id) []
     empty = %23;
     %25 = toBalString(empty) -> bb9;
   }

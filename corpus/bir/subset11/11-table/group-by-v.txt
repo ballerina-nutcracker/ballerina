@@ -4,7 +4,7 @@ main() -> nil{
     %1 = ConstantLoad a
     %2 = ConstantLoad 1
     %3 = newMap {| a: int, never... |}{%1=%2}
-    %4 = newGenericTable table<{| a: int, never... |}> key(a) [%3]
+    %4 = newHashTable table<{| a: int, never... |}> key(a) [%3]
     keyed = %4;
     %6 = ConstantLoad t
     %7 = ConstantLoad a

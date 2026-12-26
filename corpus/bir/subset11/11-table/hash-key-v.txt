@@ -1,0 +1,431 @@
+module $anon.. v 0.0.0;
+look(table<{| anydata... |}> key<anydata>,anydata) -> nil|{| anydata... |}{
+  bb0 {
+    %3 = t[k];
+    %0 = %3;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad k
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad v
+    %4 = ConstantLoad one
+    %5 = newMap {| k: int, v: string, never... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad k
+    %7 = ConstantLoad 2
+    %8 = - %7;
+    %9 = ConstantLoad v
+    %10 = ConstantLoad minus two
+    %11 = newMap {| k: int, v: string, never... |}{%6=%8, %9=%10}
+    %12 = newHashTable table<{| k: int, v: string, never... |}> key(k) [%5, %11]
+    ti = %12;
+    %15 = ConstantLoad 1
+    %14 = ti[%15];
+    %16 = println(%14) -> bb1;
+  }
+  bb1 {
+    %18 = ConstantLoad 2
+    %19 = - %18;
+    %17 = ti[%19];
+    %20 = println(%17) -> bb2;
+  }
+  bb2 {
+    %22 = ConstantLoad 3
+    %21 = ti[%22];
+    %23 = %21 is nil
+    %24 = %23;
+    %25 = println(%24) -> bb3;
+  }
+  bb3 {
+    %26 = ConstantLoad 1
+    b = %26;
+    %28 = ti[b];
+    %29 = println(%28) -> bb4;
+  }
+  bb4 {
+    %30 = ConstantLoad k
+    %31 = ConstantLoad 255
+    %32 = ConstantLoad v
+    %33 = ConstantLoad max
+    %34 = newMap {| k: int:Unsigned8, v: string, never... |}{%30=%31, %32=%33}
+    %35 = newHashTable table<{| k: int:Unsigned8, v: string, never... |}> key(k) [%34]
+    tb = %35;
+    %38 = ConstantLoad 255
+    %37 = tb[%38];
+    %39 = println(%37) -> bb5;
+  }
+  bb5 {
+    %40 = ConstantLoad k
+    %41 = ConstantLoad a
+    %42 = ConstantLoad v
+    %43 = ConstantLoad A
+    %44 = newMap {| k: string, v: string, never... |}{%40=%41, %42=%43}
+    %45 = ConstantLoad k
+    %46 = ConstantLoad 
+    %47 = ConstantLoad v
+    %48 = ConstantLoad empty
+    %49 = newMap {| k: string, v: string, never... |}{%45=%46, %47=%48}
+    %50 = newHashTable table<{| k: string, v: string, never... |}> key(k) [%44, %49]
+    ts = %50;
+    %53 = ConstantLoad a
+    %52 = ts[%53];
+    %54 = println(%52) -> bb6;
+  }
+  bb6 {
+    %56 = ConstantLoad 
+    %55 = ts[%56];
+    %57 = println(%55) -> bb7;
+  }
+  bb7 {
+    %59 = ConstantLoad A
+    %58 = ts[%59];
+    %60 = %58 is nil
+    %61 = %60;
+    %62 = println(%61) -> bb8;
+  }
+  bb8 {
+    %63 = ConstantLoad k
+    %64 = ConstantLoad true
+    %65 = ConstantLoad v
+    %66 = ConstantLoad T
+    %67 = newMap {| k: boolean, v: string, never... |}{%63=%64, %65=%66}
+    %68 = newHashTable table<{| k: boolean, v: string, never... |}> key(k) [%67]
+    tbool = %68;
+    %71 = ConstantLoad true
+    %70 = tbool[%71];
+    %72 = println(%70) -> bb9;
+  }
+  bb9 {
+    %74 = ConstantLoad false
+    %73 = tbool[%74];
+    %75 = %73 is nil
+    %76 = %75;
+    %77 = println(%76) -> bb10;
+  }
+  bb10 {
+    %78 = ConstantLoad k
+    %79 = ConstantLoad 0
+    %80 = - %79;
+    %81 = ConstantLoad v
+    %82 = ConstantLoad zero
+    %83 = newMap {| k: float, v: string, never... |}{%78=%80, %81=%82}
+    %84 = ConstantLoad k
+    %85 = ConstantLoad NaN
+    %86 = ConstantLoad v
+    %87 = ConstantLoad nan
+    %88 = newMap {| k: float, v: string, never... |}{%84=%85, %86=%87}
+    %89 = ConstantLoad k
+    %90 = ConstantLoad 1.5
+    %91 = ConstantLoad v
+    %92 = ConstantLoad one and a half
+    %93 = newMap {| k: float, v: string, never... |}{%89=%90, %91=%92}
+    %94 = newHashTable table<{| k: float, v: string, never... |}> key(k) [%83, %88, %93]
+    tf = %94;
+    %97 = ConstantLoad 0
+    %96 = tf[%97];
+    %98 = println(%96) -> bb11;
+  }
+  bb11 {
+    %100 = ConstantLoad 0
+    %101 = - %100;
+    %99 = tf[%101];
+    %102 = println(%99) -> bb12;
+  }
+  bb12 {
+    %105 = ConstantLoad 0
+    %106 = %105;
+    %107 = ConstantLoad 0
+    %108 = %107;
+    %104 = / %106 %108;
+    %103 = tf[%104];
+    %109 = println(%103) -> bb13;
+  }
+  bb13 {
+    %111 = ConstantLoad 1.5
+    %110 = tf[%111];
+    %112 = println(%110) -> bb14;
+  }
+  bb14 {
+    %114 = ConstantLoad 2.5
+    %113 = tf[%114];
+    %115 = %113 is nil
+    %116 = %115;
+    %117 = println(%116) -> bb15;
+  }
+  bb15 {
+    %118 = ConstantLoad k
+    %119 = ConstantLoad <nil>
+    %120 = ConstantLoad v
+    %121 = ConstantLoad nil
+    %122 = newMap {| k: nil|int, v: string, never... |}{%118=%119, %120=%121}
+    %123 = ConstantLoad k
+    %124 = ConstantLoad 5
+    %125 = ConstantLoad v
+    %126 = ConstantLoad five
+    %127 = newMap {| k: nil|int, v: string, never... |}{%123=%124, %125=%126}
+    %128 = newHashTable table<{| k: nil|int, v: string, never... |}> key(k) [%122, %127]
+    tn = %128;
+    %131 = ConstantLoad <nil>
+    %130 = tn[%131];
+    %132 = println(%130) -> bb16;
+  }
+  bb16 {
+    %134 = ConstantLoad 5
+    %133 = tn[%134];
+    %135 = println(%133) -> bb17;
+  }
+  bb17 {
+    %136 = ConstantLoad k
+    %137 = ConstantLoad 1
+    %138 = ConstantLoad v
+    %139 = ConstantLoad int
+    %140 = newMap {| k: nil|boolean|int|float|string, v: string, never... |}{%136=%137, %138=%139}
+    %141 = ConstantLoad k
+    %142 = ConstantLoad 1
+    %143 = ConstantLoad v
+    %144 = ConstantLoad string
+    %145 = newMap {| k: nil|boolean|int|float|string, v: string, never... |}{%141=%142, %143=%144}
+    %146 = ConstantLoad k
+    %147 = ConstantLoad 1
+    %148 = ConstantLoad v
+    %149 = ConstantLoad float
+    %150 = newMap {| k: nil|boolean|int|float|string, v: string, never... |}{%146=%147, %148=%149}
+    %151 = ConstantLoad k
+    %152 = ConstantLoad true
+    %153 = ConstantLoad v
+    %154 = ConstantLoad boolean
+    %155 = newMap {| k: nil|boolean|int|float|string, v: string, never... |}{%151=%152, %153=%154}
+    %156 = ConstantLoad k
+    %157 = ConstantLoad <nil>
+    %158 = ConstantLoad v
+    %159 = ConstantLoad nil
+    %160 = newMap {| k: nil|boolean|int|float|string, v: string, never... |}{%156=%157, %158=%159}
+    %161 = newHashTable table<{| k: nil|boolean|int|float|string, v: string, never... |}> key(k) [%140, %145, %150, %155, %160]
+    tu = %161;
+    %164 = ConstantLoad 1
+    %163 = tu[%164];
+    %165 = println(%163) -> bb18;
+  }
+  bb18 {
+    %167 = ConstantLoad 1
+    %166 = tu[%167];
+    %168 = println(%166) -> bb19;
+  }
+  bb19 {
+    %170 = ConstantLoad 1
+    %169 = tu[%170];
+    %171 = println(%169) -> bb20;
+  }
+  bb20 {
+    %173 = ConstantLoad true
+    %172 = tu[%173];
+    %174 = println(%172) -> bb21;
+  }
+  bb21 {
+    %176 = ConstantLoad <nil>
+    %175 = tu[%176];
+    %177 = println(%175) -> bb22;
+  }
+  bb22 {
+    %179 = ConstantLoad false
+    %178 = tu[%179];
+    %180 = %178 is nil
+    %181 = %180;
+    %182 = println(%181) -> bb23;
+  }
+  bb23 {
+    %183 = ConstantLoad 1
+    %184 = %183;
+    %185 = look(ti,%184) -> bb24;
+  }
+  bb24 {
+    %186 = println(%185) -> bb25;
+  }
+  bb25 {
+    %187 = ConstantLoad 1
+    %188 = %187;
+    %189 = look(ti,%188) -> bb26;
+  }
+  bb26 {
+    %190 = %189 is nil
+    %191 = %190;
+    %192 = println(%191) -> bb27;
+  }
+  bb27 {
+    %193 = ConstantLoad 1
+    %194 = %193;
+    %195 = look(ti,%194) -> bb28;
+  }
+  bb28 {
+    %196 = %195 is nil
+    %197 = %196;
+    %198 = println(%197) -> bb29;
+  }
+  bb29 {
+    %199 = ConstantLoad 1
+    %200 = look(ti,%199) -> bb30;
+  }
+  bb30 {
+    %201 = %200 is nil
+    %202 = %201;
+    %203 = println(%202) -> bb31;
+  }
+  bb31 {
+    %204 = ConstantLoad 1
+    %205 = ConstantLoad 1
+    %206 = newArray [anydata...][%205]{%204}
+    %207 = look(ti,%206) -> bb32;
+  }
+  bb32 {
+    %208 = %207 is nil
+    %209 = %208;
+    %210 = println(%209) -> bb33;
+  }
+  bb33 {
+    %211 = ConstantLoad 0
+    %212 = %211;
+    %213 = look(tf,%212) -> bb34;
+  }
+  bb34 {
+    %214 = println(%213) -> bb35;
+  }
+  bb35 {
+    %215 = ConstantLoad 0
+    %216 = %215;
+    %217 = look(tf,%216) -> bb36;
+  }
+  bb36 {
+    %218 = %217 is nil
+    %219 = %218;
+    %220 = println(%219) -> bb37;
+  }
+  bb37 {
+    %221 = ConstantLoad 1
+    %222 = %221;
+    %223 = look(tu,%222) -> bb38;
+  }
+  bb38 {
+    %224 = println(%223) -> bb39;
+  }
+  bb39 {
+    %225 = ConstantLoad k
+    %226 = ConstantLoad 1.00
+    %227 = ConstantLoad v
+    %228 = ConstantLoad one
+    %229 = newMap {| k: decimal, v: string, never... |}{%225=%226, %227=%228}
+    %230 = newGenericTable table<{| k: decimal, v: string, never... |}> key(k) [%229]
+    td = %230;
+    %233 = ConstantLoad 1
+    %232 = td[%233];
+    %234 = println(%232) -> bb40;
+  }
+  bb40 {
+    %235 = ConstantLoad a
+    %236 = ConstantLoad 1
+    %237 = ConstantLoad b
+    %238 = ConstantLoad x
+    %239 = ConstantLoad v
+    %240 = ConstantLoad 1x
+    %241 = newMap {| a: int, b: string, v: string, never... |}{%235=%236, %237=%238, %239=%240}
+    %242 = newGenericTable table<{| a: int, b: string, v: string, never... |}> key(a, b) [%241]
+    tt = %242;
+    %245 = ConstantLoad 1
+    %246 = ConstantLoad x
+    %247 = ConstantLoad 2
+    %248 = newArray [int, string, never...][%247]{%245, %246}
+    %244 = tt[%248];
+    %249 = println(%244) -> bb41;
+  }
+  bb41 {
+    %250 = newHashTable table<{| k: int, v: string, never... |}> key(k) []
+    %251 = ConstantLoad 1
+    %252 = newArray [table<{| k: int, v: string, never... |}> key(k), never...][%251]{%250}
+    fixed = %252;
+    %255 = ConstantLoad 1
+    %257 = ConstantLoad 0
+    %256 = fixed[%257];
+    %254 = %256[%255];
+    %258 = %254 is nil
+    %259 = %258;
+    %260 = println(%259) -> bb42;
+  }
+  bb42 {
+    %261 = clone(ti) -> bb43;
+  }
+  bb43 {
+    cloned = %261;
+    %264 = ConstantLoad 2
+    %265 = - %264;
+    %263 = cloned[%265];
+    %266 = println(%263) -> bb44;
+  }
+  bb44 {
+    %267 = ConstantLoad typedesc
+    %268 = cloneWithType(ti,%267) -> bb45;
+  }
+  bb45 {
+    converted = %268;
+    %270 = converted is table<{| k: float, v: string, never... |}> key(k)
+    %270 ? bb46 : bb48;
+  }
+  bb46 {
+    PushScopeFrame 3
+    %1 = ConstantLoad 1
+    %0 = (1, converted)[%1];
+    %2 = println(%0) -> bb47;
+  }
+  bb47 {
+    PopScopeFrame
+    GOTO bb48;
+  }
+  bb48 {
+    PushScopeFrame 12
+    %0 = ConstantLoad k
+    %1 = ConstantLoad a
+    %2 = ConstantLoad v
+    %3 = ConstantLoad A
+    %4 = newMap {| json... |}{%0=%1, %2=%3}
+    %5 = ConstantLoad 1
+    %6 = newArray [json...][%5]{%4}
+    j = %6;
+    %8 = ConstantLoad typedesc
+    %9 = fromJsonWithType(j,%8) -> bb49;
+  }
+  bb49 {
+    fromJson = %9;
+    %11 = fromJson is table<{| k: string, v: string, never... |}> key(k)
+    %11 ? bb50 : bb52;
+  }
+  bb50 {
+    PushScopeFrame 3
+    %1 = ConstantLoad a
+    %0 = (1, fromJson)[%1];
+    %2 = println(%0) -> bb51;
+  }
+  bb51 {
+    PopScopeFrame
+    GOTO bb52;
+  }
+  bb52 {
+    PushScopeFrame 11
+    %0 = ConstantLoad 0
+    %1 = newArray [table<{| k: int, v: string, never... |}> key(k)...][%0]{}
+    grown = %1;
+    %3 = ConstantLoad 1
+    grown[%3] = (2, ti);
+    %5 = ConstantLoad 1
+    %7 = ConstantLoad 0
+    %6 = grown[%7];
+    %4 = %6[%5];
+    %8 = %4 is nil
+    %9 = %8;
+    %10 = println(%9) -> bb53;
+  }
+  bb53 {
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+}
