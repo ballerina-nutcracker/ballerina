@@ -410,7 +410,7 @@ func xmlForBody(ctx *extern.Context, obj *values.Object) (values.XMLValue, error
 	if err != nil {
 		return nil, err
 	}
-	xmlVal, err := values.ParseAsXMLValue(ctx.TypeCtx(), text, values.XMLLenientMode)
+	xmlVal, err := values.ParseAsXMLValue(ctx.TypeCtx(), text, values.XMLLenientMode, false)
 	if err != nil {
 		return nil, err
 	}

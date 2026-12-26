@@ -373,7 +373,7 @@ func filter(ctx *extern.Context, args []values.BalValue) (values.BalValue, error
 }
 
 func fromString(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
-	result, err := values.ParseAsXMLValue(ctx.TypeCtx(), args[0].(string), values.XMLStrictContentMode)
+	result, err := values.ParseAsXMLValue(ctx.TypeCtx(), args[0].(string), values.XMLStrictContentMode, false)
 	if err != nil {
 		message := "lang.xml:fromString: " + err.Error()
 		return values.NewError(semtypes.Error, message, nil, "", nil),

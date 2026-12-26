@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'port' is expected to be of type 'int', but found 'float'
+        at testorg/floatint:init(main.bal:22)
