@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: cannot mutate readonly XML element
+        at main(value-clone-read-only-xml-p.bal:23)

@@ -18,6 +18,8 @@ package values
 
 import (
 	"fmt"
+	"math"
+	"reflect"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -111,6 +113,38 @@ func TestTableImplementationChoice(t *testing.T) {
 
 			if got := implName(Clone(converted).(Table)); got != c.want {
 				t.Errorf("clone: got %s, want %s", got, c.want)
+			}
+		})
+	}
+}
+
+// A clone and a read-only clone of a hash table each own an index rebuilt from their own rows, so a later write to
+// one table's index cannot affect another. It is a Go test because the index is not observable from Ballerina.
+func TestHashTableCloneOwnsIndex(t *testing.T) {
+	t.Parallel()
+	env := semtypes.CreateTypeEnv()
+	cx := semtypes.TypeCheckContext(env)
+	ty := tableType(env, cx, semtypes.Union(semtypes.Float, semtypes.String), "k")
+	converted, err := FromJSONWithType(cx, jsonRows(
+		jsonRow("a", "a"), jsonRow(1.5, "float"), jsonRow(math.NaN(), "nan"),
+	), ty)
+	if err != nil {
+		t.Fatalf("fromJsonWithType: %v", err)
+	}
+	source := converted.(*hashTable)
+	copies := map[string]BalValue{"clone": Clone(source), "cloneReadOnly": CloneReadOnly(source)}
+	for name, value := range copies {
+		t.Run(name, func(t *testing.T) {
+			cloned := value.(*hashTable)
+			if reflect.ValueOf(cloned.index).Pointer() == reflect.ValueOf(source.index).Pointer() {
+				t.Fatal("the copy shares the source's index")
+			}
+			for i := range source.Len() {
+				key, _ := source.Member(i).Get("k")
+				member, ok := cloned.Get(key)
+				if !ok || member != cloned.Member(i) {
+					t.Errorf("Get(%v): got %v, %v; want member %d", key, member, ok, i)
+				}
 			}
 		})
 	}

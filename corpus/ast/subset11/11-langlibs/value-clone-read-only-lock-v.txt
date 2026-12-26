@@ -1,0 +1,53 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:30) data (position 19:16 19:20) (type
+    (array-type (position 19:10 19:15)
+      (value-type (position 19:10 19:13) int) dimensions: 1 ([]))) (expr
+    (list-constructor-expr (position 19:23 19:29)
+      (literal (position 19:24 19:25) 1)
+      (literal (position 19:27 19:28) 2))))
+  (function (position 23:1 27:2) snapshot (position 23:19 23:27) () (
+    (return-type-desc (position 23:38 23:54)
+      (intersection-type (position 23:38 23:54)
+        (array-type (position 23:38 23:43)
+          (value-type (position 23:38 23:41) int) dimensions: 1 ([]))
+        (value-type (position 23:46 23:54) readonly))))
+    (block-function-body (position 23:55 27:2)
+      (lock (position 24:5 26:6)
+        (block-stmt (position 24:10 26:6)
+          (return (position 25:9 25:37)
+            (invocation (position 25:16 25:36) cloneReadOnly (position 25:21 25:34) expr:
+              (simple-var-ref (position 25:16 25:20) data (position 25:16 25:20)) ()))))))
+  (function (position 29:1 33:2) add (position 29:19 29:22) (
+    (variable (position 29:23 29:28) x (position 29:27 29:28) (type
+      (value-type (position 29:23 29:26) int)))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:30 33:2)
+      (lock (position 30:5 32:6)
+        (block-stmt (position 30:10 32:6)
+          (expression-stmt (position 31:9 31:22)
+            (invocation (position 31:9 31:21) push (position 31:14 31:18) expr:
+              (simple-var-ref (position 31:9 31:13) data (position 31:9 31:13)) (
+              (simple-var-ref (position 31:19 31:20) x (position 31:19 31:20)))))))))
+  (function (position 35:1 40:2) main (position 35:17 35:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 35:24 40:2)
+      (var-def (position 36:5 36:42)
+        (variable (position 36:5 36:42) before (position 36:22 36:28) (type
+          (intersection-type (position 36:5 36:21)
+            (array-type (position 36:5 36:10)
+              (value-type (position 36:5 36:8) int) dimensions: 1 ([]))
+            (value-type (position 36:13 36:21) readonly))) (expr
+          (invocation (position 36:31 36:41) snapshot (position 36:31 36:39) ()))))
+      (expression-stmt (position 37:5 37:12)
+        (invocation (position 37:5 37:11) add (position 37:5 37:8) (
+          (literal (position 37:9 37:10) 3))))
+      (expression-stmt (position 38:5 38:24)
+        (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (simple-var-ref (position 38:16 38:22) before (position 38:16 38:22)))))
+      (expression-stmt (position 39:5 39:28)
+        (invocation (position 39:5 39:27) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:26) snapshot (position 39:16 39:24) ())))))))

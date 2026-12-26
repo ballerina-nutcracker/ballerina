@@ -1,0 +1,7 @@
+(main
+  (bb0 () ()
+    (expression-stmt (position 27:9 27:26)
+      (invocation (position 27:9 27:25) io (position 27:9 27:11) println (position 27:12 27:19) (
+        (simple-var-ref (position 27:20 27:24) data (position 27:20 27:24)))))
+  )
+)
