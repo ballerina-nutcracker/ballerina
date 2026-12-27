@@ -221,17 +221,15 @@ func (c *checker) compoundAssignment(before varSet, s *ast.BLangCompoundAssignme
 // assignmentTarget checks the target of an assignment to a member. Unlike in a member access that is read, the key is
 // evaluated before the container.
 func (c *checker) assignmentTarget(before varSet, target ast.BLangActionOrExpression) varSet {
-	switch t := target.(type) {
-	case *ast.BLangIndexBasedAccess:
-		return c.assignmentTarget(c.expression(before, t.IndexExpr).after, t.Expr)
-	case *ast.BLangFieldBaseAccess:
-		if _, ok := c.selfField(t); ok {
-			return c.expression(before, t).after
-		}
-		return c.assignmentTarget(before, t.Expr)
-	default:
-		return c.expression(before, target).after
+	if access, ok := target.(*ast.BLangIndexBasedAccess); ok {
+		return c.assignmentTarget(c.expression(before, access.IndexExpr).after, access.Expr)
 	}
+	if access, ok := target.(*ast.BLangFieldBaseAccess); ok {
+		if _, isField := c.selfField(access); !isField {
+			return c.assignmentTarget(before, access.Expr)
+		}
+	}
+	return c.expression(before, target).after
 }
 
 // match checks a match statement (matchExhaustive, matchNonExhaustive, matchClause). The patterns are constants and
