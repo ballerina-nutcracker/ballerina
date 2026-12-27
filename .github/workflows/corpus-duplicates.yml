@@ -1,0 +1,30 @@
+name: Corpus Duplicates
+
+on:
+  pull_request:
+    branches: [ main ]
+  merge_group:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  find-duplicates:
+    name: Find duplicate corpus tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.1'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test duplicate finder
+        run: python3 .github/scripts/test_find_duplicate_corpus_tests.py
+      - name: Find duplicate corpus tests
+        run: python3 .github/scripts/find_duplicate_corpus_tests.py

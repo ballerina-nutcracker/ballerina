@@ -83,6 +83,16 @@ Some of these tests fail whenever they write a golden, so rerun the command with
 
 `make update-testdata` also refreshes the goldens outside these packages, such as those of `corpus/extern` and `ls/corpus`. It ignores all failures, including those of packages that have no `-update` flag.
 
+#### Duplicate corpus tests
+
+CI fails a pull request when two corpus tests run exactly the same code, including older tests that a refactor made redundant. To check locally:
+
+```bash
+python3 .github/scripts/find_duplicate_corpus_tests.py
+```
+
+The script runs every case on its own against a coverage-instrumented build and compares the basic blocks each one executes in the compiler, runtime and libraries. For each group it prints, keep one test and delete the others with their goldens. Comparison is by basic block, so tests that differ only in which operand of a condition such as `a || b` decided it count as duplicates; combine such cases in one test. Skipped tests are not compared.
+
 ### Benchmarks
 
 ```bash
