@@ -73,6 +73,33 @@ function memberAssignment(int[] nums) {
     nums[stop() is int ? 0 : 1] = x; // @error
 }
 
+function nestedMemberAssignment(int[][] rows) {
+    int x;
+    // The last key is evaluated first.
+    rows[stop() is int ? 0 : 1][x] = 1; // @error
+}
+
+function deeplyNestedMemberAssignment(int[][][] cubes) {
+    int x;
+    cubes[stop() is int ? 0 : 1][x][0] = 1; // @error
+}
+
+function fieldOfMemberAssignment(record {|int[] values;|}[] rows) {
+    int x;
+    rows[stop() is int ? 0 : 1].values[x] = 1; // @error
+}
+
+function compoundMemberAssignment(int[] nums) {
+    int x;
+    // The value is evaluated before the index.
+    nums[stop() is int ? 0 : 1] += x; // @error
+}
+
+function compoundFieldAssignment(record {|int count;|}[] rows) {
+    int x;
+    rows[stop() is int ? 0 : 1].count += x; // @error
+}
+
 public function main() {
     xmlStep(xml ``);
     querySelect([]);
@@ -81,4 +108,9 @@ public function main() {
     joinOn([]);
     outerJoinWithoutMatch([]);
     memberAssignment([1]);
+    nestedMemberAssignment([[1]]);
+    deeplyNestedMemberAssignment([[[1]]]);
+    fieldOfMemberAssignment([{values: [1]}]);
+    compoundMemberAssignment([1]);
+    compoundFieldAssignment([{count: 1}]);
 }

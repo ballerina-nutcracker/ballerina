@@ -187,10 +187,10 @@ func (c *checker) assignment(before varSet, s *ast.BLangAssignment) varSet {
 			return c.vars.union(c.expression(before, s.Expr).after, field)
 		}
 		// memberAssignmentStmt: the value is evaluated before the target.
-		return c.operands(before, s.Expr, target.Expr)
+		return c.assignmentTarget(c.expression(before, s.Expr).after, target)
 	case *ast.BLangIndexBasedAccess:
 		// memberAssignmentStmt
-		return c.operands(before, s.Expr, target.Expr, target.IndexExpr)
+		return c.assignmentTarget(c.expression(before, s.Expr).after, target)
 	default:
 		c.ctx.InternalError("unexpected assignment target", s.GetPosition())
 		return before
@@ -203,18 +203,34 @@ func (c *checker) compoundAssignment(before varSet, s *ast.BLangCompoundAssignme
 		// localCompound, moduleCompound
 		return c.vars.union(c.operands(before, target, s.Expr), c.ctx.UnnarrowedSymbol(target.Symbol()))
 	case *ast.BLangFieldBaseAccess:
-		after := c.operands(before, target, s.Expr)
 		if field, ok := c.selfField(target); ok {
 			// fieldCompound
-			return c.vars.union(after, field)
+			return c.vars.union(c.operands(before, target, s.Expr), field)
 		}
-		return after
+		// memberAssignmentStmt
+		return c.assignmentTarget(c.expression(before, s.Expr).after, target)
 	case *ast.BLangIndexBasedAccess:
 		// memberAssignmentStmt
-		return c.operands(before, target, s.Expr)
+		return c.assignmentTarget(c.expression(before, s.Expr).after, target)
 	default:
 		c.ctx.InternalError("unexpected assignment target", s.GetPosition())
 		return before
+	}
+}
+
+// assignmentTarget checks the target of an assignment to a member. Unlike in a member access that is read, the key is
+// evaluated before the container.
+func (c *checker) assignmentTarget(before varSet, target ast.BLangActionOrExpression) varSet {
+	switch t := target.(type) {
+	case *ast.BLangIndexBasedAccess:
+		return c.assignmentTarget(c.expression(before, t.IndexExpr).after, t.Expr)
+	case *ast.BLangFieldBaseAccess:
+		if _, ok := c.selfField(t); ok {
+			return c.expression(before, t).after
+		}
+		return c.assignmentTarget(before, t.Expr)
+	default:
+		return c.expression(before, target).after
 	}
 }
 

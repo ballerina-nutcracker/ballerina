@@ -251,8 +251,9 @@ inductive Operation where
   /-- `rollback-stmt`. -/
   | rollbackStmt
   /-- `assignment-stmt` and `compound-assignment-stmt` whose `lvexpr` is a `member-access-lvexpr`, or a
-  `field-access-lvexpr` that is not a field of `self`. They assign to no variable. An assignment evaluates its value
-  before its target, so its parts are in that order. A compound assignment reads the target first. -/
+  `field-access-lvexpr` that is not a field of `self`. They assign to no variable. Both evaluate the
+  value before the target, and the key of a member access in the target before its container, so the parts of
+  `e₁[e₂][e₃] = e₄` are `e₄`, `e₃`, `e₂`, `e₁`. -/
   | memberAssignmentStmt
   /-- `order-by-clause`. -/
   | orderByClause

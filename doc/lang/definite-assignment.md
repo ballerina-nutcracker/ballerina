@@ -364,8 +364,12 @@ x += 1;         // error
 
 ### If S has the form `E1[E2] = E3;` or `E1.f = E3;`, where E1 is not `self`
 
-- No variable is assigned. The operands follow the last rule of section 2, in the order E3, E1, E2, since the value is
-  evaluated before the target. So a variable in E1 must be definitely assigned.
+- No variable is assigned. The operands follow the last rule of section 2, in the order E3, E2, E1. The value is
+  evaluated before the target, and the key before the container.
+- If E1 is itself a member or field access, its operands follow the same order. In `a[E1][E2] = E3` the order is E3, E2,
+  E1, a.
+- A variable in E1 must be definitely assigned.
+- `E1[E2] op= E3;` and `E1.f op= E3;` follow the same rules.
 
 Lean: `memberAssignmentStmt` in [Constructs.lean](../proof/definite-assignment/DefiniteAssignment/Constructs.lean).
 
@@ -920,6 +924,8 @@ it runs, but the compiler evaluates some operands in the wrong order, so one of 
 |---|---|---|
 | `E1[E2]`, read | the key E2 | [#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634) |
 | `E1.m(E2)` or `E1->m(E2)` that omits a defaultable argument | the argument E2 | [#2083](https://github.com/ballerina-nutcracker/ballerina/issues/2083) |
+| `a[E1][E2] = E3` | the first key E1, before E2 | [#1789](https://github.com/ballerina-nutcracker/ballerina/issues/1789) |
+| `E1[E2] op= E3` | the target `E1[E2]`, before E3 | [#1217](https://github.com/ballerina-nutcracker/ballerina/issues/1217) |
 
 ```ballerina
 import ballerina/io;
@@ -944,13 +950,7 @@ public function main() {
 }
 ```
 
-The rules for these forms are right, and need no change when the issues are fixed.
-
-Nested assignment targets, such as `a[E1][E2] = E3`, are different. The specification evaluates the last key E2 first
-([member access lvexpr](https://ballerina.io/spec/lang/master/#section_7.15.1)), while the compiler evaluates `a[E1]`
-first ([#1789](https://github.com/ballerina-nutcracker/ballerina/issues/1789)). The rule in section 3 follows the
-compiler for the last key. The fix of #1789 has to change the rule to the order E3, E2, E1 too. In a deeper target,
-such as `a[E1][E2][0] = E3`, the compiler already evaluates E2 before E1, so the example above applies to it as well.
+The rules for these forms follow the specification, and need no change when the issues are fixed.
 
 How the wording was checked: Lean 4.20.0 builds the proof, without `sorry`. The rules of sections 2 to 4 and the
 requirements of 5.1 were coded as worded here and compared with a hand transcription of the Lean rules on random
