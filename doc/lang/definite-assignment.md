@@ -892,13 +892,8 @@ Lean: `F_sound`, `failureSet_sound` in [Sound.lean](../proof/definite-assignment
 
 - **The compiler.** The theorems relate the rules to a model of execution written in Lean. They do not show that the
   model matches the interpreter, or that the compiler computes these rules.
-- **Known evaluation order bugs.** The rules evaluate operands in the order of the language specification. The compiler
-  evaluates the key of a member access before the container
-  ([#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634),
-  [#1789](https://github.com/ballerina-nutcracker/ballerina/issues/1789)), and the arguments of a method call that omits
-  a defaultable argument before the receiver
-  ([#2083](https://github.com/ballerina-nutcracker/ballerina/issues/2083)). Until those are fixed, a program can read x
-  with no value in `E1[x]` or `E1.m(x)` when E1 has an operand of type `never`.
+- **Evaluation order bugs in the compiler.** The rules assume that operands are evaluated in the order they give. See
+  [below](#evaluation-order-bugs-in-the-compiler) for the cases where the compiler uses another order.
 - **Constant conditions.** `if` and `while` treat only the literals `true` and `false` specially. A condition such
   as `(true)`, or a constant whose type is the singleton `true`, is an ordinary condition in the proof.
 - **Facts from the type checker.** The proof takes as given that a match is exhaustive, that an expression has type
@@ -914,6 +909,48 @@ Lean: `F_sound`, `failureSet_sound` in [Sound.lean](../proof/definite-assignment
   module through one. The model does not cover this.
 - **Starting a listener inside `init`.** Calling the listener's `start` is a method call, so it needs every variable of
   this module. An imported function that starts a listener is not covered.
+
+#### Evaluation order bugs in the compiler
+
+An operand that can complete has no effect here: x must be definitely assigned in both operands, whichever runs first.
+The order matters only when an operand has type `never`. Everything is definitely assigned after it, since nothing after
+it runs, but the compiler evaluates some operands in the wrong order, so one of them does run:
+
+| Form | Evaluated first, by mistake | Issue |
+|---|---|---|
+| `E1[E2]`, read | the key E2 | [#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634) |
+| `E1.m(E2)` or `E1->m(E2)` that omits a defaultable argument | the argument E2 | [#2083](https://github.com/ballerina-nutcracker/ballerina/issues/2083) |
+
+```ballerina
+import ballerina/io;
+
+function stop() returns never {
+    panic error("stop");
+}
+
+function list(boolean b) returns int[] => [b ? 1 : 2];
+
+function show(int v) returns int {
+    io:println("x is [", v, "]");
+    return 0;
+}
+
+public function main() {
+    int x;
+    // The check accepts x, since list(stop() is int) never completes. Because of #1634, show(x) runs before it and
+    // prints "x is []".
+    int y = list(stop() is int)[show(x)];
+    io:println(y);
+}
+```
+
+The rules for these forms are right, and need no change when the issues are fixed.
+
+Nested assignment targets, such as `a[E1][E2] = E3`, are different. The specification evaluates the last key E2 first
+([member access lvexpr](https://ballerina.io/spec/lang/master/#section_7.15.1)), while the compiler evaluates `a[E1]`
+first ([#1789](https://github.com/ballerina-nutcracker/ballerina/issues/1789)). The rule in section 3 follows the
+compiler for the last key. The fix of #1789 has to change the rule to the order E3, E2, E1 too. In a deeper target,
+such as `a[E1][E2][0] = E3`, the compiler already evaluates E2 before E1, so the example above applies to it as well.
 
 How the wording was checked: Lean 4.20.0 builds the proof, without `sorry`. The rules of sections 2 to 4 and the
 requirements of 5.1 were coded as worded here and compared with a hand transcription of the Lean rules on random
