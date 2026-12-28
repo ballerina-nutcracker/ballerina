@@ -246,10 +246,10 @@ func TestOutputFailureAndPanicDoNotStopNextProject(t *testing.T) {
 				t.Fatalf("failed output was reported as %v", err)
 			}
 			s.pendingMu.Lock()
-			published := s.lastPublished[first.Path()]
+			outputErr := s.outputEnded[first.Path()].err
 			s.pendingMu.Unlock()
-			if published != 0 {
-				t.Fatal("failed generation marked published")
+			if outputErr == nil {
+				t.Fatal("failed generation has no output error")
 			}
 			// The first root's failure remains visible; output for the next root still finishes.
 			if err := s.Flush(context.Background()); err == nil {

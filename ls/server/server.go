@@ -139,7 +139,6 @@ type Server struct {
 	outputChanged      chan struct{}
 	writing            bool
 	outputClosed       bool
-	lastPublished      map[string]uint64
 
 	registry  *requestRegistry
 	requestWG sync.WaitGroup
@@ -176,7 +175,6 @@ func New(transport protocol.Transport, projects *workspace.ProjectService, compi
 		projects:           projects,
 		compiler:           compiler,
 		completion:         completion.New(compiler, completion.WithAvailablePackages(bundledPackages())),
-		lastPublished:      make(map[string]uint64),
 		pendingDiagnostics: make(map[string]compile.DiagnosticsResult),
 		outputLatest:       make(map[string]uint64),
 		outputEnded:        make(map[string]publicationEnd),

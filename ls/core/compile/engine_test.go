@@ -224,7 +224,6 @@ type diagnosticRecorder struct{ results []DiagnosticsResult }
 func (r *diagnosticRecorder) DiagnosticsReady(result DiagnosticsResult) {
 	r.results = append(r.results, result)
 }
-func (*diagnosticRecorder) ProjectEvicted(string) {}
 
 func TestEngineOneDiagnosticsCallPerCycle(t *testing.T) {
 	t.Parallel()

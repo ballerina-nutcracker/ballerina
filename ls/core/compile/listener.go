@@ -23,7 +23,6 @@ import "github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 // Calls run without compiler locks held.
 type DiagnosticsListener interface {
 	DiagnosticsReady(result DiagnosticsResult)
-	ProjectEvicted(root string)
 }
 
 // DiagnosticsResult carries the immutable diagnostics of one accepted generation.
@@ -50,9 +49,6 @@ func (s *CompilationService) ProjectEvicted(root string) {
 	s.store.evictRoot(root)
 	s.evictGenState(root)
 	s.clearFailedGen(root)
-	if s.listener != nil {
-		s.listener.ProjectEvicted(root)
-	}
 }
 
 func (s *CompilationService) ProjectKindTransitioned(oldRoot, newRoot string) {

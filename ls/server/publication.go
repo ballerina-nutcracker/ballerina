@@ -51,12 +51,6 @@ func (s *Server) DiagnosticsReady(result compile.DiagnosticsResult) {
 	}
 }
 
-func (s *Server) ProjectEvicted(root string) {
-	s.pendingMu.Lock()
-	delete(s.lastPublished, root)
-	s.pendingMu.Unlock()
-}
-
 func (s *Server) writeDiagnostics() {
 	for {
 		s.pendingMu.Lock()
@@ -77,9 +71,6 @@ func (s *Server) writeDiagnostics() {
 		gen := result.Key.Generation
 		if gen >= s.outputEnded[root].generation {
 			s.outputEnded[root] = publicationEnd{gen, err}
-		}
-		if err == nil && gen > s.lastPublished[root] {
-			s.lastPublished[root] = gen
 		}
 		s.notifyOutputLocked()
 		s.pendingMu.Unlock()
