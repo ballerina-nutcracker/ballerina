@@ -392,3 +392,81 @@ func TestNewerReadyGenerationRejectsLateOlderResult(t *testing.T) {
 		t.Fatalf("late result displaced newest diagnostics: %s", encoded)
 	}
 }
+
+// diagnosticsGate blocks only the first diagnostics write, so that earlier
+// responses pass.
+type diagnosticsGate struct{ *diagnosticBarrierTransport }
+
+func (g diagnosticsGate) Write(p []byte) (int, error) {
+	if !bytes.Contains(p, []byte(publishDiagnosticsMethod)) {
+		return g.output.Write(p)
+	}
+	return g.diagnosticBarrierTransport.Write(p)
+}
+
+func TestConnectionEOFDoesNotWaitForBlockedWrite(t *testing.T) {
+	t.Parallel()
+	for _, pendingRequest := range []bool{false, true} {
+		t.Run(fmt.Sprintf("pendingRequest=%v", pendingRequest), func(t *testing.T) {
+			t.Parallel()
+			p, c := newCoreServices()
+			defer c.Shutdown()
+			transport := &diagnosticBarrierTransport{entered: make(chan struct{}), release: make(chan struct{})}
+			input, client := io.Pipe()
+			s := New(pipeTransport{reader: input, writer: diagnosticsGate{transport}}, p, c)
+			c.SetListener(s)
+			done := make(chan struct{})
+			var serveErr error
+			go func() {
+				defer close(done)
+				serveErr = s.Serve()
+			}()
+			defer func() {
+				_ = client.Close()
+				transport.releaseWrite()
+				<-done
+				s.requestWG.Wait()
+				s.pendingMu.Lock()
+				for s.writing {
+					changed := s.outputChanged
+					s.pendingMu.Unlock()
+					<-changed
+					s.pendingMu.Lock()
+				}
+				s.pendingMu.Unlock()
+			}()
+			send := func(message protocol.Message) {
+				t.Helper()
+				if err := protocol.WriteMessage(client, message); err != nil {
+					t.Fatal(err)
+				}
+			}
+			uri := tempFileURI(t, "blocked.bal")
+			send(reqMessage("1", "initialize", map[string]any{}))
+			send(notifMessage("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "version": 1, "text": "public function main() { missing(); }\n"}}))
+			select {
+			case <-transport.entered:
+			case <-time.After(receiveTimeout):
+				t.Fatal("no blocked diagnostics write")
+			}
+			if pendingRequest {
+				// The blocked write holds the write lock, so this response cannot finish.
+				send(reqMessage("2", "textDocument/completion", map[string]any{
+					"textDocument": map[string]any{"uri": uri},
+					"position":     map[string]any{"line": 0, "character": 25},
+				}))
+			}
+			if err := client.Close(); err != nil {
+				t.Fatal(err)
+			}
+			select {
+			case <-done:
+				if serveErr != nil {
+					t.Fatal(serveErr)
+				}
+			case <-time.After(receiveTimeout):
+				t.Fatal("Serve did not return during a blocked write")
+			}
+		})
+	}
+}

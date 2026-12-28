@@ -172,19 +172,12 @@ func (s *Server) discard() {
 	s.diagnosticRoots = nil
 	s.notifyOutputLocked()
 	s.pendingMu.Unlock()
-	s.cancelAndDrainTrackedRequests()
+	// A blocked write may never return, so wait for neither requests nor the writer.
+	s.registry.cancelAll()
 	if s.compiler != nil {
 		s.compiler.Shutdown()
 	}
 	if s.projects != nil {
 		_ = s.projects.Shutdown(context.Background())
 	}
-	s.pendingMu.Lock()
-	for s.writing {
-		changed := s.outputChanged
-		s.pendingMu.Unlock()
-		<-changed
-		s.pendingMu.Lock()
-	}
-	s.pendingMu.Unlock()
 }
