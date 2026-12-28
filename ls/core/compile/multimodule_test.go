@@ -21,7 +21,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -29,9 +28,7 @@ import (
 // newProjectOnlyService creates a workspace without a background compiler.
 func newProjectOnlyService(t *testing.T) *workspace.ProjectService {
 	t.Helper()
-	bus := event.New()
-	t.Cleanup(func() { bus.Close() })
-	return workspace.New(os.DirFS, bus)
+	return workspace.New(os.DirFS)
 }
 
 // multimoduleFixtureDir locates the main -> consumer -> greet fixture and its

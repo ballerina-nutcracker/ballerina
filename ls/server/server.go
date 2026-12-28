@@ -28,7 +28,6 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/completion"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
@@ -121,7 +120,6 @@ type Server struct {
 	projects          *workspace.ProjectService
 	compiler          *compile.CompilationService
 	completion        *completion.Service
-	bus               *event.Bus
 	versionSupport    bool
 	snippetSupport    bool
 	signatureOffsets  bool
@@ -133,9 +131,15 @@ type Server struct {
 	diagnosticMu sync.Mutex // Orders document mutations and close clears against diagnostic validation and writes.
 	writeMu      sync.Mutex // Prevents interleaved frames from concurrent response and diagnostic writes.
 
-	ceDone        sync.WaitGroup // Diagnostic writes must finish before Flush returns.
-	lastPubMu     sync.Mutex
-	lastPublished map[string]uint64 // Root generations already claimed for diagnostic publication.
+	pendingMu          sync.Mutex
+	pendingDiagnostics map[string]compile.DiagnosticsResult
+	diagnosticRoots    []string
+	outputLatest       map[string]uint64
+	outputEnded        map[string]publicationEnd
+	outputChanged      chan struct{}
+	writing            bool
+	outputClosed       bool
+	lastPublished      map[string]uint64
 
 	registry  *requestRegistry
 	requestWG sync.WaitGroup
@@ -165,40 +169,31 @@ func WithAvailablePackages(packages []completion.AvailablePackage) Option {
 }
 
 // New creates a Server using the supplied transport and services, then applies
-// opts in order. A non-nil bus enables event-driven diagnostic publication.
-func New(transport protocol.Transport, projects *workspace.ProjectService, compiler *compile.CompilationService, bus *event.Bus, opts ...Option) *Server {
+// opts in order. Install it as the compiler listener before Serve.
+func New(transport protocol.Transport, projects *workspace.ProjectService, compiler *compile.CompilationService, opts ...Option) *Server {
 	s := &Server{
-		transport:     transport,
-		projects:      projects,
-		compiler:      compiler,
-		completion:    completion.New(compiler, completion.WithAvailablePackages(bundledPackages())),
-		bus:           bus,
-		lastPublished: make(map[string]uint64),
-		registry:      newRequestRegistry(),
-		logger:        observability.NewNoop(),
+		transport:          transport,
+		projects:           projects,
+		compiler:           compiler,
+		completion:         completion.New(compiler, completion.WithAvailablePackages(bundledPackages())),
+		lastPublished:      make(map[string]uint64),
+		pendingDiagnostics: make(map[string]compile.DiagnosticsResult),
+		outputLatest:       make(map[string]uint64),
+		outputEnded:        make(map[string]publicationEnd),
+		outputChanged:      make(chan struct{}),
+		registry:           newRequestRegistry(),
+		logger:             observability.NewNoop(),
 	}
 	for _, opt := range opts {
 		opt(s)
 	}
-	s.subscribeDiagnostics(bus)
-	s.subscribeEvictions(bus)
 	return s
-}
-
-func (s *Server) subscribeEvictions(bus *event.Bus) {
-	if bus == nil {
-		return
-	}
-	bus.Subscribe([]event.Kind{event.ProjectEvicted}, func(e event.Event) {
-		s.lastPubMu.Lock()
-		delete(s.lastPublished, e.SourceRoot())
-		s.lastPubMu.Unlock()
-	})
 }
 
 // Serve reads and dispatches LSP messages until EOF, exit, or an error.
 // An exit without a preceding shutdown returns an error.
 func (s *Server) Serve() error {
+	defer s.discard()
 	reader := bufio.NewReader(s.transport)
 	for {
 		payload, err := protocol.ReadFrame(reader)
@@ -271,7 +266,9 @@ func (s *Server) handleLifecycleRequest(ctx context.Context, message protocol.Me
 			return s.writeError(message.ID, rpcInvalidParams, "invalid initialize parameters")
 		}
 	case "shutdown":
-		s.handleShutdown()
+		if err := s.handleShutdown(); err != nil {
+			s.logger.Error("shutdown flush failed", "error", err)
+		}
 	}
 	return s.write(protocol.Response{
 		JSONRPC: "2.0",
@@ -350,18 +347,20 @@ func replyWith(result trackedResult) func(context.Context) trackedResult {
 	return func(context.Context) trackedResult { return result }
 }
 
-func (s *Server) handleShutdown() {
+func (s *Server) handleShutdown() error {
 	if s.shuttingDown {
-		return
+		return nil
 	}
 	s.shuttingDown = true
 	s.cancelAndDrainTrackedRequests()
-	if s.projects != nil {
-		_ = s.projects.Shutdown(context.Background())
-	}
+	err := s.Flush(context.Background())
 	if s.compiler != nil {
 		s.compiler.Shutdown()
 	}
+	if s.projects != nil {
+		_ = s.projects.Shutdown(context.Background())
+	}
+	return err
 }
 
 // Tracked handlers must finish before shutdown tears down workspace/compiler state
@@ -450,7 +449,9 @@ func (s *Server) handleNotification(ctx context.Context, message protocol.Messag
 }
 
 func (s *Server) handleFlush() error {
-	s.Flush()
+	if err := s.Flush(context.Background()); err != nil {
+		s.logger.Error("flush failed", "error", err)
+	}
 	return nil
 }
 
@@ -513,19 +514,6 @@ func (s *Server) handleTestReleaseRequest(params json.RawMessage) error {
 		entry.closeRelease()
 	}
 	return nil
-}
-
-// Flush waits for queued and running compiles, diagnostic writes, and tiered
-// event delivery. It is the corpus synchronization point for $test/flush.
-// Callers must stop new work first; armed debounce timers are not drained.
-func (s *Server) Flush() {
-	if s.compiler != nil {
-		s.compiler.Flush()
-	}
-	s.ceDone.Wait()
-	if s.bus != nil {
-		s.bus.Flush()
-	}
 }
 
 func (s *Server) handleDidOpen(ctx context.Context, params json.RawMessage) error {
@@ -652,62 +640,6 @@ func (s *Server) write(message any) error {
 	defer s.writeMu.Unlock()
 	_, err = s.transport.Write(buf.Bytes())
 	return err
-}
-
-func (s *Server) subscribeDiagnostics(bus *event.Bus) {
-	if bus == nil {
-		return
-	}
-	bus.SubscribeWithTier([]event.Kind{
-		event.ResolutionDiagnosticsReady,
-		event.CompilationDiagnosticsReady,
-	}, event.TierBestEffort, func(e event.Event) {
-		s.publishRootDiagnostics(e.SourceRoot(), e.Generation())
-	})
-}
-
-// Both diagnostics-ready events refer to the same stable snapshot. Claim each
-// generation once to avoid duplicate publication when both events arrive.
-func (s *Server) publishRootDiagnostics(root string, gen uint64) {
-	if g, ok := s.projects.Generation(root); !ok || g != gen {
-		return
-	}
-	s.lastPubMu.Lock()
-	if gen == s.lastPublished[root] {
-		s.lastPubMu.Unlock()
-		return
-	}
-	s.lastPublished[root] = gen
-	s.lastPubMu.Unlock()
-
-	diags, snapGen, ok := s.compiler.DiagnosticsFor(root)
-	if !ok || snapGen != gen {
-		return
-	}
-	openDocs := s.projects.OpenDocumentsUnder(root)
-	s.ceDone.Add(1)
-	go func() {
-		defer s.ceDone.Done()
-		for _, u := range openDocs {
-			s.publishDocumentDiagnostics(root, gen, u, diags[u])
-		}
-	}()
-}
-
-func (s *Server) publishDocumentDiagnostics(root string, gen uint64, u workspace.DocumentURI, diags []compile.CompilerDiagnostic) {
-	s.diagnosticMu.Lock()
-	defer s.diagnosticMu.Unlock()
-	if g, ok := s.projects.Generation(root); !ok || g != gen {
-		return
-	}
-	snap, open := s.projects.Snapshot(u)
-	if !open {
-		return
-	}
-	note := s.publishDiagnostics(snap.ClientURI, snap.Version, true, convertDiagnostics(diags, snap.Text))
-	if err := s.write(*note); err != nil {
-		s.logger.Error("diagnostics write failed", "error", err)
-	}
 }
 
 func (s *Server) handleDidChangeWatchedFiles(ctx context.Context, params json.RawMessage) error {

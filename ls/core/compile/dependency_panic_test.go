@@ -24,7 +24,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
@@ -71,22 +70,22 @@ func TestDependencyPanicPreservesLocalAndLaterModuleProgress(t *testing.T) {
 			if err := os.WriteFile(laterPath, []byte("public function later() returns int { return 42; }\n"), 0o644); err != nil {
 				t.Fatal(err)
 			}
-			bus := event.New()
-			defer bus.Close()
+
 			repository := &panickingDependencyRepository{
 				Repository: projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), "."),
 			}
-			projectService := workspace.New(os.DirFS, bus, workspace.WithRepositories([]projects.Repository{repository}))
+			projectService := workspace.New(os.DirFS, workspace.WithRepositories([]projects.Repository{repository}))
 			var logs bytes.Buffer
 			options := []Option{WithDebounce(0)}
 			if logging {
 				logger := observability.New(&logs)
 				options = append(options, WithLogger(logger))
 			}
-			compiler := New(projectService, bus, options...)
+			compiler := New(projectService, options...)
+			projectService.SetListener(compiler)
 			defer compiler.Shutdown()
-			failed := collectGen(t, bus, event.CompilationFailed)
-			succeeded := collectGen(t, bus, event.CompilationSucceeded)
+			failed := collectGen(t, compiler, cycleFailed)
+			succeeded := collectGen(t, compiler, cycleSucceeded)
 			descriptor, err := projects.NewPackageDescriptorFromStrings("acme", "dep", "0.1.0")
 			if err != nil {
 				t.Fatal(err)
@@ -113,7 +112,7 @@ func TestDependencyPanicPreservesLocalAndLaterModuleProgress(t *testing.T) {
 			}
 			uri := fileURI(t, filepath.Join(root, "main.bal"))
 			applyOpen(t, projectService, uri, externalDependencySource)
-			compiler.Flush()
+			_ = compiler.Flush(context.Background())
 
 			if repository.attempts != 1 {
 				t.Fatalf("GetPackage attempts = %d, want one uncached panic and no recursive retry", repository.attempts)

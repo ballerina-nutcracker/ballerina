@@ -23,7 +23,6 @@ import (
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 )
 
@@ -255,10 +254,10 @@ func assertFreshEventDiagnostics(t *testing.T, ws *workspace.ProjectService, com
 		}
 		applyDiskWrite(t, freshRoot, &diskWriteAction{Path: filepath.ToSlash(rel), Content: snap.Text})
 	}
-	bus := event.New()
-	defer bus.Close()
-	fresh := workspace.New(os.DirFS, bus)
-	freshCompiler := compile.New(fresh, bus, compile.WithDebounce(0))
+
+	fresh := workspace.New(os.DirFS)
+	freshCompiler := compile.New(fresh, compile.WithDebounce(0))
+	fresh.SetListener(freshCompiler)
 	defer freshCompiler.Shutdown()
 	for _, uri := range open {
 		rel, _ := filepath.Rel(diskRoot, uri.Path())
@@ -268,7 +267,7 @@ func assertFreshEventDiagnostics(t *testing.T, ws *workspace.ProjectService, com
 			t.Fatal(err)
 		}
 	}
-	freshCompiler.Flush()
+	_ = freshCompiler.Flush(context.Background())
 	relKey, _ := filepath.Rel(diskRoot, key)
 	actual, _, ok := compiler.DiagnosticsFor(key)
 	expected, _, freshOK := freshCompiler.DiagnosticsFor(filepath.Join(freshRoot, relKey))

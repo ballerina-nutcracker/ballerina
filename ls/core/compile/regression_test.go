@@ -17,6 +17,7 @@
 package compile
 
 import (
+	"context"
 	"path/filepath"
 	"sort"
 	"testing"
@@ -217,7 +218,7 @@ func TestScheduledDiagnostics_MatchesOldPackageCompilationPath(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ProjectKey: %v", err)
 	}
-	compiler.Flush()
+	_ = compiler.Flush(context.Background())
 	byURI, _, ok := compiler.DiagnosticsFor(root)
 	if !ok {
 		t.Fatal("scheduled compilation has no stable diagnostics")

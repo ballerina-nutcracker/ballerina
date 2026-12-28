@@ -22,8 +22,6 @@ import (
 	"path/filepath"
 	"testing"
 	"time"
-
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 )
 
 func TestOverlayFS(t *testing.T) {
@@ -59,8 +57,7 @@ func (f failingSourceFS) Open(string) (fs.File, error) { return nil, f.err }
 func TestDiscoveryFailureRetainsBufferWithoutPublication(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
-	bus := event.New()
-	defer bus.Close()
+
 	failure := false
 	opener := func(dir string) fs.FS {
 		if failure && dir == root {
@@ -68,7 +65,7 @@ func TestDiscoveryFailureRetainsBufferWithoutPublication(t *testing.T) {
 		}
 		return os.DirFS(dir)
 	}
-	svc := New(opener, bus)
+	svc := New(opener)
 	u, err := FileURIFromPath(filepath.Join(root, "main.bal"))
 	if err != nil {
 		t.Fatal(err)
@@ -116,9 +113,8 @@ func TestLoadedChangeDoesNotOpenDirectories(t *testing.T) {
 	root := t.TempDir()
 	calls := 0
 	opener := func(dir string) fs.FS { calls++; return os.DirFS(dir) }
-	bus := event.New()
-	defer bus.Close()
-	svc := New(opener, bus)
+
+	svc := New(opener)
 	u, err := FileURIFromPath(filepath.Join(root, "main.bal"))
 	if err != nil {
 		t.Fatal(err)

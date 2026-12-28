@@ -22,16 +22,16 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 )
 
 func newTestServices(t *testing.T) (*workspace.ProjectService, *CompilationService) {
 	t.Helper()
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus)
-	svc := New(projects, bus, WithDebounce(0))
-	t.Cleanup(func() { svc.Shutdown(); bus.Close() })
+
+	projects := workspace.New(os.DirFS)
+	svc := New(projects, WithDebounce(0))
+	projects.SetListener(svc)
+	t.Cleanup(func() { svc.Shutdown() })
 	return projects, svc
 }
 
@@ -78,7 +78,7 @@ func TestRunCycleAfterShutdownDoesNotStartCompilation(t *testing.T) {
 	t.Parallel()
 	_, svc := newTestServices(t)
 	svc.Shutdown()
-	svc.runCycle(nil)
+	_ = svc.runCycle(nil)
 }
 
 func TestByteOffsetToLineCharUTF16(t *testing.T) {

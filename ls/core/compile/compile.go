@@ -21,11 +21,9 @@ package compile
 
 import (
 	"runtime"
-	"runtime/debug"
 	"sync"
 	"time"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
@@ -87,7 +85,7 @@ type compileCycle struct {
 }
 
 // compileFunc compiles a package and extracts diagnostics. runCycle recovers
-// panics and publishes CompilationFailed.
+// panics and reports a failed cycle.
 type compileFunc func(pkg *projects.Package, cyc compileCycle) cycleResult
 
 // Option configures the CompilationService at construction.
@@ -133,22 +131,25 @@ func WithDebounce(d time.Duration) Option {
 type CompilationService struct {
 	projects  *workspace.ProjectService
 	reader    projectReader
-	bus       *event.Bus
+	listener  DiagnosticsListener
 	store     *SnapshotStore
 	compileFn compileFunc
 	logger    *observability.Logger
 
-	cycleMu    sync.Mutex
-	inFlight   map[string]bool
-	pending    map[string]*cycleRequest
-	idleCond   *sync.Cond
-	workSem    chan struct{}
-	maxWorkers int
-
-	debounce       time.Duration
-	debounceMu     sync.Mutex
-	debounceTimers map[string]*time.Timer
-	debounceGens   map[string]uint64
+	cycleMu      sync.Mutex
+	inFlight     map[string]bool
+	pending      map[string]*cycleRequest
+	queued       map[string]bool
+	ready        []string
+	accepted     map[string]uint64
+	ended        map[string]cycleEnd
+	cycleChanged chan struct{}
+	workers      int
+	maxWorkers   int
+	debounce     time.Duration
+	debounceWake chan struct{}
+	debounceDone chan struct{}
+	cycleHook    func(CompilationKey, error)
 
 	knownRootsMu sync.Mutex
 	knownRoots   map[string]struct{}
@@ -166,47 +167,33 @@ type CompilationService struct {
 	closed       bool
 }
 
-type cycleRequest struct {
-	root    string
-	gen     uint64
-	pkg     *projects.Package
-	project projects.Project
-}
-
-// New creates a compilation service subscribed to workspace updates and lifecycle
-// events. Call Shutdown before closing the bus.
-func New(projectService *workspace.ProjectService, bus *event.Bus, opts ...Option) *CompilationService {
+// New creates a compilation service. Install its listener before submitting work.
+func New(projectService *workspace.ProjectService, opts ...Option) *CompilationService {
 	s := &CompilationService{
-		projects:       projectService,
-		reader:         projectService,
-		bus:            bus,
-		store:          newSnapshotStore(16, projectService.Generation),
-		compileFn:      realCompilePackage,
-		logger:         observability.NewNoop(),
-		inFlight:       make(map[string]bool),
-		pending:        make(map[string]*cycleRequest),
-		debounce:       150 * time.Millisecond,
-		debounceTimers: make(map[string]*time.Timer),
-		debounceGens:   make(map[string]uint64),
-		knownRoots:     make(map[string]struct{}),
-		openText:       projectService.OpenText,
-		genStates:      make(map[string]*packageGenState),
-		failedGens:     make(map[string]uint64),
-		maxWorkers:     defaultMaxWorkers(),
+		projects:     projectService,
+		reader:       projectService,
+		store:        newSnapshotStore(16, projectService.Generation),
+		compileFn:    realCompilePackage,
+		logger:       observability.NewNoop(),
+		inFlight:     make(map[string]bool),
+		pending:      make(map[string]*cycleRequest),
+		queued:       make(map[string]bool),
+		accepted:     make(map[string]uint64),
+		ended:        make(map[string]cycleEnd),
+		cycleChanged: make(chan struct{}),
+		debounce:     150 * time.Millisecond,
+		debounceWake: make(chan struct{}, 1),
+		debounceDone: make(chan struct{}),
+		knownRoots:   make(map[string]struct{}),
+		openText:     projectService.OpenText,
+		genStates:    make(map[string]*packageGenState),
+		failedGens:   make(map[string]uint64),
+		maxWorkers:   defaultMaxWorkers(),
 	}
-	s.idleCond = sync.NewCond(&s.cycleMu)
 	for _, opt := range opts {
 		opt(s)
 	}
-	s.workSem = make(chan struct{}, s.maxWorkers)
-	if bus != nil {
-		bus.SubscribeWithTier([]event.Kind{event.ProjectUpdated}, event.TierCritical, s.enqueueCycle)
-		bus.Subscribe([]event.Kind{
-			event.ProjectRegistered,
-			event.ProjectEvicted,
-			event.ProjectKindTransitioned,
-		}, s.handleLifecycle)
-	}
+	go s.debounceLoop()
 	return s
 }
 
@@ -221,291 +208,11 @@ func defaultMaxWorkers() int {
 	return n
 }
 
-// handleLifecycle tracks known roots and clears module state and failure
-// markers on registration, eviction, or kind transition. Evictions and
-// transitions also remove the old root's snapshots.
-func (s *CompilationService) handleLifecycle(e event.Event) {
-	s.knownRootsMu.Lock()
-	defer s.knownRootsMu.Unlock()
-	switch e.Kind() {
-	case event.ProjectRegistered:
-		s.knownRoots[e.SourceRoot()] = struct{}{}
-		s.evictGenState(e.SourceRoot())
-		s.clearFailedGen(e.SourceRoot())
-	case event.ProjectEvicted:
-		delete(s.knownRoots, e.SourceRoot())
-		s.store.evictRoot(e.SourceRoot())
-		s.evictGenState(e.SourceRoot())
-		s.clearFailedGen(e.SourceRoot())
-	case event.ProjectKindTransitioned:
-		if te, ok := e.(event.ProjectKindTransitionedEvent); ok {
-			delete(s.knownRoots, te.OldRoot())
-			s.store.evictRoot(te.OldRoot())
-			s.evictGenState(te.OldRoot())
-			s.clearFailedGen(te.OldRoot())
-		}
-		s.knownRoots[e.SourceRoot()] = struct{}{}
-		s.evictGenState(e.SourceRoot())
-		s.clearFailedGen(e.SourceRoot())
-	default:
-		return
-	}
-}
-
 func (s *CompilationService) isKnown(root string) bool {
 	s.knownRootsMu.Lock()
 	defer s.knownRootsMu.Unlock()
 	_, ok := s.knownRoots[root]
 	return ok
-}
-
-func (s *CompilationService) enqueueCycle(e event.Event) {
-	root := e.SourceRoot()
-	gen := e.Generation()
-	if s.isClosed() {
-		return
-	}
-	if s.debounce > 0 {
-		s.scheduleDebounced(root, gen)
-		return
-	}
-	s.enqueueImmediately(root, gen)
-}
-
-func (s *CompilationService) isClosed() bool {
-	s.cycleMu.Lock()
-	defer s.cycleMu.Unlock()
-	return s.closed
-}
-
-// Debounced cycles use the latest generation recorded for the root.
-func (s *CompilationService) scheduleDebounced(root string, gen uint64) {
-	s.debounceMu.Lock()
-	defer s.debounceMu.Unlock()
-	s.debounceGens[root] = gen
-	if t := s.debounceTimers[root]; t != nil {
-		t.Reset(s.debounce)
-		return
-	}
-	s.debounceTimers[root] = time.AfterFunc(s.debounce, func() {
-		s.debounceMu.Lock()
-		fireGen := s.debounceGens[root]
-		delete(s.debounceGens, root)
-		delete(s.debounceTimers, root)
-		s.debounceMu.Unlock()
-		s.enqueueImmediately(root, fireGen)
-	})
-}
-
-// enqueueImmediately captures the current package and submits the cycle
-// (or parks it in the depth-1 pending slot if a cycle is already in flight).
-func (s *CompilationService) enqueueImmediately(root string, gen uint64) {
-	project, _, ok := s.reader.CurrentProject(root)
-	if !ok || project == nil {
-		return
-	}
-	pkg := project.CurrentPackage()
-	if pkg == nil {
-		return
-	}
-	req := &cycleRequest{root: root, gen: gen, pkg: pkg, project: project}
-	s.cycleMu.Lock()
-	if s.closed || (gen != 0 && s.failedGens[root] == gen) {
-		s.cycleMu.Unlock()
-		return
-	}
-	if s.inFlight[root] {
-		s.pending[root] = req
-		s.cycleMu.Unlock()
-		return
-	}
-	s.inFlight[root] = true
-	s.cycleMu.Unlock()
-	s.submit(req)
-}
-
-// workSem bounds concurrent compiles across roots.
-func (s *CompilationService) submit(req *cycleRequest) {
-	s.workSem <- struct{}{}
-	go func() {
-		s.runCycle(req)
-		<-s.workSem
-		s.finishCycle(req.root)
-	}()
-}
-
-func (s *CompilationService) newCompileCycle(req *cycleRequest) compileCycle {
-	root := req.root
-	gen := req.gen
-	return compileCycle{
-		openText:   s.openText,
-		priorState: s.genStateFor(root),
-		logger:     s.logger,
-		stale: func() bool {
-			current, ok := s.reader.Generation(root)
-
-			return !ok || current != gen
-		},
-		commit: func(modules map[projects.ModuleID]moduleGenSnapshot) {
-			s.setGenState(root, modules)
-		},
-	}
-}
-
-// runCycle rejects obsolete requests, recovers compiler panics, and submits
-// completed diagnostics to the stable-publication gate.
-func (s *CompilationService) runCycle(req *cycleRequest) {
-	if s.isClosed() {
-		return
-	}
-	current, ok := s.reader.Generation(req.root)
-	if !ok || req.gen != current {
-		s.bus.Publish(event.NewCompilationCancelledEvent(req.root, req.gen))
-		return
-	}
-	if s.generationFailed(req.root, req.gen) {
-		return
-	}
-	done := make(chan struct{})
-	s.store.setInProgress(req.root, InProgressSnapshot{key: CompilationKey{req.root, req.gen}, done: done})
-	defer func() {
-		close(done)
-		s.store.clearInProgress(req.root)
-	}()
-
-	cyc := s.newCompileCycle(req)
-	var result cycleResult
-	var panicked bool
-	func() {
-		defer func() {
-			if r := recover(); r != nil {
-				panicked = true
-				s.markGenerationFailed(req.root, req.gen)
-				s.logger.Error("compile: recovered panic", "recovered", r, "root", req.root, "generation", req.gen, "stack", string(debug.Stack()))
-				s.bus.Publish(event.NewCompilationFailedEvent(req.root, req.gen))
-			}
-		}()
-		result = s.compileFn(req.pkg, cyc)
-	}()
-	if panicked || s.isClosed() {
-		return
-	}
-	snap := StableSnapshot{
-		key:               CompilationKey{SourceRoot: req.root, Generation: req.gen},
-		project:           req.project,
-		pkg:               req.pkg,
-		descriptor:        result.descriptor,
-		byFile:            result.byFile,
-		resByFile:         result.resByFile,
-		resolutionErrored: result.resolutionErrored,
-	}
-	s.store.publishStable(snap, s.bus)
-}
-
-// finishCycle runs after releasing the worker slot. The root stays in flight
-// until its latest pending cycle finishes.
-func (s *CompilationService) finishCycle(root string) {
-	s.cycleMu.Lock()
-	p := s.pending[root]
-	if p != nil {
-		s.pending[root] = nil
-	} else {
-		s.inFlight[root] = false
-		s.idleCond.Broadcast()
-	}
-	s.cycleMu.Unlock()
-	if p != nil {
-		s.submit(p)
-	}
-}
-
-// Flush drains incoming events, waits for queued and running compiles, then
-// drains outgoing events. It does not wait for armed debounce timers.
-func (s *CompilationService) Flush() {
-
-	if s.bus != nil {
-		s.bus.Flush()
-	}
-
-	s.cycleMu.Lock()
-	for !s.allIdleLocked() {
-		s.idleCond.Wait()
-	}
-	s.cycleMu.Unlock()
-
-	if s.bus != nil {
-		s.bus.Flush()
-	}
-}
-
-func (s *CompilationService) allIdleLocked() bool {
-	for _, f := range s.inFlight {
-		if f {
-			return false
-		}
-	}
-	for _, p := range s.pending {
-		if p != nil {
-			return false
-		}
-	}
-	return true
-}
-
-// Shutdown stops accepting cycles and stops debounce timers, waits for the
-// worker pool to drain, flushes the bus, and clears snapshots. It is idempotent.
-func (s *CompilationService) Shutdown() {
-	s.shutdownOnce.Do(func() {
-		s.cycleMu.Lock()
-		s.closed = true
-		s.cycleMu.Unlock()
-		s.stopDebounceTimers()
-
-		s.cycleMu.Lock()
-		for !s.allIdleLocked() {
-			s.idleCond.Wait()
-		}
-		s.cycleMu.Unlock()
-		if s.bus != nil {
-			s.bus.Flush()
-		}
-		s.store.evictAll()
-	})
-}
-
-// cancel supersedes every root with a running or pending cycle. Cycles check
-// supersession at compilation boundaries and before stable publication.
-// Debounce timers and the event bus are unchanged.
-func (s *CompilationService) cancel() {
-	if s.isClosed() {
-		return
-	}
-	s.cycleMu.Lock()
-	roots := make(map[string]struct{}, len(s.inFlight)+len(s.pending))
-	for r, f := range s.inFlight {
-		if f {
-			roots[r] = struct{}{}
-		}
-	}
-	for r, p := range s.pending {
-		if p != nil {
-			roots[r] = struct{}{}
-		}
-	}
-	s.cycleMu.Unlock()
-	for r := range roots {
-		s.projects.Supersede(r)
-	}
-}
-
-func (s *CompilationService) stopDebounceTimers() {
-	s.debounceMu.Lock()
-	defer s.debounceMu.Unlock()
-	for _, t := range s.debounceTimers {
-		t.Stop()
-	}
-	s.debounceTimers = make(map[string]*time.Timer)
-	s.debounceGens = make(map[string]uint64)
 }
 
 // DiagnosticsFor returns the latest stable diagnostics for open documents and
@@ -516,13 +223,18 @@ func (s *CompilationService) DiagnosticsFor(root string) (diags map[workspace.Do
 	if !has {
 		return nil, 0, false
 	}
+	return s.diagnosticsForSnapshot(snap), snap.key.Generation, true
+}
+
+func (s *CompilationService) diagnosticsForSnapshot(snap StableSnapshot) map[workspace.DocumentURI][]CompilerDiagnostic {
 	out := make(map[workspace.DocumentURI][]CompilerDiagnostic)
-	for _, u := range s.reader.OpenDocumentsUnder(root) {
-		if name, ok := s.projects.Paths(snap.project).NameOf(u); ok {
+	paths := s.projects.Paths(snap.project)
+	for _, u := range s.reader.OpenDocumentsUnder(snap.key.SourceRoot) {
+		if name, ok := paths.NameOf(u); ok {
 			out[u] = snap.diagsForFile(name)
 		}
 	}
-	return out, snap.key.Generation, true
+	return out
 }
 
 // realCompilePackage drives all modules, commits module state unless aborted,

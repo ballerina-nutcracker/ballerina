@@ -32,7 +32,6 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ast"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 	"github.com/ballerina-nutcracker/ballerina/ls/server"
@@ -78,28 +77,30 @@ func newSignatureClient(t *testing.T) *signatureClient {
 		pending: make(map[int]chan json.RawMessage), repositories: make(map[string]bool),
 	}
 	output, writer := io.Pipe()
+	service := workspace.New(os.DirFS)
+	client.compiler = compile.New(service, compile.WithDebounce(0))
+	service.SetListener(client.compiler)
+	inputReader := &batchReader{input: client.input, before: func(root string) {
+		client.mu.Lock()
+		hasRepository := client.repositories[root]
+		client.mu.Unlock()
+		var repositories []projects.Repository
+		if hasRepository {
+			repositories = []projects.Repository{projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), ".")}
+		}
+		workspace.WithRepositories(repositories)(service)
+	}}
 	transport := &struct {
 		io.Reader
 		io.Writer
-	}{Reader: bytes.NewReader(nil), Writer: writer}
-	bus := event.New()
-	service := workspace.New(os.DirFS, bus)
-	client.compiler = compile.New(service, bus, compile.WithDebounce(0))
-	srv := server.New(transport, service, client.compiler, bus)
+	}{Reader: inputReader, Writer: writer}
+	srv := server.New(transport, service, client.compiler)
+	client.compiler.SetListener(srv)
 	served := make(chan struct{})
 	go func() {
 		defer close(served)
-		for batch := range client.input {
-			client.mu.Lock()
-			hasRepository := client.repositories[batch.root]
-			client.mu.Unlock()
-			var repositories []projects.Repository
-			if hasRepository {
-				repositories = []projects.Repository{projects.NewFileSystemRepository(os.DirFS(filepath.Join(batch.root, "repository")), ".")}
-			}
-			workspace.WithRepositories(repositories)(service)
-			transport.Reader = bytes.NewReader(batch.input)
-			batch.done <- srv.Serve()
+		if err := srv.Serve(); err != nil {
+			t.Error(err)
 		}
 	}()
 	go client.read(t, output)
@@ -113,11 +114,10 @@ func newSignatureClient(t *testing.T) *signatureClient {
 		if err := <-batch.done; err != nil {
 			t.Error(err)
 		}
+		_ = srv.Flush(context.Background())
 		close(client.input)
 		<-served
-		srv.Flush()
 		client.compiler.Shutdown()
-		bus.Close()
 		_ = writer.Close()
 		<-client.done
 		client.mu.Lock()
@@ -736,10 +736,10 @@ func assertExternalDocumentationIdentity(t *testing.T, fixturePath string, expec
 	if err != nil {
 		t.Fatal(err)
 	}
-	bus := event.New()
-	defer bus.Close()
-	service := workspace.New(os.DirFS, bus, options...)
-	compiler := compile.New(service, bus, compile.WithDebounce(0))
+
+	service := workspace.New(os.DirFS, options...)
+	compiler := compile.New(service, compile.WithDebounce(0))
+	service.SetListener(compiler)
 	defer compiler.Shutdown()
 	if _, err := service.Apply(context.Background(), workspace.DocumentChange{Kind: workspace.ChangeOpen, URI: uri, Text: text, Version: 1, LanguageID: "ballerina"}); err != nil {
 		t.Fatal(err)

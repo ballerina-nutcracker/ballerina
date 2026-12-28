@@ -26,7 +26,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -62,16 +61,17 @@ func TestProjectTransitionRejectsObsoleteCompilation(t *testing.T) {
 				}
 				return os.DirFS(dir)
 			}
-			bus := event.New()
-			service := workspace.New(opener, bus)
-			compiler := New(service, bus, WithDebounce(0), WithMaxWorkers(2))
+
+			service := workspace.New(opener)
+			compiler := New(service, WithDebounce(0), WithMaxWorkers(2))
+			service.SetListener(compiler)
 			oldStarted := make(chan projects.Project, 1)
 			currentStarted := make(chan *packageGenState, 1)
 			releaseOld, releaseCurrent := make(chan struct{}), make(chan struct{})
 			var oldOnce, currentOnce sync.Once
 			unblockOld := func() { oldOnce.Do(func() { close(releaseOld) }) }
 			unblockCurrent := func() { currentOnce.Do(func() { close(releaseCurrent) }) }
-			defer func() { unblockOld(); unblockCurrent(); compiler.Shutdown(); bus.Close() }()
+			defer func() { unblockOld(); unblockCurrent(); compiler.Shutdown() }()
 			var first atomic.Bool
 			compiler.compileFn = func(pkg *projects.Package, cyc compileCycle) cycleResult {
 				if first.CompareAndSwap(false, true) {
@@ -83,17 +83,9 @@ func TestProjectTransitionRejectsObsoleteCompilation(t *testing.T) {
 				}
 				return realCompilePackage(pkg, cyc)
 			}
-			succeeded, cancelled := &genCollector{}, &genCollector{}
-			bus.Subscribe([]event.Kind{event.CompilationSucceeded, event.CompilationCancelled}, func(e event.Event) {
-				if e.SourceRoot() != file {
-					return
-				}
-				if e.Kind() == event.CompilationSucceeded {
-					succeeded.add(e.Generation())
-				} else {
-					cancelled.add(e.Generation())
-				}
-			})
+			succeeded := collectGen(t, compiler, cycleSucceeded)
+			cancelled := collectGen(t, compiler, cycleObsolete)
+
 			if _, err := service.Apply(context.Background(), workspace.DocumentChange{Kind: workspace.ChangeOpen, URI: uri, Text: obsolete, Version: 1}); err != nil {
 				t.Fatal(err)
 			}
@@ -141,7 +133,7 @@ func TestProjectTransitionRejectsObsoleteCompilation(t *testing.T) {
 			}
 			unblockOld()
 			prior := awaitTransitionCompile(t, currentStarted)
-			bus.Flush()
+
 			if stable, ok := compiler.store.Stable(file); ok {
 				t.Errorf("obsolete compile published stable generation %d for project %p", stable.Key().Generation, stable.Project())
 			}
@@ -161,7 +153,7 @@ func TestProjectTransitionRejectsObsoleteCompilation(t *testing.T) {
 				t.Error("obsolete compile did not emit cancellation")
 			}
 			unblockCurrent()
-			compiler.Flush()
+			_ = compiler.Flush(context.Background())
 			stable, ok := compiler.store.Stable(file)
 			if !ok || stable.Project() != currentProject || stable.Key().Generation != currentGen {
 				t.Fatalf("wrong restored snapshot: %+v, %v", stable.Key(), ok)

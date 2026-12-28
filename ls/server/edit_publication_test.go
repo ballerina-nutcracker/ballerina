@@ -36,8 +36,8 @@ func TestEditPublicationBoundary(t *testing.T) {
 		for _, reopen := range []bool{false, true} {
 			t.Run(fmt.Sprintf("versions=%v/reopen=%v", versionSupport, reopen), func(t *testing.T) {
 				t.Parallel()
-				projects, compiler, bus := newCoreServices()
-				defer bus.Close()
+				projects, compiler := newCoreServices()
+
 				defer compiler.Shutdown()
 				path := filepath.Join(t.TempDir(), "main.bal")
 				uri, _ := workspace.FileURIFromPath(path)
@@ -49,17 +49,17 @@ func TestEditPublicationBoundary(t *testing.T) {
 				}); err != nil {
 					t.Fatal(err)
 				}
-				compiler.Flush()
+				_ = compiler.Flush(context.Background())
 				diags, gen, ok := compiler.DiagnosticsFor(path)
 				if !ok || len(diags[uri]) != 1 {
 					t.Fatalf("expected one controlled error, got %v", diags[uri])
 				}
 				transport := &diagnosticBarrierTransport{entered: make(chan struct{}), release: make(chan struct{})}
-				srv := New(transport, projects, compiler, nil)
+				srv := New(transport, projects, compiler)
 				srv.versionSupport = versionSupport
 				defer transport.releaseWrite()
 				published := make(chan struct{})
-				go func() { srv.publishDocumentDiagnostics(path, gen, uri, diags[uri]); close(published) }()
+				go func() { _ = srv.publishDocumentDiagnostics(path, gen, uri, diags[uri]); close(published) }()
 				select {
 				case <-transport.entered:
 				case <-time.After(receiveTimeout):
@@ -107,13 +107,13 @@ func TestEditPublicationBoundary(t *testing.T) {
 				case <-time.After(receiveTimeout):
 					t.Fatal("edit did not finish")
 				}
-				compiler.Flush()
-				srv.publishDocumentDiagnostics(path, gen, uri, diags[uri])
+				_ = compiler.Flush(context.Background())
+				_ = srv.publishDocumentDiagnostics(path, gen, uri, diags[uri])
 				newDiags, newGen, ok := compiler.DiagnosticsFor(path)
 				if !ok || newGen == gen || len(newDiags[uri]) != 1 {
 					t.Fatalf("missing current diagnostics: %v", newDiags)
 				}
-				srv.publishDocumentDiagnostics(path, newGen, uri, newDiags[uri])
+				_ = srv.publishDocumentDiagnostics(path, newGen, uri, newDiags[uri])
 				reader := bufio.NewReader(bytes.NewReader(transport.output.Bytes()))
 				for i, expected := range []struct {
 					version    int32

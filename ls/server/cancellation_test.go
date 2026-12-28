@@ -26,7 +26,6 @@ import (
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 )
@@ -34,21 +33,47 @@ import (
 // Buffered writes let request goroutines reply while Serve drains them via
 // $test/flushRequests, without requiring a concurrent reader.
 type batchTransport struct {
-	reader *bytes.Reader
-	writer bytes.Buffer
+	reader       *bytes.Reader
+	writer       bytes.Buffer
+	batches      chan []byte
+	acknowledged chan struct{}
+	done         chan struct{}
+	err          error
 }
 
-func (t *batchTransport) Read(p []byte) (int, error)  { return t.reader.Read(p) }
+func (t *batchTransport) Read(p []byte) (int, error) {
+	if t.batches == nil {
+		return t.reader.Read(p)
+	}
+	for {
+		if t.reader != nil {
+			n, err := t.reader.Read(p)
+			if err != io.EOF {
+				return n, err
+			}
+			t.acknowledged <- struct{}{}
+			t.reader = nil
+		}
+		data, ok := <-t.batches
+		if !ok {
+			return 0, io.EOF
+		}
+		t.reader = bytes.NewReader(data)
+	}
+}
 func (t *batchTransport) Write(p []byte) (int, error) { return t.writer.Write(p) }
 
 func newBatchServer(t *testing.T) (*Server, *batchTransport) {
 	t.Helper()
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus)
-	compiler := compile.New(projects, bus, compile.WithDebounce(0))
-	t.Cleanup(func() { compiler.Shutdown(); bus.Close() })
+
+	projects := workspace.New(os.DirFS)
+	compiler := compile.New(projects, compile.WithDebounce(0))
+	projects.SetListener(compiler)
+	t.Cleanup(func() { compiler.Shutdown() })
 	bt := &batchTransport{}
-	return New(bt, projects, compiler, bus), bt
+	srv := New(bt, projects, compiler)
+	compiler.SetListener(srv)
+	return srv, bt
 }
 
 // Callers must drain tracked requests before Serve returns to avoid racing response reads.
@@ -60,9 +85,27 @@ func runBatch(t *testing.T, srv *Server, bt *batchTransport, messages []protocol
 			t.Fatalf("frame message: %v", err)
 		}
 	}
-	bt.reader = bytes.NewReader(input.Bytes())
+	if bt.batches == nil {
+		bt.batches = make(chan []byte)
+		bt.acknowledged = make(chan struct{}, 1)
+		bt.done = make(chan struct{})
+		go func() { bt.err = srv.Serve(); close(bt.done) }()
+		t.Cleanup(func() { close(bt.batches); <-bt.done })
+	}
 	bt.writer.Reset()
-	err := srv.Serve()
+	var err error
+	select {
+	case bt.batches <- input.Bytes():
+	case <-bt.done:
+		err = bt.err
+	}
+	if err == nil {
+		select {
+		case <-bt.acknowledged:
+		case <-bt.done:
+			err = bt.err
+		}
+	}
 	reader := bufio.NewReader(bytes.NewReader(bt.writer.Bytes()))
 	var responses []protocol.Message
 	for {

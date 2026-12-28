@@ -21,15 +21,12 @@ import (
 	"reflect"
 	"testing"
 	"time"
-
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 )
 
 func TestEvictionCallbackReadsCompletedIndex(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
-	svc := New(os.DirFS, bus, WithMaxProjects(1))
+
+	svc := New(os.DirFS, WithMaxProjects(1))
 	root := t.TempDir()
 	first, _ := FileURIFromPath(filepath.Join(root, "first.bal"))
 	second, _ := FileURIFromPath(filepath.Join(root, "second.bal"))
@@ -42,17 +39,19 @@ func TestEvictionCallbackReadsCompletedIndex(t *testing.T) {
 	if err := open(first); err != nil {
 		t.Fatal(err)
 	}
-	var order []event.Kind
+	var order []string
 	var evictedRoot string
 	var oldPresent, newPresent bool
 	var newGen uint64
-	bus.Subscribe([]event.Kind{event.ProjectEvicted, event.ProjectRegistered, event.ProjectUpdated}, func(e event.Event) {
-		order = append(order, e.Kind())
-		if e.Kind() == event.ProjectEvicted {
-			evictedRoot = e.SourceRoot()
+	svc.SetListener(recordingListener{
+		registered: func(string) { order = append(order, "registered") },
+		updated:    func(string, uint64) { order = append(order, "updated") },
+		evicted: func(root string) {
+			order = append(order, "evicted")
+			evictedRoot = root
 			_, oldPresent = svc.Generation(first.Path())
 			newGen, newPresent = svc.Generation(second.Path())
-		}
+		},
 	})
 	done := make(chan error, 1)
 	go func() { done <- open(second) }()
@@ -67,7 +66,7 @@ func TestEvictionCallbackReadsCompletedIndex(t *testing.T) {
 	if evictedRoot != first.Path() || oldPresent || !newPresent || newGen == 0 {
 		t.Fatalf("callback state: evicted=%q old=%v new=%v generation=%d", evictedRoot, oldPresent, newPresent, newGen)
 	}
-	if !reflect.DeepEqual(order, []event.Kind{event.ProjectEvicted, event.ProjectRegistered, event.ProjectUpdated}) {
+	if !reflect.DeepEqual(order, []string{"evicted", "registered", "updated"}) {
 		t.Fatalf("event order = %v", order)
 	}
 }

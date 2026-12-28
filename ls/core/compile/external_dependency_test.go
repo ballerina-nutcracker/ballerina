@@ -21,7 +21,6 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -110,10 +109,8 @@ func openExternalDependencyFixture(t *testing.T) (*workspace.ProjectService, *pr
 	root := t.TempDir()
 	writeExternalDependencyFixture(t, root)
 
-	bus := event.New()
-	t.Cleanup(bus.Close)
 	repository := projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), ".")
-	projectService := workspace.New(os.DirFS, bus, workspace.WithRepositories([]projects.Repository{repository}))
+	projectService := workspace.New(os.DirFS, workspace.WithRepositories([]projects.Repository{repository}))
 	documentPath := filepath.Join(root, "main.bal")
 	documentURI := fileURI(t, documentPath)
 	applyOpen(t, projectService, documentURI, externalDependencySource)

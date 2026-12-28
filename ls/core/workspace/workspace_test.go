@@ -21,12 +21,10 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
-
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 )
 
 func newTestProjectService() *ProjectService {
-	return New(os.DirFS, event.New())
+	return New(os.DirFS)
 }
 
 func tempFileURI(t *testing.T) DocumentURI {

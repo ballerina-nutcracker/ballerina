@@ -33,7 +33,6 @@ import (
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/completion"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 	"github.com/ballerina-nutcracker/ballerina/ls/server"
@@ -239,7 +238,6 @@ func copyCompletionProject(t *testing.T, from, to string) {
 type completionConfigClient struct {
 	mu        sync.Mutex
 	transport *stepTransport
-	server    *server.Server
 	workspace *workspace.ProjectService
 	nextID    int
 }
@@ -247,23 +245,26 @@ type completionConfigClient struct {
 func newCompletionConfigClient(t *testing.T, env completionConfigEnv, configs int) *completionConfigClient {
 	t.Helper()
 	transport := &stepTransport{}
-	bus := event.New()
-	projectService := workspace.New(os.DirFS, bus, workspace.WithMaxProjects(2*configs))
-	compiler := compile.New(projectService, bus, compile.WithDebounce(0), compile.WithMaxStableSnapshots(2*configs))
-	srv := server.New(transport, projectService, compiler, bus, server.WithAvailablePackages(env.Packages))
+
+	projectService := workspace.New(os.DirFS, workspace.WithMaxProjects(2*configs))
+	compiler := compile.New(projectService, compile.WithDebounce(0), compile.WithMaxStableSnapshots(2*configs))
+	projectService.SetListener(compiler)
+	srv := server.New(transport, projectService, compiler, server.WithAvailablePackages(env.Packages))
+	compiler.SetListener(srv)
+	transport.start(srv)
 	client := &completionConfigClient{
 		mu:        sync.Mutex{},
 		transport: transport,
-		server:    srv,
 		workspace: projectService,
 		nextID:    2,
 	}
 	t.Cleanup(func() {
 		client.mu.Lock()
 		defer client.mu.Unlock()
-		defer bus.Close()
+
 		defer compiler.Shutdown()
 		client.exchange(t)
+		transport.stop(t)
 	})
 	initializeParams := map[string]any{}
 	if env.SnippetSupport {
@@ -291,8 +292,7 @@ func (c *completionConfigClient) exchange(t *testing.T, messages ...protocol.Mes
 		}
 	}
 	c.transport.writer.Reset()
-	c.transport.reader = bytes.NewReader(input.Bytes())
-	if err := c.server.Serve(); err != nil {
+	if err := c.transport.exchange(input.Bytes()); err != nil {
 		t.Fatal(err)
 	}
 	responses, err := readMessages(c.transport.writer.Bytes())

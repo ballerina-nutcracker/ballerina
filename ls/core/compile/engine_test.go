@@ -18,11 +18,11 @@ package compile
 
 import (
 	"context"
+	"errors"
 	"os"
 	"sync"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	proj "github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -44,13 +44,14 @@ func makeStableSnap(root string, gen uint64, byFile, resByFile map[string][]Comp
 
 // newEngineTestServices wires a real workspace + engine with debounce(0) and
 // a deferred shutdown so async cycles drain before the test ends.
-func newEngineTestServices(t *testing.T) (*workspace.ProjectService, *CompilationService, *event.Bus) {
+func newEngineTestServices(t *testing.T) (*workspace.ProjectService, *CompilationService) {
 	t.Helper()
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus)
-	svc := New(projects, bus, WithDebounce(0), WithMaxWorkers(2))
-	t.Cleanup(func() { svc.Shutdown(); bus.Close() })
-	return projects, svc, bus
+
+	projects := workspace.New(os.DirFS)
+	svc := New(projects, WithDebounce(0), WithMaxWorkers(2))
+	projects.SetListener(svc)
+	t.Cleanup(func() { svc.Shutdown() })
+	return projects, svc
 }
 
 func openDoc(t *testing.T, p *workspace.ProjectService, raw, text string) workspace.DocumentURI {
@@ -80,10 +81,26 @@ func updateDoc(t *testing.T, p *workspace.ProjectService, raw, text string, vers
 	}
 }
 
-func collectGen(t *testing.T, bus *event.Bus, kind event.Kind) *genCollector {
+type cycleOutcome uint8
+
+const (
+	cycleSucceeded cycleOutcome = iota
+	cycleFailed
+	cycleObsolete
+)
+
+func collectGen(t *testing.T, svc *CompilationService, outcome cycleOutcome) *genCollector {
 	t.Helper()
 	c := &genCollector{}
-	bus.Subscribe([]event.Kind{kind}, func(e event.Event) { c.add(e.Generation()) })
+	previous := svc.cycleHook
+	svc.cycleHook = func(key CompilationKey, err error) {
+		if previous != nil {
+			previous(key, err)
+		}
+		if (outcome == cycleSucceeded && err == nil) || (outcome == cycleFailed && errors.Is(err, ErrCompilationFailed)) || (outcome == cycleObsolete && errors.Is(err, ErrObsolete)) {
+			c.add(key.Generation)
+		}
+	}
 	return c
 }
 
@@ -114,49 +131,28 @@ func lastGen(c *genCollector) uint64 {
 
 func TestSnapshotStoreStaleGate(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
 
 	var current uint64 = 1
 	store := newSnapshotStore(16, func(root string) (uint64, bool) { return current, true })
 
-	var succeeded []uint64
-	var cancelled []uint64
-	bus.Subscribe([]event.Kind{event.CompilationSucceeded}, func(e event.Event) {
-		succeeded = append(succeeded, e.Generation())
-	})
-	bus.Subscribe([]event.Kind{event.CompilationCancelled}, func(e event.Event) {
-		cancelled = append(cancelled, e.Generation())
-	})
-
-	store.publishStable(makeStableSnap("/r", 1, nil, nil), bus)
-	if got := store.latestStableGen("/r"); got != 1 {
-		t.Fatalf("after gen1: stable gen = %d, want 1", got)
+	if !store.publishStable(makeStableSnap("/r", 1, nil, nil)) {
+		t.Fatal("current snapshot rejected")
 	}
-	if len(succeeded) != 1 || succeeded[0] != 1 {
-		t.Fatalf("CompilationSucceeded generations after gen1: %v, want [1]", succeeded)
-	}
-
 	current = 2
-	store.publishStable(makeStableSnap("/r", 1, nil, nil), bus)
+	if store.publishStable(makeStableSnap("/r", 1, nil, nil)) {
+		t.Fatal("stale snapshot accepted")
+	}
 	if got := store.latestStableGen("/r"); got != 1 {
-		t.Fatalf("stale gen1 must not overwrite stable; got %d", got)
-	}
-	if len(cancelled) != 1 || cancelled[0] != 1 {
-		t.Fatalf("CompilationCancelled generations after stale gen1: %v, want [1]", cancelled)
-	}
-	if len(succeeded) != 1 {
-		t.Fatalf("stale publish must not emit CompilationSucceeded; got %v", succeeded)
+		t.Fatalf("stable generation = %d, want 1", got)
 	}
 }
 
 func TestSnapshotStoreEvictRoot(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
+
 	store := newSnapshotStore(16, func(string) (uint64, bool) { return 1, true })
 
-	store.publishStable(makeStableSnap("/r", 1, nil, nil), bus)
+	store.publishStable(makeStableSnap("/r", 1, nil, nil))
 	if _, ok := store.Stable("/r"); !ok {
 		t.Fatal("expected stable for /r")
 	}
@@ -168,13 +164,21 @@ func TestSnapshotStoreEvictRoot(t *testing.T) {
 
 func TestEngineSingleFlightAndStaleGate(t *testing.T) {
 	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	succeeded := collectGen(t, bus, event.CompilationSucceeded)
-	cancelled := collectGen(t, bus, event.CompilationCancelled)
+	projects, svc := newEngineTestServices(t)
+	succeeded := collectGen(t, svc, cycleSucceeded)
+	cancelled := collectGen(t, svc, cycleObsolete)
 
+	started, release := make(chan struct{}), make(chan struct{})
+	var first sync.Once
+	svc.compileFn = func(pkg *proj.Package, cyc compileCycle) cycleResult {
+		first.Do(func() { close(started); <-release })
+		return realCompilePackage(pkg, cyc)
+	}
 	u := openDoc(t, projects, tempFileURI(t, "sf.bal").String(), "public function main() {}\n")
+	<-started
 	updateDoc(t, projects, u.String(), "public function main() {}\nfunction f(){}\n", 2)
-	svc.Flush()
+	close(release)
+	_ = svc.Flush(context.Background())
 
 	if len(succeeded.slice()) == 0 || lastGen(succeeded) != 2 {
 		t.Fatalf("CompilationSucceeded generations = %v, want last == 2", succeeded.slice())
@@ -190,12 +194,14 @@ func TestEngineSingleFlightAndStaleGate(t *testing.T) {
 
 func TestEnginePanicRecovery(t *testing.T) {
 	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	failed := collectGen(t, bus, event.CompilationFailed)
+	projects, svc := newEngineTestServices(t)
+	failed := collectGen(t, svc, cycleFailed)
 
 	svc.compileFn = func(pkg *proj.Package, cyc compileCycle) cycleResult { panic("boom") }
 	u := openDoc(t, projects, tempFileURI(t, "panic.bal").String(), "public function main() {}\n")
-	svc.Flush()
+	if err := svc.Flush(context.Background()); !errors.Is(err, ErrCompilationFailed) {
+		t.Fatalf("panic Flush error = %v", err)
+	}
 
 	if len(failed.slice()) != 1 || failed.slice()[0] != 1 {
 		t.Fatalf("CompilationFailed generations = %v, want [1]", failed.slice())
@@ -204,73 +210,44 @@ func TestEnginePanicRecovery(t *testing.T) {
 		t.Fatal("panicking compile must not store a snapshot")
 	}
 
-	succeeded := collectGen(t, bus, event.CompilationSucceeded)
+	succeeded := collectGen(t, svc, cycleSucceeded)
 	svc.compileFn = realCompilePackage
 	updateDoc(t, projects, u.String(), "public function main() {}\n", 2)
-	svc.Flush()
+	_ = svc.Flush(context.Background())
 	if len(succeeded.slice()) == 0 || lastGen(succeeded) != 2 {
 		t.Fatalf("after recovery: CompilationSucceeded generations = %v, want last 2", succeeded.slice())
 	}
 }
 
-func TestEngineResolutionVsCompilationClassification(t *testing.T) {
-	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	e5a := collectGen(t, bus, event.ResolutionDiagnosticsReady)
-	e5b := collectGen(t, bus, event.CompilationDiagnosticsReady)
+type diagnosticRecorder struct{ results []DiagnosticsResult }
 
-	svc.compileFn = func(pkg *proj.Package, cyc compileCycle) cycleResult {
-		return cycleResult{resolutionErrored: true, byFile: map[string][]CompilerDiagnostic{}, resByFile: map[string][]CompilerDiagnostic{}}
-	}
-	openDoc(t, projects, tempFileURI(t, "reserr.bal").String(), "public function main() {}\n")
-	svc.Flush()
-	if len(e5a.slice()) != 1 {
-		t.Fatalf("resolution-error cycle: ResolutionDiagnosticsReady count = %d, want 1", len(e5a.slice()))
-	}
-	if len(e5b.slice()) != 0 {
-		t.Fatalf("resolution-error cycle: CompilationDiagnosticsReady count = %d, want 0", len(e5b.slice()))
-	}
-
-	svc.compileFn = func(pkg *proj.Package, cyc compileCycle) cycleResult {
-		return cycleResult{byFile: map[string][]CompilerDiagnostic{}, resByFile: map[string][]CompilerDiagnostic{}}
-	}
-	openDoc(t, projects, tempFileURI(t, "clean.bal").String(), "public function main() {}\n")
-	svc.Flush()
-	if len(e5a.slice()) < 2 {
-		t.Fatalf("clean cycle: ResolutionDiagnosticsReady count = %d, want >=2", len(e5a.slice()))
-	}
-	if len(e5b.slice()) == 0 {
-		t.Fatalf("clean cycle: CompilationDiagnosticsReady count = %d, want >=1", len(e5b.slice()))
-	}
+func (r *diagnosticRecorder) DiagnosticsReady(result DiagnosticsResult) {
+	r.results = append(r.results, result)
 }
+func (*diagnosticRecorder) ProjectEvicted(string) {}
 
-func TestEngineCleanCycleEmitsE5aAndE5b(t *testing.T) {
+func TestEngineOneDiagnosticsCallPerCycle(t *testing.T) {
 	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	e5a := collectGen(t, bus, event.ResolutionDiagnosticsReady)
-	e5b := collectGen(t, bus, event.CompilationDiagnosticsReady)
-
-	// The unused variable is a compiler diagnostic, not a package-resolution error.
-	openDoc(t, projects, tempFileURI(t, "clean.bal").String(), "public function main() {\n int x = 1;\n}\n")
-	svc.Flush()
-
-	if len(e5a.slice()) == 0 {
-		t.Fatalf("clean cycle: ResolutionDiagnosticsReady count = %d, want >=1", len(e5a.slice()))
-	}
-	if len(e5b.slice()) == 0 {
-		t.Fatalf("clean cycle: CompilationDiagnosticsReady count = %d, want >=1", len(e5b.slice()))
-	}
-	if lastGen(e5a) != lastGen(e5b) {
-		t.Fatalf("clean cycle generation mismatch: ResolutionDiagnosticsReady=%d CompilationDiagnosticsReady=%d", lastGen(e5a), lastGen(e5b))
+	for _, resolutionError := range []bool{false, true} {
+		projects, svc := newEngineTestServices(t)
+		recorder := &diagnosticRecorder{}
+		svc.SetListener(recorder)
+		svc.compileFn = func(*proj.Package, compileCycle) cycleResult { return cycleResult{resolutionErrored: resolutionError} }
+		openDoc(t, projects, tempFileURI(t, "ready.bal").String(), "public function main() {}\n")
+		if err := svc.Flush(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if len(recorder.results) != 1 || recorder.results[0].Key.Generation != 1 {
+			t.Fatalf("ready calls = %v", recorder.results)
+		}
 	}
 }
 
 func TestEngineDiagnosticsFor(t *testing.T) {
 	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	_ = bus
+	projects, svc := newEngineTestServices(t)
 	u := openDoc(t, projects, tempFileURI(t, "df.bal").String(), "public function main() {\n int x = 1;\n}\n")
-	svc.Flush()
+	_ = svc.Flush(context.Background())
 
 	diags, gen, ok := svc.DiagnosticsFor(u.Path())
 	if !ok {
@@ -286,9 +263,9 @@ func TestEngineDiagnosticsFor(t *testing.T) {
 
 func TestEngineCancelSupersedesInFlight(t *testing.T) {
 	t.Parallel()
-	projects, svc, bus := newEngineTestServices(t)
-	succeeded := collectGen(t, bus, event.CompilationSucceeded)
-	cancelled := collectGen(t, bus, event.CompilationCancelled)
+	projects, svc := newEngineTestServices(t)
+	succeeded := collectGen(t, svc, cycleSucceeded)
+	cancelled := collectGen(t, svc, cycleObsolete)
 
 	started := make(chan struct{})
 	release := make(chan struct{})
@@ -310,7 +287,7 @@ func TestEngineCancelSupersedesInFlight(t *testing.T) {
 	}
 
 	releaseNow()
-	svc.Flush()
+	_ = svc.Flush(context.Background())
 
 	if len(succeeded.slice()) != 0 {
 		t.Fatalf("cancelled compile must not emit CompilationSucceeded; got %v", succeeded.slice())

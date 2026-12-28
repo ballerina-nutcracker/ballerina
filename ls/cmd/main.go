@@ -15,14 +15,12 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"io"
 	"io/fs"
 	"os"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
@@ -49,15 +47,10 @@ func serve() error {
 // output. The caller retains ownership of the streams, including log output.
 func serveHost(transport protocol.Transport, openDir func(string) fs.FS, logOutput io.Writer, opts ...workspace.Option) error {
 	logger := observability.New(logOutput)
-	bus := event.New(event.WithLogf(func(msg string, args ...any) { logger.Warn(msg, args...) }))
-	projects := workspace.New(openDir, bus, opts...)
-	compiler := compile.New(projects, bus, compile.WithLogger(logger))
-	srv := server.New(transport, projects, compiler, bus, server.WithLogger(logger))
-
-	// Supersede workspace generations before draining compiles; keep the bus
-	// open until the compiler finishes flushing events. Defers run in reverse order.
-	defer bus.Close()
-	defer compiler.Shutdown()
-	defer func() { _ = projects.Shutdown(context.Background()) }()
+	projects := workspace.New(openDir, opts...)
+	compiler := compile.New(projects, compile.WithLogger(logger))
+	srv := server.New(transport, projects, compiler, server.WithLogger(logger))
+	projects.SetListener(compiler)
+	compiler.SetListener(srv)
 	return srv.Serve()
 }
