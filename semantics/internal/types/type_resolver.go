@@ -10285,10 +10285,14 @@ func resolveMatchStatement(t typeResolver, chain *binding, stmt *ast.BLangMatchS
 
 		bodyChain := clauseChain
 		if clause.Guard != nil {
-			bodyChain, ok = resolveMatchGuard(t, clauseChain, clause.Guard)
+			guardEffect, ok := resolveMatchGuard(t, clauseChain, clause.Guard)
 			if !ok {
 				return defaultStmtEffect(chain), false
 			}
+			bodyChain = guardEffect.ifTrue
+			// A guard that was evaluated and was false leads to the following clauses
+			// and to the no-match path, which so far started from chain alone.
+			chain = mergeChains(t, chain, guardEffect.ifFalse, semtypes.Union)
 		}
 
 		bodyEffect := resolveBlockStatements(t, bodyChain, clause.Body.Stmts)
@@ -10332,12 +10336,12 @@ func matchClausePatternType(t typeResolver, chain *binding, clause *ast.BLangMat
 	return acceptedTy, true
 }
 
-func resolveMatchGuard(t typeResolver, chain *binding, guard ast.BLangExpression) (*binding, bool) {
+func resolveMatchGuard(t typeResolver, chain *binding, guard ast.BLangExpression) (expressionEffect, bool) {
 	guardResult, ok := resolveActionOrExpression(t, chain, guard, semtypes.Boolean)
 	if !ok {
-		return nil, false
+		return expressionEffect{}, false
 	}
-	return guardResult.effect.ifTrue, true
+	return guardResult.effect, true
 }
 
 func resolveObjectMemberType(t typeResolver, chain *binding, m ast.ObjectMember) (semtypes.SemType, *binding, bool) {

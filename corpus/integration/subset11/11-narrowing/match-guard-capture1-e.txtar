@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got int|string
+  --> match-guard-capture1-e.bal:30:25
+   |
+30 |                 int y = x; // @error
+   |                         ^
