@@ -8,7 +8,7 @@
     {
       "signatures": [
         {
-          "label": "foo(a, b)",
+          "label": "foo(float a, boolean b)",
           "documentation": {
             "kind": "markdown",
             "value": "**Description**  \nFunction Foo"
@@ -17,21 +17,21 @@
             {
               "label": [
                 4,
-                5
+                11
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**a**: a float"
+                "value": "**Parameter**  \n**`float` a**: a float"
               }
             },
             {
               "label": [
-                7,
-                8
+                13,
+                22
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**b**: b bool"
+                "value": "**Parameter**  \n**`boolean` b**: b bool"
               }
             }
           ]

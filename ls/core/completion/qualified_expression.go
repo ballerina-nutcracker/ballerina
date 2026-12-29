@@ -24,11 +24,9 @@ import (
 )
 
 var qualifiedExpressionHandler = handler{
-	// The handler reads only the AST and imported module projections.
-	syntaxOnly: true,
-	name:       "qualified-expression",
-	match:      matchQualifiedExpression,
-	build:      buildQualifiedExpression,
+	name:  "qualified-expression",
+	match: matchQualifiedExpression,
+	build: buildQualifiedExpression,
 }
 
 func matchQualifiedExpression(c *cursor) (any, bool) {

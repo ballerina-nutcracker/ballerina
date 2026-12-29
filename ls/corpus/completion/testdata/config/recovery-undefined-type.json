@@ -1,0 +1,57 @@
+{
+  "source": "source/recovery-undefined-type.bal",
+  "position": {
+    "line": 20,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "check",
+      "kind": 14,
+      "insertText": "check"
+    },
+    {
+      "label": "helper",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "insertText": "helper"
+    },
+    {
+      "label": "if",
+      "kind": 14,
+      "insertText": "if"
+    },
+    {
+      "label": "main",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "insertText": "main"
+    },
+    {
+      "label": "panic",
+      "kind": 14,
+      "insertText": "panic"
+    },
+    {
+      "label": "return",
+      "kind": 14,
+      "insertText": "return"
+    },
+    {
+      "label": "while",
+      "kind": 14,
+      "insertText": "while"
+    },
+    {
+      "label": "x",
+      "kind": 6,
+      "insertText": "x"
+    },
+    {
+      "label": "y",
+      "kind": 6,
+      "detail": "int",
+      "insertText": "y"
+    }
+  ]
+}

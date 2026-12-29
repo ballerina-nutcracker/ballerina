@@ -71,10 +71,9 @@ func typeDefinitionSortText(primaryOffset, secondaryOffset int8) string {
 }
 
 var typeDefinitionHandler = handler{
-	syntaxOnly: true,
-	name:       "type-definition",
-	match:      matchTypeDefinition,
-	build:      buildTypeDefinition,
+	name:  "type-definition",
+	match: matchTypeDefinition,
+	build: buildTypeDefinition,
 }
 
 func matchTypeDefinition(c *cursor) (any, bool) {

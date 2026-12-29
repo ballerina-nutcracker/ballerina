@@ -22,10 +22,10 @@ import (
 )
 
 type handler struct {
-	syntaxOnly bool
-	name       string
-	match      func(*cursor) (any, bool)
-	build      func(*cursor, any) []protocol.CompletionItem
+	requiresLocalTypes bool
+	name               string
+	match              func(*cursor) (any, bool)
+	build              func(*cursor, any) []protocol.CompletionItem
 }
 
 // The first match wins, even when it yields no candidates.
@@ -41,7 +41,7 @@ var handlers = []handler{
 
 func dispatch(c *cursor) []protocol.CompletionItem {
 	for _, h := range handlers {
-		if !h.syntaxOnly && c.sm.Stage() < compile.StageLocalTypeResolved {
+		if h.requiresLocalTypes && c.sm.Stage() < compile.StageLocalTypeResolved {
 			continue
 		}
 		if ctx, ok := h.match(c); ok {

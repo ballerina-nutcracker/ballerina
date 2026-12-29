@@ -23,9 +23,10 @@ import (
 )
 
 var enumDeclarationHandler = handler{
-	name:  "enum-declaration",
-	match: matchEnumDeclaration,
-	build: buildEnumDeclaration,
+	requiresLocalTypes: true,
+	name:               "enum-declaration",
+	match:              matchEnumDeclaration,
+	build:              buildEnumDeclaration,
 }
 
 func matchEnumDeclaration(c *cursor) (any, bool) {

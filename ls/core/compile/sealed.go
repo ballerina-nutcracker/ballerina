@@ -61,6 +61,7 @@ type SealedModule struct {
 	sources             map[projects.DocumentID]string
 	sourceIDs           map[string]projects.DocumentID
 	paths               workspace.SourcePaths
+	undefinedTypes      map[model.SymbolRef]bool
 }
 
 // PackageNode returns the package node, non-nil for a successful SealedModuleFor read.
@@ -87,6 +88,13 @@ func (m SealedModule) ModuleID() projects.ModuleID { return m.moduleID }
 
 // Stage returns the stage this module's sealed generation reached.
 func (m SealedModule) Stage() Stage { return m.stage }
+
+// HasUndefinedType reports whether the written types of the variable, parameter,
+// function, type definition, or class that ref names contain an undefined type
+// name, directly or through a type definition or class. It is also true for the
+// self of such a class. The compiler type of such a declaration contains a
+// stand-in that must not be shown.
+func (m SealedModule) HasUndefinedType(ref model.SymbolRef) bool { return m.undefinedTypes[ref] }
 
 // SourceText returns the exact parser input pinned to this module's AST.
 func (m SealedModule) SourceText(uri workspace.DocumentURI) (string, bool) {
@@ -181,6 +189,7 @@ func (s *CompilationService) SealedModuleFor(ctx stdcontext.Context, u workspace
 		sources:             d.sources,
 		sourceIDs:           d.sourceIDs,
 		paths:               paths,
+		undefinedTypes:      d.undefinedTypes,
 	}, true
 }
 

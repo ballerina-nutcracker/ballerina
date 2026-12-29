@@ -18,6 +18,7 @@ package completion
 
 import (
 	"github.com/ballerina-nutcracker/ballerina/ast"
+	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -29,7 +30,12 @@ func expectedTypeCompatible(c *cursor, ty, expected semtypes.SemType) bool {
 
 func lexicalItems(c *cursor, extras []protocol.CompletionItem) []protocol.CompletionItem {
 	set := newItemSet()
-	expectedType, hasExpectedType := expectedTypeAt(c)
+	typed := c.sm.Stage() >= compile.StageLocalTypeResolved
+	var expectedType semtypes.SemType
+	var hasExpectedType bool
+	if typed {
+		expectedType, hasExpectedType = expectedTypeAt(c)
+	}
 	compatible := make(map[string]bool)
 	for _, item := range extras {
 		set.add(item)
@@ -45,8 +51,10 @@ func lexicalItems(c *cursor, extras []protocol.CompletionItem) []protocol.Comple
 			Kind:       protocol.NewOptional(completionItemKind(kind)),
 			InsertText: protocol.NewOptional(name),
 		}
-		if detail := symbolDetail(c, ref); detail != "" {
-			item.Detail = protocol.NewOptional(detail)
+		if typed {
+			if detail := symbolDetail(c, ref); detail != "" {
+				item.Detail = protocol.NewOptional(detail)
+			}
 		}
 		if set.add(item) && hasExpectedType && expectedTypeCompatible(c, symbolType(c, ref), expectedType) {
 			compatible[name] = true
@@ -188,7 +196,7 @@ func lexicalSymbolKind(kind model.SymbolKind) bool {
 
 func symbolDetail(c *cursor, ref model.SymbolRef) string {
 	ty := c.sm.Context().SymbolType(ref)
-	if semtypes.IsZero(ty) {
+	if semtypes.IsZero(ty) || c.sm.HasUndefinedType(ref) {
 		return ""
 	}
 	return semtypes.ToString(semtypes.ContextFrom(c.sm.Context().GetTypeEnv()), ty)

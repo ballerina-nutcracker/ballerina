@@ -8,26 +8,26 @@
     {
       "signatures": [
         {
-          "label": "inner(value, other)",
+          "label": "inner(int value, int other)",
           "parameters": [
             {
               "label": [
                 6,
-                11
+                15
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**value**"
+                "value": "**Parameter**  \n**`int` value**"
               }
             },
             {
               "label": [
-                13,
-                18
+                17,
+                26
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**other**"
+                "value": "**Parameter**  \n**`int` other**"
               }
             }
           ]

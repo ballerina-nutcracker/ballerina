@@ -95,14 +95,22 @@ type moduleDriver struct {
 	// parserDiagnosticCount captures diagnostics before symbol resolution.
 	// When nonzero, publishableDiagnostics omits later-stage diagnostics.
 	parserDiagnosticCount int
+	// symbolDiagnosticCount cuts off errors after symbol resolution when
+	// bindUnresolvedSymbols requires it. Zero means no cutoff.
+	symbolDiagnosticCount int
+	// undefinedTypes holds the declarations whose written type contains an
+	// undefined type name. It is nil when the module has none.
+	undefinedTypes map[model.SymbolRef]bool
 }
 
-// publishableDiagnostics suppresses later-stage diagnostics when parsing
-// already reported diagnostics.
+// publishableDiagnostics omits errors beyond the earliest applicable cutoff.
 func (d *moduleDriver) publishableDiagnostics() []diagnostics.Diagnostic {
 	all := d.ctx.Diagnostics()
 	if d.parserDiagnosticCount > 0 {
 		return all[:d.parserDiagnosticCount]
+	}
+	if d.symbolDiagnosticCount > 0 {
+		all = all[:d.symbolDiagnosticCount]
 	}
 	return append(all, d.ctx.Warnings()...)
 }
@@ -223,7 +231,11 @@ func (d *moduleDriver) ensureSymbolResolved(module *projects.Module, input modul
 	d.pkgNode = pkgNode
 	d.symbolResolutionUsable = !d.hasNewErrorsSince(diagnosticCount)
 	if !d.symbolResolutionUsable {
-		bindUnresolvedReferences(d.ctx, *d.pkgID, pkgNode)
+		limitDiagnostics, undefinedTypes := bindUnresolvedSymbols(d.ctx, pkgNode)
+		d.undefinedTypes = undefinedTypes
+		if limitDiagnostics {
+			d.symbolDiagnosticCount = len(d.ctx.Diagnostics())
+		}
 	}
 	d.typeResolvable = d.symbolResolutionUsable || !hasUnresolvedSymbols(pkgNode)
 	d.stage = stageSymbolResolved

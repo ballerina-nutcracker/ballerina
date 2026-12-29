@@ -257,6 +257,33 @@ func TestCompletionAfterEdit(t *testing.T) {
 	s.checkNames(s.issue(completionMethod, positionParams(s.uri, 1, 0)), "freshName", "oldName")
 }
 
+func TestCompletionAfterFixingUndefinedType(t *testing.T) {
+	t.Parallel()
+	s := startSession(t, nil, t.TempDir(), nil)
+	const source = "function main() {\n    Missing value = 1;\n\n    _ = value;\n}\n"
+	s.open(s.uri, source)
+	params := positionParams(s.uri, 2, 0)
+	checkDetail := func(want string) {
+		t.Helper()
+		var items []protocol.CompletionItem
+		if err := json.Unmarshal(s.expect(s.issue(completionMethod, params), 0), &items); err != nil {
+			t.Fatal(err)
+		}
+		for _, item := range items {
+			if item.Label == "value" {
+				if detail := item.Detail.Or(""); detail != want {
+					t.Fatalf("detail for value = %q, want %q", detail, want)
+				}
+				return
+			}
+		}
+		t.Fatalf("completion did not include value with detail %q", want)
+	}
+	checkDetail("")
+	s.edit(strings.Replace(source, "Missing", "int", 1))
+	checkDetail("int")
+}
+
 func TestCompletionInvalidParameters(t *testing.T) {
 	t.Parallel()
 	s := startSession(t, nil, t.TempDir(), nil)

@@ -8,26 +8,26 @@
     {
       "signatures": [
         {
-          "label": "k(count, title)",
+          "label": "k(int count, string title)",
           "parameters": [
             {
               "label": [
                 2,
-                7
+                11
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**count**"
+                "value": "**Parameter**  \n**`int` count**"
               }
             },
             {
               "label": [
-                9,
-                14
+                13,
+                25
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**title**"
+                "value": "**Parameter**  \n**`string` title**"
               }
             }
           ]

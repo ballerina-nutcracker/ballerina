@@ -5,6 +5,36 @@
     "character": 13
   },
   "expected": [
-    null
+    {
+      "signatures": [
+        {
+          "label": "g(int, string)",
+          "parameters": [
+            {
+              "label": [
+                2,
+                5
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**`int`**"
+              }
+            },
+            {
+              "label": [
+                7,
+                13
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**`string`**"
+              }
+            }
+          ]
+        }
+      ],
+      "activeSignature": 0,
+      "activeParameter": 0
+    }
   ]
 }

@@ -27,6 +27,16 @@ type parameterDocumentation struct {
 }
 
 func documentation(sm compile.SealedModule, ref model.SymbolRef) *ast.BLangMarkdownDocumentation {
+	function := declaration(sm, ref)
+	if function == nil {
+		return nil
+	}
+	return function.GetMarkdownDocumentationAttachment()
+}
+
+// declaration returns the function or method that declares ref, or nil when no
+// single declaration is available.
+func declaration(sm compile.SealedModule, ref model.SymbolRef) *ast.BLangFunction {
 	if ref.IsEmpty() {
 		return nil
 	}
@@ -50,10 +60,10 @@ func documentation(sm compile.SealedModule, ref model.SymbolRef) *ast.BLangMarkd
 	}
 	finder := &declarationFinder{location: loc, ref: ref, declaration: nil, ambiguous: false}
 	ast.Walk(finder, pkg)
-	if finder.declaration == nil || finder.ambiguous {
+	if finder.ambiguous {
 		return nil
 	}
-	return finder.declaration.GetMarkdownDocumentationAttachment()
+	return finder.declaration
 }
 
 type declarationFinder struct {
