@@ -1,7 +1,7 @@
 {
   "source": "source/type-definition-import-multiline-alias.bal",
   "position": {
-    "line": 3,
+    "line": 19,
     "character": 7
   },
   "items": [
@@ -36,11 +36,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -59,11 +59,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -82,11 +82,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -105,11 +105,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -128,11 +128,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -151,11 +151,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -174,11 +174,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -197,11 +197,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -220,11 +220,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -243,11 +243,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -266,11 +266,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -289,11 +289,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -312,11 +312,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -335,11 +335,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -358,11 +358,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -381,11 +381,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -404,11 +404,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -427,11 +427,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -450,11 +450,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -473,11 +473,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -496,11 +496,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -519,11 +519,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },
@@ -542,11 +542,11 @@
         {
           "range": {
             "start": {
-              "line": 2,
+              "line": 18,
               "character": 0
             },
             "end": {
-              "line": 2,
+              "line": 18,
               "character": 0
             }
           },

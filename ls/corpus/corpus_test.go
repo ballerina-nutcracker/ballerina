@@ -27,9 +27,7 @@ import (
 	"path"
 	"path/filepath"
 	"reflect"
-
 	"strings"
-
 	"testing"
 	"time"
 

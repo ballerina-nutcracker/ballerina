@@ -2,15 +2,17 @@
 //
 // WSO2 LLC. licenses this file to you under the Apache License,
 // Version 2.0 (the "License"); you may not use this file except
-// in compliance with the License. You may obtain a copy of the License at
+// in compliance with the License.
+// You may obtain a copy of the License at
 //
 // http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing,
-// software distributed under the License is distributed on an "AS IS"
-// BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-// implied. See the License for the specific language governing permissions
-// and limitations under the License.
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
 
 package corpus
 
@@ -212,6 +214,7 @@ const completionMethod = "textDocument/completion"
 const signatureMethod = "textDocument/signatureHelp"
 
 func TestCancelPendingRequest(t *testing.T) {
+	t.Parallel()
 	for _, tc := range []struct {
 		name, method, source string
 		line                 uint32
@@ -221,6 +224,7 @@ func TestCancelPendingRequest(t *testing.T) {
 		{"documentation", signatureMethod, "signature/testdata/projects/documentation-lifetime/main.bal", 22},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			s, gate := gatedSession(t, tc.source)
 			character := uint32(11)
 			if tc.method == completionMethod {
@@ -246,6 +250,7 @@ func TestCancelPendingRequest(t *testing.T) {
 }
 
 func TestCompletionAfterEdit(t *testing.T) {
+	t.Parallel()
 	s := startSession(t, nil, t.TempDir(), nil)
 	s.open(s.uri, readSource(t, "completion/testdata/current-generation-after-edit.bal"))
 	s.edit("function freshName() {}\n\n")
@@ -253,6 +258,7 @@ func TestCompletionAfterEdit(t *testing.T) {
 }
 
 func TestCompletionInvalidParameters(t *testing.T) {
+	t.Parallel()
 	s := startSession(t, nil, t.TempDir(), nil)
 	doc := map[string]string{"uri": s.uri}
 	pos := protocol.Position{}
@@ -266,6 +272,7 @@ func TestCompletionInvalidParameters(t *testing.T) {
 	} {
 		s.expect(s.issue(completionMethod, params), -32602)
 	}
+	s.expect(s.issue("completionItem/resolve", map[string]any{}), -32601)
 	const untitled = "untitled:Untitled-1"
 	s.open(untitled, "function main() {\n    \n}\n")
 	for _, params := range []any{positionParams(s.uri, 0, 0), positionParams(untitled, 1, 4)} {
@@ -276,6 +283,7 @@ func TestCompletionInvalidParameters(t *testing.T) {
 }
 
 func TestSignatureTargetEdit(t *testing.T) {
+	t.Parallel()
 	for _, tc := range []struct {
 		name string
 		line uint32
@@ -283,6 +291,7 @@ func TestSignatureTargetEdit(t *testing.T) {
 		{"cancellation", 19}, {"documentation-lifetime", 22},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			source := "signature/testdata/projects/" + tc.name + "/main.bal"
 			s, gate := gatedSession(t, source)
 			pending := s.issue(signatureMethod, positionParams(s.uri, tc.line, 11))
@@ -298,6 +307,7 @@ func TestSignatureTargetEdit(t *testing.T) {
 }
 
 func TestSignatureDependencyEdit(t *testing.T) {
+	t.Parallel()
 	const dir = "signature/testdata/projects/dependency-retarget/"
 	s, gate := gatedSession(t, dir+"main.bal")
 	pending := s.issue(signatureMethod, positionParams(s.uri, 18, 35))
@@ -309,6 +319,7 @@ func TestSignatureDependencyEdit(t *testing.T) {
 }
 
 func TestSignatureEditorSettings(t *testing.T) {
+	t.Parallel()
 	for _, tc := range []struct {
 		name, source, capabilities string
 		line, character            uint32
@@ -321,6 +332,7 @@ func TestSignatureEditorSettings(t *testing.T) {
 		{"no-active-parameter-null", "no-active-parameter-null.bal", `{"textDocument":{"signatureHelp":{"signatureInformation":{"noActiveParameterSupport":true}}}}`, 18, 15, `{"signatures":[{"label":"pair(int first, int second)","parameters":[{"label":"int first","documentation":"Parameter\nint first"},{"label":"int second","documentation":"Parameter\nint second"}]}],"activeSignature":0,"activeParameter":null}`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			s := startSession(t, json.RawMessage(tc.capabilities), t.TempDir(), nil)
 			s.open(s.uri, readSource(t, "signature/testdata/"+tc.source))
 			s.signature(s.issue(signatureMethod, positionParams(s.uri, tc.line, tc.character)), tc.expected)

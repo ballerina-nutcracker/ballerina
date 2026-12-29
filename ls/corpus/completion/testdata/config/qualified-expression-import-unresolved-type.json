@@ -1,7 +1,7 @@
 {
   "source": "source/qualified-expression-import-unresolved-type.bal",
   "position": {
-    "line": 3,
+    "line": 19,
     "character": 7
   },
   "items": [
