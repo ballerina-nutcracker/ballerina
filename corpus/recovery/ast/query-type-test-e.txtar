@@ -1,0 +1,62 @@
+-- query-type-test-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+function query(int|string x) {
+    var _ = from var v in x is int?[1] select [v] : [0]; // @error
+}
+-- ast --
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 1:1 20:1) query (position 17:10 17:15) (
+    (variable (position 17:16 17:28) x (position 17:27 17:28) (type
+      (union-type (position 17:16 17:27)
+        (value-type (position 17:16 17:19) int)
+        (value-type (position 17:20 17:27) string))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 17:30 20:1)
+      (var-def (position 18:1 18:53)
+        (variable (position 18:1 18:53) _ (position 18:9 18:11) (expr
+          (query-expr (position 18:13 18:51)
+            (from-clause (position 18:13 18:40)
+              (var-def (position 18:18 18:24)
+                (variable (position 18:18 18:24) v (position 18:22 18:24)))
+              (type-test-expr is (position 18:27 18:40)
+                (simple-var-ref (position 18:27 18:29) x (position 18:27 18:29))
+                (array-type (position 18:32 18:40)
+                  (union-type (position 18:32 18:36)
+                    (value-type (position 18:32 18:35) int)
+                    (value-type (position 18:35 18:36) null)) dimensions: 1 ([
+                  (literal (position 18:37 18:38) 1)]))))
+            (select-clause (position 18:40 18:51)
+              (list-constructor-expr (position 18:47 18:51)
+                (simple-var-ref (position 18:48 18:49) v (position 18:48 18:49))))))))
+      (bad-stmt expression (position 18:53 19:1) (tokens ("[" 18:53 18:54) ("]" 18:55 18:56) (";" 18:56 18:57))))))
+-- stderr --
+error[SYNTAX_ERROR]: invalid expression statement
+  --> query-type-test-e.bal:18:53
+   |
+18 |     var _ = from var v in x is int?[1] select [v] : [0]; // @error
+   |                                                     ^^^^^^^^^^^^^^
+19 | }
+   |
+
+error[SYNTAX_ERROR]: invalid token
+  --> query-type-test-e.bal:18:51
+   |
+18 |     var _ = from var v in x is int?[1] select [v] : [0]; // @error
+   |                                                   ^^

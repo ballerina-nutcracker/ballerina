@@ -2337,7 +2337,10 @@ func (b *ballerinaParser) parseComplexTypeDescriptorInternal(typeDesc build.Tran
 		}
 		isPossibleOptionalType := true
 		nextNextToken := b.getNextNextToken()
-		if ((context == common.PARSER_RULE_CONTEXT_TYPE_DESC_IN_EXPRESSION) && (!b.isValidTypeContinuationToken(nextNextToken))) && b.isValidExprStart(nextNextToken.Kind()) {
+		if context == common.PARSER_RULE_CONTEXT_TYPE_DESC_IN_EXPRESSION &&
+			(!b.isValidTypeContinuationToken(nextNextToken) ||
+				nextNextToken.Kind() == cst.OPEN_BRACKET_TOKEN && !b.isArrayDimension(2)) &&
+			b.isValidExprStart(nextNextToken.Kind()) {
 			if nextNextToken.Kind() == cst.OPEN_BRACE_TOKEN {
 				grandParentCtx := b.errorHandler.GetGrandParentContext()
 				isPossibleOptionalType = ((grandParentCtx == common.PARSER_RULE_CONTEXT_IF_BLOCK) || (grandParentCtx == common.PARSER_RULE_CONTEXT_WHILE_BLOCK))
@@ -2355,6 +2358,11 @@ func (b *ballerinaParser) parseComplexTypeDescriptorInternal(typeDesc build.Tran
 			return typeDesc
 		}
 		if precedence.isHigherThanOrEqual(typePrecedenceArrayOrOptional) {
+			return typeDesc
+		}
+		if context == common.PARSER_RULE_CONTEXT_TYPE_DESC_IN_EXPRESSION && !b.isArrayDimension(1) &&
+			b.endsInOptionalArrayTypeDesc(typeDesc) {
+			// In `x is int ? [7][i + 1] : 0`, the second bracket is a member access.
 			return typeDesc
 		}
 		arrayTypeDesc := b.parseArrayTypeDescriptor(typeDesc)
@@ -2383,6 +2391,24 @@ func (b *ballerinaParser) isValidTypeContinuationToken(token build.TransientNode
 	default:
 		return false
 	}
+}
+
+// isArrayDimension reports whether the open bracket at the given peek index starts an array dimension,
+// as in `int[2]`, and not a list constructor or a member access, as in `[x, 1]` and `[x + 1]`.
+func (b *ballerinaParser) isArrayDimension(peekIndex int) bool {
+	closeBracketIndex := peekIndex + 2
+	switch b.peekN(peekIndex + 1).Kind() {
+	case cst.CLOSE_BRACKET_TOKEN:
+		return true
+	case cst.DECIMAL_INTEGER_LITERAL_TOKEN, cst.HEX_INTEGER_LITERAL_TOKEN, cst.ASTERISK_TOKEN:
+	case cst.IDENTIFIER_TOKEN:
+		if b.peekN(peekIndex+2).Kind() == cst.COLON_TOKEN {
+			closeBracketIndex = peekIndex + 4
+		}
+	default:
+		return false
+	}
+	return b.peekN(closeBracketIndex).Kind() == cst.CLOSE_BRACKET_TOKEN
 }
 
 func (b *ballerinaParser) validateForUsageOfVar(typeDesc build.TransientNode) build.TransientNode {
@@ -4560,6 +4586,14 @@ func (b *ballerinaParser) parseExpressionRhsInner(currentPrecedenceLevel operato
 
 func (b *ballerinaParser) parseExpressionRhsInternal(currentPrecedenceLevel operatorPrecedence, lhsExpr build.TransientNode, isRhsExpr bool, allowActions bool, isInMatchGuard bool, isInConditionalExpr bool) build.TransientNode {
 	nextToken := b.peek()
+	if nextToken.Kind() == cst.COLON_TOKEN &&
+		!currentPrecedenceLevel.isHigherThanOrEqual(operatorPrecedenceConditional, allowActions) &&
+		!b.isAction(lhsExpr) && !b.isInConditionalMiddleExpr() && b.canStartConditionalExpr(lhsExpr) {
+		colon := b.parseColon()
+		endExpr := b.parseExpressionWithConditional(operatorPrecedenceAnonFuncOrLet, true, false, true)
+		return b.parseExpressionRhsInternal(currentPrecedenceLevel, b.addConditionalExprEnd(lhsExpr, colon, endExpr),
+			isRhsExpr, allowActions, isInMatchGuard, isInConditionalExpr)
+	}
 	if b.isAction(lhsExpr) || b.isEndOfActionOrExpression(nextToken, isRhsExpr, isInMatchGuard) {
 		return lhsExpr
 	}
@@ -4591,6 +4625,10 @@ func (b *ballerinaParser) parseExpressionRhsInternal(currentPrecedenceLevel oper
 	case cst.IS_KEYWORD,
 		cst.NOT_IS_KEYWORD:
 		newLhsExpr = b.parseTypeTestExpression(lhsExpr, isInConditionalExpr)
+		// A later `y : 0` can end a conditional expression, so it must not be read as a qualified
+		// identifier.
+		isInConditionalExpr = isInConditionalExpr ||
+			b.endsInOptionalArrayTypeDesc(b.builder.TypeTestExpressionTypeDescriptor(newLhsExpr))
 	case cst.RIGHT_ARROW_TOKEN:
 		newLhsExpr = b.parseRemoteMethodCallOrClientResourceAccessOrAsyncSendAction(lhsExpr, isRhsExpr,
 			isInMatchGuard)
@@ -4629,6 +4667,8 @@ func (b *ballerinaParser) parseExpressionRhsInternal(currentPrecedenceLevel oper
 		rhsExpr := b.parseExpressionWithConditional(nextOperatorPrecedence, isRhsExpr, false, isInConditionalExpr)
 		newLhsExpr = b.builder.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, lhsExpr, operator,
 			rhsExpr)
+		isInConditionalExpr = isInConditionalExpr ||
+			!b.isEndOfActionOrExpression(b.peek(), isRhsExpr, isInMatchGuard) && b.canStartConditionalExpr(rhsExpr)
 	}
 	return b.parseExpressionRhsInternal(currentPrecedenceLevel, newLhsExpr, isRhsExpr, allowActions, isInMatchGuard,
 		isInConditionalExpr)
@@ -10066,8 +10106,193 @@ func (b *ballerinaParser) parseConditionalExprRhs(lhsExpr build.TransientNode, q
 	colon := b.parseColon()
 	b.endContext()
 	endExpr := b.parseExpressionWithConditional(operatorPrecedenceAnonFuncOrLet, true, false,
-		isInConditionalExpr)
+		isInConditionalExpr || b.canStartConditionalExpr(middleExpr))
 	return b.builder.CreateConditionalExpressionNode(lhsExpr, questionMark, middleExpr, colon, endExpr)
+}
+
+// isInConditionalMiddleExpr reports whether the expression being parsed can end the middle operand of
+// an enclosing conditional expression, as `x is int?[]` does in `c ? x is int?[] : false`.
+func (b *ballerinaParser) isInConditionalMiddleExpr() bool {
+	for _, context := range slices.Backward(b.errorHandler.GetContextStack()) {
+		switch context {
+		case common.PARSER_RULE_CONTEXT_CONDITIONAL_EXPRESSION:
+			return true
+		case common.PARSER_RULE_CONTEXT_QUERY_EXPRESSION,
+			common.PARSER_RULE_CONTEXT_SELECT_CLAUSE,
+			common.PARSER_RULE_CONTEXT_COLLECT_CLAUSE:
+			// A query expression has no closing token, so its last clause can end the operand.
+			continue
+		default:
+			return false
+		}
+	}
+	return false
+}
+
+// canStartConditionalExpr reports whether an expression that was parsed with a type test against an
+// array of an optional type can instead be the start of a conditional expression, up to its colon. For
+// example, `x is int?[7].length()` can be `x is int ? [7].length()`.
+func (b *ballerinaParser) canStartConditionalExpr(expr build.TransientNode) bool {
+	if expr.Kind() == cst.CONDITIONAL_EXPRESSION &&
+		b.canStartConditionalExpr(b.builder.ConditionalExpressionMiddleExpression(expr)) {
+		return true
+	}
+	for expr.IsPresent() {
+		if b.endsInConditionalExprStart(expr) {
+			return true
+		}
+		expr, _ = b.getOuterOperands(expr)
+	}
+	return false
+}
+
+// endsInConditionalExprStart reports whether the type test or operand that ends an expression can start a
+// conditional expression.
+func (b *ballerinaParser) endsInConditionalExprStart(expr build.TransientNode) bool {
+	if expr.Kind() == cst.TYPE_TEST_EXPRESSION {
+		return b.endsInOptionalArrayTypeDesc(b.builder.TypeTestExpressionTypeDescriptor(expr))
+	}
+	_, rightOperand := b.getOuterOperands(expr)
+	return rightOperand.IsPresent() && b.canStartConditionalExpr(rightOperand)
+}
+
+// getOuterOperands returns the expression that an expression starts with and the node that it ends with.
+// The first is absent if the expression starts with a token or a clause, and the last if it ends with a
+// token or a list.
+func (b *ballerinaParser) getOuterOperands(expr build.TransientNode) (build.TransientNode, build.TransientNode) {
+	var first, last build.TransientNode
+	for slot := range b.builder.Slots(expr) {
+		if !slot.IsPresent() {
+			continue
+		}
+		if !first.IsPresent() {
+			first = slot
+		}
+		last = slot
+	}
+	if !b.isExpression(first.Kind()) {
+		first = build.TransientNode{}
+	}
+	if last.IsToken() || last.Kind() == cst.LIST {
+		last = build.TransientNode{}
+	}
+	return first, last
+}
+
+// addConditionalExprEnd adds a colon and an end expression to an expression for which
+// canStartConditionalExpr is true.
+func (b *ballerinaParser) addConditionalExprEnd(expr build.TransientNode, colon build.TransientNode, endExpr build.TransientNode) build.TransientNode {
+	if expr.Kind() == cst.CONDITIONAL_EXPRESSION {
+		innerEndExpr := b.builder.ConditionalExpressionEndExpression(expr)
+		if b.canStartConditionalExpr(innerEndExpr) {
+			return b.builder.Replace(expr, innerEndExpr, b.addConditionalExprEnd(innerEndExpr, colon, endExpr))
+		}
+		middleExpr := b.builder.ConditionalExpressionMiddleExpression(expr)
+		if b.canStartConditionalExpr(middleExpr) {
+			// The existing colon and end expression belong to the middle expression:
+			// `c ? x is int?[1] : [0]` becomes `c ? (x is int ? [1] : [0])` before the new ones are added.
+			middleExpr = b.addConditionalExprEnd(middleExpr, b.builder.ConditionalExpressionColonToken(expr),
+				innerEndExpr)
+			return b.builder.CreateConditionalExpressionNode(b.builder.ConditionalExpressionLhsExpression(expr),
+				b.builder.ConditionalExpressionQuestionMarkToken(expr), middleExpr, colon, endExpr)
+		}
+	}
+	if !b.endsInConditionalExprStart(expr) {
+		// What follows the type test belongs to the middle expression.
+		leftOperand, _ := b.getOuterOperands(expr)
+		for !b.endsInConditionalExprStart(leftOperand) {
+			leftOperand, _ = b.getOuterOperands(leftOperand)
+		}
+		conditionalExpr := b.addConditionalExprEnd(leftOperand, colon, endExpr)
+		middleExpr := b.builder.Replace(expr, leftOperand,
+			b.builder.ConditionalExpressionMiddleExpression(conditionalExpr))
+		return b.builder.CreateConditionalExpressionNode(b.builder.ConditionalExpressionLhsExpression(conditionalExpr),
+			b.builder.ConditionalExpressionQuestionMarkToken(conditionalExpr), middleExpr, colon, endExpr)
+	}
+	if expr.Kind() == cst.TYPE_TEST_EXPRESSION {
+		typeDesc, questionMark, middleExpr := b.splitOptionalArrayTypeDesc(b.builder.TypeTestExpressionTypeDescriptor(expr))
+		lhsExpr := b.builder.CreateTypeTestExpressionNode(b.builder.TypeTestExpressionExpression(expr),
+			b.builder.TypeTestExpressionIsKeyword(expr), typeDesc)
+		return b.builder.CreateConditionalExpressionNode(lhsExpr, questionMark, middleExpr, colon, endExpr)
+	}
+	_, rightOperand := b.getOuterOperands(expr)
+	conditionalExpr := b.addConditionalExprEnd(rightOperand, colon, endExpr)
+	if expr.Kind() != cst.BINARY_EXPRESSION || conditionalExpr.Kind() != cst.CONDITIONAL_EXPRESSION {
+		// Expressions such as queries and `trap` bind less tightly than a conditional expression, so it
+		// stays inside them.
+		return b.builder.Replace(expr, rightOperand, conditionalExpr)
+	}
+	lhsExpr := b.builder.CreateBinaryExpressionNode(cst.BINARY_EXPRESSION, b.builder.BinaryExpressionLhsExpr(expr),
+		b.builder.BinaryExpressionOperator(expr), b.builder.ConditionalExpressionLhsExpression(conditionalExpr))
+	return b.builder.CreateConditionalExpressionNode(lhsExpr,
+		b.builder.ConditionalExpressionQuestionMarkToken(conditionalExpr),
+		b.builder.ConditionalExpressionMiddleExpression(conditionalExpr), colon, endExpr)
+}
+
+// endsInOptionalArrayTypeDesc reports whether a type descriptor ends in an array of an optional type
+// whose dimensions can also be a list constructor followed by member accesses, as in `int?[7]`.
+func (b *ballerinaParser) endsInOptionalArrayTypeDesc(typeDesc build.TransientNode) bool {
+	switch typeDesc.Kind() {
+	case cst.UNION_TYPE_DESC:
+		return b.endsInOptionalArrayTypeDesc(b.builder.UnionTypeDescriptorRightTypeDesc(typeDesc))
+	case cst.INTERSECTION_TYPE_DESC:
+		return b.endsInOptionalArrayTypeDesc(b.builder.IntersectionTypeDescriptorRightTypeDesc(typeDesc))
+	case cst.ARRAY_TYPE_DESC:
+		if b.builder.ArrayTypeDescriptorMemberTypeDesc(typeDesc).Kind() != cst.OPTIONAL_TYPE_DESC {
+			return false
+		}
+		dimensions := b.builder.ArrayTypeDescriptorDimensions(typeDesc)
+		for i := range b.builder.ListLen(dimensions) {
+			length := b.builder.ArrayDimensionArrayLength(b.builder.ListAt(dimensions, i))
+			isEmptyMemberAccess := i > 0 && !length.IsPresent()
+			if isEmptyMemberAccess || length.Kind() == cst.ASTERISK_LITERAL {
+				return false
+			}
+		}
+		return true
+	default:
+		return false
+	}
+}
+
+// splitOptionalArrayTypeDesc splits a type descriptor for which endsInOptionalArrayTypeDesc is true
+// into the type descriptor before the question mark, the question mark, and the dimensions as an
+// expression: `string|int?[7]` becomes `string|int`, `?` and `[7]`.
+func (b *ballerinaParser) splitOptionalArrayTypeDesc(typeDesc build.TransientNode) (build.TransientNode, build.TransientNode, build.TransientNode) {
+	switch typeDesc.Kind() {
+	case cst.UNION_TYPE_DESC:
+		rightTypeDesc, questionMark, expr := b.splitOptionalArrayTypeDesc(b.builder.UnionTypeDescriptorRightTypeDesc(typeDesc))
+		return b.createUnionTypeDesc(b.builder.UnionTypeDescriptorLeftTypeDesc(typeDesc),
+			b.builder.UnionTypeDescriptorPipeToken(typeDesc), rightTypeDesc), questionMark, expr
+	case cst.INTERSECTION_TYPE_DESC:
+		rightTypeDesc, questionMark, expr := b.splitOptionalArrayTypeDesc(b.builder.IntersectionTypeDescriptorRightTypeDesc(typeDesc))
+		return b.createIntersectionTypeDesc(b.builder.IntersectionTypeDescriptorLeftTypeDesc(typeDesc),
+			b.builder.IntersectionTypeDescriptorBitwiseAndToken(typeDesc), rightTypeDesc), questionMark, expr
+	default:
+		optionalTypeDesc := b.builder.ArrayTypeDescriptorMemberTypeDesc(typeDesc)
+		return b.builder.OptionalTypeDescriptorTypeDescriptor(optionalTypeDesc),
+			b.builder.OptionalTypeDescriptorQuestionMarkToken(optionalTypeDesc),
+			b.getExprFromArrayDimensions(b.builder.ArrayTypeDescriptorDimensions(typeDesc))
+	}
+}
+
+func (b *ballerinaParser) getExprFromArrayDimensions(dimensions build.TransientNode) build.TransientNode {
+	var expr build.TransientNode
+	for i := range b.builder.ListLen(dimensions) {
+		dimension := b.builder.ListAt(dimensions, i)
+		openBracket := b.builder.ArrayDimensionOpenBracket(dimension)
+		closeBracket := b.builder.ArrayDimensionCloseBracket(dimension)
+		members := b.builder.EmptyList()
+		if length := b.builder.ArrayDimensionArrayLength(dimension); length.IsPresent() {
+			members = b.builder.List([]build.TransientNode{length})
+		}
+		if i == 0 {
+			expr = b.builder.CreateListConstructorExpressionNode(openBracket, members, closeBracket)
+		} else {
+			expr = b.builder.CreateIndexedExpressionNode(expr, openBracket, members, closeBracket)
+		}
+	}
+	return expr
 }
 
 func (b *ballerinaParser) parseEnumDeclaration(metadata build.TransientNode, qualifier build.TransientNode) build.TransientNode {

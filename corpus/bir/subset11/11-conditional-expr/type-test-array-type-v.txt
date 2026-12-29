@@ -1,0 +1,290 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad <nil>
+    %3 = ConstantLoad 2
+    %4 = newArray list[%3]{%1, %2}
+    x = %4;
+    %6 = ConstantLoad 1
+    %7 = ConstantLoad <nil>
+    %8 = ConstantLoad 2
+    %9 = newArray [nil|int...][%8]{%6, %7}
+    y = %9;
+    %11 = ConstantLoad 1
+    %12 = ConstantLoad <nil>
+    %13 = ConstantLoad 2
+    %14 = newArray [nil|int, nil|int, never...][%13]{%11, %12}
+    fixed = %14;
+    z = fixed;
+    %17 = ConstantLoad 1
+    %18 = ConstantLoad 1
+    %19 = newArray [nil|int...][%18]{%17}
+    %20 = ConstantLoad <nil>
+    %21 = ConstantLoad 1
+    %22 = newArray [nil|int...][%21]{%20}
+    %23 = ConstantLoad 2
+    %24 = newArray [[nil|int...]...][%23]{%19, %22}
+    nested = %24;
+    w = nested;
+    %27 = ConstantLoad true
+    c = %27;
+    %29 = x is [nil|int...]
+    %30 = %29;
+    %31 = println(%30) -> bb1;
+  }
+  bb1 {
+    %32 = <any>(y)
+    %33 = %32 is [nil|int...]
+    %34 = %33;
+    %35 = println(%34) -> bb2;
+  }
+  bb2 {
+    %36 = z is [nil|int, nil|int, never...]
+    %37 = %36;
+    %38 = println(%37) -> bb3;
+  }
+  bb3 {
+    %39 = z is [nil|int, nil|int, nil|int, never...]
+    %40 = %39;
+    %41 = println(%40) -> bb4;
+  }
+  bb4 {
+    %42 = z is [nil|int, nil|int, never...]
+    %43 = %42;
+    %44 = println(%43) -> bb5;
+  }
+  bb5 {
+    %45 = w is [[nil|int...]...]
+    %46 = %45;
+    %47 = println(%46) -> bb6;
+  }
+  bb6 {
+    %48 = z is string|[nil|int...]
+    %49 = %48;
+    %50 = println(%49) -> bb7;
+  }
+  bb7 {
+    %51 = z is [nil|int...]
+    %52 = %51;
+    %53 = toString(%52) -> bb8;
+  }
+  bb8 {
+    %54 = println(%53) -> bb9;
+  }
+  bb9 {
+    %56 = z is [nil|int...]
+    %56 ? bb10 : bb11;
+  }
+  bb10 {
+    %57 = ConstantLoad 1
+    %55 = %57;
+    GOTO bb12;
+  }
+  bb11 {
+    %58 = ConstantLoad 2
+    %55 = %58;
+    GOTO bb12;
+  }
+  bb12 {
+    a = %55;
+    %60 = a;
+    %61 = println(%60) -> bb13;
+  }
+  bb13 {
+    %63 = z is [nil|int...]
+    %63 ? bb14 : bb15;
+  }
+  bb14 {
+    %64 = ConstantLoad 1
+    %65 = ConstantLoad 1
+    %66 = newArray [int...][%65]{%64}
+    %62 = %66;
+    GOTO bb16;
+  }
+  bb15 {
+    %67 = ConstantLoad 2
+    %68 = ConstantLoad 1
+    %69 = newArray [int...][%68]{%67}
+    %62 = %69;
+    GOTO bb16;
+  }
+  bb16 {
+    b = %62;
+    %71 = println(b) -> bb17;
+  }
+  bb17 {
+    %72 = z is [nil|int...]
+    %72 ? bb18 : bb20;
+  }
+  bb18 {
+    PushScopeFrame 2
+    %0 = ConstantLoad if
+    %1 = println(%0) -> bb19;
+  }
+  bb19 {
+    PopScopeFrame
+    GOTO bb20;
+  }
+  bb20 {
+    PushScopeFrame 48
+    (1, c) ? bb21 : bb22;
+  }
+  bb21 {
+    %1 = (1, z) is [nil|int...]
+    %0 = %1;
+    GOTO bb23;
+  }
+  bb22 {
+    %2 = ConstantLoad false
+    %0 = %2;
+    GOTO bb23;
+  }
+  bb23 {
+    d = %0;
+    %4 = d;
+    %5 = println(%4) -> bb24;
+  }
+  bb24 {
+    (1, c) ? bb25 : bb26;
+  }
+  bb25 {
+    %7 = (1, z) is [nil|int, nil|int, never...]
+    %6 = %7;
+    GOTO bb27;
+  }
+  bb26 {
+    %8 = ConstantLoad false
+    %6 = %8;
+    GOTO bb27;
+  }
+  bb27 {
+    e = %6;
+    %10 = e;
+    %11 = println(%10) -> bb28;
+  }
+  bb28 {
+    (1, c) ? bb29 : bb30;
+  }
+  bb29 {
+    %13 = (1, z) is [nil|int, nil|int, never...]
+    %14 = %13;
+    %15 = toString(%14) -> bb32;
+  }
+  bb30 {
+    %16 = ConstantLoad 
+    %12 = %16;
+    GOTO bb31;
+  }
+  bb31 {
+    f = %12;
+    %18 = println(f) -> bb33;
+  }
+  bb32 {
+    %12 = %15;
+    GOTO bb31;
+  }
+  bb33 {
+    (1, c) ? bb34 : bb35;
+  }
+  bb34 {
+    (1, c) ? bb37 : bb38;
+  }
+  bb35 {
+    %23 = ConstantLoad false
+    %19 = %23;
+    GOTO bb36;
+  }
+  bb36 {
+    g = %19;
+    %25 = g;
+    %26 = println(%25) -> bb40;
+  }
+  bb37 {
+    %21 = (1, z) is [nil|int...]
+    %20 = %21;
+    GOTO bb39;
+  }
+  bb38 {
+    %22 = ConstantLoad false
+    %20 = %22;
+    GOTO bb39;
+  }
+  bb39 {
+    %19 = %20;
+    GOTO bb36;
+  }
+  bb40 {
+    (1, c) ? bb41 : bb42;
+  }
+  bb41 {
+    %28 = ConstantLoad 1
+    %29 = ConstantLoad 2
+    %30 = ConstantLoad 2
+    %31 = newArray [int, int, never...][%30]{%28, %29}
+    $desugar$0 = %31;
+    %33 = length($desugar$0) -> bb44;
+  }
+  bb42 {
+    %44 = ConstantLoad 0
+    %45 = newArray [boolean...][%44]{}
+    %27 = %45;
+    GOTO bb43;
+  }
+  bb43 {
+    h = %27;
+    %47 = println(h) -> bb51;
+  }
+  bb44 {
+    $desugar$1 = %33;
+    %35 = ConstantLoad 0
+    %36 = newArray list[%35]{}
+    $desugar$2 = %36;
+    %39 = ConstantLoad 0
+    $desugar$3 = %39;
+    GOTO bb45;
+  }
+  bb45 {
+    %42 = $desugar$3;
+    %43 = $desugar$1;
+    %41 = < %42 %43;
+    %41 ? bb46 : bb47;
+  }
+  bb46 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$0)[(1, $desugar$3)];
+    (1, i) = %0;
+    %3 = (1, i);
+    %4 = ConstantLoad 1
+    %5 = %4;
+    %2 = > %3 %5;
+    %1 = %2;
+    %2 ? bb48 : bb49;
+  }
+  bb47 {
+    %27 = $desugar$2;
+    GOTO bb43;
+  }
+  bb48 {
+    %6 = (2, z) is [nil|int...]
+    %1 = %6;
+    GOTO bb49;
+  }
+  bb49 {
+    %7 = %1;
+    %8 = push((1, $desugar$2),%7) -> bb50;
+  }
+  bb50 {
+    %10 = (1, $desugar$3);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$3) = %9;
+    PopScopeFrame
+    GOTO bb45;
+  }
+  bb51 {
+    PopScopeFrame
+    return;
+  }
+}

@@ -1,0 +1,1512 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 5
+    x = %1;
+    %3 = ConstantLoad 8
+    %4 = ConstantLoad 9
+    %5 = ConstantLoad 2
+    %6 = newArray [int...][%5]{%3, %4}
+    arr = %6;
+    %8 = ConstantLoad true
+    c = %8;
+    %11 = x is int
+    %11 ? bb1 : bb2;
+  }
+  bb1 {
+    %12 = ConstantLoad 1
+    %13 = ConstantLoad 2
+    %14 = newArray [int...][%13]{x, %12}
+    %10 = %14;
+    GOTO bb3;
+  }
+  bb2 {
+    %15 = ConstantLoad 0
+    %16 = ConstantLoad 0
+    %17 = ConstantLoad 2
+    %18 = newArray [int...][%17]{%15, %16}
+    %10 = %18;
+    GOTO bb3;
+  }
+  bb3 {
+    a = %10;
+    %20 = println(a) -> bb4;
+  }
+  bb4 {
+    %22 = x is int
+    %22 ? bb5 : bb6;
+  }
+  bb5 {
+    %23 = ConstantLoad 0
+    %24 = newArray [int...][%23]{}
+    %21 = %24;
+    GOTO bb7;
+  }
+  bb6 {
+    %25 = ConstantLoad 0
+    %26 = ConstantLoad 1
+    %27 = newArray [int...][%26]{%25}
+    %21 = %27;
+    GOTO bb7;
+  }
+  bb7 {
+    empty = %21;
+    %29 = println(empty) -> bb8;
+  }
+  bb8 {
+    %31 = x is int
+    %31 ? bb9 : bb10;
+  }
+  bb9 {
+    %32 = ConstantLoad 1
+    %33 = ConstantLoad 1
+    %34 = newArray [int...][%33]{%32}
+    %30 = %34;
+    GOTO bb11;
+  }
+  bb10 {
+    %35 = ConstantLoad 0
+    %36 = ConstantLoad 1
+    %37 = newArray [int...][%36]{%35}
+    %30 = %37;
+    GOTO bb11;
+  }
+  bb11 {
+    literal = %30;
+    %39 = println(literal) -> bb12;
+  }
+  bb12 {
+    %41 = x is int
+    %41 ? bb13 : bb14;
+  }
+  bb13 {
+    %42 = ConstantLoad 31
+    %43 = ConstantLoad 1
+    %44 = newArray [int...][%43]{%42}
+    %40 = %44;
+    GOTO bb15;
+  }
+  bb14 {
+    %45 = ConstantLoad 0
+    %46 = ConstantLoad 1
+    %47 = newArray [int...][%46]{%45}
+    %40 = %47;
+    GOTO bb15;
+  }
+  bb15 {
+    hex = %40;
+    %49 = println(hex) -> bb16;
+  }
+  bb16 {
+    %51 = x is int
+    %51 ? bb17 : bb18;
+  }
+  bb17 {
+    %52 = ConstantLoad 2
+    %53 = ConstantLoad 1
+    %54 = newArray [int...][%53]{%52}
+    %50 = %54;
+    GOTO bb19;
+  }
+  bb18 {
+    %55 = ConstantLoad 0
+    %56 = ConstantLoad 1
+    %57 = newArray [int...][%56]{%55}
+    %50 = %57;
+    GOTO bb19;
+  }
+  bb19 {
+    constant = %50;
+    %59 = println(constant) -> bb20;
+  }
+  bb20 {
+    %61 = x is int
+    %61 ? bb21 : bb22;
+  }
+  bb21 {
+    %62 = ConstantLoad 1
+    %63 = newArray [int...][%62]{x}
+    %60 = %63;
+    GOTO bb23;
+  }
+  bb22 {
+    %64 = ConstantLoad 0
+    %65 = ConstantLoad 1
+    %66 = newArray [int...][%65]{%64}
+    %60 = %66;
+    GOTO bb23;
+  }
+  bb23 {
+    variable = %60;
+    %68 = println(variable) -> bb24;
+  }
+  bb24 {
+    %70 = x is int
+    %70 ? bb25 : bb26;
+  }
+  bb25 {
+    %71 = ConstantLoad APPEND
+    %72 = ConstantLoad 1
+    %73 = newArray [string...][%72]{%71}
+    %69 = %73;
+    GOTO bb27;
+  }
+  bb26 {
+    %74 = ConstantLoad 
+    %75 = ConstantLoad 1
+    %76 = newArray [string...][%75]{%74}
+    %69 = %76;
+    GOTO bb27;
+  }
+  bb27 {
+    qualified = %69;
+    %78 = println(qualified) -> bb28;
+  }
+  bb28 {
+    %80 = x is int
+    %80 ? bb29 : bb30;
+  }
+  bb29 {
+    %82 = ConstantLoad 1
+    %83 = %82;
+    %81 = + x %83;
+    %84 = ConstantLoad 1
+    %85 = newArray [int...][%84]{%81}
+    %79 = %85;
+    GOTO bb31;
+  }
+  bb30 {
+    %86 = ConstantLoad 0
+    %87 = ConstantLoad 1
+    %88 = newArray [int...][%87]{%86}
+    %79 = %88;
+    GOTO bb31;
+  }
+  bb31 {
+    sum = %79;
+    %90 = println(sum) -> bb32;
+  }
+  bb32 {
+    %92 = x is int
+    %92 ? bb33 : bb34;
+  }
+  bb33 {
+    %93 = ConstantLoad 0
+    %94 = newArray [int...][%93]{}
+    $desugar$0 = %94;
+    $desugar$1 = arr;
+    %97 = length($desugar$1) -> bb36;
+  }
+  bb34 {
+    %104 = ConstantLoad 0
+    %105 = ConstantLoad 1
+    %106 = newArray [int...][%105]{%104}
+    %91 = %106;
+    GOTO bb35;
+  }
+  bb35 {
+    spread = %91;
+    %108 = println(spread) -> bb41;
+  }
+  bb36 {
+    $desugar$2 = %97;
+    %99 = ConstantLoad 0
+    $desugar$3 = %99;
+    GOTO bb37;
+  }
+  bb37 {
+    %102 = $desugar$3;
+    %103 = $desugar$2;
+    %101 = < %102 %103;
+    %101 ? bb38 : bb39;
+  }
+  bb38 {
+    PushScopeFrame 7
+    %0 = (1, $desugar$1)[(1, $desugar$3)];
+    %1 = %0;
+    %2 = push((1, $desugar$0),%1) -> bb40;
+  }
+  bb39 {
+    %91 = $desugar$0;
+    GOTO bb35;
+  }
+  bb40 {
+    %4 = (1, $desugar$3);
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %3 = + %4 %6;
+    (1, $desugar$3) = %3;
+    PopScopeFrame
+    GOTO bb37;
+  }
+  bb41 {
+    %110 = x is int
+    %110 ? bb42 : bb43;
+  }
+  bb42 {
+    %111 = ConstantLoad 1
+    %112 = ConstantLoad 1
+    %113 = newArray [int...][%112]{%111}
+    %114 = ConstantLoad 2
+    %115 = ConstantLoad 1
+    %116 = newArray [int...][%115]{%114}
+    %117 = ConstantLoad 2
+    %118 = newArray [[int...]...][%117]{%113, %116}
+    %109 = %118;
+    GOTO bb44;
+  }
+  bb43 {
+    %119 = ConstantLoad 0
+    %120 = newArray [[int...]...][%119]{}
+    %109 = %120;
+    GOTO bb44;
+  }
+  bb44 {
+    nestedList = %109;
+    %122 = println(nestedList) -> bb45;
+  }
+  bb45 {
+    %124 = x is int
+    %124 ? bb46 : bb47;
+  }
+  bb46 {
+    %125 = ConstantLoad 1
+    %126 = ConstantLoad 1
+    %127 = newArray [int...][%126]{%125}
+    %123 = %127;
+    GOTO bb48;
+  }
+  bb47 {
+    %128 = ConstantLoad 0
+    %129 = ConstantLoad 1
+    %130 = newArray [int...][%129]{%128}
+    %123 = %130;
+    GOTO bb48;
+  }
+  bb48 {
+    typeRef = %123;
+    %132 = println(typeRef) -> bb49;
+  }
+  bb49 {
+    %134 = x is nil|int
+    %134 ? bb50 : bb51;
+  }
+  bb50 {
+    %135 = ConstantLoad 1
+    %136 = ConstantLoad 1
+    %137 = newArray [int...][%136]{%135}
+    %133 = %137;
+    GOTO bb52;
+  }
+  bb51 {
+    %138 = ConstantLoad 0
+    %139 = ConstantLoad 1
+    %140 = newArray [int...][%139]{%138}
+    %133 = %140;
+    GOTO bb52;
+  }
+  bb52 {
+    optional = %133;
+    %142 = println(optional) -> bb53;
+  }
+  bb53 {
+    %144 = x is boolean|int
+    %144 ? bb54 : bb55;
+  }
+  bb54 {
+    %145 = ConstantLoad 1
+    %146 = ConstantLoad 1
+    %147 = newArray [int...][%146]{%145}
+    %143 = %147;
+    GOTO bb56;
+  }
+  bb55 {
+    %148 = ConstantLoad 0
+    %149 = ConstantLoad 1
+    %150 = newArray [int...][%149]{%148}
+    %143 = %150;
+    GOTO bb56;
+  }
+  bb56 {
+    union = %143;
+    %152 = println(union) -> bb57;
+  }
+  bb57 {
+    %154 = x !is int
+    %154 ? bb58 : bb59;
+  }
+  bb58 {
+    %155 = ConstantLoad 1
+    %156 = ConstantLoad 1
+    %157 = newArray [int...][%156]{%155}
+    %153 = %157;
+    GOTO bb60;
+  }
+  bb59 {
+    %158 = ConstantLoad 0
+    %159 = ConstantLoad 1
+    %160 = newArray [int...][%159]{%158}
+    %153 = %160;
+    GOTO bb60;
+  }
+  bb60 {
+    negated = %153;
+    %162 = println(negated) -> bb61;
+  }
+  bb61 {
+    %164 = x is int
+    %164 ? bb62 : bb63;
+  }
+  bb62 {
+    %166 = ConstantLoad 0
+    %167 = ConstantLoad 7
+    %168 = ConstantLoad 1
+    %169 = newArray [int, never...][%168]{%167}
+    %165 = %169[%166];
+    %163 = %165;
+    GOTO bb64;
+  }
+  bb63 {
+    %170 = ConstantLoad 0
+    %163 = %170;
+    GOTO bb64;
+  }
+  bb64 {
+    member = %163;
+    %172 = member;
+    %173 = println(%172) -> bb65;
+  }
+  bb65 {
+    %175 = x is int
+    %175 ? bb66 : bb67;
+  }
+  bb66 {
+    %176 = ConstantLoad 7
+    %177 = ConstantLoad 8
+    %178 = ConstantLoad 2
+    %179 = newArray [int, int, never...][%178]{%176, %177}
+    %180 = length(%179) -> bb69;
+  }
+  bb67 {
+    %181 = ConstantLoad 0
+    %174 = %181;
+    GOTO bb68;
+  }
+  bb68 {
+    length = %174;
+    %183 = length;
+    %184 = println(%183) -> bb70;
+  }
+  bb69 {
+    %174 = %180;
+    GOTO bb68;
+  }
+  bb70 {
+    %186 = x is int
+    %186 ? bb71 : bb72;
+  }
+  bb71 {
+    %187 = ConstantLoad 7
+    %188 = ConstantLoad 1
+    %189 = newArray [int, never...][%188]{%187}
+    %190 = length(%189) -> bb74;
+  }
+  bb72 {
+    %191 = ConstantLoad 0
+    %185 = %191;
+    GOTO bb73;
+  }
+  bb73 {
+    singleLength = %185;
+    %193 = singleLength;
+    %194 = println(%193) -> bb75;
+  }
+  bb74 {
+    %185 = %190;
+    GOTO bb73;
+  }
+  bb75 {
+    %196 = c;
+    c ? bb76 : bb77;
+  }
+  bb76 {
+    %197 = x is int|string
+    %196 = %197;
+    GOTO bb77;
+  }
+  bb77 {
+    %196 ? bb78 : bb79;
+  }
+  bb78 {
+    %200 = ConstantLoad 0
+    %201 = ConstantLoad 7
+    %202 = ConstantLoad 1
+    %203 = newArray [int, never...][%202]{%201}
+    %204 = fp $anon/.:$anonFunc$_0
+    %205 = map(%203,%204) -> bb81;
+  }
+  bb79 {
+    %209 = ConstantLoad 0
+    %195 = %209;
+    GOTO bb80;
+  }
+  bb80 {
+    mapped = %195;
+    %211 = mapped;
+    %212 = println(%211) -> bb82;
+  }
+  bb81 {
+    %199 = %205[%200];
+    %206 = %199;
+    %207 = ConstantLoad 2
+    %208 = %207;
+    %198 = * %206 %208;
+    %195 = %198;
+    GOTO bb80;
+  }
+  bb82 {
+    %214 = x is string
+    %214 ? bb83 : bb84;
+  }
+  bb83 {
+    %215 = ConstantLoad 7
+    %216 = ConstantLoad 1
+    %217 = newArray [int, never...][%216]{%215}
+    %218 = length(%217) -> bb86;
+  }
+  bb84 {
+    %220 = x is int
+    %220 ? bb87 : bb88;
+  }
+  bb85 {
+    chained = %213;
+    %232 = chained;
+    %233 = println(%232) -> bb90;
+  }
+  bb86 {
+    %213 = %218;
+    GOTO bb85;
+  }
+  bb87 {
+    %223 = ConstantLoad 0
+    %224 = ConstantLoad 8
+    %225 = ConstantLoad 1
+    %226 = newArray [int, never...][%225]{%224}
+    %222 = %226[%223];
+    %227 = %222;
+    %228 = ConstantLoad 1
+    %229 = %228;
+    %221 = + %227 %229;
+    %219 = %221;
+    GOTO bb89;
+  }
+  bb88 {
+    %230 = ConstantLoad 0
+    %219 = %230;
+    GOTO bb89;
+  }
+  bb89 {
+    %213 = %219;
+    GOTO bb85;
+  }
+  bb90 {
+    %235 = x is int
+    %235 ? bb91 : bb92;
+  }
+  bb91 {
+    %238 = ConstantLoad 5
+    %239 = %238;
+    %237 = - x %239;
+    %240 = ConstantLoad 1
+    %241 = newArray [int, never...][%240]{x}
+    %236 = %241[%237];
+    %234 = %236;
+    GOTO bb93;
+  }
+  bb92 {
+    %242 = ConstantLoad 0
+    %234 = %242;
+    GOTO bb93;
+  }
+  bb93 {
+    variableKey = %234;
+    %244 = variableKey;
+    %245 = println(%244) -> bb94;
+  }
+  bb94 {
+    %246 = ConstantLoad name
+    %247 = ConstantLoad Ann
+    %248 = ConstantLoad age
+    %249 = ConstantLoad 30
+    %250 = newMap {| age: nil|int, name: string, never... |}{%246=%247, %248=%249}
+    person = %250;
+    %253 = x is int
+    %253 ? bb95 : bb96;
+  }
+  bb95 {
+    %256 = ConstantLoad name
+    %258 = ConstantLoad 0
+    %259 = ConstantLoad 1
+    %260 = newArray [{| age: nil|int, name: string, never... |}, never...][%259]{person}
+    %257 = %260[%258];
+    %255 = %257[%256];
+    %261 = ConstantLoad !
+    %254 = + %255 %261;
+    %252 = %254;
+    GOTO bb97;
+  }
+  bb96 {
+    %262 = ConstantLoad 
+    %252 = %262;
+    GOTO bb97;
+  }
+  bb97 {
+    name = %252;
+    %264 = println(name) -> bb98;
+  }
+  bb98 {
+    %266 = x is int
+    %266 ? bb99 : bb100;
+  }
+  bb99 {
+    %269 = ConstantLoad 0
+    %270 = ConstantLoad 1
+    %271 = newArray [{| age: nil|int, name: string, never... |}, never...][%270]{person}
+    %268 = %271[%269];
+    %272 = ConstantLoad age
+    %273 = %268[%272];
+    %274 = %273 is nil
+    %274 ? bb102 : bb103;
+  }
+  bb100 {
+    %276 = ConstantLoad 0
+    %265 = %276;
+    GOTO bb101;
+  }
+  bb101 {
+    age = %265;
+    %278 = age;
+    %279 = println(%278) -> bb105;
+  }
+  bb102 {
+    %275 = ConstantLoad 1
+    %267 = %275;
+    GOTO bb104;
+  }
+  bb103 {
+    %267 = %273;
+    GOTO bb104;
+  }
+  bb104 {
+    %265 = %267;
+    GOTO bb101;
+  }
+  bb105 {
+    %281 = x is int
+    %281 ? bb106 : bb107;
+  }
+  bb106 {
+    %283 = ConstantLoad 7
+    %284 = ConstantLoad 1
+    %285 = newArray [int, never...][%284]{%283}
+    %286 = length(%285) -> bb109;
+  }
+  bb107 {
+    %289 = ConstantLoad 0
+    %280 = %289;
+    GOTO bb108;
+  }
+  bb108 {
+    nameEnd = %280;
+    %291 = nameEnd;
+    %292 = println(%291) -> bb110;
+  }
+  bb109 {
+    %287 = %286;
+    %288 = length;
+    %282 = + %287 %288;
+    %280 = %282;
+    GOTO bb108;
+  }
+  bb110 {
+    %294 = x is int|string
+    %294 ? bb111 : bb112;
+  }
+  bb111 {
+    %296 = ConstantLoad name
+    %298 = ConstantLoad 0
+    %299 = ConstantLoad 1
+    %300 = newArray [{| age: nil|int, name: string, never... |}, never...][%299]{person}
+    %297 = %300[%298];
+    %295 = %297[%296];
+    %293 = %295;
+    GOTO bb113;
+  }
+  bb112 {
+    %301 = ConstantLoad 
+    %293 = %301;
+    GOTO bb113;
+  }
+  bb113 {
+    fieldEnd = %293;
+    %303 = println(fieldEnd) -> bb114;
+  }
+  bb114 {
+    %305 = x is int
+    %305 ? bb115 : bb116;
+  }
+  bb115 {
+    %307 = ConstantLoad 0
+    %308 = ConstantLoad 1
+    %309 = newArray [{| age: nil|int, name: string, never... |}, never...][%308]{person}
+    %306 = %309[%307];
+    %310 = ConstantLoad age
+    %311 = %306[%310];
+    %304 = %311;
+    GOTO bb117;
+  }
+  bb116 {
+    %304 = length;
+    GOTO bb117;
+  }
+  bb117 {
+    optionalFieldEnd = %304;
+    %313 = optionalFieldEnd;
+    %314 = println(%313) -> bb118;
+  }
+  bb118 {
+    %317 = ! c;
+    %316 = %317;
+    %317 ? bb120 : bb119;
+  }
+  bb119 {
+    %318 = x is int
+    %316 = %318;
+    GOTO bb120;
+  }
+  bb120 {
+    %316 ? bb121 : bb122;
+  }
+  bb121 {
+    %321 = ConstantLoad 7
+    %322 = ConstantLoad 1
+    %323 = newArray [int, never...][%322]{%321}
+    %324 = length(%323) -> bb124;
+  }
+  bb122 {
+    %328 = ConstantLoad false
+    %315 = %328;
+    GOTO bb123;
+  }
+  bb123 {
+    logicalEnd = %315;
+    %330 = logicalEnd;
+    %331 = println(%330) -> bb127;
+  }
+  bb124 {
+    %325 = %324;
+    %326 = ConstantLoad 2
+    %327 = %326;
+    %320 = == %325 %327;
+    %319 = %320;
+    %320 ? bb126 : bb125;
+  }
+  bb125 {
+    %319 = c;
+    GOTO bb126;
+  }
+  bb126 {
+    %315 = %319;
+    GOTO bb123;
+  }
+  bb127 {
+    %332 = newXMLElement("b", ())
+    %333 = newXMLElement("a", %332)
+    element = %333;
+    %336 = x is int
+    %336 ? bb128 : bb129;
+  }
+  bb128 {
+    %338 = ConstantLoad 0
+    %339 = ConstantLoad 1
+    %340 = newArray [xml, never...][%339]{element}
+    %337 = %340[%338];
+    %341 = ConstantLoad <nil>
+    %342 = %341;
+    %343 = elements(%337,%342) -> bb131;
+  }
+  bb129 {
+    %335 = element;
+    GOTO bb130;
+  }
+  bb130 {
+    step = %335;
+    %347 = println(step) -> bb133;
+  }
+  bb131 {
+    %344 = fp $anon/.:$xmlStep$main$0
+    %345 = map(%343,%344) -> bb132;
+  }
+  bb132 {
+    %335 = %345;
+    GOTO bb130;
+  }
+  bb133 {
+    GOTO bb134;
+  }
+  bb134 {
+    %350 = x is int
+    %350 ? bb135 : bb136;
+  }
+  bb135 {
+    %351 = ConstantLoad 7
+    %352 = ConstantLoad 1
+    %353 = newArray [int, never...][%352]{%351}
+    %354 = length(%353) -> bb138;
+  }
+  bb136 {
+    %355 = ConstantLoad 0
+    %349 = %355;
+    GOTO bb137;
+  }
+  bb137 {
+    %348 = %349;
+    GOTO bb139;
+  }
+  bb138 {
+    %349 = %354;
+    GOTO bb137;
+  }
+  bb139 {
+    trapped = %348;
+    %357 = println(trapped) -> bb140;
+  }
+  bb140 {
+    c ? bb141 : bb142;
+  }
+  bb141 {
+    $desugar$4 = arr;
+    %360 = length($desugar$4) -> bb144;
+  }
+  bb142 {
+    %371 = ConstantLoad 0
+    %372 = newArray [[int...]...][%371]{}
+    %358 = %372;
+    GOTO bb143;
+  }
+  bb143 {
+    query = %358;
+    %374 = println(query) -> bb152;
+  }
+  bb144 {
+    $desugar$5 = %360;
+    %362 = ConstantLoad 0
+    %363 = newArray list[%362]{}
+    $desugar$6 = %363;
+    %366 = ConstantLoad 0
+    $desugar$7 = %366;
+    GOTO bb145;
+  }
+  bb145 {
+    %369 = $desugar$7;
+    %370 = $desugar$5;
+    %368 = < %369 %370;
+    %368 ? bb146 : bb147;
+  }
+  bb146 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$4)[(1, $desugar$7)];
+    (1, i) = %0;
+    %2 = (1, x) is int
+    %2 ? bb148 : bb149;
+  }
+  bb147 {
+    %358 = $desugar$6;
+    GOTO bb143;
+  }
+  bb148 {
+    %3 = ConstantLoad 1
+    %4 = newArray [int...][%3]{(1, i)}
+    %1 = %4;
+    GOTO bb150;
+  }
+  bb149 {
+    %5 = ConstantLoad 0
+    %6 = ConstantLoad 1
+    %7 = newArray [int...][%6]{%5}
+    %1 = %7;
+    GOTO bb150;
+  }
+  bb150 {
+    %8 = push((1, $desugar$6),%1) -> bb151;
+  }
+  bb151 {
+    %10 = (1, $desugar$7);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$7) = %9;
+    PopScopeFrame
+    GOTO bb145;
+  }
+  bb152 {
+    c ? bb153 : bb154;
+  }
+  bb153 {
+    %377 = ! c;
+    %377 ? bb156 : bb157;
+  }
+  bb154 {
+    %389 = ConstantLoad 2
+    %390 = ConstantLoad 1
+    %391 = newArray [int...][%390]{%389}
+    %375 = %391;
+    GOTO bb155;
+  }
+  bb155 {
+    nestedEnd = %375;
+    %393 = println(nestedEnd) -> bb162;
+  }
+  bb156 {
+    %378 = ConstantLoad 5
+    %379 = ConstantLoad 1
+    %380 = newArray [int...][%379]{%378}
+    %376 = %380;
+    GOTO bb158;
+  }
+  bb157 {
+    %382 = x is int
+    %382 ? bb159 : bb160;
+  }
+  bb158 {
+    %375 = %376;
+    GOTO bb155;
+  }
+  bb159 {
+    %383 = ConstantLoad 1
+    %384 = ConstantLoad 1
+    %385 = newArray [int...][%384]{%383}
+    %381 = %385;
+    GOTO bb161;
+  }
+  bb160 {
+    %386 = ConstantLoad 0
+    %387 = ConstantLoad 1
+    %388 = newArray [int...][%387]{%386}
+    %381 = %388;
+    GOTO bb161;
+  }
+  bb161 {
+    %376 = %381;
+    GOTO bb158;
+  }
+  bb162 {
+    c ? bb163 : bb164;
+  }
+  bb163 {
+    %396 = x is int
+    %396 ? bb166 : bb167;
+  }
+  bb164 {
+    %400 = ConstantLoad 0
+    %401 = ConstantLoad 1
+    %402 = newArray [int...][%401]{%400}
+    %394 = %402;
+    GOTO bb165;
+  }
+  bb165 {
+    nestedNameEnd = %394;
+    %404 = println(nestedNameEnd) -> bb169;
+  }
+  bb166 {
+    %397 = ConstantLoad 7
+    %398 = ConstantLoad 1
+    %399 = newArray [int...][%398]{%397}
+    %395 = %399;
+    GOTO bb168;
+  }
+  bb167 {
+    %395 = arr;
+    GOTO bb168;
+  }
+  bb168 {
+    %394 = %395;
+    GOTO bb165;
+  }
+  bb169 {
+    c ? bb170 : bb171;
+  }
+  bb170 {
+    $desugar$8 = arr;
+    %408 = length($desugar$8) -> bb173;
+  }
+  bb171 {
+    %419 = ConstantLoad false
+    %405 = %419;
+    GOTO bb172;
+  }
+  bb172 {
+    operandQuery = %405;
+    %421 = operandQuery;
+    %422 = println(%421) -> bb181;
+  }
+  bb173 {
+    $desugar$9 = %408;
+    %410 = ConstantLoad 0
+    %411 = newArray list[%410]{}
+    $desugar$10 = %411;
+    %414 = ConstantLoad 0
+    $desugar$11 = %414;
+    GOTO bb174;
+  }
+  bb174 {
+    %417 = $desugar$11;
+    %418 = $desugar$9;
+    %416 = < %417 %418;
+    %416 ? bb175 : bb176;
+  }
+  bb175 {
+    PushScopeFrame 14
+    %0 = (1, $desugar$8)[(1, $desugar$11)];
+    (1, i) = %0;
+    %2 = (1, x) is int
+    %2 ? bb177 : bb178;
+  }
+  bb176 {
+    %406 = == arr $desugar$10;
+    %405 = %406;
+    GOTO bb172;
+  }
+  bb177 {
+    %4 = ConstantLoad 0
+    %5 = ConstantLoad 1
+    %6 = newArray [int, never...][%5]{(1, i)}
+    %3 = %6[%4];
+    %1 = %3;
+    GOTO bb179;
+  }
+  bb178 {
+    %7 = ConstantLoad 0
+    %1 = %7;
+    GOTO bb179;
+  }
+  bb179 {
+    %8 = %1;
+    %9 = push((1, $desugar$10),%8) -> bb180;
+  }
+  bb180 {
+    %11 = (1, $desugar$11);
+    %12 = ConstantLoad 1
+    %13 = %12;
+    %10 = + %11 %13;
+    (1, $desugar$11) = %10;
+    PopScopeFrame
+    GOTO bb174;
+  }
+  bb181 {
+    %424 = x is int
+    %424 ? bb182 : bb183;
+  }
+  bb182 {
+    %427 = ConstantLoad 7
+    %428 = ConstantLoad 1
+    %429 = newArray [int, never...][%428]{%427}
+    %430 = length(%429) -> bb185;
+  }
+  bb183 {
+    %436 = ConstantLoad 3
+    %423 = %436;
+    GOTO bb184;
+  }
+  bb184 {
+    condition = %423;
+    %438 = condition;
+    %439 = println(%438) -> bb189;
+  }
+  bb185 {
+    %431 = %430;
+    %432 = ConstantLoad 0
+    %433 = %432;
+    %426 = > %431 %433;
+    %426 ? bb186 : bb187;
+  }
+  bb186 {
+    %434 = ConstantLoad 1
+    %425 = %434;
+    GOTO bb188;
+  }
+  bb187 {
+    %435 = ConstantLoad 2
+    %425 = %435;
+    GOTO bb188;
+  }
+  bb188 {
+    %423 = %425;
+    GOTO bb184;
+  }
+  bb189 {
+    c ? bb190 : bb191;
+  }
+  bb190 {
+    %442 = x is int
+    %442 ? bb193 : bb194;
+  }
+  bb191 {
+    %440 = arr;
+    GOTO bb192;
+  }
+  bb192 {
+    nestedCondition = %440;
+    %458 = println(nestedCondition) -> bb203;
+  }
+  bb193 {
+    %445 = ConstantLoad 7
+    %446 = ConstantLoad 1
+    %447 = newArray [int, never...][%446]{%445}
+    %448 = length(%447) -> bb196;
+  }
+  bb194 {
+    %441 = arr;
+    GOTO bb195;
+  }
+  bb195 {
+    %440 = %441;
+    GOTO bb192;
+  }
+  bb196 {
+    %449 = %448;
+    %450 = ConstantLoad 0
+    %451 = %450;
+    %444 = > %449 %451;
+    %444 ? bb197 : bb198;
+  }
+  bb197 {
+    %453 = x is int
+    %453 ? bb200 : bb201;
+  }
+  bb198 {
+    %443 = arr;
+    GOTO bb199;
+  }
+  bb199 {
+    %441 = %443;
+    GOTO bb195;
+  }
+  bb200 {
+    %454 = ConstantLoad 7
+    %455 = ConstantLoad 1
+    %456 = newArray [int...][%455]{%454}
+    %452 = %456;
+    GOTO bb202;
+  }
+  bb201 {
+    %452 = arr;
+    GOTO bb202;
+  }
+  bb202 {
+    %443 = %452;
+    GOTO bb199;
+  }
+  bb203 {
+    %459 = ConstantLoad 1
+    %460 = newArray [[int...]...][%459]{arr}
+    %461 = ConstantLoad 1
+    %462 = newArray [[[int...]...]...][%461]{%460}
+    %463 = ConstantLoad 1
+    %464 = newArray [[[[int...]...]...]...][%463]{%462}
+    %465 = ConstantLoad 1
+    %466 = newArray [[[[[int...]...]...]...]...][%465]{%464}
+    %467 = ConstantLoad 1
+    %468 = newArray [[[[[[int...]...]...]...]...]...][%467]{%466}
+    deep = %468;
+    %471 = x is int
+    %471 ? bb204 : bb205;
+  }
+  bb204 {
+    %474 = length(arr) -> bb207;
+  }
+  bb205 {
+    %492 = ConstantLoad 0
+    %470 = %492;
+    GOTO bb206;
+  }
+  bb206 {
+    deepMember = %470;
+    %494 = deepMember;
+    %495 = println(%494) -> bb208;
+  }
+  bb207 {
+    %475 = %474;
+    %476 = ConstantLoad 1
+    %477 = %476;
+    %473 = - %475 %477;
+    %479 = ConstantLoad 0
+    %481 = ConstantLoad 0
+    %483 = ConstantLoad 0
+    %485 = ConstantLoad 0
+    %487 = ConstantLoad 0
+    %489 = ConstantLoad 0
+    %490 = ConstantLoad 1
+    %491 = newArray [[[[[[[int...]...]...]...]...]...], never...][%490]{deep}
+    %488 = %491[%489];
+    %486 = %488[%487];
+    %484 = %486[%485];
+    %482 = %484[%483];
+    %480 = %482[%481];
+    %478 = %480[%479];
+    %472 = %478[%473];
+    %470 = %472;
+    GOTO bb206;
+  }
+  bb208 {
+    c ? bb209 : bb210;
+  }
+  bb209 {
+    %498 = x is int
+    %498 ? bb212 : bb213;
+  }
+  bb210 {
+    %505 = ConstantLoad 2
+    %506 = ConstantLoad 1
+    %507 = newArray [int...][%506]{%505}
+    %496 = %507;
+    GOTO bb211;
+  }
+  bb211 {
+    braced = %496;
+    %509 = println(braced) -> bb215;
+  }
+  bb212 {
+    %499 = ConstantLoad 1
+    %500 = ConstantLoad 1
+    %501 = newArray [int...][%500]{%499}
+    %497 = %501;
+    GOTO bb214;
+  }
+  bb213 {
+    %502 = ConstantLoad 0
+    %503 = ConstantLoad 1
+    %504 = newArray [int...][%503]{%502}
+    %497 = %504;
+    GOTO bb214;
+  }
+  bb214 {
+    %496 = %497;
+    GOTO bb211;
+  }
+  bb215 {
+    %511 = ! c;
+    %511 ? bb216 : bb217;
+  }
+  bb216 {
+    %512 = ConstantLoad 2
+    %513 = ConstantLoad 1
+    %514 = newArray [int...][%513]{%512}
+    %510 = %514;
+    GOTO bb218;
+  }
+  bb217 {
+    %516 = x is int
+    %516 ? bb219 : bb220;
+  }
+  bb218 {
+    end = %510;
+    %524 = println(end) -> bb222;
+  }
+  bb219 {
+    %517 = ConstantLoad 1
+    %518 = ConstantLoad 1
+    %519 = newArray [int...][%518]{%517}
+    %515 = %519;
+    GOTO bb221;
+  }
+  bb220 {
+    %520 = ConstantLoad 0
+    %521 = ConstantLoad 1
+    %522 = newArray [int...][%521]{%520}
+    %515 = %522;
+    GOTO bb221;
+  }
+  bb221 {
+    %510 = %515;
+    GOTO bb218;
+  }
+  bb222 {
+    c ? bb223 : bb224;
+  }
+  bb223 {
+    %527 = x is int
+    %527 ? bb226 : bb227;
+  }
+  bb224 {
+    %535 = ConstantLoad 2
+    %536 = ConstantLoad 1
+    %537 = newArray [int...][%536]{%535}
+    %525 = %537;
+    GOTO bb225;
+  }
+  bb225 {
+    middle = %525;
+    %539 = println(middle) -> bb229;
+  }
+  bb226 {
+    %528 = ConstantLoad 1
+    %529 = ConstantLoad 2
+    %530 = ConstantLoad 2
+    %531 = newArray [int...][%530]{%528, %529}
+    %526 = %531;
+    GOTO bb228;
+  }
+  bb227 {
+    %532 = ConstantLoad 0
+    %533 = ConstantLoad 1
+    %534 = newArray [int...][%533]{%532}
+    %526 = %534;
+    GOTO bb228;
+  }
+  bb228 {
+    %525 = %526;
+    GOTO bb225;
+  }
+  bb229 {
+    c ? bb230 : bb231;
+  }
+  bb230 {
+    %542 = x is int
+    %542 ? bb233 : bb234;
+  }
+  bb231 {
+    %549 = ConstantLoad 2
+    %550 = ConstantLoad 1
+    %551 = newArray [int...][%550]{%549}
+    %540 = %551;
+    GOTO bb232;
+  }
+  bb232 {
+    nested = %540;
+    %553 = println(nested) -> bb236;
+  }
+  bb233 {
+    %543 = ConstantLoad 1
+    %544 = ConstantLoad 1
+    %545 = newArray [int...][%544]{%543}
+    %541 = %545;
+    GOTO bb235;
+  }
+  bb234 {
+    %546 = ConstantLoad 0
+    %547 = ConstantLoad 1
+    %548 = newArray [int...][%547]{%546}
+    %541 = %548;
+    GOTO bb235;
+  }
+  bb235 {
+    %540 = %541;
+    GOTO bb232;
+  }
+  bb236 {
+    c ? bb237 : bb238;
+  }
+  bb237 {
+    c ? bb240 : bb241;
+  }
+  bb238 {
+    %567 = ConstantLoad 3
+    %568 = ConstantLoad 1
+    %569 = newArray [int...][%568]{%567}
+    %554 = %569;
+    GOTO bb239;
+  }
+  bb239 {
+    nestedTwice = %554;
+    %571 = println(nestedTwice) -> bb246;
+  }
+  bb240 {
+    %557 = x is int
+    %557 ? bb243 : bb244;
+  }
+  bb241 {
+    %564 = ConstantLoad 2
+    %565 = ConstantLoad 1
+    %566 = newArray [int...][%565]{%564}
+    %555 = %566;
+    GOTO bb242;
+  }
+  bb242 {
+    %554 = %555;
+    GOTO bb239;
+  }
+  bb243 {
+    %558 = ConstantLoad 1
+    %559 = ConstantLoad 1
+    %560 = newArray [int...][%559]{%558}
+    %556 = %560;
+    GOTO bb245;
+  }
+  bb244 {
+    %561 = ConstantLoad 0
+    %562 = ConstantLoad 1
+    %563 = newArray [int...][%562]{%561}
+    %556 = %563;
+    GOTO bb245;
+  }
+  bb245 {
+    %555 = %556;
+    GOTO bb242;
+  }
+  bb246 {
+    c ? bb247 : bb248;
+  }
+  bb247 {
+    %574 = x is int
+    %574 ? bb250 : bb251;
+  }
+  bb248 {
+    %580 = ConstantLoad 2
+    %572 = %580;
+    GOTO bb249;
+  }
+  bb249 {
+    nestedLength = %572;
+    %582 = nestedLength;
+    %583 = println(%582) -> bb254;
+  }
+  bb250 {
+    %575 = ConstantLoad 7
+    %576 = ConstantLoad 1
+    %577 = newArray [int, never...][%576]{%575}
+    %578 = length(%577) -> bb253;
+  }
+  bb251 {
+    %579 = ConstantLoad 0
+    %573 = %579;
+    GOTO bb252;
+  }
+  bb252 {
+    %572 = %573;
+    GOTO bb249;
+  }
+  bb253 {
+    %573 = %578;
+    GOTO bb252;
+  }
+  bb254 {
+    c ? bb255 : bb256;
+  }
+  bb255 {
+    %586 = x is int
+    %586 ? bb258 : bb259;
+  }
+  bb256 {
+    %595 = ConstantLoad 0
+    %596 = newArray [[int...]...][%595]{}
+    %584 = %596;
+    GOTO bb257;
+  }
+  bb257 {
+    listMember = %584;
+    %598 = println(listMember) -> bb261;
+  }
+  bb258 {
+    %587 = ConstantLoad 1
+    %588 = ConstantLoad 1
+    %589 = newArray [int...][%588]{%587}
+    %585 = %589;
+    GOTO bb260;
+  }
+  bb259 {
+    %590 = ConstantLoad 0
+    %591 = ConstantLoad 1
+    %592 = newArray [int...][%591]{%590}
+    %585 = %592;
+    GOTO bb260;
+  }
+  bb260 {
+    %593 = ConstantLoad 1
+    %594 = newArray [[int...]...][%593]{%585}
+    %584 = %594;
+    GOTO bb257;
+  }
+  bb261 {
+    $desugar$12 = arr;
+    %600 = length($desugar$12) -> bb262;
+  }
+  bb262 {
+    $desugar$13 = %600;
+    %602 = ConstantLoad 0
+    %603 = newArray list[%602]{}
+    $desugar$14 = %603;
+    %606 = ConstantLoad 0
+    $desugar$15 = %606;
+    GOTO bb263;
+  }
+  bb263 {
+    %609 = $desugar$15;
+    %610 = $desugar$13;
+    %608 = < %609 %610;
+    %608 ? bb264 : bb265;
+  }
+  bb264 {
+    PushScopeFrame 13
+    %0 = (1, $desugar$12)[(1, $desugar$15)];
+    (1, i) = %0;
+    %2 = (1, x) is int
+    %2 ? bb266 : bb267;
+  }
+  bb265 {
+    selected = $desugar$14;
+    %612 = println(selected) -> bb270;
+  }
+  bb266 {
+    %3 = ConstantLoad 1
+    %4 = newArray [int...][%3]{(1, i)}
+    %1 = %4;
+    GOTO bb268;
+  }
+  bb267 {
+    %5 = ConstantLoad 0
+    %6 = ConstantLoad 1
+    %7 = newArray [int...][%6]{%5}
+    %1 = %7;
+    GOTO bb268;
+  }
+  bb268 {
+    %8 = push((1, $desugar$14),%1) -> bb269;
+  }
+  bb269 {
+    %10 = (1, $desugar$15);
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %9 = + %10 %12;
+    (1, $desugar$15) = %9;
+    PopScopeFrame
+    GOTO bb263;
+  }
+  bb270 {
+    return;
+  }
+  
+  error-table {
+    [bb134, bb138] -> bb139, %348
+  }
+}
+$anonFunc$_0(int) -> int{
+  bb0 {
+    %3 = i;
+    %4 = ConstantLoad 1
+    %5 = %4;
+    %2 = + %3 %5;
+    %0 = %2;
+    return;
+  }
+}
+$xmlStep$main$0(xml:Element) -> xml<xml:Element>{
+  bb0 {
+    %2 = getChildren($xmlStepItem) -> bb1;
+  }
+  bb1 {
+    %3 = xmlFilter(%2, [{"", "b"}])
+    %0 = %3;
+    return;
+  }
+}
