@@ -1,0 +1,130 @@
+{
+  "source": "source/module-type-keyword-typing-8.bal",
+  "position": {
+    "line": 1,
+    "character": 4
+  },
+  "items": [
+    {
+      "label": "COUNT",
+      "kind": 21,
+      "detail": "1",
+      "insertText": "COUNT"
+    },
+    {
+      "label": "Person",
+      "kind": 7,
+      "detail": "int",
+      "insertText": "Person"
+    },
+    {
+      "label": "annotation",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "annotation",
+      "insertText": "annotation ${1:typeName} ${2:name} on ${3:attachmentPoint};",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "class",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "class",
+      "insertText": "class ${1:className} {\n\t${2}\n}",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "const",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "const",
+      "insertText": "const "
+    },
+    {
+      "label": "enum",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "enum",
+      "insertText": "enum ${1:enumName} {\n\t${2}\n}",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "function",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "function",
+      "insertText": "function ${1:name}(${2})${3} {\n\t${4}\n}",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "function <name>(..) => <expression>",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "function",
+      "insertText": "function ${1:name}(${2})${3} => (${4});",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "import",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "import",
+      "insertText": "import "
+    },
+    {
+      "label": "service",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "service",
+      "insertText": "service on ${1:listenerName} {\n\t${2}\n}",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "type",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "type",
+      "insertText": "type "
+    },
+    {
+      "label": "type <ErrorName> error<?>",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_error",
+      "insertText": "type ${1:ErrorName} error<${2:map<anydata>}>;",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "type <ObjectName> object",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_object",
+      "insertText": "type ${1:ObjectName} object {${2}};",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "type <RecordName> record {||}",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_record",
+      "insertText": "type ${1:RecordName} record {|\n\t${2}\n|};",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "type <RecordName> record {}",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_record",
+      "insertText": "type ${1:RecordName} record {\n\t${2}\n};",
+      "insertTextFormat": 2
+    },
+    {
+      "label": "xmlns",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "xmlns",
+      "insertText": "xmlns \"${1}\" as ${2:ns};",
+      "insertTextFormat": 2
+    }
+  ]
+}

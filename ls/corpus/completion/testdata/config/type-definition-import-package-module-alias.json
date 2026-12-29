@@ -1,0 +1,37 @@
+{
+  "source": "projects/type-definition-import-package-module-alias/main.bal",
+  "position": {
+    "line": 2,
+    "character": 9
+  },
+  "items": [
+    {
+      "label": "FIRST",
+      "kind": 21,
+      "detail": "\"FIRST\"",
+      "sortText": "098",
+      "insertText": "FIRST"
+    },
+    {
+      "label": "Item",
+      "kind": 7,
+      "detail": "Record",
+      "sortText": "065",
+      "insertText": "Item"
+    },
+    {
+      "label": "Kind",
+      "kind": 7,
+      "detail": "enum",
+      "sortText": "098",
+      "insertText": "Kind"
+    },
+    {
+      "label": "MODE",
+      "kind": 21,
+      "detail": "\"on\"",
+      "sortText": "088",
+      "insertText": "MODE"
+    }
+  ]
+}

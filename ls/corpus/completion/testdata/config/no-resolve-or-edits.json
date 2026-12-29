@@ -1,0 +1,113 @@
+{
+  "source": "source/no-resolve-or-edits.bal",
+  "position": {
+    "line": 1,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "annotation",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "annotation",
+      "insertText": "annotation typeName name on attachmentPoint;"
+    },
+    {
+      "label": "class",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "class",
+      "insertText": "class className {\n\t\n}"
+    },
+    {
+      "label": "const",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "const",
+      "insertText": "const "
+    },
+    {
+      "label": "enum",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "enum",
+      "insertText": "enum enumName {\n\t\n}"
+    },
+    {
+      "label": "function",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "function",
+      "insertText": "function name() {\n\t\n}"
+    },
+    {
+      "label": "function <name>(..) => <expression>",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "function",
+      "insertText": "function name() => ();"
+    },
+    {
+      "label": "import",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "import",
+      "insertText": "import "
+    },
+    {
+      "label": "plain",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "insertText": "plain"
+    },
+    {
+      "label": "service",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "service",
+      "insertText": "service on listenerName {\n\t\n}"
+    },
+    {
+      "label": "type",
+      "kind": 14,
+      "detail": "Keyword",
+      "filterText": "type",
+      "insertText": "type "
+    },
+    {
+      "label": "type <ErrorName> error<?>",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_error",
+      "insertText": "type ErrorName error<map<anydata>>;"
+    },
+    {
+      "label": "type <ObjectName> object",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_object",
+      "insertText": "type ObjectName object {};"
+    },
+    {
+      "label": "type <RecordName> record {||}",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_record",
+      "insertText": "type RecordName record {|\n\t\n|};"
+    },
+    {
+      "label": "type <RecordName> record {}",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "type_record",
+      "insertText": "type RecordName record {\n\t\n};"
+    },
+    {
+      "label": "xmlns",
+      "kind": 15,
+      "detail": "Snippet",
+      "filterText": "xmlns",
+      "insertText": "xmlns \"\" as ns;"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "source": "source/qualified-expression-lang-value.bal",
+  "position": {
+    "line": 3,
+    "character": 10
+  },
+  "items": [
+    {
+      "label": "clone",
+      "kind": 3,
+      "insertText": "clone"
+    },
+    {
+      "label": "cloneWithType",
+      "kind": 3,
+      "insertText": "cloneWithType"
+    },
+    {
+      "label": "fromJsonWithType",
+      "kind": 3,
+      "insertText": "fromJsonWithType"
+    },
+    {
+      "label": "toBalString",
+      "kind": 3,
+      "detail": "isolated function(any) returns string",
+      "insertText": "toBalString"
+    },
+    {
+      "label": "toString",
+      "kind": 3,
+      "detail": "isolated function(any) returns string",
+      "insertText": "toString"
+    }
+  ]
+}

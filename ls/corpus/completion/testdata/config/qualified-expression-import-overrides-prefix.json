@@ -1,0 +1,135 @@
+{
+  "source": "source/qualified-expression-import-overrides-prefix.bal",
+  "position": {
+    "line": 3,
+    "character": 8
+  },
+  "items": [
+    {
+      "label": "createReadableChannel",
+      "kind": 3,
+      "detail": "isolated function([int:Unsigned8...]) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream<readonly&[int:Unsigned8...], nil|error>; public isolated function close() returns nil|error; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly&[int:Unsigned8...] }",
+      "insertText": "createReadableChannel"
+    },
+    {
+      "label": "fileReadBlocksAsStream",
+      "kind": 3,
+      "detail": "isolated function(string, int) returns error|stream<readonly&[int:Unsigned8...], nil|error>",
+      "insertText": "fileReadBlocksAsStream"
+    },
+    {
+      "label": "fileReadBytes",
+      "kind": 3,
+      "detail": "isolated function(string) returns error|readonly&[int:Unsigned8...]",
+      "insertText": "fileReadBytes"
+    },
+    {
+      "label": "fileReadJson",
+      "kind": 3,
+      "detail": "isolated function(string) returns nil|boolean|int|float|decimal|string|error|[json...]|{| json... |}",
+      "insertText": "fileReadJson"
+    },
+    {
+      "label": "fileReadLines",
+      "kind": 3,
+      "detail": "isolated function(string) returns error|[string...]",
+      "insertText": "fileReadLines"
+    },
+    {
+      "label": "fileReadLinesAsStream",
+      "kind": 3,
+      "detail": "isolated function(string) returns error|stream<string, nil|error>",
+      "insertText": "fileReadLinesAsStream"
+    },
+    {
+      "label": "fileReadString",
+      "kind": 3,
+      "detail": "isolated function(string) returns string|error",
+      "insertText": "fileReadString"
+    },
+    {
+      "label": "fileReadXml",
+      "kind": 3,
+      "detail": "isolated function(string) returns error|xml",
+      "insertText": "fileReadXml"
+    },
+    {
+      "label": "fileWriteBlocksFromStream",
+      "kind": 3,
+      "detail": "isolated function(string, stream<[int:Unsigned8...], nil|error>, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteBlocksFromStream"
+    },
+    {
+      "label": "fileWriteBytes",
+      "kind": 3,
+      "detail": "isolated function(string, [int:Unsigned8...], \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteBytes"
+    },
+    {
+      "label": "fileWriteJson",
+      "kind": 3,
+      "detail": "isolated function(string, json) returns nil|error",
+      "insertText": "fileWriteJson"
+    },
+    {
+      "label": "fileWriteLines",
+      "kind": 3,
+      "detail": "isolated function(string, [string...], \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteLines"
+    },
+    {
+      "label": "fileWriteLinesFromStream",
+      "kind": 3,
+      "detail": "isolated function(string, stream<string, nil|error>, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteLinesFromStream"
+    },
+    {
+      "label": "fileWriteString",
+      "kind": 3,
+      "detail": "isolated function(string, string, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteString"
+    },
+    {
+      "label": "fileWriteXml",
+      "kind": 3,
+      "detail": "isolated function(string, xml, \"APPEND\"|\"OVERWRITE\") returns nil|error",
+      "insertText": "fileWriteXml"
+    },
+    {
+      "label": "fprint",
+      "kind": 3,
+      "detail": "isolated function(1|2, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+      "insertText": "fprint"
+    },
+    {
+      "label": "fprintln",
+      "kind": 3,
+      "detail": "isolated function(1|2, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+      "insertText": "fprintln"
+    },
+    {
+      "label": "openReadableFile",
+      "kind": 3,
+      "detail": "isolated function(string) returns error|object { isolated function attachBytes([int:Unsigned8...]) returns nil|error; isolated function attachFile(string) returns nil|error; public isolated function base64Decode() returns error|...; private isolated function base64DecodeBytes() returns error|[int:Unsigned8...]; public isolated function base64Encode() returns error|...; private isolated function base64EncodeBytes() returns error|[int:Unsigned8...]; public isolated function blockStream(int) returns error|stream<readonly&[int:Unsigned8...], nil|error>; public isolated function close() returns nil|error; public isolated function read(int) returns error|[int:Unsigned8...]; public isolated function readAll() returns error|readonly&[int:Unsigned8...] }",
+      "insertText": "openReadableFile"
+    },
+    {
+      "label": "openWritableFile",
+      "kind": 3,
+      "detail": "isolated function(string, \"APPEND\"|\"OVERWRITE\") returns error|object { isolated function attachFile(string, \"APPEND\"|\"OVERWRITE\") returns nil|error; public isolated function close() returns nil|error; public isolated function write([int:Unsigned8...], int) returns int|error }",
+      "insertText": "openWritableFile"
+    },
+    {
+      "label": "print",
+      "kind": 3,
+      "detail": "isolated function(nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+      "insertText": "print"
+    },
+    {
+      "label": "println",
+      "kind": 3,
+      "detail": "isolated function(nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...) returns nil",
+      "insertText": "println"
+    }
+  ]
+}

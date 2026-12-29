@@ -20,6 +20,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"path"
@@ -40,11 +41,10 @@ import (
 )
 
 type completionConfig struct {
-	Position         protocol.Position `json:"position"`
-	Source           string            `json:"source"`
-	Description      string            `json:"description"`
-	TriggerCharacter string            `json:"triggerCharacter"`
-	Items            []json.RawMessage `json:"items"`
+	Source      string             `json:"source"`
+	Description string             `json:"description"`
+	Position    *protocol.Position `json:"position"`
+	Items       []json.RawMessage  `json:"items"`
 }
 
 type completionConfigItem struct {
@@ -69,18 +69,14 @@ type completionConfigEnv struct {
 
 func TestSingleRequestCompletionConfigs(t *testing.T) {
 	t.Parallel()
-	env := completionConfigEnv{
-		ConfigDir:      "completion/testdata/config",
-		PackageOrg:     "",
-		PackageName:    "",
-		Repository:     "",
-		ProjectRoot:    "source/two-file-module",
-		Packages:       nil,
-		SnippetSupport: false,
-		ExactItems:     true,
+	for _, dir := range []string{"config", "snippet-config"} {
+		env := completionConfigEnv{
+			ConfigDir:      path.Join("completion/testdata", dir),
+			SnippetSupport: dir == "snippet-config",
+			ExactItems:     true,
+		}
+		runCompletionConfigs(t, env, discoverCompletionConfigs(t, env.ConfigDir))
 	}
-	configs := discoverCompletionConfigs(t, env.ConfigDir)
-	runCompletionConfigs(t, env, configs)
 }
 
 func TestEnumDeclarationCompletionConfigs(t *testing.T) {
@@ -166,7 +162,7 @@ func runCompletionConfigs(t *testing.T, env completionConfigEnv, configs []strin
 			if err != nil {
 				t.Fatal(err)
 			}
-			actual := client.complete(t, env, config.Source, string(source), config.Position)
+			actual := client.complete(t, env, config.Source, string(source), *config.Position)
 			if *update {
 				writeCompletionConfigItems(t, configPath, raw, actual)
 				return
@@ -187,8 +183,13 @@ func readCompletionConfig(t *testing.T, configPath string) (completionConfig, []
 		t.Fatal(err)
 	}
 	var config completionConfig
-	if err := json.Unmarshal(content, &config); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(content))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&config); err != nil {
 		t.Fatal(err)
+	}
+	if decoder.Decode(new(any)) != io.EOF || !fs.ValidPath(config.Source) || config.Source == "." || config.Position == nil || config.Items == nil {
+		t.Fatalf("%s requires source, position and items in one JSON object", configPath)
 	}
 	return config, content
 }
@@ -249,7 +250,11 @@ func newCompletionConfigClient(t *testing.T, env completionConfigEnv, configs in
 	projectService := workspace.New(os.DirFS, workspace.WithMaxProjects(2*configs))
 	compiler := compile.New(projectService, compile.WithDebounce(0), compile.WithMaxStableSnapshots(2*configs))
 	projectService.SetListener(compiler)
-	srv := server.New(transport, projectService, compiler, server.WithAvailablePackages(env.Packages))
+	var options []server.Option
+	if env.Packages != nil {
+		options = append(options, server.WithAvailablePackages(env.Packages))
+	}
+	srv := server.New(transport, projectService, compiler, options...)
 	compiler.SetListener(srv)
 	transport.start(srv)
 	client := &completionConfigClient{
@@ -343,9 +348,18 @@ func (c *completionConfigClient) complete(t *testing.T, env completionConfigEnv,
 		t.Fatal(err)
 	}
 	documentPath := filepath.Join(root, "main.bal")
-	if relative, ok := strings.CutPrefix(sourcePath, env.ProjectRoot+"/"); env.ProjectRoot != "" && ok {
-		root = filepath.Join(root, path.Base(env.ProjectRoot))
-		copyCompletionProject(t, filepath.Join("completion/testdata", env.ProjectRoot), root)
+	projectRoot := env.ProjectRoot
+	for dir := path.Dir(sourcePath); dir != "."; dir = path.Dir(dir) {
+		if _, err := os.Stat(filepath.Join("completion/testdata", dir, "Ballerina.toml")); err == nil {
+			projectRoot = dir
+			break
+		} else if !os.IsNotExist(err) {
+			t.Fatal(err)
+		}
+	}
+	if relative, ok := strings.CutPrefix(sourcePath, projectRoot+"/"); projectRoot != "" && ok {
+		root = filepath.Join(root, path.Base(projectRoot))
+		copyCompletionProject(t, filepath.Join("completion/testdata", projectRoot), root)
 		documentPath = filepath.Join(root, filepath.FromSlash(relative))
 	} else if env.PackageName != "" {
 		toml := fmt.Sprintf("[package]\norg = %q\nname = %q\nversion = \"0.1.0\"\n", env.PackageOrg, env.PackageName)
