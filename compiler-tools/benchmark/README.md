@@ -51,6 +51,10 @@ bal-bench [options] <base-ref> <head-ref> <target>
 2. **Package** — `target` is a directory with `Ballerina.toml`; one row for the package.
 3. **Directory of sources** — `target` is a directory without `Ballerina.toml` but with `.bal` files; one row per `.bal` file (recursive).
 
+Targets named `*-e` or `*-p` hold compile errors or panic, so they must exit with
+status 0 or 1. Their output is not shown in time mode. Measuring them needs
+hyperfine 1.20 or later.
+
 ## Summary report
 
 `-export-summary` writes a Markdown digest of the same measurements the HTML report shows, intended to be read before the full table. It lists:

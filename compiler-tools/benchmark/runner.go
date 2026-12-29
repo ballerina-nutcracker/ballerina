@@ -28,7 +28,12 @@ import (
 	"time"
 )
 
-const builtInterpreter = "bal"
+const (
+	builtInterpreter = "bal"
+	// failureExitCode is the interpreter's exit status for compile errors and
+	// panics. A crash of the interpreter itself exits with another status.
+	failureExitCode = 1
+)
 
 type (
 	benchmark struct {
@@ -169,7 +174,7 @@ func (b *benchmark) runBenchmarks(baseWorktree, headWorktree string, target *ben
 			export, err = b.runMemoryBenchmark(baseWorktree, headWorktree, path, interpreterBin, counts[id], id, writer)
 		} else {
 			cmds := b.benchmarkCmdPair(baseWorktree, headWorktree, target.root, path, target.mode, interpreterBin)
-			export, err = b.runTimeBenchmark(cmds, counts[id], exportDir, id, writer)
+			export, err = b.runTimeBenchmark(cmds, path, counts[id], exportDir, id, writer)
 		}
 		if err != nil {
 			return nil, err
@@ -189,19 +194,19 @@ func (b *benchmark) runBenchmarks(baseWorktree, headWorktree string, target *ben
 	return results, nil
 }
 
-func (b *benchmark) runTimeBenchmark(cmds []string, runs int, exportDir, caseID string, writer *sampleWriter) (*benchExport, error) {
+func (b *benchmark) runTimeBenchmark(cmds []string, target string, runs int, exportDir, caseID string, writer *sampleWriter) (*benchExport, error) {
 	commands := []string{cmds[2], cmds[5]}
 	return b.acquirePairs(commands, runs, caseID, "s", writer, func(role int) (float64, error) {
 		f, err := os.CreateTemp(exportDir, "sample-*.json")
 		if err != nil {
 			return 0, err
 		}
-		path := f.Name()
+		exportPath := f.Name()
 		if err := f.Close(); err != nil {
 			return 0, err
 		}
-		defer func() { _ = os.Remove(path) }()
-		export, err := b.runHyperfine(cmds[role*3:role*3+3], path)
+		defer func() { _ = os.Remove(exportPath) }()
+		export, err := b.runHyperfine(cmds[role*3:role*3+3], target, exportPath)
 		if err != nil {
 			return 0, err
 		}
@@ -245,15 +250,26 @@ func (b *benchmark) buildInterpreter(worktreePath, ref, output string) error {
 	return nil
 }
 
-func (b *benchmark) hyperfineFlags(runs, warmup int) []string {
+// expectsFailure reports whether the corpus naming convention marks target as a
+// program that is rejected by the compiler (-e) or panics (-p).
+func expectsFailure(target string) bool {
+	name := strings.TrimSuffix(filepath.Base(filepath.Clean(target)), ".bal")
+	return strings.HasSuffix(name, "-e") || strings.HasSuffix(name, "-p")
+}
+
+func (b *benchmark) hyperfineFlags(runs, warmup int, target string) []string {
 	args := []string{"--show-output"}
+	if expectsFailure(target) {
+		// The output is left out because it can hold thousands of diagnostics.
+		args = []string{fmt.Sprintf("--ignore-failure=%d", failureExitCode)}
+	}
 	args = append(args, "--warmup", strconv.Itoa(warmup))
 	args = append(args, "--runs", strconv.Itoa(runs))
 	return args
 }
 
-func (b *benchmark) runHyperfine(cmds []string, jsonExportPath string) (*benchExport, error) {
-	args := b.hyperfineFlags(1, 0)
+func (b *benchmark) runHyperfine(cmds []string, target, jsonExportPath string) (*benchExport, error) {
+	args := b.hyperfineFlags(1, 0, target)
 	args = append(args, "--export-json", jsonExportPath)
 	args = append(args, cmds...)
 	if err := runCmd(".", "hyperfine", args...); err != nil {
