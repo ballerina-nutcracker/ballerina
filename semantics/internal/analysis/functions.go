@@ -306,7 +306,13 @@ func validateBody(cx scope.Context, body ast.FunctionBodyNode) bool {
 		validateBlockFunctionBody(cx, body)
 		return true
 	case *ast.BLangExprFunctionBody:
-		_, ok := validateActionOrExpr(cx, body.Expr, semtypes.SemType{})
+		// The expression is the value the function returns.
+		fn, inFunction := scope.EnclosingFunction(cx)
+		if !inFunction {
+			cx.InternalErr("expression function body outside a function", body.GetPosition())
+			return false
+		}
+		_, ok := validateActionOrExpr(cx, body.Expr, fn.RetTy)
 		return ok
 	case *ast.BLangExternFunctionBody:
 		return true
