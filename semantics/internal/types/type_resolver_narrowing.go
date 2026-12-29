@@ -37,8 +37,10 @@ type binding struct {
 	narrowedSymbol model.SymbolRef
 	prev           *binding
 	flags          bindingFlags
-	// assignmentPositions are the assignments that created this unnarrowing entry, merged
-	// from every side; loop arms report them for variables narrowed outside the loop.
+	// assignmentPositions are the assignments to ref on the paths that reach this entry
+	// and that no entry below it on the chain records. On an unnarrowing entry that is the
+	// assignment that created it. A merge moves the positions of both sides to the entry
+	// it creates. Loop arms report them for variables narrowed outside the loop.
 	assignmentPositions []diagnostics.Location
 	// defaultType is used for unreachable branches (e.g. false branch of constant true)
 	// see https://github.com/ballerina-platform/ballerina-spec/issues/1029
@@ -219,7 +221,9 @@ func narrowByType(t typeResolver, chain *binding, ref model.SymbolRef, ty semtyp
 // unnarrowSymbolAt unnarrows symbol and records the position of the
 // assignment that triggered the unnarrowing. Loop arms use this position to
 // report assignments to variables narrowed outside the loop whose effect
-// reaches the loop top.
+// reaches the loop top. An assignment to a symbol that is not narrowed at this
+// point is not recorded: if the symbol is narrowed at the top of the loop, an
+// earlier assignment on this path unnarrowed it and is reported.
 func unnarrowSymbolAt(t typeResolver, chain *binding, symbol model.SymbolRef, pos diagnostics.Location) statementEffect {
 	_, isNarrowed := lookupBinding(t, chain, symbol)
 	if !isNarrowed {
@@ -240,31 +244,55 @@ func unnarrowSymbolAt(t typeResolver, chain *binding, symbol model.SymbolRef, po
 
 // reportOutsideLoopAssignments walks chains that flow back to the top of an
 // enclosing loop (the body's natural completion and every continue path) and
-// emits a semantic error for each assignment-introduced unnarrowing entry
-// whose target is narrowed in the loop's entry chain. The walk stops at
-// loopEntry: anything below it belongs to the surrounding scope.
+// emits a semantic error for each recorded assignment on such a path whose
+// target is narrowed in the loop's entry chain (spec section 7.12). A later
+// narrowing of the target does not hide the assignment: the rule is about
+// assignments, not about the type the target has at the end of the path. A
+// chain marked unreachable is not such a path. An assignment made while the
+// target is already unnarrowed is not recorded, so only the assignment that
+// ended the narrowing is reported. The walk stops at loopEntry: anything below
+// it belongs to the surrounding scope.
 func reportOutsideLoopAssignments(t typeResolver, chains []*binding, loopEntry *binding) {
+	reported := make(map[diagnostics.Location]struct{})
 	for _, chain := range chains {
-		seen := make(map[model.SymbolRef]bool)
+		if unreachableSince(chain, loopEntry) {
+			continue
+		}
 		for c := chain; c != nil && c != loopEntry; c = c.prev {
-			if c.hasFlag(bindingFlagFunctionBoundary) || c.isCaptureEntry() {
-				continue
-			}
-			if seen[c.ref] {
-				continue
-			}
-			seen[c.ref] = true
-			if len(c.assignmentPositions) == 0 {
-				continue
-			}
-			if _, isNarrowed := lookupBinding(t, loopEntry, c.ref); !isNarrowed {
+			if len(c.assignmentPositions) == 0 || !isNarrowedAt(t, loopEntry, c.ref) {
 				continue
 			}
 			for _, pos := range c.assignmentPositions {
+				if _, ok := reported[pos]; ok {
+					continue
+				}
+				reported[pos] = struct{}{}
 				t.semanticError("cannot assign to a variable narrowed outside the enclosing loop", pos)
 			}
 		}
 	}
+}
+
+// unreachableSince reports whether chain carries an unreachable marker above
+// ancestor: the point it belongs to follows the outcome a condition of a
+// singleton boolean type cannot have, so no run gets there.
+func unreachableSince(chain, ancestor *binding) bool {
+	for c := chain; c != nil && c != ancestor; c = c.prev {
+		if !semtypes.IsZero(c.defaultType) {
+			return true
+		}
+	}
+	return false
+}
+
+// isNarrowedAt reports whether ref has, at chain, a type that does not contain
+// its declared type.
+func isNarrowedAt(t typeResolver, chain *binding, ref model.SymbolRef) bool {
+	effective, isNarrowed := lookupBinding(t, chain, ref)
+	if !isNarrowed {
+		return false
+	}
+	return !semtypes.IsSubtype(t.typeContext(), t.symbolType(t.unnarrowedSymbol(ref)), t.symbolType(effective))
 }
 
 // chainDepth counts the entries above a chain's nil tail.
@@ -301,8 +329,8 @@ func commonAncestor(c1, c2 *binding) *binding {
 type prefixBinding struct {
 	ty    semtypes.SemType
 	flags bindingFlags
-	// assignmentPositions is the provenance of an assignment-introduced entry,
-	// which the loop diagnostic reads and a merge must therefore not drop.
+	// assignmentPositions are the assignments to the symbol on this side of the
+	// merge, which the loop diagnostic reads and a merge must therefore not drop.
 	assignmentPositions []diagnostics.Location
 }
 
@@ -323,7 +351,13 @@ func accumPrefix(t typeResolver, chain, ancestor *binding, accum map[model.Symbo
 			// An unreachable marker overrides every narrowing below it (spec issue #1029).
 			return c.defaultType
 		}
-		if _, seen := accum[c.ref]; seen {
+		if newest, seen := accum[c.ref]; seen {
+			// Only the newest entry gives the type, but every assignment on the way
+			// is still an assignment on this path.
+			if len(c.assignmentPositions) > 0 {
+				newest.assignmentPositions = joinAssignmentPositions(newest.assignmentPositions, c.assignmentPositions)
+				accum[c.ref] = newest
+			}
 			continue
 		}
 		accum[c.ref] = prefixBinding{
@@ -375,7 +409,8 @@ func mergeChains(t typeResolver, c1 *binding, c2 *binding, mergeOp func(semtypes
 		pairs[ref] = bindingPair{otherSideBinding(t, ancestor, ref, d1), b2}
 	}
 	// An unreachable-branch default applies to every refinement the shared history
-	// carries, so those have to be materialized before the merge drops the default.
+	// carries, so those have to be materialized before the merge drops the default
+	// of a single unreachable side.
 	if !semtypes.IsZero(d1) || !semtypes.IsZero(d2) {
 		for _, ref := range ancestorRefs(ancestor) {
 			if _, ok := pairs[ref]; ok {
@@ -403,9 +438,16 @@ func mergeChains(t typeResolver, c1 *binding, c2 *binding, mergeOp func(semtypes
 		// one. Boundary markers are never recreated by a merge.
 		flags := pair.b1.flags & pair.b2.flags & bindingFlagQueryAggregated
 		inherited := ancestorBinding(t, ancestor, ref)
+		positions := joinAssignmentPositions(pair.b1.assignmentPositions, pair.b2.assignmentPositions)
 		if flags == inherited.flags && semtypes.IsSameType(t.typeContext(), ty, inherited.ty) {
 			// The merge changed nothing for this symbol, so the shared history keeps
-			// its entry along with its aggregation flag and assignment provenance.
+			// its entry along with its aggregation flag. An assignment on either side
+			// still happened, so inside a loop, where the loop arm reads it, it stays on
+			// the chain with the symbol the shared history gives.
+			if len(positions) > 0 && inLoop(t) {
+				effective, _ := lookupBinding(t, ancestor, ref)
+				result = &binding{ref: ref, narrowedSymbol: effective, prev: result, flags: flags, assignmentPositions: positions}
+			}
 			continue
 		}
 		result = &binding{
@@ -413,8 +455,12 @@ func mergeChains(t typeResolver, c1 *binding, c2 *binding, mergeOp func(semtypes
 			narrowedSymbol:      narrowSymbol(t, ref, ty),
 			prev:                result,
 			flags:               flags,
-			assignmentPositions: mergedAssignmentPositions(pair.b1, pair.b2),
+			assignmentPositions: positions,
 		}
+	}
+	if !semtypes.IsZero(d1) && !semtypes.IsZero(d2) {
+		// No run reaches a join of two unreachable paths, so the result stays marked.
+		result = &binding{defaultType: mergeOp(d1, d2), prev: result}
 	}
 	return result
 }
@@ -440,18 +486,18 @@ func ancestorRefs(ancestor *binding) []model.SymbolRef {
 	return refs
 }
 
-// mergedAssignmentPositions keeps the assignment positions of both sides of a
-// merge, so the loop diagnostic reports every assignment that reaches the join.
-func mergedAssignmentPositions(b1, b2 prefixBinding) []diagnostics.Location {
-	if len(b1.assignmentPositions) == 0 {
-		return b2.assignmentPositions
+// joinAssignmentPositions keeps the assignment positions of both arguments, so
+// the loop diagnostic reports every assignment that reaches a join.
+func joinAssignmentPositions(p1, p2 []diagnostics.Location) []diagnostics.Location {
+	if len(p1) == 0 {
+		return p2
 	}
-	if len(b2.assignmentPositions) == 0 {
-		return b1.assignmentPositions
+	if len(p2) == 0 {
+		return p1
 	}
-	positions := make([]diagnostics.Location, 0, len(b1.assignmentPositions)+len(b2.assignmentPositions))
-	positions = append(positions, b1.assignmentPositions...)
-	return append(positions, b2.assignmentPositions...)
+	positions := make([]diagnostics.Location, 0, len(p1)+len(p2))
+	positions = append(positions, p1...)
+	return append(positions, p2...)
 }
 
 // otherSideBinding is the contribution of the side that does not refine ref: the

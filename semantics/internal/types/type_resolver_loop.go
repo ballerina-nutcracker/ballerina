@@ -25,14 +25,52 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
 
-// loopTypeResolver wraps the resolver active for the body of a while/foreach
-// loop. Every operation other than recordBreak / recordContinue delegates to
-// the parent. break / continue chains are accumulated locally so the loop arm
-// can fold them into the post-loop chain.
+// loopTypeResolver wraps the resolver active for a while/foreach loop. Every
+// operation other than recordBreak / recordContinue delegates to the parent.
+// break / continue chains are accumulated locally so the loop arm can fold them
+// into the post-loop chain. For a loop with an on fail clause, so are the chains
+// at the points where a check can fail.
 type loopTypeResolver struct {
 	parentResolver typeResolver
 	breaks         []*binding
 	continues      []*binding
+	hasOnFail      bool
+	fails          []*binding
+}
+
+// inLoop reports whether t resolves code inside a loop of the current function.
+func inLoop(t typeResolver) bool {
+	for r := t; r != nil; r = r.parent() {
+		switch r.(type) {
+		case *loopTypeResolver:
+			return true
+		case *functionTypeResolver, *packageTypeResolver:
+			return false
+		}
+	}
+	return false
+}
+
+// recordFailPoint records chain as a point where a check can fail, on the
+// innermost enclosing loop that has an on fail clause. A failure does not leave
+// the function it happens in, so the search stops at a function. It also stops
+// at a trial, which must not write to the resolvers around it. A fail
+// statement is such a point too, and has to be recorded here once it is
+// supported.
+func recordFailPoint(t typeResolver, chain *binding) {
+	for r := t; r != nil; r = r.parent() {
+		switch r := r.(type) {
+		case *loopTypeResolver:
+			if r.hasOnFail {
+				r.fails = append(r.fails, chain)
+				return
+			}
+		case *functionTypeResolver, *trialTypeResolver:
+			return
+		case *packageTypeResolver:
+			return
+		}
+	}
 }
 
 func (l *loopTypeResolver) recordBreak(chain *binding) {

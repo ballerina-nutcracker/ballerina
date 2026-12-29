@@ -1,0 +1,66 @@
+(main
+  (bb0 () (bb1 bb8)
+    (var-def (position 20:5 20:22)
+      (variable (position 20:5 20:22) x (position 20:16 20:17) (type
+        (union-type (position 20:5 20:15)
+          (value-type (position 20:5 20:8) int)
+          (value-type (position 20:9 20:15) string))) (expr
+        (literal (position 20:20 20:21) 1))))
+    (type-test-expr is (position 21:8 21:16)
+      (simple-var-ref (position 21:8 21:9) x (position 21:8 21:9))
+      (value-type (position 21:13 21:16) int))
+  )
+  (bb1 (bb0) (bb2))
+  (bb2 (bb1) (bb3 bb4)
+    (binary-expr (position 22:26 22:33) ..<
+      (literal (position 22:26 22:27) 0)
+      (literal (position 22:32 22:33) 2))
+    (var-def (position 22:17 22:22)
+      (variable (position 22:17 22:22) i (position 22:21 22:22) (type
+        (value-type (position 22:17 22:20) int))))
+  )
+  (bb3 (bb2) (bb5 bb6)
+    (var-def (position 23:13 23:27)
+      (variable (position 23:13 23:27) y (position 23:17 23:18) (type
+        (value-type (position 23:13 23:16) int)) (expr
+        (binary-expr (position 23:21 23:26) +
+          (simple-var-ref (position 23:21 23:22) x (position 23:21 23:22))
+          (simple-var-ref (position 23:25 23:26) i (position 23:25 23:26))))))
+    (assignment (position 24:13 24:25)
+      (simple-var-ref (position 24:13 24:14) x (position 24:13 24:14))
+      (invocation (position 24:17 24:24) next (position 24:17 24:21) (
+        (simple-var-ref (position 24:22 24:23) y (position 24:22 24:23)))))
+    (type-test-expr is (position 25:16 25:27)
+      (simple-var-ref (position 25:16 25:17) x (position 25:16 25:17))
+      (value-type (position 25:21 25:27) string))
+  )
+  (bb4 (bb2) (bb8))
+  (bb5 (bb3) ()
+    (return (position 26:17 26:24)
+      (literal (position 26:17 26:24) <nil>))
+  )
+  (bb6 (bb3) (bb7)
+    (literal (position 28:16 28:20) true)
+  )
+  (bb7 (bb6) ()
+    (expression-stmt (position 29:17 29:35)
+      (invocation (position 29:17 29:34) io (position 29:17 29:19) println (position 29:20 29:27) (
+        (binary-expr (position 29:28 29:33) +
+          (simple-var-ref (position 29:28 29:29) x (position 29:28 29:29))
+          (simple-var-ref (position 29:32 29:33) y (position 29:32 29:33))))))
+    (return (position 30:17 30:24)
+      (literal (position 30:17 30:24) <nil>))
+  )
+  (bb8 (bb4 bb0) ())
+)
+(next
+  (bb0 () ()
+    (return (position 37:5 37:28)
+      (ternary-expr (position 37:12 37:27)
+        (binary-expr (position 37:12 37:17) >
+          (simple-var-ref (position 37:12 37:13) c (position 37:12 37:13))
+          (literal (position 37:16 37:17) 5))
+        (literal (position 37:20 37:23) s)
+        (simple-var-ref (position 37:26 37:27) c (position 37:26 37:27))))
+  )
+)

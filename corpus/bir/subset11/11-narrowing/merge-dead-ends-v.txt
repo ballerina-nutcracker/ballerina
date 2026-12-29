@@ -1,0 +1,132 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = first() -> bb1;
+  }
+  bb1 {
+    x = %1;
+    %3 = ConstantLoad 2
+    y = %3;
+    %5 = flag() -> bb2;
+  }
+  bb2 {
+    c = %5;
+    c ? bb3 : bb17;
+  }
+  bb3 {
+    PushScopeFrame 0
+    (1, c) ? bb4 : bb10;
+  }
+  bb4 {
+    PushScopeFrame 2
+    %0 = (2, x) is string
+    %0 ? bb5 : bb6;
+  }
+  bb5 {
+    PushScopeFrame 1
+    %0 = ConstantLoad <nil>
+    (3, %0) = %0;
+    PopScopeFrame
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+  bb6 {
+    %1 = (2, x) is int
+    %1 ? bb7 : bb8;
+  }
+  bb7 {
+    PushScopeFrame 1
+    %0 = ConstantLoad <nil>
+    (3, %0) = %0;
+    PopScopeFrame
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+  bb8 {
+    GOTO bb9;
+  }
+  bb9 {
+    PopScopeFrame
+    GOTO bb16;
+  }
+  bb10 {
+    PushScopeFrame 2
+    %0 = (2, x) is string
+    %0 ? bb11 : bb12;
+  }
+  bb11 {
+    PushScopeFrame 1
+    %0 = ConstantLoad <nil>
+    (3, %0) = %0;
+    PopScopeFrame
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+  bb12 {
+    %1 = (2, x) is int
+    %1 ? bb13 : bb14;
+  }
+  bb13 {
+    PushScopeFrame 1
+    %0 = ConstantLoad <nil>
+    (3, %0) = %0;
+    PopScopeFrame
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+  bb14 {
+    GOTO bb15;
+  }
+  bb15 {
+    PopScopeFrame
+    GOTO bb16;
+  }
+  bb16 {
+    PopScopeFrame
+    GOTO bb20;
+  }
+  bb17 {
+    PushScopeFrame 1
+    %0 = (1, y) is boolean
+    %0 ? bb18 : bb19;
+  }
+  bb18 {
+    PushScopeFrame 1
+    %0 = ConstantLoad <nil>
+    (2, %0) = %0;
+    PopScopeFrame
+    PopScopeFrame
+    return;
+  }
+  bb19 {
+    PushScopeFrame 0
+    PopScopeFrame
+    PopScopeFrame
+    GOTO bb20;
+  }
+  bb20 {
+    z = y;
+    %8 = println(z) -> bb21;
+  }
+  bb21 {
+    return;
+  }
+}
+first() -> int|string{
+  bb0 {
+    %1 = ConstantLoad 1
+    %0 = %1;
+    return;
+  }
+}
+flag() -> boolean{
+  bb0 {
+    %1 = ConstantLoad false
+    %0 = %1;
+    return;
+  }
+}

@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the enclosing loop
+  --> loop-assign-renarrow3-e.bal:22:17
+   |
+22 |                 x = "s"; // @error
+   |                 ^

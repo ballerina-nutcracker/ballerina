@@ -2105,14 +2105,13 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		// A capture later in one iteration precedes an earlier use on the next, so the
 		// whole loop's captures are in effect before the condition is checked.
 		chain = addCaptureGroup(chain, s.CaptureGroup())
-		exprResult, ok := resolveActionOrExpression(t, chain, s.Expr, semtypes.Boolean)
+		loopT := &loopTypeResolver{parentResolver: t, hasOnFail: s.OnFailClause.Body != nil}
+		exprResult, ok := resolveActionOrExpression(loopT, chain, s.Expr, semtypes.Boolean)
 		if !ok {
 			return defaultStmtEffect(chain), false
 		}
 		exprEffect := exprResult.effect
-		loopT := &loopTypeResolver{parentResolver: t}
 		bodyEffect := resolveBlockStatements(loopT, exprEffect.ifTrue, s.Body.Stmts)
-		resolveOnFailClause(t, chain, &s.OnFailClause)
 		validateLoopAssignments(t, loopT, bodyEffect, chain)
 		result := exprEffect.ifFalse
 		for _, b := range loopT.breaks {
@@ -2121,7 +2120,11 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		if !bodyEffect.nonCompletion {
 			result = mergeChains(t, result, bodyEffect.binding, semtypes.Union)
 		}
-		return statementEffect{result, false}, true
+		effect := statementEffect{result, false}
+		if loopT.hasOnFail {
+			effect = mergeStatementEffects(t, effect, resolveOnFailClause(t, chain, loopT.fails, &s.OnFailClause))
+		}
+		return effect, true
 	case *ast.BLangReturn:
 		if s.Expr != nil {
 			if _, ok := resolveActionOrExpression(t, chain, s.Expr, t.expectedReturnType()); !ok {
@@ -2137,7 +2140,8 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		restoreContext()
 		return effect, true
 	case *ast.BLangForeach:
-		collectionResult, ok := resolveActionOrExpression(t, chain, s.Collection, semtypes.SemType{})
+		loopT := &loopTypeResolver{parentResolver: t, hasOnFail: s.OnFailClause != nil}
+		collectionResult, ok := resolveActionOrExpression(loopT, chain, s.Collection, semtypes.SemType{})
 		if !ok {
 			return defaultStmtEffect(chain), false
 		}
@@ -2169,11 +2173,7 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		}
 		// foreach may run zero times, so the post-loop chain starts from the
 		// loop-entry chain. Body completion and any break paths are merged in.
-		loopT := &loopTypeResolver{parentResolver: t}
 		bodyEffect := resolveBlockStatements(loopT, chain, s.Body.Stmts)
-		if s.OnFailClause != nil {
-			resolveOnFailClause(t, chain, s.OnFailClause)
-		}
 		validateLoopAssignments(t, loopT, bodyEffect, chain)
 		result := chain
 		for _, b := range loopT.breaks {
@@ -2182,7 +2182,11 @@ func resolveStatement(t typeResolver, chain *binding, stmt ast.StatementNode) (s
 		if !bodyEffect.nonCompletion {
 			result = mergeChains(t, result, bodyEffect.binding, semtypes.Union)
 		}
-		return statementEffect{result, false}, true
+		effect := statementEffect{result, false}
+		if loopT.hasOnFail {
+			effect = mergeStatementEffects(t, effect, resolveOnFailClause(t, chain, loopT.fails, s.OnFailClause))
+		}
+		return effect, true
 	case *ast.BLangPanic:
 		if _, ok := resolveActionOrExpression(t, chain, s.Expr, semtypes.Error); !ok {
 			return defaultStmtEffect(chain), false
@@ -2258,15 +2262,31 @@ func resolveXMLNS(t typeResolver, chain *binding, decl *ast.BLangXMLNS) bool {
 	return true
 }
 
-func resolveOnFailClause(t typeResolver, chain *binding, clause *ast.BLangOnFailClause) {
+// resolveOnFailClause resolves the on fail clause of a statement. The clause runs
+// from a point in the statement where a check failed, so it starts from the merge
+// of the chains at those points. A variable assigned before any of them has its
+// declared type in the clause. With no such point the clause is unreachable.
+// entry is the chain the statement started from.
+func resolveOnFailClause(t typeResolver, entry *binding, fails []*binding, clause *ast.BLangOnFailClause) statementEffect {
+	chain := &binding{defaultType: semtypes.Never, prev: entry}
+	for i, fail := range fails {
+		if i == 0 {
+			chain = fail
+			continue
+		}
+		chain = mergeChains(t, chain, fail, semtypes.Union)
+	}
 	if clause.VariableDefinitionNode != nil {
 		varDef := clause.VariableDefinitionNode
 		variable := varDef.GetVariable()
-		resolveSimpleVariable(t, chain, variable)
+		if varChain, ok := resolveSimpleVariable(t, chain, variable); ok {
+			chain = varChain
+		}
 	}
-	if clause.Body != nil {
-		resolveBlockStatements(t, chain, clause.Body.Stmts)
+	if clause.Body == nil {
+		return defaultStmtEffect(chain)
 	}
+	return resolveBlockStatements(t, chain, clause.Body.Stmts)
 }
 
 func resolveFunctionSignature(t typeResolver, chain *binding, fn *ast.BLangFunction) (semtypes.SemType, *binding, bool) {
@@ -5057,7 +5077,9 @@ func resolveCheckedExpr(t typeResolver, chain *binding, e *ast.BLangCheckedExpr,
 	exprTy := exprResult.ty
 	resultTy := semtypes.Diff(exprTy, semtypes.Error)
 	t.setNodeType(e, resultTy)
-	return resultTy, defaultExpressionEffect(sequentialChain(t, exprResult.effect)), true
+	after := sequentialChain(t, exprResult.effect)
+	recordFailPoint(t, after)
+	return resultTy, defaultExpressionEffect(after), true
 }
 
 func resolveMappingConstructorExpr(t typeResolver, chain *binding, e *ast.BLangMappingConstructorExpr, expectedType semtypes.SemType) (expressionResult, bool) {
