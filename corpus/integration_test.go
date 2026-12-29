@@ -782,10 +782,7 @@ func compileModuleFromSource(env *context.CompilerEnvironment, project projects.
 }
 
 func BenchmarkIntegration(b *testing.B) {
-	testPairs := test_util.GetTests(b, test_util.Bench, func(path string) bool {
-		return true
-	})
-	for _, testPair := range testPairs {
+	for _, testPair := range benchTestPairs(b) {
 		b.Run(testPair.Name, func(b *testing.B) {
 			expectedStdout, expectedStderr, err := test_util.LoadTxtarStdoutStderr(testPair.ExpectedPath)
 			if err != nil {

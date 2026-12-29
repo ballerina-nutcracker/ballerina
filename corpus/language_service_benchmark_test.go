@@ -23,20 +23,23 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
+	"github.com/ballerina-nutcracker/ballerina/test_util"
 	"github.com/ballerina-nutcracker/ballerina/test_util/testphases"
 )
 
 func BenchmarkLanguageService(b *testing.B) {
-	for _, tc := range benchTestPairs(b) {
+	for _, tc := range test_util.GetTests(b, test_util.Bench, func(string) bool { return true }) {
 		if tc.IsProject {
 			benchmarkLanguageServiceProject(b, tc.Name, tc.InputPath)
 			continue
 		}
-		benchmarkLanguageServiceFile(b, tc.Name, tc.InputPath)
+		benchmarkLanguageServiceFile(b, tc.Name, tc.InputPath, isErrorBench(tc.InputPath))
 	}
 }
 
-func benchmarkLanguageServiceFile(b *testing.B, name, inputPath string) {
+// benchmarkLanguageServiceFile compiles the file until the first phase that
+// reports errors. Files with expectErrors set must report some, and others none.
+func benchmarkLanguageServiceFile(b *testing.B, name, inputPath string, expectErrors bool) {
 	contentBytes, err := os.ReadFile(inputPath)
 	if err != nil {
 		b.Fatalf("read %s: %v", inputPath, err)
@@ -50,6 +53,12 @@ func benchmarkLanguageServiceFile(b *testing.B, name, inputPath string) {
 			env := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 			cx := context.NewCompilerContext(env)
 			_, err := testphases.RunPipelineWithContent(env, cx, nil, testphases.PhaseDesugar, inputPath, content)
+			if expectErrors {
+				if !cx.HasErrors() {
+					b.Fatalf("language service benchmark produced no errors for %s", inputPath)
+				}
+				continue
+			}
 			if err != nil {
 				b.Fatalf("language service benchmark failed for %s: %v", inputPath, err)
 			}
