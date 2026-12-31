@@ -45,6 +45,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/runtime/configurable"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
@@ -487,6 +488,19 @@ type ExternRegistration struct {
 // for @error marker checking).
 func Run(t testing.TB, tc test_util.TestCase, pal TestPal, externs []ExternRegistration) {
 	t.Helper()
+	RunTransformed(t, tc, pal, externs, func(pkgs []*bir.BIRPackage, tyEnv semtypes.Env) ([]*bir.BIRPackage, semtypes.Env) {
+		return pkgs, tyEnv
+	})
+}
+
+// BIRTransform replaces the compiled packages of a test case, given in
+// dependency order, and the type environment they are interpreted in.
+type BIRTransform func(pkgs []*bir.BIRPackage, tyEnv semtypes.Env) ([]*bir.BIRPackage, semtypes.Env)
+
+// RunTransformed is Run, except that it interprets the packages returned by
+// transform. transform is not called when compilation fails.
+func RunTransformed(t testing.TB, tc test_util.TestCase, pal TestPal, externs []ExternRegistration, transform BIRTransform) {
+	t.Helper()
 	pal.SetReporter(t)
 	defer pal.Close()
 	defer func() {
@@ -530,6 +544,7 @@ func Run(t testing.TB, tc test_util.TestCase, pal TestPal, externs []ExternRegis
 	if len(birPkgs) == 0 {
 		t.Fatalf("compilation succeeded but produced no BIR packages for %s", tc.Name)
 	}
+	birPkgs, tyEnv = transform(birPkgs, tyEnv)
 	platform := pal.Platform()
 	if tc.IsProject {
 		platform.FS.Getwd = func() (string, error) { return filepath.Abs(tc.InputPath) }

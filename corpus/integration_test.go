@@ -258,7 +258,7 @@ func normalizeIntegrationStderr(stderr string) string {
 
 // testExecutionTimePattern mirrors test_util/testharness's own copy — see
 // its doc comment. Duplicated here (like normalizeIntegrationStderr/
-// logTimestampPattern above) because bir_reserialization_test.go's
+// logTimestampPattern above) because testProjectSerializationRoundtrip's
 // comparison is a separate, non-testharness-based path in this package.
 var testExecutionTimePattern = regexp.MustCompile(`Test execution time : \S+s`)
 
@@ -294,9 +294,8 @@ func evaluateTestResult(expectedStdout, expectedStderr, actualStdout, actualStde
 	}
 }
 
-// runCompilePhase exists separately from testharness.Run because
-// TestBIRSerializationRoundtrip needs the raw BIR packages to
-// serialize/deserialize before interpreting them.
+// runCompilePhase compiles a single file to BIR for tests that inspect the
+// packages instead of running them.
 func runCompilePhase(balFile string, stdoutBuf, stderrBuf *bytes.Buffer) (pkgs []*bir.BIRPackage, tyEnv semtypes.Env, err error) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -334,45 +333,6 @@ func runCompilePhase(balFile string, stdoutBuf, stderrBuf *bytes.Buffer) (pkgs [
 
 	backend := projects.NewBallerinaBackend(compilation)
 	return backend.BIRPackages(), tyEnv, nil
-}
-
-// runInterpretPhase takes already-compiled birPkgs (rather than compiling
-// itself) so TestBIRSerializationRoundtrip can interpret packages that went
-// through a serialize/deserialize roundtrip in between.
-func runInterpretPhase(birPkgs []*bir.BIRPackage, tyEnv semtypes.Env, stdoutBuf, stderrBuf *bytes.Buffer) {
-	if len(birPkgs) == 0 {
-		return
-	}
-
-	pal := testharness.NewTestPal()
-	defer pal.Close()
-	defer func() {
-		stdoutBuf.WriteString(pal.Stdout())
-		stderrBuf.WriteString(pal.Stderr())
-	}()
-	platform := pal.Platform()
-	root := birPkgs[len(birPkgs)-1].PackageID
-	platform.Config.Get = configurable.NewGet(platform.FS, platform.OS, nil, configurable.RootModule{Org: root.OrgName.Value(), Package: root.PkgName.Value(), Module: root.Name.Value()})
-	rt := runtime.NewRuntime(platform, tyEnv)
-	hasLifecycle := false
-	for _, birPkg := range birPkgs {
-		if err := rt.Init(*birPkg); err != nil {
-			// For now just write the error string to stderr to match corpus expectations
-			fmt.Fprintln(stderrBuf, err.Error())
-			return
-		}
-		if birPkg.StartFunction != nil {
-			hasLifecycle = true
-		}
-	}
-	rt.Listen()
-	for _, birPkg := range birPkgs {
-		invokeTestMainOnPkg(rt, birPkg, stderrBuf)
-	}
-	if hasLifecycle {
-		pal.SendGracefulStop()
-	}
-	<-rt.ExitStatus
 }
 
 const testMainFunctionName = "testMain"

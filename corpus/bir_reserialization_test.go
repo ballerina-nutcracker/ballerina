@@ -17,9 +17,6 @@
 package corpus
 
 import (
-	"bytes"
-	"fmt"
-	"strings"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
@@ -27,91 +24,70 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
 	"github.com/ballerina-nutcracker/ballerina/test_util"
+	"github.com/ballerina-nutcracker/ballerina/test_util/testharness"
 )
 
-func TestBIRSerializationRoundtrip(t *testing.T) {
-	testPairs := test_util.GetTests(t, test_util.Integration, func(path string) bool {
-		if test_util.IsFutureTest(path) {
-			return false
-		}
-		return strings.HasSuffix(path, "-v.bal") || strings.HasSuffix(path, "-p.bal")
-	})
+// roundtripSuffixes selects the corpus tests that produce BIR.
+const roundtripSuffixes = test_util.SuffixValid | test_util.SuffixPanic
 
-	for _, testPair := range testPairs {
-		t.Run(testPair.Name, func(t *testing.T) {
+func TestBIRSerializationRoundtrip(t *testing.T) {
+	cases, err := testharness.GetSingleFileTestCases("../corpus/bal", test_util.Integration, roundtripSuffixes)
+	runBIRSerializationRoundtrips(t, cases, err)
+}
+
+func TestLibBIRSerializationRoundtrip(t *testing.T) {
+	cases, err := testharness.GetNestedSingleFileTestCases(corpusLibBaseDir, test_util.Integration, roundtripSuffixes)
+	runBIRSerializationRoundtrips(t, cases, err)
+}
+
+// TestProjectBIRSerializationRoundtrip roundtrips the BIR of every package, including the root one.
+// TestProjectSerializationRoundtrip instead compiles the root package against deserialized dependencies.
+func TestProjectBIRSerializationRoundtrip(t *testing.T) {
+	cases, err := testharness.GetProjectTestCases(corpusProjectBaseDir, test_util.Integration, roundtripSuffixes)
+	runBIRSerializationRoundtrips(t, cases, err)
+}
+
+func TestWorkspaceBIRSerializationRoundtrip(t *testing.T) {
+	cases, err := testharness.GetProjectTestCases(corpusWorkspaceBaseDir, test_util.Integration, roundtripSuffixes)
+	runBIRSerializationRoundtrips(t, cases, err)
+}
+
+// runBIRSerializationRoundtrips checks that each case behaves as its integration golden and markers
+// expect when it is interpreted from deserialized BIR.
+func runBIRSerializationRoundtrips(t *testing.T, cases []test_util.TestCase, discoveryErr error) {
+	if discoveryErr != nil {
+		t.Fatalf("discovery: %v", discoveryErr)
+	}
+	for _, tc := range cases {
+		t.Run(tc.Name, func(t *testing.T) {
 			t.Parallel()
-			testBIRSerializationRoundtrip(t, testPair)
+			if harnessSkip(tc) {
+				t.Skipf("Skipping BIR serialization roundtrip test for %s", tc.Name)
+			}
+			pal := testharness.NewTestPal()
+			testharness.RunTransformed(t, tc, pal, nil, func(pkgs []*bir.BIRPackage, tyEnv semtypes.Env) ([]*bir.BIRPackage, semtypes.Env) {
+				return roundtripBIR(t, pkgs, tyEnv)
+			})
+			testharness.Validate(t, tc, pal)
 		})
 	}
 }
 
-func testBIRSerializationRoundtrip(t *testing.T, testPair test_util.TestCase) {
-	if isTestSkipped(testPair) {
-		t.Skipf("Skipping BIR serialization roundtrip test for %s", testPair.InputPath)
-		return
-	}
-
-	defer func() {
-		if r := recover(); r != nil {
-			t.Errorf("panic during BIR serialization roundtrip for %s: %v", testPair.InputPath, r)
-		}
-	}()
-
-	// Step 1: Compile .bal to BIR (all packages in topological order).
-	var stdoutBuf, stderrBuf bytes.Buffer
-	birPkgs, tyEnv, compileErr := runCompilePhase(testPair.InputPath, &stdoutBuf, &stderrBuf)
-	if len(birPkgs) == 0 || compileErr != nil {
-		t.Fatalf("compilation failed for %s: %v", testPair.InputPath, compileErr)
-	}
-
-	// Step 2: Serialize and deserialize every package into a fresh env,
-	// preserving topological order so stdlib packages are interpreted before
-	// the consumer that depends on them.
+// roundtripBIR serializes pkgs and deserializes them, in order, into a new type environment.
+func roundtripBIR(t *testing.T, pkgs []*bir.BIRPackage, tyEnv semtypes.Env) ([]*bir.BIRPackage, semtypes.Env) {
+	t.Helper()
 	freshEnv := context.NewCompilerEnvironment(semtypes.CreateTypeEnv(), context.TraceOff)
 	freshCtx := context.NewCompilerContext(freshEnv)
-	deserializedPkgs := make([]*bir.BIRPackage, 0, len(birPkgs))
-	for _, pkg := range birPkgs {
+	deserialized := make([]*bir.BIRPackage, len(pkgs))
+	for i, pkg := range pkgs {
 		serialized, err := bircodec.Marshal(tyEnv, pkg)
 		if err != nil {
-			t.Fatalf("BIR serialization failed for %s (pkg %s): %v", testPair.InputPath, pkg.PackageID.PkgName.Value(), err)
+			t.Fatalf("BIR serialization failed for package %s: %v", pkg.PackageID.PkgName.Value(), err)
 		}
-		deserialized, err := bircodec.Unmarshal(freshCtx, serialized)
+		deserialized[i], err = bircodec.Unmarshal(freshCtx, serialized)
 		if err != nil {
-			t.Fatalf("BIR deserialization failed for %s (pkg %s): %v", testPair.InputPath, pkg.PackageID.PkgName.Value(), err)
+			t.Fatalf("BIR deserialization failed for package %s: %v", pkg.PackageID.PkgName.Value(), err)
 		}
-		deserializedPkgs = append(deserializedPkgs, deserialized)
 	}
-
-	// Step 3: Execute all deserialized packages.
-	var rtStdoutBuf, rtStderrBuf bytes.Buffer
-	runInterpretPhase(deserializedPkgs, freshEnv.GetTypeEnv(), &rtStdoutBuf, &rtStderrBuf)
-
-	// Step 4: Compare against expected output.
-	expectedStdout, expectedStderr, err := test_util.LoadTxtarStdoutStderr(testPair.ExpectedPath)
-	if err != nil {
-		t.Fatalf("failed to load expected from %s: %v", testPair.ExpectedPath, err)
-	}
-
-	result := evaluateTestResult(expectedStdout, expectedStderr, rtStdoutBuf.String(), stderrBuf.String()+rtStderrBuf.String())
-	if result.success {
-		return
-	}
-
-	stdoutMismatch := result.expectedStdout != result.actualStdout
-	stderrMismatch := result.expectedStderr != normalizeIntegrationStderr(result.actualStderr)
-
-	var msg strings.Builder
-	if stdoutMismatch {
-		fmt.Fprintf(&msg, "stdout mismatch\n%s", test_util.FormatExpectedGot(result.expectedStdout, result.actualStdout))
-	}
-	if stderrMismatch {
-		if msg.Len() > 0 {
-			msg.WriteString("\n\n")
-		}
-		fmt.Fprintf(&msg, "stderr mismatch\n%s", test_util.FormatExpectedGot(
-			normalizeIntegrationStderr(result.expectedStderr),
-			normalizeIntegrationStderr(result.actualStderr),
-		))
-	}
-	t.Errorf("%s", msg.String())
+	return deserialized, freshEnv.GetTypeEnv()
 }
