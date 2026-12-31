@@ -23,10 +23,16 @@ package semtypes
 
 import (
 	"bytes"
+	"cmp"
+	"fmt"
+	"slices"
 )
 
 // BDD DNF representation: union of intersections
 
+// atomEntry refers to an atom. In list, mapping and function BDDs a negative index is a distinct atom, 0
+// is the predefined readonly atom, and any other index i is the atom defined by atomic type entry i-1. In
+// XML BDDs it is an index into the XML atomic types.
 type atomEntry struct {
 	isRec bool
 	index int32
@@ -74,6 +80,23 @@ type xmlAtomicTypeEntry struct {
 	index int32
 }
 
+// atomicTypeEntry is the definition of a list, mapping or function atom. Entries are stored in the order
+// in which the atoms must be recreated: recursive atoms first, then type atoms, each in creation order.
+// BDDs order their nodes by atom, so this preserves the order of the alternatives of a union.
+type atomicTypeEntry struct {
+	isRec      bool
+	definition atomicTypeDefinition
+}
+
+// atomicTypeDefinition is a [listAtomicTypeEntry], [mappingAtomicTypeEntry] or [functionAtomicTypeEntry].
+type atomicTypeDefinition interface {
+	kind() kind
+}
+
+func (listAtomicTypeEntry) kind() kind     { return kind_LIST_ATOM }
+func (mappingAtomicTypeEntry) kind() kind  { return kind_MAPPING_ATOM }
+func (functionAtomicTypeEntry) kind() kind { return kind_FUNCTION_ATOM }
+
 type xmlSubtypeEntry struct {
 	primitives int32
 	sequence   unionOfIntersections
@@ -85,46 +108,46 @@ type bddSerializationContext struct {
 	pool *TypePool
 	cx   Context
 
-	listAtomMap              map[atom]int32
-	mappingAtomMap           map[atom]int32
-	functionAtomMap          map[atom]int32
-	xmlAtomMap               map[atom]int32
+	// atomKeys holds the atom of each atomic type entry, and atomIndexes the atom index of each of them.
+	atomKeys                 []kindedAtomKey
+	atomIndexes              map[kindedAtomKey]int32
+	xmlAtomMap               map[atomKey]int32
 	mappingAtomicTypeIndexes map[*MappingAtomicType]int32
 
 	bp *binaryPool
 }
 
+// kindedAtomKey identifies an atom across kinds, which number their recursive atoms separately.
+type kindedAtomKey struct {
+	kind kind
+	key  atomKey
+}
+
 func newBddSerializationContext(pool *TypePool, cx Context, bp *binaryPool) *bddSerializationContext {
-	sc := &bddSerializationContext{
+	return &bddSerializationContext{
 		pool:                     pool,
 		cx:                       cx,
-		listAtomMap:              make(map[atom]int32),
-		mappingAtomMap:           make(map[atom]int32),
-		functionAtomMap:          make(map[atom]int32),
-		xmlAtomMap:               make(map[atom]int32),
+		atomIndexes:              make(map[kindedAtomKey]int32),
+		xmlAtomMap:               make(map[atomKey]int32),
 		mappingAtomicTypeIndexes: make(map[*MappingAtomicType]int32),
 		bp:                       bp,
 	}
-	// Reserve index 0 in list and mapping atom tables for bddRecAtomReadonly
-	bp.listAtomicTypes = append(bp.listAtomicTypes, listAtomicTypeEntry{})
-	bp.mappingAtomicTypes = append(bp.mappingAtomicTypes, mappingAtomicTypeEntry{})
-	return sc
 }
 
 func (sc *bddSerializationContext) serializeListBdd(bdd bdd) unionOfIntersections {
-	return sc.serializeBdd(bdd, sc.listAtomMap, sc.serializeListAtom, kind_LIST_ATOM)
+	return sc.serializeBdd(bdd, kind_LIST_ATOM)
 }
 
 func (sc *bddSerializationContext) serializeMappingBdd(bdd bdd) unionOfIntersections {
-	return sc.serializeBdd(bdd, sc.mappingAtomMap, sc.serializeMappingAtom, kind_MAPPING_ATOM)
+	return sc.serializeBdd(bdd, kind_MAPPING_ATOM)
 }
 
 func (sc *bddSerializationContext) serializeFunctionBdd(bdd bdd) unionOfIntersections {
-	return sc.serializeBdd(bdd, sc.functionAtomMap, sc.serializeFunctionAtom, kind_FUNCTION_ATOM)
+	return sc.serializeBdd(bdd, kind_FUNCTION_ATOM)
 }
 
 func (sc *bddSerializationContext) serializeXmlBdd(bdd bdd) unionOfIntersections {
-	return sc.serializeBdd(bdd, sc.xmlAtomMap, sc.serializeXMLAtom, kind_XML_ATOM)
+	return sc.serializeBdd(bdd, kind_XML_ATOM)
 }
 
 func (sc *bddSerializationContext) serializeXmlSubtype(xs *xmlSubtype) xmlSubtypeEntry {
@@ -134,17 +157,12 @@ func (sc *bddSerializationContext) serializeXmlSubtype(xs *xmlSubtype) xmlSubtyp
 	}
 }
 
-func (sc *bddSerializationContext) serializeBdd(
-	bdd bdd,
-	atomMap map[atom]int32,
-	serializeAtom func(atom) int32,
-	atomKind kind,
-) unionOfIntersections {
+func (sc *bddSerializationContext) serializeBdd(bdd bdd, atomKind kind) unionOfIntersections {
 	var conjs []atomConjunction
 	bddEvery(sc.cx, bdd, conjunctionNil, conjunctionNil, func(cx Context, pos conjunctionHandle, neg conjunctionHandle) bool {
 		var posAtoms []atomEntry
 		for c := pos; c != conjunctionNil; c = cx.conjunctionNext(c) {
-			posAtoms = append(posAtoms, sc.resolveAtom(cx.conjunctionAtom(c), atomMap, serializeAtom, atomKind))
+			posAtoms = append(posAtoms, sc.resolveAtom(cx.conjunctionAtom(c), atomKind))
 		}
 		// Reverse since conjunction is built in reverse order by bddEvery
 		for i, j := 0, len(posAtoms)-1; i < j; i, j = i+1, j-1 {
@@ -152,7 +170,7 @@ func (sc *bddSerializationContext) serializeBdd(
 		}
 		var negAtoms []atomEntry
 		for c := neg; c != conjunctionNil; c = cx.conjunctionNext(c) {
-			negAtoms = append(negAtoms, sc.resolveAtom(cx.conjunctionAtom(c), atomMap, serializeAtom, atomKind))
+			negAtoms = append(negAtoms, sc.resolveAtom(cx.conjunctionAtom(c), atomKind))
 		}
 		for i, j := 0, len(negAtoms)-1; i < j; i, j = i+1, j-1 {
 			negAtoms[i], negAtoms[j] = negAtoms[j], negAtoms[i]
@@ -171,35 +189,54 @@ func (sc *bddSerializationContext) serializeBdd(
 	}
 }
 
-func (sc *bddSerializationContext) resolveAtom(
-	atom atom,
-	atomMap map[atom]int32,
-	serializeAtom func(atom) int32,
-	atomKind kind,
-) atomEntry {
+func (sc *bddSerializationContext) resolveAtom(atom atom, atomKind kind) atomEntry {
+	if atomKind == kind_XML_ATOM {
+		if idx, ok := sc.xmlAtomMap[atom.canonicalKey()]; ok {
+			return atomEntry{isRec: true, index: idx}
+		}
+		return atomEntry{isRec: false, index: sc.serializeXMLAtom(atom)}
+	}
 	if recAtom, ok := atom.(*recAtom); ok {
 		if recAtom.index() < 0 {
 			return atomEntry{isRec: true, index: int32(recAtom.index())}
 		}
-		if recAtom.index() == bddRecAtomReadonly {
-			if atomKind == kind_LIST_ATOM || atomKind == kind_MAPPING_ATOM {
-				return atomEntry{isRec: false, index: 0}
-			}
+		if recAtom.index() == bddRecAtomReadonly && atomKind != kind_FUNCTION_ATOM {
+			return atomEntry{isRec: false, index: 0}
 		}
 	}
-	if idx, ok := atomMap[atom]; ok {
+	key := kindedAtomKey{kind: atomKind, key: atom.canonicalKey()}
+	if idx, ok := sc.atomIndexes[key]; ok {
 		return atomEntry{isRec: true, index: idx}
 	}
-	idx := serializeAtom(atom)
-	return atomEntry{isRec: false, index: idx}
+	return atomEntry{isRec: false, index: sc.serializeAtom(atom, key)}
 }
 
-func (sc *bddSerializationContext) serializeListAtom(atom atom) int32 {
-	idx := int32(len(sc.bp.listAtomicTypes))
-	sc.listAtomMap[atom] = idx
-	sc.bp.listAtomicTypes = append(sc.bp.listAtomicTypes, listAtomicTypeEntry{})
+func (sc *bddSerializationContext) serializeAtom(atom atom, key kindedAtomKey) int32 {
+	entryIndex := len(sc.bp.atomicTypes)
+	atomIndex := int32(entryIndex + 1)
+	// Register the atom first, since its definition may refer to it.
+	sc.atomIndexes[key] = atomIndex
+	sc.atomKeys = append(sc.atomKeys, key)
+	sc.bp.atomicTypes = append(sc.bp.atomicTypes, atomicTypeEntry{isRec: key.key.rec})
 
-	at := sc.cx.ListAtomType(atom)
+	var definition atomicTypeDefinition
+	switch key.kind {
+	case kind_LIST_ATOM:
+		definition = sc.listDefinition(sc.cx.ListAtomType(atom))
+	case kind_MAPPING_ATOM:
+		at := sc.cx.MappingAtomType(atom)
+		sc.mappingAtomicTypeIndexes[at] = atomIndex
+		definition = sc.mappingDefinition(at)
+	case kind_FUNCTION_ATOM:
+		definition = sc.functionDefinition(sc.cx.FunctionAtomType(atom))
+	default:
+		panic(fmt.Sprintf("unexpected atom kind: %d", key.kind))
+	}
+	sc.bp.atomicTypes[entryIndex].definition = definition
+	return atomIndex
+}
+
+func (sc *bddSerializationContext) listDefinition(at *ListAtomicType) listAtomicTypeEntry {
 	initial := make([]TypePoolIndex, len(at.members.initial))
 	var mut uint8
 	for i := range at.members.initial {
@@ -211,24 +248,16 @@ func (sc *bddSerializationContext) serializeListAtom(atom atom) int32 {
 	if len(at.members.initial) == 0 {
 		mut = uint8(CellMut(at.rest))
 	}
-
-	sc.bp.listAtomicTypes[idx] = listAtomicTypeEntry{
+	return listAtomicTypeEntry{
 		fixedLength: int32(at.members.FixedLength),
 		nInitial:    int32(len(initial)),
 		initial:     initial,
 		rest:        rest,
 		mut:         mut,
 	}
-	return idx
 }
 
-func (sc *bddSerializationContext) serializeMappingAtom(atom atom) int32 {
-	idx := int32(len(sc.bp.mappingAtomicTypes))
-	sc.mappingAtomMap[atom] = idx
-	sc.bp.mappingAtomicTypes = append(sc.bp.mappingAtomicTypes, mappingAtomicTypeEntry{})
-
-	at := sc.cx.MappingAtomType(atom)
-	sc.mappingAtomicTypeIndexes[at] = idx
+func (sc *bddSerializationContext) mappingDefinition(at *MappingAtomicType) mappingAtomicTypeEntry {
 	names := make([]enumerableStringDataEntry, len(at.names))
 	types := make([]TypePoolIndex, len(at.types))
 	muts := make([]uint8, len(at.types))
@@ -239,44 +268,84 @@ func (sc *bddSerializationContext) serializeMappingAtom(atom atom) int32 {
 		types[i] = sc.pool.Put(cellInner(atomTy))
 		muts[i] = uint8(CellMut(atomTy))
 	}
-	rest := sc.pool.Put(cellInner(at.rest))
-	restMut := uint8(CellMut(at.rest))
-
-	sc.bp.mappingAtomicTypes[idx] = mappingAtomicTypeEntry{
+	return mappingAtomicTypeEntry{
 		nFields: int32(len(names)),
 		names:   names,
 		types:   types,
 		muts:    muts,
-		rest:    rest,
-		restMut: restMut,
+		rest:    sc.pool.Put(cellInner(at.rest)),
+		restMut: uint8(CellMut(at.rest)),
 	}
-	return idx
 }
 
-func (sc *bddSerializationContext) serializeFunctionAtom(atom atom) int32 {
-	idx := int32(len(sc.bp.functionAtomicTypes))
-	sc.functionAtomMap[atom] = idx
-	sc.bp.functionAtomicTypes = append(sc.bp.functionAtomicTypes, functionAtomicTypeEntry{})
-
-	at := sc.cx.FunctionAtomType(atom)
-	entry := functionAtomicTypeEntry{
+func (sc *bddSerializationContext) functionDefinition(at *functionAtomicType) functionAtomicTypeEntry {
+	return functionAtomicTypeEntry{
 		paramType:  sc.pool.Put(at.ParamType),
 		retType:    sc.pool.Put(at.RetType),
 		qualifiers: sc.pool.Put(at.Qualifiers),
 		isGeneric:  at.IsGeneric,
 	}
-
-	sc.bp.functionAtomicTypes[idx] = entry
-	return idx
 }
 
 func (sc *bddSerializationContext) serializeXMLAtom(atom atom) int32 {
 	idx := int32(len(sc.bp.xmlAtomicTypes))
-	sc.xmlAtomMap[atom] = idx
+	sc.xmlAtomMap[atom.canonicalKey()] = idx
 	sc.bp.xmlAtomicTypes = append(sc.bp.xmlAtomicTypes, xmlAtomicTypeEntry{
 		index: int32(atom.index()),
 	})
 	return idx
+}
+
+// orderAtomicTypes sorts the atomic type entries, which are added in the order the BDDs reach them, and
+// updates the atom indexes that refer to them.
+func (sc *bddSerializationContext) orderAtomicTypes() {
+	order := make([]int, len(sc.atomKeys))
+	for i := range order {
+		order[i] = i
+	}
+	slices.SortFunc(order, func(i, j int) int {
+		return compareCreationOrder(sc.atomKeys[i], sc.atomKeys[j])
+	})
+	sorted := make([]atomicTypeEntry, len(order))
+	newIndexes := make([]int32, len(order)+1)
+	for newEntry, oldEntry := range order {
+		sorted[newEntry] = sc.bp.atomicTypes[oldEntry]
+		newIndexes[oldEntry+1] = int32(newEntry + 1)
+	}
+	sc.bp.atomicTypes = sorted
+
+	for at, index := range sc.mappingAtomicTypeIndexes {
+		sc.mappingAtomicTypeIndexes[at] = newIndexes[index]
+	}
+	updateAtoms := func(atoms []atomEntry) {
+		for i := range atoms {
+			if atoms[i].index > 0 {
+				atoms[i].index = newIndexes[atoms[i].index]
+			}
+		}
+	}
+	for _, bdds := range sc.bp.atomicTypeBdds() {
+		for _, dnf := range bdds {
+			for _, conj := range dnf.conjunctions {
+				updateAtoms(conj.posAtoms)
+				updateAtoms(conj.negAtoms)
+			}
+		}
+	}
+}
+
+func compareCreationOrder(a, b kindedAtomKey) int {
+	if a.key.rec != b.key.rec {
+		if a.key.rec {
+			return -1
+		}
+		return 1
+	}
+	return cmp.Or(
+		cmp.Compare(a.key.index, b.key.index),
+		cmp.Compare(a.key.gen, b.key.gen),
+		cmp.Compare(a.kind, b.kind),
+	)
 }
 
 // CellMut returns the mutability of a cell.
@@ -303,30 +372,74 @@ type bddDeserializationContext struct {
 	env  Env
 	bp   *binaryPool
 
-	listAtomDefs []*ListDefinition
-	listAtoms    []atom
-
-	mappingAtomDefs []*MappingDefinition
-	mappingAtoms    []atom
-
-	functionAtomDefs []*FunctionDefinition
-	functionAtoms    []atom
-
+	// atoms holds the atom of each atomic type entry.
+	atoms    []atom
 	xmlAtoms []atom
 }
 
 func newBddDeserializationContext(pool *TypePool, env Env, bp *binaryPool) *bddDeserializationContext {
 	return &bddDeserializationContext{
-		pool:             pool,
-		env:              env,
-		bp:               bp,
-		listAtomDefs:     make([]*ListDefinition, len(bp.listAtomicTypes)),
-		listAtoms:        make([]atom, len(bp.listAtomicTypes)),
-		mappingAtomDefs:  make([]*MappingDefinition, len(bp.mappingAtomicTypes)),
-		mappingAtoms:     make([]atom, len(bp.mappingAtomicTypes)),
-		functionAtomDefs: make([]*FunctionDefinition, len(bp.functionAtomicTypes)),
-		functionAtoms:    make([]atom, len(bp.functionAtomicTypes)),
-		xmlAtoms:         make([]atom, len(bp.xmlAtomicTypes)),
+		pool:     pool,
+		env:      env,
+		bp:       bp,
+		atoms:    make([]atom, len(bp.atomicTypes)),
+		xmlAtoms: make([]atom, len(bp.xmlAtomicTypes)),
+	}
+}
+
+// createAtoms creates the atoms of all atomic type entries in order, then completes the recursive ones.
+// Definitions refer to recursive atoms, so these are created first. Completing them last keeps them from
+// creating the type atoms they refer to out of order.
+func (dc *bddDeserializationContext) createAtoms() {
+	recDefinitions := make([]Definition, len(dc.bp.atomicTypes))
+	for i, entry := range dc.bp.atomicTypes {
+		if entry.isRec {
+			def := newDefinition(entry.definition)
+			recDefinitions[i] = def
+			dc.atoms[i] = extractAtom(def.GetSemType(dc.env))
+		}
+	}
+	for i, entry := range dc.bp.atomicTypes {
+		if !entry.isRec {
+			dc.deserializeAtom(int32(i + 1))
+		}
+	}
+	for i, entry := range dc.bp.atomicTypes {
+		if entry.isRec {
+			dc.define(i, recDefinitions[i])
+		}
+	}
+}
+
+func newDefinition(definition atomicTypeDefinition) Definition {
+	switch definition.(type) {
+	case listAtomicTypeEntry:
+		def := NewListDefinition()
+		return &def
+	case mappingAtomicTypeEntry:
+		def := NewMappingDefinition()
+		return &def
+	case functionAtomicTypeEntry:
+		def := NewFunctionDefinition()
+		return &def
+	default:
+		panic(fmt.Sprintf("unexpected atomic type definition: %T", definition))
+	}
+}
+
+// define completes def, made by newDefinition for the atomic type entry at entryIndex, and returns its atom.
+func (dc *bddDeserializationContext) define(entryIndex int, def Definition) atom {
+	switch entry := dc.bp.atomicTypes[entryIndex].definition.(type) {
+	case listAtomicTypeEntry:
+		return dc.defineList(entry, def.(*ListDefinition))
+	case mappingAtomicTypeEntry:
+		atom := dc.defineMapping(entry, def.(*MappingDefinition))
+		dc.pool.mappingAtomicTypesByIndex[int32(entryIndex+1)] = ContextFrom(dc.env).MappingAtomType(atom)
+		return atom
+	case functionAtomicTypeEntry:
+		return dc.defineFunction(entry, def.(*FunctionDefinition))
+	default:
+		panic(fmt.Sprintf("unexpected atomic type definition: %T", entry))
 	}
 }
 
@@ -350,23 +463,23 @@ func (dc *bddDeserializationContext) deserializeType(poolIndex int) SemType {
 		case stringSubtypeData:
 			data = toStringSubtype(dc.bp.stringSubtype[sde.index])
 		case listBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.listBdds[sde.index], dc.deserializeListAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.listBdds[sde.index], dc.deserializeAtom)
 		case mappingBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.mappingBdds[sde.index], dc.deserializeMappingAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.mappingBdds[sde.index], dc.deserializeAtom)
 		case functionBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.functionBdds[sde.index], dc.deserializeFunctionAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.functionBdds[sde.index], dc.deserializeAtom)
 		case typedescBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.typedescBdds[sde.index], dc.deserializeMappingAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.typedescBdds[sde.index], dc.deserializeAtom)
 		case errorBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.errorBdds[sde.index], dc.deserializeMappingAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.errorBdds[sde.index], dc.deserializeAtom)
 		case tableBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.tableBdds[sde.index], dc.deserializeListAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.tableBdds[sde.index], dc.deserializeAtom)
 		case objectBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.objectBdds[sde.index], dc.deserializeMappingAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.objectBdds[sde.index], dc.deserializeAtom)
 		case streamBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.streamBdds[sde.index], dc.deserializeListAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.streamBdds[sde.index], dc.deserializeAtom)
 		case futureBddSubtypeData:
-			data = dc.deserializeBddFromDnf(dc.bp.futureBdds[sde.index], dc.deserializeMappingAtom)
+			data = dc.deserializeBddFromDnf(dc.bp.futureBdds[sde.index], dc.deserializeAtom)
 		case xmlSubtypeData:
 			entry := dc.bp.xmlSubtypes[sde.index]
 			sequence := dc.deserializeBddFromDnf(entry.sequence, dc.deserializeXmlAtom)
@@ -401,39 +514,7 @@ func (dc *bddDeserializationContext) deserializeBddFromDnf(
 	return buildBddFromDnf(dnf, atoms)
 }
 
-func (dc *bddDeserializationContext) deserializeListAtom(atomIndex int32) atom {
-	if atomIndex == 0 {
-		ro := createRecAtom(bddRecAtomReadonly)
-		return &ro
-	}
-	if dc.listAtoms[atomIndex] != nil {
-		return dc.listAtoms[atomIndex]
-	}
-	if def := dc.listAtomDefs[atomIndex]; def != nil {
-		placeholder := def.GetSemType(dc.env)
-		atom := extractAtom(placeholder)
-		dc.listAtoms[atomIndex] = atom
-		return atom
-	}
-
-	def := NewListDefinition()
-	dc.listAtomDefs[atomIndex] = &def
-
-	entry := dc.bp.listAtomicTypes[atomIndex]
-	initial := make([]SemType, entry.nInitial)
-	for j := range initial {
-		initial[j] = dc.resolvePoolType(entry.initial[j])
-	}
-	rest := dc.resolvePoolType(entry.rest)
-	mut := CellMutability(entry.mut)
-
-	result := def.Define(dc.env, initial, ListFixedLength(int(entry.fixedLength)), ListRest(rest), ListMutability(mut))
-	atom := extractAtom(result)
-	dc.listAtoms[atomIndex] = atom
-	return atom
-}
-
-func (dc *bddDeserializationContext) deserializeMappingAtom(atomIndex int32) atom {
+func (dc *bddDeserializationContext) deserializeAtom(atomIndex int32) atom {
 	if atomIndex < 0 {
 		atom := createDistinctRecAtom(int(atomIndex))
 		return &atom
@@ -442,20 +523,25 @@ func (dc *bddDeserializationContext) deserializeMappingAtom(atomIndex int32) ato
 		ro := createRecAtom(bddRecAtomReadonly)
 		return &ro
 	}
-	if dc.mappingAtoms[atomIndex] != nil {
-		return dc.mappingAtoms[atomIndex]
+	entryIndex := int(atomIndex - 1)
+	// The slots of ephemeral atoms are reused, so a type atom can refer to one that comes after it.
+	if dc.atoms[entryIndex] == nil {
+		dc.atoms[entryIndex] = dc.define(entryIndex, newDefinition(dc.bp.atomicTypes[entryIndex].definition))
 	}
-	if def := dc.mappingAtomDefs[atomIndex]; def != nil {
-		placeholder := def.GetSemType(dc.env)
-		atom := extractAtom(placeholder)
-		dc.mappingAtoms[atomIndex] = atom
-		return atom
+	return dc.atoms[entryIndex]
+}
+
+func (dc *bddDeserializationContext) defineList(entry listAtomicTypeEntry, def *ListDefinition) atom {
+	initial := make([]SemType, entry.nInitial)
+	for j := range initial {
+		initial[j] = dc.resolvePoolType(entry.initial[j])
 	}
+	rest := dc.resolvePoolType(entry.rest)
+	mut := CellMutability(entry.mut)
+	return extractAtom(def.Define(dc.env, initial, ListFixedLength(int(entry.fixedLength)), ListRest(rest), ListMutability(mut)))
+}
 
-	def := NewMappingDefinition()
-	dc.mappingAtomDefs[atomIndex] = &def
-
-	entry := dc.bp.mappingAtomicTypes[atomIndex]
+func (dc *bddDeserializationContext) defineMapping(entry mappingAtomicTypeEntry, def *MappingDefinition) atom {
 	cellFields := make([]cellField, entry.nFields)
 	for j := range cellFields {
 		inner := dc.resolvePoolType(entry.types[j])
@@ -465,41 +551,17 @@ func (dc *bddDeserializationContext) deserializeMappingAtom(atomIndex int32) ato
 	}
 	restInner := dc.resolvePoolType(entry.rest)
 	restCell := cellContainingWithEnvSemTypeCellMutability(dc.env, restInner, CellMutability(entry.restMut))
-
-	result := def.defineFromCells(dc.env, cellFields, restCell)
-	atom := extractAtom(result)
-	dc.mappingAtoms[atomIndex] = atom
-	dc.pool.mappingAtomicTypesByIndex[atomIndex] = ContextFrom(dc.env).MappingAtomType(atom)
-	return atom
+	return extractAtom(def.defineFromCells(dc.env, cellFields, restCell))
 }
 
-func (dc *bddDeserializationContext) deserializeFunctionAtom(atomIndex int32) atom {
-	if dc.functionAtoms[atomIndex] != nil {
-		return dc.functionAtoms[atomIndex]
-	}
-	if def := dc.functionAtomDefs[atomIndex]; def != nil {
-		placeholder := def.GetSemType(dc.env)
-		atom := extractAtom(placeholder)
-		dc.functionAtoms[atomIndex] = atom
-		return atom
-	}
-	def := NewFunctionDefinition()
-	dc.functionAtomDefs[atomIndex] = &def
-
-	entry := dc.bp.functionAtomicTypes[atomIndex]
+func (dc *bddDeserializationContext) defineFunction(entry functionAtomicTypeEntry, def *FunctionDefinition) atom {
 	paramType := dc.resolvePoolType(entry.paramType)
 	retType := dc.resolvePoolType(entry.retType)
-	qualifiers := dc.resolvePoolType(entry.qualifiers)
-
-	var result SemType
+	qualifiers := newFunctionQualifiersFromSemType(dc.resolvePoolType(entry.qualifiers))
 	if entry.isGeneric {
-		result = def.DefineGeneric(dc.env, paramType, retType, newFunctionQualifiersFromSemType(qualifiers))
-	} else {
-		result = def.Define(dc.env, paramType, retType, newFunctionQualifiersFromSemType(qualifiers))
+		return extractAtom(def.DefineGeneric(dc.env, paramType, retType, qualifiers))
 	}
-	atom := extractAtom(result)
-	dc.functionAtoms[atomIndex] = atom
-	return atom
+	return extractAtom(def.Define(dc.env, paramType, retType, qualifiers))
 }
 
 func (dc *bddDeserializationContext) deserializeXmlAtom(atomIndex int32) atom {
@@ -585,6 +647,46 @@ func unmarshalBddDnf(r *bytes.Reader) unionOfIntersections {
 		}
 	}
 	return dnf
+}
+
+func marshalAtomicTypes(buf *bytes.Buffer, entries []atomicTypeEntry) {
+	write(buf, uint32(len(entries)))
+	for _, entry := range entries {
+		write(buf, entry.isRec)
+		write(buf, uint8(entry.definition.kind()))
+		switch definition := entry.definition.(type) {
+		case listAtomicTypeEntry:
+			marshalListAtomicType(buf, definition)
+		case mappingAtomicTypeEntry:
+			marshalMappingAtomicType(buf, definition)
+		case functionAtomicTypeEntry:
+			marshalFunctionAtomicType(buf, definition)
+		default:
+			panic(fmt.Sprintf("unexpected atomic type definition: %T", definition))
+		}
+	}
+}
+
+func unmarshalAtomicTypes(r *bytes.Reader) []atomicTypeEntry {
+	var n uint32
+	read(r, &n)
+	entries := make([]atomicTypeEntry, n)
+	for i := range entries {
+		read(r, &entries[i].isRec)
+		var atomKind uint8
+		read(r, &atomKind)
+		switch kind(atomKind) {
+		case kind_LIST_ATOM:
+			entries[i].definition = unmarshalListAtomicType(r)
+		case kind_MAPPING_ATOM:
+			entries[i].definition = unmarshalMappingAtomicType(r)
+		case kind_FUNCTION_ATOM:
+			entries[i].definition = unmarshalFunctionAtomicType(r)
+		default:
+			panic(fmt.Sprintf("unexpected atom kind: %d", atomKind))
+		}
+	}
+	return entries
 }
 
 func marshalListAtomicType(buf *bytes.Buffer, entry listAtomicTypeEntry) {

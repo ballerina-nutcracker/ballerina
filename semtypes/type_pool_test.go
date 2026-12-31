@@ -47,3 +47,111 @@ func TestTypePoolPutSharesEqualTypes(t *testing.T) {
 		seen[index] = name
 	}
 }
+
+// Which alternatives end up out of order depends on the order in which a program's types are resolved and
+// serialized, which a corpus test cannot control.
+func TestTypePoolRoundtripPreservesAlternativeOrder(t *testing.T) {
+	t.Parallel()
+	list := func(env Env, member SemType) SemType {
+		def := NewListDefinition()
+		return def.Define(env, nil, ListRest(member))
+	}
+	recursiveList := func(env Env, member SemType) SemType {
+		def := NewListDefinition()
+		self := def.GetSemType(env)
+		return def.Define(env, nil, ListRest(Union(self, member)))
+	}
+	tests := map[string]func(env Env) (first, second SemType){
+		"type atoms": func(env Env) (SemType, SemType) {
+			return list(env, Int), list(env, String)
+		},
+		"recursive atoms": func(env Env) (SemType, SemType) {
+			return recursiveList(env, Int), recursiveList(env, String)
+		},
+		"recursive before type atom": func(env Env) (SemType, SemType) {
+			second := list(env, String)
+			return recursiveList(env, Int), second
+		},
+		"nested atoms": func(env Env) (SemType, SemType) {
+			return list(env, list(env, Int)), list(env, list(env, String))
+		},
+	}
+	for name, define := range tests {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			env := CreateTypeEnv()
+			first, second := define(env)
+			union := Union(first, second)
+
+			pool := NewTypePool()
+			// Reach the atoms in the reverse of their creation order.
+			pool.Put(second)
+			index := pool.Put(union)
+			decoded := UnmarshalTypePool(MarshalTypePool(pool, env).Bytes(), env).Get(index)
+
+			cx := ContextFrom(env)
+			if !IsSameType(cx, union, decoded) {
+				t.Fatalf("got %s, want %s", ToString(cx, decoded), ToString(cx, union))
+			}
+			want, got := ListAlternatives(cx, union), ListAlternatives(cx, decoded)
+			if len(got) != len(want) {
+				t.Fatalf("got %d alternatives, want %d", len(got), len(want))
+			}
+			for i := range want {
+				if !IsSameType(cx, want[i].Type(), got[i].Type()) {
+					t.Errorf("alternative %d is %s, want %s", i, ToString(cx, got[i].Type()), ToString(cx, want[i].Type()))
+				}
+			}
+		})
+	}
+}
+
+// A recursive atom is created before the type atoms in its definition, so they must not be created in the
+// order in which the definition reaches them.
+func TestTypePoolRoundtripPreservesOrderInsideRecursiveAtom(t *testing.T) {
+	t.Parallel()
+	env := CreateTypeEnv()
+	list := func(member SemType) SemType {
+		def := NewListDefinition()
+		return def.Define(env, nil, ListRest(member))
+	}
+	first, second := list(Int), list(String)
+	def := NewListDefinition()
+	self := def.GetSemType(env)
+	recursive := def.Define(env, []SemType{second, first}, ListRest(self))
+	union := Union(first, second)
+
+	pool := NewTypePool()
+	pool.Put(recursive)
+	index := pool.Put(union)
+	decoded := UnmarshalTypePool(MarshalTypePool(pool, env).Bytes(), env).Get(index)
+
+	cx := ContextFrom(env)
+	want, got := ListAlternatives(cx, union), ListAlternatives(cx, decoded)
+	if len(got) != len(want) {
+		t.Fatalf("got %d alternatives, want %d", len(got), len(want))
+	}
+	for i := range want {
+		if !IsSameType(cx, want[i].Type(), got[i].Type()) {
+			t.Errorf("alternative %d is %s, want %s", i, ToString(cx, got[i].Type()), ToString(cx, want[i].Type()))
+		}
+	}
+}
+
+// Like the sharing of types, the sharing of atoms is not visible to a corpus test.
+func TestTypePoolSharesEqualAtoms(t *testing.T) {
+	t.Parallel()
+	env := CreateTypeEnv()
+	def := NewListDefinition()
+	list := def.Define(env, nil, ListRest(Int))
+	// BDDs may hold separate copies of the same atom.
+	copied := *extractAtom(list).(*typeAtom)
+
+	pool := NewTypePool()
+	pool.Put(list)
+	pool.Put(Union(createBasicSemType(btList, bddAtom(&copied)), Int))
+	bp, _ := fromTypePool(pool, env)
+	if len(bp.atomicTypes) != 1 {
+		t.Errorf("serialized %d atomic types, want 1", len(bp.atomicTypes))
+	}
+}

@@ -215,9 +215,7 @@ func fromTypePool(pool *TypePool, env Env) (binaryPool, map[*MappingAtomicType]i
 	bp.nFutureBdds = uint32(len(bp.futureBdds))
 	bp.nXmlAtomicTypes = uint32(len(bp.xmlAtomicTypes))
 	bp.nXmlSubtypes = uint32(len(bp.xmlSubtypes))
-	bp.nListAtomicTypes = uint32(len(bp.listAtomicTypes))
-	bp.nMappingAtomicTypes = uint32(len(bp.mappingAtomicTypes))
-	bp.nFunctionAtomicTypes = uint32(len(bp.functionAtomicTypes))
+	sc.orderAtomicTypes()
 	return bp, sc.mappingAtomicTypeIndexes
 }
 
@@ -228,6 +226,7 @@ func toTypePool(bp binaryPool, env Env) *TypePool {
 		mappingAtomicTypesByIndex: make(map[int32]*MappingAtomicType),
 	}
 	dc := newBddDeserializationContext(pool, env, &bp)
+	dc.createAtoms()
 	for i := range bp.types {
 		dc.deserializeType(i)
 	}
@@ -297,19 +296,8 @@ func MarshalTypePool(pool *TypePool, env Env) TypePoolEncoding {
 		marshalBddDnf(buf, entry)
 	}
 
-	write(buf, bp.nListAtomicTypes)
-	write(buf, bp.nMappingAtomicTypes)
-	write(buf, bp.nFunctionAtomicTypes)
+	marshalAtomicTypes(buf, bp.atomicTypes)
 	write(buf, bp.nXmlAtomicTypes)
-	for _, entry := range bp.listAtomicTypes {
-		marshalListAtomicType(buf, entry)
-	}
-	for _, entry := range bp.mappingAtomicTypes {
-		marshalMappingAtomicType(buf, entry)
-	}
-	for _, entry := range bp.functionAtomicTypes {
-		marshalFunctionAtomicType(buf, entry)
-	}
 	for _, entry := range bp.xmlAtomicTypes {
 		write(buf, entry.index)
 	}
@@ -406,22 +394,8 @@ func UnmarshalTypePool(data []byte, env Env) *TypePool {
 		bp.futureBdds[i] = unmarshalBddDnf(r)
 	}
 
-	read(r, &bp.nListAtomicTypes)
-	read(r, &bp.nMappingAtomicTypes)
-	read(r, &bp.nFunctionAtomicTypes)
+	bp.atomicTypes = unmarshalAtomicTypes(r)
 	read(r, &bp.nXmlAtomicTypes)
-	bp.listAtomicTypes = make([]listAtomicTypeEntry, bp.nListAtomicTypes)
-	for i := range bp.listAtomicTypes {
-		bp.listAtomicTypes[i] = unmarshalListAtomicType(r)
-	}
-	bp.mappingAtomicTypes = make([]mappingAtomicTypeEntry, bp.nMappingAtomicTypes)
-	for i := range bp.mappingAtomicTypes {
-		bp.mappingAtomicTypes[i] = unmarshalMappingAtomicType(r)
-	}
-	bp.functionAtomicTypes = make([]functionAtomicTypeEntry, bp.nFunctionAtomicTypes)
-	for i := range bp.functionAtomicTypes {
-		bp.functionAtomicTypes[i] = unmarshalFunctionAtomicType(r)
-	}
 	bp.xmlAtomicTypes = make([]xmlAtomicTypeEntry, bp.nXmlAtomicTypes)
 	for i := range bp.xmlAtomicTypes {
 		read(r, &bp.xmlAtomicTypes[i].index)
@@ -472,19 +446,22 @@ type binaryPool struct {
 	streamBdds    []unionOfIntersections
 	futureBdds    []unionOfIntersections
 
-	nListAtomicTypes     uint32
-	nMappingAtomicTypes  uint32
-	nFunctionAtomicTypes uint32
-	nXmlAtomicTypes      uint32
-	nXmlSubtypes         uint32
-	listAtomicTypes      []listAtomicTypeEntry
-	mappingAtomicTypes   []mappingAtomicTypeEntry
-	functionAtomicTypes  []functionAtomicTypeEntry
-	xmlAtomicTypes       []xmlAtomicTypeEntry
-	xmlSubtypes          []xmlSubtypeEntry
+	atomicTypes     []atomicTypeEntry
+	nXmlAtomicTypes uint32
+	nXmlSubtypes    uint32
+	xmlAtomicTypes  []xmlAtomicTypeEntry
+	xmlSubtypes     []xmlSubtypeEntry
 
 	subtypeData []subtypeDataEntry
 	types       []typeEntry
+}
+
+// atomicTypeBdds returns the BDDs whose atoms refer to atomicTypes.
+func (bp *binaryPool) atomicTypeBdds() [][]unionOfIntersections {
+	return [][]unionOfIntersections{
+		bp.listBdds, bp.mappingBdds, bp.functionBdds, bp.typedescBdds, bp.errorBdds,
+		bp.tableBdds, bp.objectBdds, bp.streamBdds, bp.futureBdds,
+	}
 }
 
 type typeEntry struct {
