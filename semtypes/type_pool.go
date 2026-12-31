@@ -25,9 +25,9 @@ import (
 )
 
 type TypePool struct {
-	tys                       []SemType
-	memo                      map[InternHandle]TypePoolIndex
-	interner                  *SemTypeInterner
+	tys []SemType
+	// memo is keyed by [typePoolKey].
+	memo                      map[string]TypePoolIndex
 	mappingAtomicTypesByIndex map[int32]*MappingAtomicType
 }
 
@@ -47,8 +47,7 @@ func (e TypePoolEncoding) MappingAtomicTypeIndex(atom *MappingAtomicType) (int32
 
 func NewTypePool() *TypePool {
 	return &TypePool{
-		memo:                      make(map[InternHandle]TypePoolIndex),
-		interner:                  NewSemtypeInterner(),
+		memo:                      make(map[string]TypePoolIndex),
 		mappingAtomicTypesByIndex: make(map[int32]*MappingAtomicType),
 	}
 }
@@ -72,14 +71,44 @@ func (pool *TypePool) Put(ty SemType) TypePoolIndex {
 	if ty.some() == 0 {
 		return TypePoolIndex(ty.all() | 1<<31)
 	}
-	handle := pool.interner.Intern(ty)
-	if cached, ok := pool.memo[handle]; ok {
+	key := typePoolKey(ty)
+	if cached, ok := pool.memo[key]; ok {
 		return cached
 	}
 	id := len(pool.tys) + 1
 	pool.tys = append(pool.tys, ty)
-	pool.memo[handle] = TypePoolIndex(id)
+	pool.memo[key] = TypePoolIndex(id)
 	return TypePoolIndex(id)
+}
+
+// typePoolKey returns a key that types from the same environment share only when they have the same
+// structure.
+func typePoolKey(ty SemType) string {
+	buf := &bytes.Buffer{}
+	write(buf, uint32(ty.all()))
+	write(buf, uint32(ty.some()))
+	for _, data := range ty.subtypeDataList() {
+		switch data := data.(type) {
+		case intSubtype:
+			marshalIntSubtype(buf, fromIntSubtype(&data))
+		case booleanSubtype:
+			marshalBooleanSubtype(buf, fromBooleanSubtype(&data))
+		case floatSubtype:
+			marshalFloatSubtype(buf, fromFloatSubtype(&data))
+		case decimalSubtype:
+			marshalDecimalSubtype(buf, fromDecimalSubtype(&data))
+		case stringSubtype:
+			marshalStringSubtype(buf, fromStringSubtype(&data))
+		case *xmlSubtype:
+			write(buf, int64(data.Primitives))
+			write(buf, int64(data.Sequence.canonicalKey()))
+		case bdd:
+			write(buf, int64(data.canonicalKey()))
+		default:
+			panic(fmt.Sprintf("unexpected subtype data type: %T", data))
+		}
+	}
+	return buf.String()
 }
 
 func (pool *TypePool) PutObjectDefinition(ty SemType) TypePoolIndex {
@@ -194,8 +223,7 @@ func fromTypePool(pool *TypePool, env Env) (binaryPool, map[*MappingAtomicType]i
 
 func toTypePool(bp binaryPool, env Env) *TypePool {
 	pool := &TypePool{
-		memo:                      make(map[InternHandle]TypePoolIndex),
-		interner:                  NewSemtypeInterner(),
+		memo:                      make(map[string]TypePoolIndex),
 		tys:                       make([]SemType, len(bp.types)),
 		mappingAtomicTypesByIndex: make(map[int32]*MappingAtomicType),
 	}
