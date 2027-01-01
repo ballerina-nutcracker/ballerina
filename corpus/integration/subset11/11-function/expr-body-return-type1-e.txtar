@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "s"
+  --> expr-body-return-type1-e.bal:17:29
+   |
+17 | function f() returns int => "s"; // @error
+   |                             ^^^

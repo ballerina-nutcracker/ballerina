@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot assign to a variable narrowed outside the enclosing loop
+  --> merge-dead-ends-e.bal:44:9
+   |
+44 |         y = i; // @error
+   |         ^

@@ -1,0 +1,5 @@
+name = "TypeNarrowing"
+defaultTargets = ["TypeNarrowing"]
+
+[[lean_lib]]
+name = "TypeNarrowing"

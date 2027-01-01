@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got int|string
+  --> expr-body-return-type2-e.bal:20:43
+   |
+20 |         var f = function() returns int => x; // @error
+   |                                           ^
