@@ -11,7 +11,7 @@ main() -> nil|error{
     %8 = ConstantLoad name
     %9 = ConstantLoad b
     %10 = newMap {| id: int, name: string, never... |}{%6=%7, %8=%9}
-    %11 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
+    %11 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5, %10]
     t = %11;
     %14 = ConstantLoad typedesc
     %15 = cloneWithType(t,%14) -> bb1;

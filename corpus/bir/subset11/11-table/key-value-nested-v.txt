@@ -12,7 +12,7 @@ main() -> nil{
     %10 = %9;
     %6 = + %8 %10;
     %11 = newMap {| id: float, never... |}{%5=%6}
-    %12 = newGenericTable table<{| id: float, never... |}> key(id) [%4, %11]
+    %12 = newHashTable table<{| id: float, never... |}> key(id) [%4, %11]
     %13 = ConstantLoad 1
     %14 = ConstantLoad 2
     %15 = newArray [table<{| id: float, never... |}> key(id), int, never...][%14]{%12, %13}

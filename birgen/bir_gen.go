@@ -1675,10 +1675,19 @@ func tableConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast
 	}
 	tableTy := expr.Type()
 	resultOperand := ctx.addTempVar(tableTy)
-	isReadonly := semtypes.IsSubtype(ctx.function().pkgCtx.typeCtx, tableTy, semtypes.ValReadonly)
-	curBB.Instructions = append(curBB.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, resultOperand, tableTy,
+	tyCx := ctx.function().pkgCtx.typeCtx
+	isReadonly := semtypes.IsSubtype(tyCx, tableTy, semtypes.ValReadonly)
+	curBB.Instructions = append(curBB.Instructions, bir.NewNewTable(newTableKind(tyCx, tableTy), resultOperand, tableTy,
 		expr.KeySequence, rows, isReadonly, ctx.function().loc(expr.GetPosition())))
 	return expressionEffect{result: resultOperand, block: curBB}, true
+}
+
+// newTableKind returns the NewTable kind for tables of type ty.
+func newTableKind(cx semtypes.Context, ty semtypes.SemType) bir.InstructionKind {
+	if values.IsHashTableType(cx, ty) {
+		return bir.InstructionKindNewHashTable
+	}
+	return bir.InstructionKindNewGenericTable
 }
 
 func errorConstructorExpression(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangErrorConstructorExpr) (expressionEffect, bool) {
@@ -1812,7 +1821,7 @@ func materializeFiller(ctx context, bb *bir.BIRBasicBlock, ty semtypes.SemType, 
 		return operand, bb, true
 	case semtypes.TableFiller:
 		operand := ctx.addTempVar(f.Type)
-		bb.Instructions = append(bb.Instructions, bir.NewNewTable(bir.InstructionKindNewGenericTable, operand, f.Type,
+		bb.Instructions = append(bb.Instructions, bir.NewNewTable(newTableKind(tyCx, f.Type), operand, f.Type,
 			f.KeySequence, nil, f.Readonly, pos))
 		return operand, bb, true
 	case semtypes.ObjectFiller, semtypes.StreamFiller, semtypes.XMLFiller:

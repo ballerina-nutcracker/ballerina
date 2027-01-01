@@ -1,0 +1,40 @@
+-- stdout --
+{"k":1,"v":"one"}
+{"k":-2,"v":"minus two"}
+true
+{"k":1,"v":"one"}
+{"k":255,"v":"max"}
+{"k":"a","v":"A"}
+{"k":"","v":"empty"}
+true
+{"k":true,"v":"T"}
+true
+{"k":-0.0,"v":"zero"}
+{"k":-0.0,"v":"zero"}
+{"k":NaN,"v":"nan"}
+{"k":1.5,"v":"one and a half"}
+true
+{"k":null,"v":"nil"}
+{"k":5,"v":"five"}
+{"k":1,"v":"int"}
+{"k":"1","v":"string"}
+{"k":1.0,"v":"float"}
+{"k":true,"v":"boolean"}
+{"k":null,"v":"nil"}
+true
+{"k":1,"v":"one"}
+true
+true
+true
+true
+{"k":-0.0,"v":"zero"}
+true
+{"k":1.0,"v":"float"}
+{"k":1.00,"v":"one"}
+{"a":1,"b":"x","v":"1x"}
+true
+{"k":-2,"v":"minus two"}
+{"k":1.0,"v":"one"}
+{"k":"a","v":"A"}
+true
+-- stderr --

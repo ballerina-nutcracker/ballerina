@@ -16,7 +16,7 @@ main() -> nil{
     %13 = ConstantLoad name
     %14 = ConstantLoad c
     %15 = newMap {| id: int, name: string, never... |}{%11=%12, %13=%14}
-    %16 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%5, %10, %15]
+    %16 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%5, %10, %15]
     a = %16;
     %18 = println(a) -> bb1;
   }
@@ -65,7 +65,7 @@ main() -> nil{
     %56 = ConstantLoad name
     %57 = ConstantLoad p
     %58 = newMap {| id: int, name: string, never... |}{%54=%55, %56=%57}
-    %59 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%53, %58]
+    %59 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%53, %58]
     d = %59;
     %61 = println(d) -> bb4;
   }

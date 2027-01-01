@@ -17,7 +17,7 @@ main() -> nil{
     %12 = ConstantLoad name
     %13 = ConstantLoad a
     %14 = newMap {| id: int, name: string, never... |}{%10=%11, %12=%13}
-    %15 = newGenericTable table<{| id: int, name: string, never... |}> key(id) [%14]
+    %15 = newHashTable table<{| id: int, name: string, never... |}> key(id) [%14]
     keyId = %15;
     e = keyId;
     f = e;

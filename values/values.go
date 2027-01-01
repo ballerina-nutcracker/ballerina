@@ -120,6 +120,10 @@ func fillerFactoryFromDesc(cx semtypes.Context, f semtypes.Filler) (FillerFactor
 		ty := f.Type
 		keySequence := f.KeySequence
 		readonly := f.Readonly
+		if IsHashTableType(cx, ty) {
+			keyField := keySequence[0]
+			return func() BalValue { return NewHashTable(ty, keyField, readonly, nil) }, true
+		}
 		return func() BalValue { return NewGenericTable(ty, keySequence, readonly, nil) }, true
 	case semtypes.ObjectFiller, semtypes.StreamFiller:
 		return nil, false

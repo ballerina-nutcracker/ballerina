@@ -6,7 +6,7 @@ main() -> nil{
     %3 = ConstantLoad v
     %4 = ConstantLoad a
     %5 = newMap {| id: int, v: string, never... |}{%1=%2, %3=%4}
-    %6 = newGenericTable table<{| id: int, v: string, never... |}|{| id: int, v: never, never... |}> key(id) [%5]
+    %6 = newHashTable table<{| id: int, v: string, never... |}|{| id: int, v: never, never... |}> key(id) [%5]
     t = %6;
     %8 = println(t) -> bb1;
   }

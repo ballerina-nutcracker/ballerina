@@ -301,6 +301,9 @@ func (c converter) tryConvertTableMembers(source BalValue, members []BalValue, t
 			}
 		}
 	}
+	if IsHashTableType(tc, ty) {
+		return NewHashTable(ty, keySequence[0], readonly, rows), nil
+	}
 	return NewGenericTable(ty, keySequence, readonly, rows), nil
 }
 
