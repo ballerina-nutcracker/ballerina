@@ -6,7 +6,7 @@ class Reader {
     bb0 {
       %2 = fp $anon/.:$anonFunc$_0
       %3 = ConstantLoad readValue
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }

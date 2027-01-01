@@ -1,7 +1,7 @@
 module $anon.. v 0.0.0;
 class Summary {
-  total int
   first int
+  total int
 
   get() -> int{
     bb0 {
@@ -93,19 +93,19 @@ class Summary {
       %3 = %2;
       %0 = + %1 %3;
       %4 = ConstantLoad total
-      (1, self)[%4] = %0;
+      (1, self)[%4] = %0 (unsafe);
       %6 = ConstantLoad 0
       %5 = (1, arr)[%6];
       %7 = ConstantLoad first
-      (1, self)[%7] = %5;
+      (1, self)[%7] = %5 (unsafe);
       PopScopeFrame
       return;
     }
   }
 }
 class Isolatable {
-  frozen readonly&[int...]
   fresh [int...]
+  frozen readonly&[int...]
   summary isolated object { private int first; isolated function get() returns int; private int total }
 
   get() -> int{
@@ -140,7 +140,7 @@ class Isolatable {
   init(readonly&[int...],int,isolated object { private int first; isolated function get() returns int; private int total }) -> nil{
     bb0 {
       %5 = ConstantLoad frozen
-      self[%5] = frozen;
+      self[%5] = frozen (unsafe);
       %7 = a;
       %8 = ConstantLoad 1
       %9 = %8;
@@ -148,9 +148,9 @@ class Isolatable {
       %10 = ConstantLoad 2
       %11 = newArray [int...][%10]{a, %6}
       %12 = ConstantLoad fresh
-      self[%12] = %11;
+      self[%12] = %11 (unsafe);
       %13 = ConstantLoad summary
-      self[%13] = summary;
+      self[%13] = summary (unsafe);
       return;
     }
   }
@@ -199,7 +199,7 @@ class Chosen {
     }
     bb3 {
       %9 = ConstantLoad arr
-      self[%9] = %4;
+      self[%9] = %4 (unsafe);
       return;
     }
   }
@@ -233,7 +233,7 @@ class Plain {
   init([int...]) -> nil{
     bb0 {
       %3 = ConstantLoad arr
-      self[%3] = arr;
+      self[%3] = arr (unsafe);
       return;
     }
   }

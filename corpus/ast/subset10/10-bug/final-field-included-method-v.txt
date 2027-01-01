@@ -1,0 +1,46 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
+  (class-definition (position 18:1 24:2) P (position 18:7 18:8)
+    (variable (position 19:5 19:17) a (position 19:15 19:16) (type
+      (value-type (position 19:11 19:14) int)))
+    (function (position 21:5 23:6) init (position 21:14 21:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 21:21 23:6)
+        (assignment (position 22:9 22:20)
+          (field-based-access (position 22:9 22:15) a (position 22:14 22:15)
+            (simple-var-ref (position 22:9 22:13) self (position 22:9 22:13)))
+          (literal (position 22:18 22:19) 1)))))
+  (class-definition (position 26:1 36:2) C (position 26:7 26:8)
+    (function (position 29:5 31:6) init (position 29:14 29:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 29:21 31:6)
+        (assignment (position 30:9 30:20)
+          (field-based-access (position 30:9 30:15) a (position 30:14 30:15)
+            (simple-var-ref (position 30:9 30:13) self (position 30:9 30:13)))
+          (literal (position 30:18 30:19) 2))))
+    (function (position 33:5 35:6) reset (position 33:14 33:19) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 33:22 35:6)
+        (assignment (position 34:9 34:20)
+          (field-based-access (position 34:9 34:15) a (position 34:14 34:15)
+            (simple-var-ref (position 34:9 34:13) self (position 34:9 34:13)))
+          (literal (position 34:18 34:19) 3)))))
+  (function (position 38:1 42:2) main (position 38:17 38:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 38:24 42:2)
+      (var-def (position 39:5 39:15)
+        (variable (position 39:5 39:15) c (position 39:7 39:8) (type
+          (user-defined-type (position 39:5 39:6) C (position 39:5 39:6))) (expr
+          (new (position 39:11 39:14) ()))))
+      (expression-stmt (position 40:5 40:15)
+        (invocation (position 40:5 40:14) reset (position 40:7 40:12) expr:
+          (simple-var-ref (position 40:5 40:6) c (position 40:5 40:6)) ()))
+      (expression-stmt (position 41:5 41:21)
+        (invocation (position 41:5 41:20) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (field-based-access (position 41:16 41:19) a (position 41:18 41:19)
+            (simple-var-ref (position 41:16 41:17) c (position 41:16 41:17)))))))))

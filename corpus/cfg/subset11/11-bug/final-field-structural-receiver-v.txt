@@ -1,0 +1,54 @@
+(main
+  (bb0 () ()
+    (var-def (position 31:5 31:15)
+      (variable (position 31:5 31:15) q (position 31:7 31:8) (type
+        (user-defined-type (position 31:5 31:6) Q (position 31:5 31:6))) (expr
+        (new (position 31:11 31:14) ()))))
+    (var-def (position 32:5 32:42)
+      (variable (position 32:5 32:42) mutableResult (position 32:12 32:25) (type
+        (union-type (position 32:5 32:11)
+          (error-type (position 32:5 32:10))
+          (value-type (position 32:10 32:11) null))) (expr
+        (trap-expr (position 32:28 32:41)
+          (invocation (position 32:33 32:41) write (position 32:33 32:38) (
+            (simple-var-ref (position 32:39 32:40) q (position 32:39 32:40))))))))
+    (expression-stmt (position 33:5 33:40)
+      (invocation (position 33:5 33:39) io (position 33:5 33:7) println (position 33:8 33:15) (
+        (type-test-expr is (position 33:16 33:38)
+          (simple-var-ref (position 33:16 33:29) mutableResult (position 33:16 33:29))
+          (error-type (position 33:33 33:38))))))
+    (expression-stmt (position 34:5 34:21)
+      (invocation (position 34:5 34:20) io (position 34:5 34:7) println (position 34:8 34:15) (
+        (field-based-access (position 34:16 34:19) a (position 34:18 34:19)
+          (simple-var-ref (position 34:16 34:17) q (position 34:16 34:17))))))
+    (var-def (position 35:5 35:24)
+      (variable (position 35:5 35:24) finalValue (position 35:7 35:17) (type
+        (user-defined-type (position 35:5 35:6) P (position 35:5 35:6))) (expr
+        (new (position 35:20 35:23) ()))))
+    (var-def (position 36:5 36:49)
+      (variable (position 36:5 36:49) finalResult (position 36:12 36:23) (type
+        (union-type (position 36:5 36:11)
+          (error-type (position 36:5 36:10))
+          (value-type (position 36:10 36:11) null))) (expr
+        (trap-expr (position 36:26 36:48)
+          (invocation (position 36:31 36:48) write (position 36:31 36:36) (
+            (simple-var-ref (position 36:37 36:47) finalValue (position 36:37 36:47))))))))
+    (expression-stmt (position 37:5 37:38)
+      (invocation (position 37:5 37:37) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (type-test-expr is (position 37:16 37:36)
+          (simple-var-ref (position 37:16 37:27) finalResult (position 37:16 37:27))
+          (error-type (position 37:31 37:36))))))
+    (expression-stmt (position 38:5 38:30)
+      (invocation (position 38:5 38:29) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (field-based-access (position 38:16 38:28) a (position 38:27 38:28)
+          (simple-var-ref (position 38:16 38:26) finalValue (position 38:16 38:26))))))
+  )
+)
+(write
+  (bb0 () ()
+    (assignment (position 27:5 27:13)
+      (field-based-access (position 27:5 27:8) a (position 27:7 27:8)
+        (simple-var-ref (position 27:5 27:6) p (position 27:5 27:6)))
+      (literal (position 27:11 27:12) 5))
+  )
+)

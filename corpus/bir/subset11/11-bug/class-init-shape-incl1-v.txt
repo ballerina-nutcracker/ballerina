@@ -15,12 +15,13 @@ class Base {
     bb0 {
       %2 = ConstantLoad base
       %3 = ConstantLoad name
-      self[%3] = %2;
+      self[%3] = %2 (unsafe);
       return;
     }
   }
 }
 class Derived {
+  name string
 
   describe() -> string{
     bb0 {
@@ -36,7 +37,7 @@ class Derived {
   init(string) -> nil{
     bb0 {
       %3 = ConstantLoad name
-      self[%3] = n;
+      self[%3] = n (unsafe);
       return;
     }
   }
