@@ -189,17 +189,14 @@ func coercePathForEntry(tc semtypes.Context, entry *values.ResourceEntry, segmen
 }
 
 // coerceSegment coerces a single URL path segment string to a typed value
-// matching segTy. Literal segments must equal the stored literal (after
-// decoding Ballerina quoted-identifier syntax). Parameter segments are parsed
-// by type; an unrecognised type is accepted as a string.
+// matching segTy. Literal segments must equal the stored literal name.
+// Parameter segments are parsed by type; an unrecognised type is accepted as a string.
 func coerceSegment(tc semtypes.Context, segTy semtypes.SemType, s string) (values.BalValue, bool) {
 	if shape := semtypes.SingleShape(segTy); shape.IsPresent() {
 		if lit, ok := shape.Get().Value.(string); ok {
-			if s != decodeBalIdentifier(lit) {
+			if s != lit {
 				return nil, false
 			}
-			// s is already the decoded literal text (equal to decodeBalIdentifier(lit));
-			// return it rather than the raw, possibly escaped source token.
 			return s, true
 		}
 	}
@@ -232,38 +229,6 @@ func coerceSegment(tc semtypes.Context, segTy semtypes.SemType, s string) (value
 		return s, true
 	}
 	return nil, false
-}
-
-// decodeBalIdentifier converts a Ballerina identifier token text to its
-// URL-path form: it strips a leading quoted-identifier prefix (') and removes
-// backslash escapes (\X -> X).
-func decodeBalIdentifier(s string) string {
-	if len(s) == 0 {
-		return s
-	}
-	if s[0] == '\'' {
-		s = s[1:]
-	}
-	if !containsByte(s, '\\') {
-		return s
-	}
-	out := make([]byte, 0, len(s))
-	for i := 0; i < len(s); i++ {
-		if s[i] == '\\' && i+1 < len(s) {
-			i++
-		}
-		out = append(out, s[i])
-	}
-	return string(out)
-}
-
-func containsByte(s string, b byte) bool {
-	for i := 0; i < len(s); i++ {
-		if s[i] == b {
-			return true
-		}
-	}
-	return false
 }
 
 // Invoke calls the closure captured by the handle returned from one of

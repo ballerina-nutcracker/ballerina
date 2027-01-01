@@ -182,8 +182,25 @@ func prettyFunctionName(functionKey string) string {
 	// Example: "$anon/stack-overflow:main" -> "main"
 	if strings.HasPrefix(functionKey, "$anon/") {
 		if name := functionName(functionKey); name != "" {
-			return name
+			return resourceFunctionDisplayName(name)
 		}
 	}
-	return functionKey
+	return resourceFunctionDisplayName(functionKey)
+}
+
+// resourceMemberPrefix starts the member name of a resource method (semtypes.ResourceMemberName).
+const resourceMemberPrefix = "$resource$"
+
+// resourceFunctionDisplayName returns name with the resource member name of a resource method's function
+// in source form, e.g. "C.$resource$get$boom$[int]" -> "C.get boom/[int]". Other names are unchanged.
+func resourceFunctionDisplayName(name string) string {
+	owner, member, found := strings.Cut(name, "."+resourceMemberPrefix)
+	if !found {
+		return name
+	}
+	display, ok := semtypes.ResourceMemberDisplayName(resourceMemberPrefix + member)
+	if !ok {
+		return name
+	}
+	return owner + "." + display
 }

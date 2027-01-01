@@ -1,0 +1,9 @@
+-- stdout --
+1
+7
+true
+true
+false
+false
+true
+-- stderr --

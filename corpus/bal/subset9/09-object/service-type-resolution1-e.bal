@@ -60,7 +60,7 @@ service on intValueListener, stringValueListener { // @error listener service ty
 service on intValueListener {
     int value = 0;
 
-    resource function get items/[any path]() { // @error resource path parameter is not anydata
+    resource function get items/[any path]() { // @error resource path parameter type is not a subtype of int|string|float|boolean|decimal
     }
 }
 

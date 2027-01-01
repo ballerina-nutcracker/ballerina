@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected string, got int
+  --> resource-path-access2-e.bal:23:16
+   |
+23 |     string d = c->/items/[1]; // @error
+   |                ^^^^^^^^^^^^^

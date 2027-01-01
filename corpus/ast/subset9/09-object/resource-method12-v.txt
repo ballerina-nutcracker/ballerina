@@ -16,24 +16,35 @@
             (binary-expr (position 22:20 22:36) +
               (literal (position 22:20 22:31) Base get )
               (simple-var-ref (position 22:34 22:36) id (position 22:34 22:36)))))))))
-  (class-definition (position 29:1 35:2) Derived (position 29:14 29:21)
-    (function (position 32:5 34:6) init (position 32:14 32:18) () (
+  (class-definition (position 28:1 38:2) Derived (position 28:14 28:21)
+    (function (position 31:5 33:6) init (position 31:14 31:18) () (
       (return-type-desc (position <built-in>)
         (value-type (position <built-in>) null)))
-      (block-function-body (position 32:21 34:6)
-        (assignment (position 33:9 33:22)
-          (field-based-access (position 33:9 33:17) tag (position 33:14 33:17)
-            (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)))
-          (literal (position 33:20 33:21) 2)))))
-  (function (position 37:1 40:2) main (position 37:17 37:21) () (
+      (block-function-body (position 31:21 33:6)
+        (assignment (position 32:9 32:22)
+          (field-based-access (position 32:9 32:17) tag (position 32:14 32:17)
+            (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13)))
+          (literal (position 32:20 32:21) 2))))
+    (resource-function (position 35:5 37:6) get (position 35:23 35:26) name:items (position 35:27 35:32)
+      (param (position 35:33 35:44) id
+        (value-type (position 35:34 35:40) string))
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null))
+      (block-function-body (position 35:47 37:6)
+        (expression-stmt (position 36:9 36:41)
+          (invocation (position 36:9 36:40) io (position 36:9 36:11) println (position 36:12 36:19) (
+            (binary-expr (position 36:20 36:39) +
+              (literal (position 36:20 36:34) Derived get )
+              (simple-var-ref (position 36:37 36:39) id (position 36:37 36:39)))))))))
+  (function (position 40:1 43:2) main (position 40:17 40:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 37:24 40:2)
-      (var-def (position 38:5 38:24)
-        (variable (position 38:5 38:24) d (position 38:13 38:14) (type
-          (user-defined-type (position 38:5 38:12) Derived (position 38:5 38:12))) (expr
-          (new (position 38:17 38:23) ()))))
-      (expression-stmt (position 39:5 39:23)
-        (invocation (position 39:5 39:22) io (position 39:5 39:7) println (position 39:8 39:15) (
-          (field-based-access (position 39:16 39:21) tag (position 39:18 39:21)
-            (simple-var-ref (position 39:16 39:17) d (position 39:16 39:17)))))))))
+    (block-function-body (position 40:24 43:2)
+      (var-def (position 41:5 41:24)
+        (variable (position 41:5 41:24) d (position 41:13 41:14) (type
+          (user-defined-type (position 41:5 41:12) Derived (position 41:5 41:12))) (expr
+          (new (position 41:17 41:23) ()))))
+      (expression-stmt (position 42:5 42:23)
+        (invocation (position 42:5 42:22) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (field-based-access (position 42:16 42:21) tag (position 42:18 42:21)
+            (simple-var-ref (position 42:16 42:17) d (position 42:16 42:17)))))))))

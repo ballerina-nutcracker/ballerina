@@ -457,6 +457,11 @@ func (s *toStringState) objectMethodToString(name string, kindTy SemType, fnTy S
 		methodPrefix = "remote function "
 	} else if IsSameType(s.cx, kindTy, StringConst("resource-method")) {
 		methodPrefix = "resource function "
+		display, ok := ResourceMemberDisplayName(name)
+		if !ok {
+			panic(fmt.Sprintf("resource member %q has no resource member name", name))
+		}
+		name = display
 	} else {
 		methodPrefix = "function "
 	}

@@ -7,7 +7,7 @@ class foo {
     }
   }
 
-  resource get test/[int] foo.$resource$get$0(int,[int...]) -> nil{
+  resource get test/[int] foo.$resource$get$test$[int](int,[int...]) -> nil{
     bb0 {
       %4 = id;
       %5 = println(%4) -> bb1;
@@ -44,7 +44,7 @@ main() -> nil{
     %8 = %7;
     %9 = ConstantLoad 0
     %10 = newArray [int...][%9]{}
-    %11 = f->[%6,%8].get(%10) -> bb5;
+    %11 = f->[%6,%8].$resource$get$test$[int](%10) -> bb5;
   }
   bb5 {
     return;

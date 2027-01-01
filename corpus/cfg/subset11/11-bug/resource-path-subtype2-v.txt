@@ -1,0 +1,43 @@
+(covariantReturn
+  (bb0 () ()
+    (return (position 69:5 69:14)
+      (simple-var-ref (position 69:12 69:13) c (position 69:12 69:13)))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 89:5 89:22)
+      (invocation (position 89:5 89:21) io (position 89:5 89:7) println (position 89:8 89:15) (
+        (literal (position 89:16 89:20) ok))))
+  )
+)
+(mixedToGetOnly
+  (bb0 () ()
+    (return (position 85:5 85:14)
+      (simple-var-ref (position 85:12 85:13) m (position 85:12 85:13)))
+  )
+)
+(spelled1To2
+  (bb0 () ()
+    (return (position 52:5 52:14)
+      (simple-var-ref (position 52:12 52:13) s (position 52:12 52:13)))
+  )
+)
+(spelled2To1
+  (bb0 () ()
+    (return (position 56:5 56:14)
+      (simple-var-ref (position 56:12 56:13) s (position 56:12 56:13)))
+  )
+)
+(tToU
+  (bb0 () ()
+    (return (position 35:5 35:14)
+      (simple-var-ref (position 35:12 35:13) t (position 35:12 35:13)))
+  )
+)
+(uToT
+  (bb0 () ()
+    (return (position 31:5 31:14)
+      (simple-var-ref (position 31:12 31:13) u (position 31:12 31:13)))
+  )
+)

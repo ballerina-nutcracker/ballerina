@@ -1,0 +1,79 @@
+(ItemsImpl
+  (ItemsImpl.$resource$get$0
+    (bb0 () ()
+      (return (position 34:9 34:22)
+        (literal (position 34:16 34:21) foo))
+    )
+  )
+  (ItemsImpl.$resource$get$1
+    (bb0 () ()
+      (return (position 38:9 38:19)
+        (simple-var-ref (position 38:16 38:18) id (position 38:16 38:18)))
+    )
+  )
+  (ItemsImpl.$resource$get$2
+    (bb0 () ()
+      (return (position 42:9 42:30)
+        (invocation (position 42:16 42:29) lang.array (position 42:16 42:29) length (position 42:21 42:27) (
+          (simple-var-ref (position 42:16 42:20) path (position 42:16 42:20)))))
+    )
+  )
+  (ItemsImpl.$resource$post$3
+    (bb0 () ()
+      (return (position 46:9 46:26)
+        (binary-expr (position 46:16 46:25) +
+          (simple-var-ref (position 46:16 46:21) value (position 46:16 46:21))
+          (literal (position 46:24 46:25) 1)))
+    )
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 64:5 64:26)
+      (invocation (position 64:5 64:25) use (position 64:5 64:8) (
+        (new (position 64:9 64:24)
+          (user-defined-type (position 64:13 64:22) ItemsImpl (position 64:13 64:22)) ()))))
+  )
+)
+(use
+  (bb0 () ()
+    (var-def (position 52:5 52:26)
+      (variable (position 52:5 52:26) foo (position 52:12 52:15) (type
+        (value-type (position 52:5 52:11) string)) (expr
+        (client-resource-access (position 52:18 52:25) get expr:
+          (simple-var-ref (position 52:18 52:19) c (position 52:18 52:19)) name:foo (position 52:22 52:25)))))
+    (expression-stmt (position 53:5 53:21)
+      (invocation (position 53:5 53:20) io (position 53:5 53:7) println (position 53:8 53:15) (
+        (simple-var-ref (position 53:16 53:19) foo (position 53:16 53:19)))))
+    (var-def (position 54:5 54:16)
+      (variable (position 54:5 54:16) b (position 54:10 54:11) (type
+        (value-type (position 54:5 54:9) byte)) (expr
+        (literal (position 54:14 54:15) 3))))
+    (var-def (position 55:5 55:30)
+      (variable (position 55:5 55:30) item (position 55:9 55:13) (type
+        (value-type (position 55:5 55:8) int)) (expr
+        (client-resource-access (position 55:16 55:29) get expr:
+          (simple-var-ref (position 55:16 55:17) c (position 55:16 55:17)) name:items (position 55:20 55:25) computed: (position 55:26 55:29)
+          (simple-var-ref (position 55:27 55:28) b (position 55:27 55:28))))))
+    (expression-stmt (position 56:5 56:22)
+      (invocation (position 56:5 56:21) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (simple-var-ref (position 56:16 56:20) item (position 56:16 56:20)))))
+    (var-def (position 57:5 57:31)
+      (variable (position 57:5 57:31) files (position 57:9 57:14) (type
+        (value-type (position 57:5 57:8) int)) (expr
+        (client-resource-access (position 57:17 57:30) get expr:
+          (simple-var-ref (position 57:17 57:18) c (position 57:17 57:18)) name:files (position 57:21 57:26) name:a (position 57:27 57:28) name:b (position 57:29 57:30)))))
+    (expression-stmt (position 58:5 58:23)
+      (invocation (position 58:5 58:22) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (simple-var-ref (position 58:16 58:21) files (position 58:16 58:21)))))
+    (var-def (position 59:5 59:37)
+      (variable (position 59:5 59:37) posted (position 59:9 59:15) (type
+        (value-type (position 59:5 59:8) int)) (expr
+        (client-resource-access (position 59:18 59:36) post expr:
+          (simple-var-ref (position 59:18 59:19) c (position 59:18 59:19)) name:items (position 59:22 59:27)
+          (literal (position 59:33 59:35) 41)))))
+    (expression-stmt (position 60:5 60:24)
+      (invocation (position 60:5 60:23) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (simple-var-ref (position 60:16 60:22) posted (position 60:16 60:22)))))
+  )
+)

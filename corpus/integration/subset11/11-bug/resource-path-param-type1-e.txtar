@@ -1,0 +1,55 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found '[int...]'
+  --> resource-path-param-type1-e.bal:28:30
+   |
+28 |     resource function get d/[int[] xs]() returns int; // @error
+   |                              ^^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'anydata'
+  --> resource-path-param-type1-e.bal:27:30
+   |
+27 |     resource function get c/[anydata x]() returns int; // @error
+   |                              ^^^^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'nil|int'
+  --> resource-path-param-type1-e.bal:26:30
+   |
+26 |     resource function get b/[int? x]() returns int; // @error
+   |                              ^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'nil|int'
+  --> resource-path-param-type1-e.bal:29:30
+   |
+29 |     resource function get e/[()|Id x]() returns int; // @error
+   |                              ^^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found 'xml'
+  --> resource-path-param-type1-e.bal:45:30
+   |
+45 |     resource function get a/[xml x]() returns int { // @error
+   |                              ^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found '{| a: int, never... |}'
+  --> resource-path-param-type1-e.bal:25:30
+   |
+25 |     resource function get a/[R r]() returns int; // @error
+   |                              ^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as path params, found '{| int... |}'
+  --> resource-path-param-type1-e.bal:35:30
+   |
+35 |     resource function get a/[map<int> m]() returns int { // @error
+   |                              ^^^^^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as rest path param, found 'json'
+  --> resource-path-param-type1-e.bal:39:30
+   |
+39 |     resource function get b/[json... js]() returns int { // @error
+   |                              ^^^^
+
+error[SEMANTIC_ERROR]: only 'int', 'string', 'float', 'boolean', 'decimal' types are supported as rest path param, found '{| a: int, never... |}'
+  --> resource-path-param-type1-e.bal:30:30
+   |
+30 |     resource function get f/[R... rs]() returns int; // @error
+   |                              ^

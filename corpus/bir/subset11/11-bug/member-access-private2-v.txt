@@ -212,7 +212,7 @@ class R {
     }
   }
 
-  resource get val R.$resource$get$0() -> int{
+  resource get val R.$resource$get$val() -> int{
     bb0 {
       %4 = ConstantLoad v
       %3 = self[%4];
@@ -351,7 +351,7 @@ main() -> nil|error{
   bb23 {
     r = %34;
     %37 = ConstantLoad val
-    %38 = r->[%37].get() -> bb24;
+    %38 = r->[%37].$resource$get$val() -> bb24;
   }
   bb24 {
     v = %38;
