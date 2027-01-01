@@ -1,0 +1,41 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 72
+    %2 = ConstantLoad 105
+    %3 = ConstantLoad 2
+    %4 = newArray [int:Unsigned8, int:Unsigned8, never...][%3]{%1, %2}
+    bytes = %4;
+    %6 = println(bytes) -> bb1;
+  }
+  bb1 {
+    %7 = ConstantLoad 255
+    %8 = ConstantLoad 10
+    %9 = ConstantLoad 2
+    %10 = newArray [int:Unsigned8, int:Unsigned8, never...][%9]{%7, %8}
+    lower = %10;
+    %12 = println(lower) -> bb2;
+  }
+  bb2 {
+    %13 = ConstantLoad 72
+    %14 = ConstantLoad 105
+    %15 = ConstantLoad 10
+    %16 = ConstantLoad 3
+    %17 = newArray [int:Unsigned8, int:Unsigned8, int:Unsigned8, never...][%16]{%13, %14, %15}
+    spaced = %17;
+    %19 = println(spaced) -> bb3;
+  }
+  bb3 {
+    %20 = ConstantLoad 0
+    %21 = newArray [never...][%20]{}
+    empty = %21;
+    %23 = length(empty) -> bb4;
+  }
+  bb4 {
+    %24 = %23;
+    %25 = println(%24) -> bb5;
+  }
+  bb5 {
+    return;
+  }
+}

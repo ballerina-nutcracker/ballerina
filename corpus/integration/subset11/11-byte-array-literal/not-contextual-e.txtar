@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [171, never...], got [int:Unsigned8, never...]
+  --> not-contextual-e.bal:20:15
+   |
+20 |     [171] x = base16 `AB`; // @error outside a readonly context the static type is byte[1]
+   |               ^^^^^^^^^^^

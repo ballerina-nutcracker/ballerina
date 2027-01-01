@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [171, never...], got [int:Unsigned8, never...]
+  --> const-singleton-e.bal:21:17
+   |
+21 | const [171] C = base16 `AB`; // @error byte[1] is not a subtype of [171]
+   |                 ^^^^^^^^^^^
