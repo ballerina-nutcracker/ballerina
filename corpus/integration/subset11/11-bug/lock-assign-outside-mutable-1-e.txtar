@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: access of mutable variable
+  --> lock-assign-outside-mutable-1-e.bal:23:13
+   |
+23 |         x = arr; // @error the right-hand side is not isolated
+   |             ^^^
