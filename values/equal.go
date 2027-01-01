@@ -28,7 +28,7 @@ type refPair struct {
 	a, b unsafe.Pointer
 }
 
-// DeepEquals implements DeepEquals abstract operation [https://ballerina.io/spec/lang/master/#DeepEquals].
+// DeepEquals implements DeepEquals abstract operation [https://ballerina.io/spec/lang/2024R1/#DeepEquals].
 //
 //shallow:allow public equality entry point keeps cycle-detection state private
 func DeepEquals(v1, v2 BalValue) bool {
