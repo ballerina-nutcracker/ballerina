@@ -106,6 +106,7 @@
 - [Field access expression](https://ballerina.io/spec/lang/master/#section_6.10)
 - [Optional field access expression](https://ballerina.io/spec/lang/master/#optional-field-access-expr)
 - [Member access expression](https://ballerina.io/spec/lang/master/#member-access-expr)
+  - For ordinary member reads of lists, mappings, strings and XML, instructions that compute the key run before the receiver. If the key is a direct variable operand, the load reads its value after the receiver has been evaluated ([#1634](https://github.com/ballerina-nutcracker/ballerina/issues/1634))
 - [Unary logical expression](https://ballerina.io/spec/lang/master/#unary-logical-expr)
 - [Nil lifted expression](https://ballerina.io/spec/lang/master/#nil-lifted-expr)
 - [Relational expression](https://ballerina.io/spec/lang/master/#relational-expr)

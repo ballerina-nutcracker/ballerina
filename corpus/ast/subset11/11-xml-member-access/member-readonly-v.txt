@@ -1,0 +1,28 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 17:1 19:2) item (position 17:17 17:21) (
+    (variable (position 17:22 17:58) receiver (position 17:50 17:58) (type
+      (intersection-type (position 17:22 17:49)
+        (constrained-type (position 17:22 17:38)
+          (builtin-ref-type (position 17:22 17:38) xml)
+          (user-defined-type (position 17:26 17:37) xml (position 17:26 17:29) Element (position 17:30 17:37)))
+        (value-type (position 17:41 17:49) readonly))))
+    (variable (position 17:60 17:67) key (position 17:64 17:67) (type
+      (value-type (position 17:60 17:63) int)))) (
+    (return-type-desc (position 17:77 17:112)
+      (union-type (position 17:77 17:112)
+        (intersection-type (position 17:78 17:100)
+          (user-defined-type (position 17:78 17:89) xml (position 17:78 17:81) Element (position 17:82 17:89))
+          (value-type (position 17:92 17:100) readonly))
+        (constrained-type (position 17:102 17:112)
+          (builtin-ref-type (position 17:102 17:112) xml)
+          (value-type (position 17:106 17:111) never)))))
+    (block-function-body (position 17:113 19:2)
+      (return (position 18:5 18:26)
+        (index-based-access (position 18:12 18:25)
+          (simple-var-ref (position 18:12 18:20) receiver (position 18:12 18:20))
+          (simple-var-ref (position 18:21 18:24) key (position 18:21 18:24))))))
+  (function (position 21:1 22:2) main (position 21:17 21:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 21:24 22:2))))

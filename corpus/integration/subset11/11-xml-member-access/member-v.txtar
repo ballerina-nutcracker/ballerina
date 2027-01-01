@@ -1,0 +1,11 @@
+-- stdout --
+true
+<b/>
+text
+<!--note-->
+<?p data?>
+<a/>
+0
+0
+0
+-- stderr --

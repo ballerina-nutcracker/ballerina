@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got [never, int, never...]
+  --> member-uninhabited-key-e.bal:22:18
+   |
+22 |     _ = receiver[stop(), 0]; // @error
+   |                  ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got [never, never...]
+  --> member-uninhabited-key-e.bal:26:18
+   |
+26 |     _ = receiver[[stop()]]; // @error
+   |                  ^^^^^^^^
