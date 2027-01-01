@@ -1,0 +1,48 @@
+(boom
+  (bb0 () ()
+    (panic (position 18:5 18:31)
+      (error-constructor-expr (position 18:11 18:30) (
+        (literal (position 18:17 18:29) b panicked))))
+  )
+)
+(main
+  (bb0 () ()
+    (named-worker (position 24:9 26:10) a (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:18 26:10)
+        (expression-stmt (position 25:13 25:21)
+          (worker-sync-send-action (position 25:13 25:20) b
+            (literal (position 25:13 25:14) 1)))))
+    (named-worker (position 27:9 30:10) b (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 27:18 30:10)
+        (expression-stmt (position 28:13 28:20)
+          (invocation (position 28:13 28:19) boom (position 28:13 28:17) ()))
+        (var-def (position 29:13 29:26)
+          (variable (position 29:13 29:26) _ (position 29:17 29:18) (type
+            (value-type (position 29:13 29:16) int)) (expr
+            (worker-receive-action (position 29:21 29:25) a))))))
+    (expression-stmt (position 32:5 32:12)
+      (single-wait-action (position 32:5 32:11)
+        (simple-var-ref (position 32:10 32:11) a (position 32:10 32:11))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (expression-stmt (position 25:13 25:21)
+      (worker-sync-send-action (position 25:13 25:20) b
+        (literal (position 25:13 25:14) 1)))
+  )
+)
+(worker b
+  (bb0 () ()
+    (expression-stmt (position 28:13 28:20)
+      (invocation (position 28:13 28:19) boom (position 28:13 28:17) ()))
+    (var-def (position 29:13 29:26)
+      (variable (position 29:13 29:26) _ (position 29:17 29:18) (type
+        (value-type (position 29:13 29:16) int)) (expr
+        (worker-receive-action (position 29:21 29:25) a))))
+  )
+)

@@ -1,0 +1,132 @@
+(inMessagingDefaultWorker
+  (bb0 () (bb1 bb2)
+    (named-worker (position 39:5 41:6) other (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 39:18 41:6)
+        (expression-stmt (position 40:9 40:23)
+          (worker-async-send-action (position 40:9 40:22) function
+            (literal (position 40:9 40:10) 1)))))
+    (var-def (position 42:5 42:22)
+      (variable (position 42:5 42:22) v (position 42:9 42:10) (type
+        (value-type (position 42:5 42:8) int)) (expr
+        (worker-receive-action (position 42:13 42:21) other))))
+    (named-worker (position 44:9 46:10) a (
+      (return-type-desc (position 44:26 44:29)
+        (value-type (position 44:26 44:29) int)))
+      (block-function-body (position 44:30 46:10)
+        (return (position 45:13 45:26)
+          (binary-expr (position 45:20 45:25) +
+            (simple-var-ref (position 45:20 45:21) v (position 45:20 45:21))
+            (literal (position 45:24 45:25) 1)))))
+    (simple-var-ref (position 48:8 48:12) flag (position 48:8 48:12))
+  )
+  (bb1 (bb0) ()
+    (return (position 49:9 49:23)
+      (single-wait-action (position 49:16 49:22)
+        (simple-var-ref (position 49:21 49:22) a (position 49:21 49:22))))
+  )
+  (bb2 (bb0) ()
+    (return (position 51:5 51:14)
+      (literal (position 51:12 51:13) 0))
+  )
+)
+(inMessagingNamedWorker
+  (bb0 () ()
+    (named-worker (position 22:5 33:6) host (
+      (return-type-desc (position 22:25 22:28)
+        (value-type (position 22:25 22:28) int)))
+      (block-function-body (position 22:29 33:6)
+        (var-def (position 23:9 23:29)
+          (variable (position 23:9 23:29) v (position 23:13 23:14) (type
+            (value-type (position 23:9 23:12) int)) (expr
+            (worker-receive-action (position 23:17 23:28) function))))
+        (fork (position 24:9 28:10)
+          (named-worker (position 25:13 27:14) a (
+            (return-type-desc (position 25:30 25:33)
+              (value-type (position 25:30 25:33) int)))
+            (block-function-body (position 25:34 27:14)
+              (return (position 26:17 26:26)
+                (simple-var-ref (position 26:24 26:25) v (position 26:24 26:25))))))
+        (if (position 29:9 31:10)
+          (simple-var-ref (position 29:12 29:16) flag (position 29:12 29:16))
+          (block-stmt (position 29:17 31:10)
+            (return (position 30:13 30:27)
+              (single-wait-action (position 30:20 30:26)
+                (simple-var-ref (position 30:25 30:26) a (position 30:25 30:26))))) ())
+        (block-stmt (position 32:9 33:6)
+          (return (position 32:9 32:18)
+            (literal (position 32:16 32:17) 0)))))
+    (expression-stmt (position 34:5 34:15)
+      (worker-async-send-action (position 34:5 34:14) host
+        (literal (position 34:5 34:6) 5)))
+    (return (position 35:5 35:22)
+      (single-wait-action (position 35:12 35:21)
+        (simple-var-ref (position 35:17 35:21) host (position 35:17 35:21))))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 55:5 55:46)
+      (invocation (position 55:5 55:45) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (invocation (position 55:16 55:44) inMessagingNamedWorker (position 55:16 55:38) (
+          (literal (position 55:39 55:43) true))))))
+    (expression-stmt (position 56:5 56:47)
+      (invocation (position 56:5 56:46) io (position 56:5 56:7) println (position 56:8 56:15) (
+        (invocation (position 56:16 56:45) inMessagingNamedWorker (position 56:16 56:38) (
+          (literal (position 56:39 56:44) false))))))
+    (expression-stmt (position 57:5 57:48)
+      (invocation (position 57:5 57:47) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (invocation (position 57:16 57:46) inMessagingDefaultWorker (position 57:16 57:40) (
+          (literal (position 57:41 57:45) true))))))
+    (expression-stmt (position 58:5 58:49)
+      (invocation (position 58:5 58:48) io (position 58:5 58:7) println (position 58:8 58:15) (
+        (invocation (position 58:16 58:47) inMessagingDefaultWorker (position 58:16 58:40) (
+          (literal (position 58:41 58:46) false))))))
+  )
+)
+(worker a
+  (bb0 () ()
+    (return (position 26:17 26:26)
+      (simple-var-ref (position 26:24 26:25) v (position 26:24 26:25)))
+  )
+)
+(worker a
+  (bb0 () ()
+    (return (position 45:13 45:26)
+      (binary-expr (position 45:20 45:25) +
+        (simple-var-ref (position 45:20 45:21) v (position 45:20 45:21))
+        (literal (position 45:24 45:25) 1)))
+  )
+)
+(worker host
+  (bb0 () (bb1 bb2)
+    (var-def (position 23:9 23:29)
+      (variable (position 23:9 23:29) v (position 23:13 23:14) (type
+        (value-type (position 23:9 23:12) int)) (expr
+        (worker-receive-action (position 23:17 23:28) function))))
+    (named-worker (position 25:13 27:14) a (
+      (return-type-desc (position 25:30 25:33)
+        (value-type (position 25:30 25:33) int)))
+      (block-function-body (position 25:34 27:14)
+        (return (position 26:17 26:26)
+          (simple-var-ref (position 26:24 26:25) v (position 26:24 26:25)))))
+    (simple-var-ref (position 29:12 29:16) flag (position 29:12 29:16))
+  )
+  (bb1 (bb0) ()
+    (return (position 30:13 30:27)
+      (single-wait-action (position 30:20 30:26)
+        (simple-var-ref (position 30:25 30:26) a (position 30:25 30:26))))
+  )
+  (bb2 (bb0) ()
+    (return (position 32:9 32:18)
+      (literal (position 32:16 32:17) 0))
+  )
+)
+(worker other
+  (bb0 () ()
+    (expression-stmt (position 40:9 40:23)
+      (worker-async-send-action (position 40:9 40:22) function
+        (literal (position 40:9 40:10) 1)))
+  )
+)

@@ -1,0 +1,36 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (function (position 17:1 19:2) boom (position 17:10 17:14) () (
+    (return-type-desc (position 17:25 17:28)
+      (value-type (position 17:25 17:28) int)))
+    (block-function-body (position 17:29 19:2)
+      (panic (position 18:5 18:31)
+        (error-constructor-expr (position 18:11 18:30) (
+          (literal (position 18:17 18:29) a panicked))))))
+  (function (position 22:1 33:2) main (position 22:17 22:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 22:24 33:2)
+      (fork (position 23:5 31:6)
+        (named-worker (position 24:9 27:10) a (
+          (return-type-desc (position <built-in>)
+            (value-type (position <built-in>) null)))
+          (block-function-body (position 24:18 27:10)
+            (var-def (position 25:13 25:28)
+              (variable (position 25:13 25:28) x (position 25:17 25:18) (type
+                (value-type (position 25:13 25:16) int)) (expr
+                (invocation (position 25:21 25:27) boom (position 25:21 25:25) ()))))
+            (expression-stmt (position 26:13 26:20)
+              (worker-async-send-action (position 26:13 26:19) b
+                (simple-var-ref (position 26:13 26:14) x (position 26:13 26:14))))))
+        (named-worker (position 28:9 30:10) b (
+          (return-type-desc (position 28:26 28:29)
+            (value-type (position 28:26 28:29) int)))
+          (block-function-body (position 28:30 30:10)
+            (return (position 29:13 29:25)
+              (worker-receive-action (position 29:20 29:24) a)))))
+      (var-def (position 32:5 32:20)
+        (variable (position 32:5 32:20) _ (position 32:9 32:10) (type
+          (value-type (position 32:5 32:8) int)) (expr
+          (single-wait-action (position 32:13 32:19)
+            (simple-var-ref (position 32:18 32:19) b (position 32:18 32:19)))))))))

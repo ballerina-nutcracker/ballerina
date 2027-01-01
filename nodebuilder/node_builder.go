@@ -42,6 +42,9 @@ type nodeBuilder struct {
 	unit                 *cst.Unit
 	// withMinutiae selects node ranges that include the surrounding minutiae.
 	withMinutiae bool
+	// forkCount is the number of forks built so far in the function body
+	// being built.
+	forkCount int
 }
 
 // rangeOf returns the range a node's position covers.
@@ -3298,11 +3301,19 @@ func (n *nodeBuilder) transformLockStatement(lockStatementNode cst.Node) (*ast.B
 }
 
 func (n *nodeBuilder) transformForkStatement(forkStatementNode cst.Node) (ast.StatementNode, bool) {
-	if !n.expectNode(forkStatementNode) {
+	if !n.expectNode(forkStatementNode) || !n.expectToken(cst.GetForkStatementForkKeyword(n.unit, forkStatementNode)) ||
+		!n.expectToken(cst.GetForkStatementOpenBraceToken(n.unit, forkStatementNode)) {
 		return nil, false
 	}
-	n.unimplemented("fork statements are not supported", forkStatementNode)
-	return nil, false
+	namePrefix := "fork" + strconv.Itoa(n.forkCount)
+	n.forkCount++
+	workers, ok := n.generateNamedWorkerDeclarations(cst.GetForkStatementNamedWorkerDeclarations(n.unit, forkStatementNode))
+	if !ok || !n.expectToken(cst.GetForkStatementCloseBraceToken(n.unit, forkStatementNode)) {
+		return nil, false
+	}
+	fork := &ast.BLangFork{Region: &ast.WorkerRegion{Workers: workers, NamePrefix: namePrefix}}
+	fork.SetPosition(n.getPosition(forkStatementNode))
+	return fork, true
 }
 
 func (n *nodeBuilder) transformForEachStatement(forEachStatementNode cst.Node) (*ast.BLangForeach, bool) {
@@ -3487,12 +3498,15 @@ func (n *nodeBuilder) transformFunctionBodyBlock(functionBodyBlockNode cst.Node)
 	if !n.expectNode(functionBodyBlockNode) || !n.expectToken(cst.GetFunctionBodyBlockOpenBraceToken(n.unit, functionBodyBlockNode)) {
 		return nil, false
 	}
+	enclosingForkCount := n.forkCount
+	n.forkCount = 0
+	defer func() { n.forkCount = enclosingForkCount }()
 	bLFuncBody := &ast.BLangBlockFunctionBody{}
 	if namedWorkerDeclarator := cst.GetFunctionBodyBlockNamedWorkerDeclarator(n.unit, functionBodyBlockNode); namedWorkerDeclarator.IsPresent() {
 		if !n.expectNode(namedWorkerDeclarator) {
 			return nil, false
 		}
-		workers, ok := n.generateNamedWorkerDeclarations(namedWorkerDeclarator)
+		workers, ok := n.generateNamedWorkerDeclarations(cst.GetNamedWorkerDeclaratorNamedWorkerDeclarations(n.unit, namedWorkerDeclarator))
 		if !ok {
 			return nil, false
 		}
@@ -3505,22 +3519,40 @@ func (n *nodeBuilder) transformFunctionBodyBlock(functionBodyBlockNode cst.Node)
 				bLFuncBody.InitStmts = append(bLFuncBody.InitStmts, n.transformStatement(stmt))
 			}
 		}
-		bLFuncBody.Workers = workers
+		if len(workers) > 0 {
+			bLFuncBody.Region = &ast.WorkerRegion{Workers: workers}
+		}
 	}
 	statements := []ast.StatementNode{}
 	n.generateAndAddBLangStatements(cst.GetFunctionBodyBlockStatements(n.unit, functionBodyBlockNode), &statements, 0, functionBodyBlockNode)
 	if !n.expectToken(cst.GetFunctionBodyBlockCloseBraceToken(n.unit, functionBodyBlockNode)) || !n.expectOptionalToken(cst.GetFunctionBodyBlockSemicolonToken(n.unit, functionBodyBlockNode)) {
 		return nil, false
 	}
-	bLFuncBody.Stmts = statements
 	bLFuncBody.SetPosition(n.getPosition(functionBodyBlockNode))
+	if bLFuncBody.Region == nil {
+		bLFuncBody.Stmts = statements
+	} else {
+		bLFuncBody.Region.DefaultWorker = newDefaultWorker(statements, bLFuncBody.GetPosition())
+	}
 	return bLFuncBody, true
 }
 
+// newDefaultWorker builds the default worker of a body with named workers. It
+// spans its statements and the body's closing brace, where it terminates.
+func newDefaultWorker(stmts []ast.StatementNode, bodyPos diagnostics.Location) *ast.BLangDefaultWorker {
+	worker := &ast.BLangDefaultWorker{Stmts: stmts}
+	end := diagnostics.EndLocation(bodyPos)
+	if len(stmts) == 0 {
+		worker.SetPosition(end)
+	} else {
+		worker.SetPosition(diagnostics.SpanLocations(stmts[0].GetPosition(), end))
+	}
+	return worker
+}
+
 func (n *nodeBuilder) generateNamedWorkerDeclarations(
-	namedWorkerDeclarator cst.Node,
+	declarations cst.Node,
 ) ([]*ast.BLangNamedWorkerDeclaration, bool) {
-	declarations := cst.GetNamedWorkerDeclaratorNamedWorkerDeclarations(n.unit, namedWorkerDeclarator)
 	workers := make([]*ast.BLangNamedWorkerDeclaration, 0, n.unit.Len(declarations))
 	for declaration := range n.unit.Elements(declarations) {
 		worker, ok := n.transformNamedWorkerDeclaration(declaration)

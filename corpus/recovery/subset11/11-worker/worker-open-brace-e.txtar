@@ -1,0 +1,98 @@
+-- worker-open-brace-e.bal --
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+// A missing brace of a worker body or of a fork is reported, and the worker
+// is still analysed.
+function forkWorkerOpenBrace() {
+    fork {
+        worker w
+            int x = 1; // @error missing open brace // @warn unused variable
+        }
+    }
+}
+
+function bodyWorkerOpenBrace() {
+    worker w
+        int x = 1; // @error missing open brace // @warn unused variable
+    }
+}
+
+function forkOpenBrace() {
+    fork
+        worker w { // @error missing open brace of the fork
+            int x = 1; // @warn unused variable
+        }
+    }
+}
+-- ast --
+(package (position unknown)
+  (function (position 1:1 26:1) forkWorkerOpenBrace (position 19:10 19:29) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 19:32 26:1)
+      (fork (position 20:1 25:1)
+        (named-worker (position 21:1 24:1) w (
+          (return-type-desc (position <built-in>)
+            (value-type (position <built-in>) null)))
+          (block-function-body (position 22:1 24:1)
+            (var-def (position 22:1 23:1)
+              (variable (position 22:1 23:1) x (position 22:17 22:19) (type
+                (value-type (position 22:1 22:17) int)) (expr
+                (literal (position 22:21 22:22) 1)))))))))
+  (function (position 26:1 32:1) bodyWorkerOpenBrace (position 27:10 27:29) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 27:32 32:1)
+      (named-worker (position 28:1 31:1) w (
+        (return-type-desc (position <built-in>)
+          (value-type (position <built-in>) null)))
+        (block-function-body (position 29:1 31:1)
+          (var-def (position 29:1 30:1)
+            (variable (position 29:1 30:1) x (position 29:13 29:15) (type
+              (value-type (position 29:1 29:13) int)) (expr
+              (literal (position 29:17 29:18) 1))))))))
+  (function (position 32:1 40:1) forkOpenBrace (position 33:10 33:23) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 33:26 40:1)
+      (fork (position 34:1 39:1)
+        (named-worker (position 35:1 38:1) w (
+          (return-type-desc (position <built-in>)
+            (value-type (position <built-in>) null)))
+          (block-function-body (position 35:18 38:1)
+            (var-def (position 36:1 37:1)
+              (variable (position 36:1 37:1) x (position 36:17 36:19) (type
+                (value-type (position 36:1 36:17) int)) (expr
+                (literal (position 36:21 36:22) 1))))))))))
+-- stderr --
+error[SYNTAX_ERROR]: missing open brace token
+  --> worker-open-brace-e.bal:22:1
+   |
+22 |             int x = 1; // @error missing open brace // @warn unused variable
+   |
+
+error[SYNTAX_ERROR]: missing open brace token
+  --> worker-open-brace-e.bal:29:1
+   |
+29 |         int x = 1; // @error missing open brace // @warn unused variable
+   |
+
+error[SYNTAX_ERROR]: missing open brace token
+  --> worker-open-brace-e.bal:35:1
+   |
+35 |         worker w { // @error missing open brace of the fork
+   |

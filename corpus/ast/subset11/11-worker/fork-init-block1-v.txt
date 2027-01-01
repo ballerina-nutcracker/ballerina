@@ -1,0 +1,54 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (function (position 22:1 37:2) nestedInitFork (position 22:10 22:24) (
+    (variable (position 22:25 22:37) flag (position 22:33 22:37) (type
+      (value-type (position 22:25 22:32) boolean)))) (
+    (return-type-desc (position 22:47 22:50)
+      (value-type (position 22:47 22:50) int)))
+    (block-function-body (position 22:51 37:2)
+      (var-def (position 23:5 23:17)
+        (variable (position 23:5 23:17) sum (position 23:9 23:12) (type
+          (value-type (position 23:5 23:8) int)) (expr
+          (literal (position 23:15 23:16) 0))))
+      (if (position 24:5 31:6)
+        (simple-var-ref (position 24:8 24:12) flag (position 24:8 24:12))
+        (block-stmt (position 24:13 31:6)
+          (fork (position 25:9 29:10)
+            (named-worker (position 26:13 28:14) w (
+              (return-type-desc (position 26:30 26:33)
+                (value-type (position 26:30 26:33) int)))
+              (block-function-body (position 26:34 28:14)
+                (return (position 27:17 27:26)
+                  (literal (position 27:24 27:25) 1)))))
+          (compound-assignment (position 30:9 30:23) +
+            (simple-var-ref (position 30:9 30:12) sum (position 30:9 30:12))
+            (single-wait-action (position 30:16 30:22)
+              (simple-var-ref (position 30:21 30:22) w (position 30:21 30:22))))) ())
+      (named-worker (position 32:5 34:6) w (
+        (return-type-desc (position 32:22 32:25)
+          (value-type (position 32:22 32:25) int)))
+        (block-function-body (position 32:26 34:6)
+          (return (position 33:9 33:19)
+            (literal (position 33:16 33:18) 10))))
+      (var-def (position 35:5 35:20)
+        (variable (position 35:5 35:20) r (position 35:9 35:10) (type
+          (value-type (position 35:5 35:8) int)) (expr
+          (single-wait-action (position 35:13 35:19)
+            (simple-var-ref (position 35:18 35:19) w (position 35:18 35:19))))))
+      (return (position 36:5 36:20)
+        (binary-expr (position 36:12 36:19) +
+          (simple-var-ref (position 36:12 36:15) sum (position 36:12 36:15))
+          (simple-var-ref (position 36:18 36:19) r (position 36:18 36:19))))))
+  (function (position 39:1 42:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 42:2)
+      (expression-stmt (position 40:5 40:38)
+        (invocation (position 40:5 40:37) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (invocation (position 40:16 40:36) nestedInitFork (position 40:16 40:30) (
+            (literal (position 40:31 40:35) true))))))
+      (expression-stmt (position 41:5 41:39)
+        (invocation (position 41:5 41:38) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:37) nestedInitFork (position 41:16 41:30) (
+            (literal (position 41:31 41:36) false)))))))))
