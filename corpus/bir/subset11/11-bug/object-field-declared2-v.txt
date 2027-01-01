@@ -1,0 +1,107 @@
+module $anon.. v 0.0.0;
+class StrTagged {
+  tag string
+  s int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad b
+      %3 = ConstantLoad tag
+      self[%3] = %2;
+      %4 = ConstantLoad 7
+      %5 = ConstantLoad s
+      self[%5] = %4;
+      return;
+    }
+  }
+}
+class MethodTagged {
+  tag string
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad c
+      %3 = ConstantLoad tag
+      self[%3] = %2;
+      return;
+    }
+  }
+
+  m() -> int{
+    bb0 {
+      %2 = ConstantLoad 5
+      %0 = %2;
+      return;
+    }
+  }
+}
+fromIntersection(object { public int tag }&object { public string tag }|object { public int s; public string tag }&object { public string tag }) -> int{
+  bb0 {
+    %3 = ConstantLoad s
+    %2 = x[%3];
+    %0 = %2;
+    return;
+  }
+}
+methodFromIntersection(object { public int tag }&object { public string tag }|object { public string tag }&object { public function m() returns int; public string tag }) -> int{
+  bb0 {
+    %2 = method_value x.m
+    g = %2;
+    %4 = g() -> bb1;
+  }
+  bb1 {
+    %0 = %4;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:StrTagged
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = fromIntersection(%3) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = println(%6) -> bb6;
+  }
+  bb6 {
+    %8 = newObject $anon/.:MethodTagged
+    %9 = %8.init() -> bb7;
+  }
+  bb7 {
+    %11 = %9 is nil
+    %11 ? bb8 : bb9;
+  }
+  bb8 {
+    %10 = %8;
+    GOTO bb10;
+  }
+  bb9 {
+    %10 = %9;
+    GOTO bb10;
+  }
+  bb10 {
+    %12 = methodFromIntersection(%10) -> bb11;
+  }
+  bb11 {
+    %13 = %12;
+    %14 = println(%13) -> bb12;
+  }
+  bb12 {
+    return;
+  }
+}
