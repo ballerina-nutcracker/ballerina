@@ -40,4 +40,4 @@
 ## Formatting and license headers
 
 - Follow the [formatting and linting workflow](DEVELOPING.md#linting-and-formatting).
-- Every Go and Ballerina source file must have the repository's Apache 2.0 license header; see [an existing source header](../../platform/pal/platform.go).
+- `make lint` checks license headers; [check_repo_policy.py](../../.github/scripts/check_repo_policy.py) defines the header and its exemptions.

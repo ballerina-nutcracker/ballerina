@@ -4,9 +4,10 @@
 from __future__ import annotations
 
 import argparse
+from itertools import chain
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import tempfile
@@ -47,6 +48,58 @@ STRICT = ("semtypes", "common", "decimal", "prettyprint", "runtime", "values")
 STRICT_NO_PANIC = ("decimal",)
 NO_PANIC = (*FRONTEND_MODULES, *CST, *STRICT_NO_PANIC)
 STRICT_AND_ABOVE = (*STRICT, *DATA, *FRONTEND_MODULES)
+TIERS = {
+    "strict": STRICT, "data": DATA, "frontend": FRONTEND, "semantics": SEMANTICS, "cst": CST,
+}
+
+
+def required_linters(module: str) -> frozenset[str]:
+    required = BASELINE
+    if module in SEMANTICS:
+        required |= {"gochecknoglobals"}
+    if module in CST:
+        required |= CST_EXTRA
+    if module in NO_PANIC:
+        required |= {"forbidigo"}
+    return required
+
+
+def workspace_modules(root: Path) -> list[str]:
+    result = subprocess.run(
+        ["go", "work", "edit", "-json", str(root / "go.work")],
+        text=True, capture_output=True, check=True,
+    )
+    return [str(PurePosixPath(use["DiskPath"])) for use in json.loads(result.stdout)["Use"]]
+
+
+def describe_tiers(root: Path) -> str:
+    """List each tier's required linters and modules, then the modules in no tier."""
+    lines = []
+    for tier, modules in TIERS.items():
+        common = frozenset.intersection(*map(required_linters, modules))
+        if tier == "strict":
+            linters = ", ".join(sorted(common))
+        else:
+            linters = " + ".join(("strict", *sorted(common - BASELINE)))
+        labels = []
+        for module in modules:
+            extra = sorted(required_linters(module) - common)
+            labels.append(f"{module} (+ {' + '.join(extra)})" if extra else module)
+        lines += [tier, f"  linters: {linters}", f"  modules: {', '.join(labels)}"]
+    assigned = set(chain.from_iterable(TIERS.values()))
+    root_config = []
+    own_config = []
+    for module in workspace_modules(root):
+        if module in assigned:
+            continue
+        has_own = module != "." and (root / module / ".golangci.yml").exists()
+        (own_config if has_own else root_config).append(module)
+    lines += ["no tier, root config", "  linters: see .golangci.yml",
+              f"  modules: {', '.join(root_config)}"]
+    if own_config:
+        lines += ["no tier, own config", "  linters: see each module's .golangci.yml",
+                  f"  modules: {', '.join(own_config)}"]
+    return "\n".join(lines)
 
 
 def run_json(arguments: list[str], cwd: Path, **kwargs) -> dict:
@@ -117,7 +170,7 @@ def check_configs(root: Path) -> list[str]:
     errors = []
     enabled_cache = {}
     probe_cache = {}
-    for module in (*STRICT_AND_ABOVE, *CST):
+    for module in chain.from_iterable(TIERS.values()):
         directory = root / module
         config = directory / ".golangci.yml"
         if config.is_symlink() and not config.exists():
@@ -130,13 +183,7 @@ def check_configs(root: Path) -> list[str]:
             if config not in enabled_cache:
                 report = run_json(["linters", "--json", "--config", str(config)], root)
                 enabled_cache[config] = {item["name"] for item in report["Enabled"]}
-            expected = BASELINE
-            if module in SEMANTICS:
-                expected = expected | {"gochecknoglobals"}
-            if module in CST:
-                expected = expected | CST_EXTRA
-            if module in NO_PANIC:
-                expected = expected | {"forbidigo"}
+            expected = required_linters(module)
             enabled = enabled_cache[config]
             missing = expected - enabled
             if missing:
@@ -159,20 +206,26 @@ def main() -> int:
                         help="print modules requiring the node-base visibility check")
     parser.add_argument("--strict-modules", action="store_true",
                         help="print modules requiring the function usage and shallow declaration checks")
+    parser.add_argument("--tiers", action="store_true",
+                        help="print each tier's required linters and workspace modules")
     args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
     if args.data_modules:
         print(" ".join(DATA))
         return 0
     if args.strict_modules:
         print(" ".join(STRICT_AND_ABOVE))
         return 0
-    errors = check_configs(Path(__file__).resolve().parents[2])
+    if args.tiers:
+        print(describe_tiers(root))
+        return 0
+    errors = check_configs(root)
     if errors:
         print("Lint config policy failed:", file=sys.stderr)
         for error in errors:
             print(f"  {error}", file=sys.stderr)
         return 1
-    print("Lint configs meet the strict, data, frontend, and semantics baselines.")
+    print(f"Lint configs meet the minimums of every tier: {', '.join(TIERS)}.")
     return 0
 
 

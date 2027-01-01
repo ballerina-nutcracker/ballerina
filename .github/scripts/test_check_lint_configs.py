@@ -3,6 +3,7 @@
 from pathlib import Path
 from io import StringIO
 import os
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -146,6 +147,44 @@ class SumTypeBaseExclusionTest(unittest.TestCase):
                 },
             )
             return report.get("Issues") or []
+
+
+class DescribeTiersTest(unittest.TestCase):
+    def test_real_workspace_modules_are_each_listed_once(self):
+        repository = Path(__file__).resolve().parents[2]
+        with patch("sys.argv", ["check_lint_configs.py", "--tiers"]), patch(
+            "sys.stdout", new_callable=StringIO
+        ) as output, patch.object(policy, "check_configs") as check:
+            self.assertEqual(policy.main(), 0)
+        check.assert_not_called()
+        tiers = {
+            name: (linters, modules.split(", "))
+            for name, linters, modules in re.findall(
+                r"^(\S.*)\n  linters: (.*)\n  modules: (.*)$", output.getvalue(), re.MULTILINE
+            )
+        }
+
+        listed = [
+            module.split(" (")[0] for _, modules in tiers.values() for module in modules
+        ]
+        workspace = re.findall(
+            r"^\t(?:\./)?(\S+)$", (repository / "go.work").read_text(encoding="utf-8"), re.MULTILINE
+        )
+        self.assertCountEqual(listed, workspace)
+
+        self.assertEqual(tiers["strict"][0], ", ".join(sorted(policy.BASELINE)))
+        self.assertIn("decimal (+ forbidigo)", tiers["strict"][1])
+        self.assertEqual(tiers["data"], ("strict", list(policy.DATA)))
+        self.assertEqual(tiers["frontend"], ("strict + forbidigo", list(policy.FRONTEND)))
+        self.assertEqual(
+            tiers["semantics"], ("strict + forbidigo + gochecknoglobals", ["semantics"])
+        )
+        self.assertEqual(
+            tiers["cst"], ("strict + forbidigo + gochecknoglobals + gosec", ["cst"])
+        )
+        fallback = tiers["no tier, root config"][1]
+        self.assertIn(".", fallback)
+        self.assertIn("cli", fallback)
 
 
 class CheckLintConfigsTest(unittest.TestCase):

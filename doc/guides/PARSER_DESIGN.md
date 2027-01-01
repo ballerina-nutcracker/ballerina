@@ -5,7 +5,7 @@ The parser builds a flat concrete syntax tree (package `cst`): one array of 16-b
 The design rests on three ideas:
 
 1. **Tokens are values.** The lexer returns a token as a fixed-size struct, and lookahead keeps tokens in a fixed ring inside the token reader. Lexing allocates nothing per token.
-2. **One post-order array is the only long-lived structure.** A node's children are written before the node, so nothing is moved or patched once written. The array contains no pointers, so the garbage collector never scans it.
+2. **One post-order array is the only long-lived structure.** A node's children are written before the node, so nothing is moved once written. Entries are overwritten in place only to position zero-width nodes and when the parser [changes its mind](#when-the-parser-changes-its-mind). The array contains no pointers, so the garbage collector never scans it.
 3. **Unfinished subtrees are held as transient values.** While the parser builds a subtree, it holds the roots of the finished parts as `build.TransientNode` values in its local variables. They are written to the array only when their parent is created.
 
 [The last section](#how-a-node-is-represented) covers how an entry encodes a node, and how a reader goes from a node to its children, text and position.
@@ -52,7 +52,7 @@ The parser reads tokens through `tokenReader` (`parser/tokenizer.go`):
 - `Read()` takes the oldest token parked in the ring, or lexes one directly when the ring is empty.
 - `Peek()` and `PeekN(n)` lex ahead and park the tokens in `tokens [20]build.TransientNode`, an array inside the reader. `PeekN(n)` with `n` of 20 or more is an internal error.
 
-A token is a 48-byte `TransientNode`. Its text and minutiae are offsets into the source, so buffering a token copies a value into the array and allocates nothing. A parked token was lexed in the lexer mode active when it was peeked. The parser therefore switches mode before peeking across a template or XML boundary. The XML and documentation sub-parsers each have their own `tokenReader`, created the first time the file needs it and reset between uses.
+A token is a 48-byte `TransientNode`. Its text and minutiae are offsets into the source, so buffering a token copies a value into the array and allocates nothing. A parked token was lexed in the lexer mode active when it was peeked. The lexer itself switches mode at a template's backticks and interpolations. Where only the parser knows the mode (import declarations, `natural` expression prompts and regexp templates), it switches before peeking at the content. The XML and documentation sub-parsers each have their own `tokenReader`, created the first time the file needs it and reset between uses.
 
 Measured by lexing three corpus inputs (`corpus/bal/subset8/08-nested/bdd1-v.bal`, and `lang-xml-api-v.bal` and `xml-step-expression-v.bal` in `corpus/bal/subset10/10-xml-navigation`) through a `tokenReader` (`PeekN(2)`, then `Read()`, until end of file):
 
@@ -74,7 +74,7 @@ The builder appends entries in the order the parser creates nodes. When the pars
 
 The parent itself is written when *its* parent is created, and the root when `Finish` is called. This gives three invariants:
 
-- every child precedes its parent, and the root is the last entry;
+- every child precedes its parent, except where `Replace` overwrote an entry with a node built later ([below](#when-the-parser-changes-its-mind)), and the root is always the last entry;
 - the present children of a node, and the elements of a list, are adjacent;
 - a subtree is not one contiguous range. Its children are adjacent, but their own subtrees were written earlier, wherever the parser happened to be.
 
@@ -150,7 +150,7 @@ The parser was ported from the Java parser, which rewrites nodes it has already 
 
 - **Reading back.** Builder getters such as `b.builder.BinaryExpressionLhsExpr(x)` rebuild a `TransientNode` from a stored entry. The value remembers which entry it came from until it is modified.
 - **Editing a held value.** `AddDiagnostic`, `Rekind`, `WithoutDiagnostics` and the like change only the value in hand. Nothing in the array moves.
-- **Editing a stored descendant.** `Replace`, and attaching skipped tokens to a stored node, overwrite one stored descendant. They then recompute the ranges and flags of every entry above it.
+- **Editing a stored descendant.** `Replace`, and attaching skipped tokens to a stored node, overwrite one stored descendant. They then recompute the ranges and flags of every entry above it. A replacement node takes over the index of the entry it overwrites, so its own children can come after it in the array.
 - **Abandoned work.** When the parser builds a node and then converts it into another, the old entries stay in the array, unreachable from the root. On `corpus/bal` that is 1.6% of entries (11,642 of 726,663).
 
 ## How a node is represented
@@ -190,14 +190,14 @@ Every range is an absolute byte offset into the file's source, which a `Unit` ho
 
 The old tree stored widths in its internal nodes. Every facade node the node builder created carried a parent pointer, an absolute position, a line range, a text range and a text range with minutiae. Absolute offsets also fixed two position bugs in the old tree. One was after an XML attribute value (`corpus/bal/subset11/11-bug/xml-attr-quote-position-e.bal`). The other was after a construct of 64 KB or more (`large-file-position-e.bal` in the same directory).
 
-The range with minutiae is not stored for nodes. `Unit.TextRangeWithMinutiae(n)` takes it from the first and last tokens of `n` that are not zero-width, using their packed widths. A zero-width node takes its offset from its neighbours when its parent is created.
+The range with minutiae is not stored for nodes. `Unit.TextRangeWithMinutiae(n)` takes it from the first and last tokens of `n` that are not zero-width, using their packed widths. A zero-width node takes its offset from its neighbours when its parent is created. If the parent is zero-width too, both are positioned later, with the parent.
 
 ### Where the rest of a token lives
 
 | What | Where it is kept |
 | --- | --- |
 | Text | Not copied. `Unit.Text` slices the source string. Keywords, punctuation and missing tokens return their kind's fixed text. |
-| Whitespace and comments (minutiae) | Not stored as objects. A token entry keeps only the widths of its leading and trailing minutiae; the bytes are the source around the token. `Unit.SourceText(root)` gives the file back byte for byte. |
+| Whitespace and comments (minutiae) | Not stored as objects. A token entry keeps only the widths of its leading and trailing minutiae; the bytes are the source around the token. `Unit.SourceText(root)` gives a file without syntax errors back byte for byte. After error recovery it can differ, for example because a missing token contributes its kind's fixed text. |
 | Very wide minutiae | A width that does not fit its packed field (more than 1,048,575 bytes leading or 4,095 trailing) sets bit 1 and goes into a map created only when the first such token appears. On `corpus/bal` no token needs it. |
 | Diagnostics | A table, with a map from entry index to a run of it. Bits 12 and 13 answer "is there anything here?" without reading the map. |
 | Skipped tokens | Tokens dropped during error recovery become records in a table, keyed by the token they were attached to. |
@@ -217,7 +217,7 @@ type Node struct {
 }
 ```
 
-A `Node` is opaque and meaningful only together with its `*Unit`. Every read goes through the unit, for example `cst.GetIfElseStatementCondition(u, n)` or `u.Text(token)`. The handle copies the three fields child access needs. Reading several children of one node therefore loads the child entries, not the parent's entry again. The zero `Node` is an absent child (`IsPresent()` is false). Reads never allocate; `cst/read_alloc_test.go` checks every read method, generated accessor and iterator.
+A `Node` is opaque and meaningful only together with its `*Unit`. Every read goes through the unit, for example `cst.GetIfElseStatementCondition(u, n)` or `u.Text(token)`. The handle copies the three fields child access needs. Reading several children of one node therefore loads the child entries, not the parent's entry again. The zero `Node` is an absent child (`IsPresent()` is false). Reads never allocate, except `Unit.SourceText`, which builds a string. `cst/read_alloc_test.go` checks the read methods, the iterators and a sample of the generated accessors, which all go through `Unit.child`.
 
 ### Finding a child
 
@@ -229,7 +229,7 @@ func (u *Unit) child(n Node, i int) Node {
 	if n.bits&bit == 0 {
 		return Node{} // absent: costs no entry
 	}
-	return u.node(n.a + slotCount(n.bits&(bit-1))) // bits.OnesCount16
+	return u.node(n.a + raw.SlotCount(n.bits&(bit-1))) // bits.OnesCount16
 }
 ```
 
