@@ -211,11 +211,6 @@ func (l *List) stringify(visited map[uintptr]bool, format func(BalValue, map[uin
 	if visited[ptr] {
 		return "[...]"
 	}
-	if l.Len() > 0 {
-		if inner, ok := l.Get(0).(*List); ok && inner == l {
-			return "[...]"
-		}
-	}
 	visited[ptr] = true
 	defer delete(visited, ptr)
 	var b strings.Builder

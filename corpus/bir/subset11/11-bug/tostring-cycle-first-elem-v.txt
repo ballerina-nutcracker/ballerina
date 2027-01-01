@@ -1,0 +1,53 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 0
+    %2 = newArray [anydata...][%1]{}
+    x = %2;
+    %4 = push(x,x) -> bb1;
+  }
+  bb1 {
+    %5 = ConstantLoad 5
+    %6 = %5;
+    %7 = push(x,%6) -> bb2;
+  }
+  bb2 {
+    %8 = ConstantLoad tail
+    %9 = push(x,%8) -> bb3;
+  }
+  bb3 {
+    %10 = length(x) -> bb4;
+  }
+  bb4 {
+    %11 = %10;
+    %12 = println(%11) -> bb5;
+  }
+  bb5 {
+    %13 = toBalString(x) -> bb6;
+  }
+  bb6 {
+    %14 = println(%13) -> bb7;
+  }
+  bb7 {
+    %15 = toString(x) -> bb8;
+  }
+  bb8 {
+    %16 = println(%15) -> bb9;
+  }
+  bb9 {
+    %17 = ConstantLoad 1
+    %18 = ConstantLoad 1
+    %19 = newArray [anydata...][%18]{%17}
+    child = %19;
+    %21 = ConstantLoad 2
+    %22 = newArray [anydata...][%21]{child, child}
+    shared = %22;
+    %24 = toBalString(shared) -> bb10;
+  }
+  bb10 {
+    %25 = println(%24) -> bb11;
+  }
+  bb11 {
+    return;
+  }
+}

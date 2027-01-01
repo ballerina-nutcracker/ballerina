@@ -26,7 +26,7 @@ float:Infinity
 {"a":"STRING","b":12,"c":12.4,"d":true,"e":{"x":"x","y":()}}
 ["TOM",10,90.12d,float:NaN]
 [1,2,[...]]
-[...]
+[[...]]
 {"self":{...}}
 function $anon/tobalstring-v:$anonFunc$_0
 object
