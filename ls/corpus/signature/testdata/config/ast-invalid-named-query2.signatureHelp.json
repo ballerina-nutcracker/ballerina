@@ -8,7 +8,7 @@
     {
       "signatures": [
         {
-          "label": "pick(count, title)",
+          "label": "pick(count, string title)",
           "parameters": [
             {
               "label": [
@@ -23,11 +23,11 @@
             {
               "label": [
                 12,
-                17
+                24
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**title**"
+                "value": "**Parameter**  \n**`string` title**"
               }
             }
           ]

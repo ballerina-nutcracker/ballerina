@@ -18,3 +18,6 @@ function unresolved(Missing count, string title) { _ = count; _ = title; }
 public function main() {
     unresolved(1, "x");
 }
+
+class Duplicate {}
+class Duplicate {}

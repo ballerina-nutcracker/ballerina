@@ -24,10 +24,9 @@ import (
 )
 
 var functionDefinitionHandler = handler{
-	syntaxOnly: true,
-	name:       "function-definition",
-	match:      matchFunctionDefinition,
-	build:      buildFunctionDefinition,
+	name:  "function-definition",
+	match: matchFunctionDefinition,
+	build: buildFunctionDefinition,
 }
 
 func matchFunctionDefinition(c *cursor) (any, bool) {

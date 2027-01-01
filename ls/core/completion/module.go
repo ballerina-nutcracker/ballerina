@@ -23,10 +23,9 @@ import (
 )
 
 var moduleHandler = handler{
-	syntaxOnly: true,
-	name:       "module",
-	match:      matchModule,
-	build:      buildModule,
+	name:  "module",
+	match: matchModule,
+	build: buildModule,
 }
 
 func matchModule(c *cursor) (any, bool) {

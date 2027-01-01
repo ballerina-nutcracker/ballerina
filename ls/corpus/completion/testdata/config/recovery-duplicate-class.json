@@ -1,0 +1,54 @@
+{
+  "source": "source/recovery-duplicate-class.bal",
+  "position": {
+    "line": 21,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "Repeated",
+      "kind": 7,
+      "insertText": "Repeated"
+    },
+    {
+      "label": "check",
+      "kind": 14,
+      "insertText": "check"
+    },
+    {
+      "label": "helper",
+      "kind": 3,
+      "insertText": "helper"
+    },
+    {
+      "label": "if",
+      "kind": 14,
+      "insertText": "if"
+    },
+    {
+      "label": "local",
+      "kind": 6,
+      "insertText": "local"
+    },
+    {
+      "label": "main",
+      "kind": 3,
+      "insertText": "main"
+    },
+    {
+      "label": "panic",
+      "kind": 14,
+      "insertText": "panic"
+    },
+    {
+      "label": "return",
+      "kind": 14,
+      "insertText": "return"
+    },
+    {
+      "label": "while",
+      "kind": 14,
+      "insertText": "while"
+    }
+  ]
+}

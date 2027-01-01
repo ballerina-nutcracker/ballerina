@@ -1,0 +1,10 @@
+{
+  "source": "recovery-undefined-call.bal",
+  "position": {
+    "line": 17,
+    "character": 8
+  },
+  "expected": [
+    null
+  ]
+}

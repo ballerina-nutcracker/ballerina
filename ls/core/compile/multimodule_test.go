@@ -257,8 +257,8 @@ func TestPackageDriver_DependencyPhase1Error_CascadesSkipWithoutPanic(t *testing
 	if !ok {
 		t.Fatal("greet driver must exist")
 	}
-	if greetDriver.currentStage() != stageSymbolResolved {
-		t.Errorf("greet stage = %v, want stageSymbolResolved: its unresolved type reference keeps it out of type resolution", greetDriver.currentStage())
+	if greetDriver.currentStage() != stageLocalTypeResolved {
+		t.Errorf("greet stage = %v, want stageLocalTypeResolved with recovery from an unresolved type", greetDriver.currentStage())
 	}
 	if greetDriver.symbolResolutionUsable {
 		t.Error("greet symbol resolution must be unusable after resolver error")

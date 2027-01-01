@@ -529,15 +529,34 @@ func originRef(cx *context.CompilerContext, ref model.SymbolRef) model.SymbolRef
 	return ref
 }
 
+// parameterHasUndefinedType reports whether the written type of parameter index of function
+// contains an undefined type name.
+func parameterHasUndefinedType(sm compile.SealedModule, function *ast.BLangFunction, index int) bool {
+	switch {
+	case index < len(function.RequiredParams):
+		return sm.HasUndefinedType(function.RequiredParams[index].Symbol())
+	case function.RestParam != nil:
+		return sm.HasUndefinedType(function.RestParam.Symbol())
+	}
+	return false
+}
+
 // render builds the label and parameter documentation. The boolean is false when the label
 // would have an empty part: a parameter of a function value has no name, and has no type
-// when type resolution did not run.
+// when type resolution did not run or its written type contains an undefined type name.
 func render(sm compile.SealedModule, ref model.SymbolRef, name string, sig model.UntypedFunctionSignature, parameter int) (Help, bool) {
 	var typed model.TypedFunctionSignature
+	// undefined is set for a declared function whose signature names an undefined type.
+	var undefined *ast.BLangFunction
 	ready := false
 	if !ref.IsEmpty() && sm.Stage() >= compile.StageTopLevelTypeResolved {
 		typed, ready = sm.Context().FunctionTypedSignature(ref)
-		if !ready {
+		if ready {
+			if origin := originRef(sm.Context(), ref); sm.HasUndefinedType(origin) {
+				undefined = declaration(sm, origin)
+				ready = undefined != nil
+			}
+		} else if !sm.HasUndefinedType(ref) {
 			typed, ready = functionValueSignature(sm.Context(), ref, sig)
 		}
 	}
@@ -573,7 +592,11 @@ func render(sm compile.SealedModule, ref model.SymbolRef, name string, sig model
 		start := label.Len()
 		doc := parameterDocumentation{Name: name, Description: parameterDocs[name]}
 		rest := sig.HasRest && i == len(sig.ParamNames)-1
-		if ready {
+		showType := ready && (undefined == nil || !parameterHasUndefinedType(sm, undefined, i))
+		if !showType && name == "" {
+			return Help{}, false
+		}
+		if showType {
 			ty := semtypes.SemType{}
 			if rest {
 				ty = typed.RestParamType
@@ -593,7 +616,7 @@ func render(sm compile.SealedModule, ref model.SymbolRef, name string, sig model
 			if doc.Type != "" {
 				doc.Type += "..."
 			}
-			if ready && !semtypes.IsZero(typed.RestParamType) && name != "" {
+			if doc.Type != "" && name != "" {
 				label.WriteByte(' ')
 			}
 		}

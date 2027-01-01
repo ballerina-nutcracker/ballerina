@@ -80,7 +80,7 @@ func TestModuleDriver_AdvancesOnlyToRequestedStage(t *testing.T) {
 	}
 }
 
-func TestModuleDriver_ResolverErrorDoesNotAdvancePhase1(t *testing.T) {
+func TestModuleDriver_DuplicateFunctionReachesTopLevelTypeResolved(t *testing.T) {
 	t.Parallel()
 	projSvc, _ := newTestServices(t)
 	u := tempFileURI(t, "main.bal")
@@ -95,8 +95,8 @@ func TestModuleDriver_ResolverErrorDoesNotAdvancePhase1(t *testing.T) {
 	d := newModuleDriver(env, projSvc.OpenText, nil)
 	d.advanceTo(stageTopLevelTypeResolved, module, newModuleResolutionInput("", nil, nil))
 
-	if d.currentStage() != stageSymbolResolved {
-		t.Fatalf("currentStage() = %v, want stageSymbolResolved after resolver error", d.currentStage())
+	if d.currentStage() != stageTopLevelTypeResolved {
+		t.Fatalf("currentStage() = %v, want stageTopLevelTypeResolved after duplicate function", d.currentStage())
 	}
 	if d.pkgNode == nil {
 		t.Error("pkgNode = nil, want an executed partial package")

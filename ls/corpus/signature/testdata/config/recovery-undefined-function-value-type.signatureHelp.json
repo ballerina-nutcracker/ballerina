@@ -1,0 +1,40 @@
+{
+  "source": "recovery-undefined-function-value-type.bal",
+  "position": {
+    "line": 17,
+    "character": 16
+  },
+  "expected": [
+    {
+      "signatures": [
+        {
+          "label": "g(count, title)",
+          "parameters": [
+            {
+              "label": [
+                2,
+                7
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**count**"
+              }
+            },
+            {
+              "label": [
+                9,
+                14
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**title**"
+              }
+            }
+          ]
+        }
+      ],
+      "activeSignature": 0,
+      "activeParameter": 1
+    }
+  ]
+}

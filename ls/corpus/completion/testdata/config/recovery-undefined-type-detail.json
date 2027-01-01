@@ -1,0 +1,112 @@
+{
+  "source": "source/recovery-undefined-type-detail.bal",
+  "position": {
+    "line": 30,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "Alias",
+      "kind": 7,
+      "insertText": "Alias"
+    },
+    {
+      "label": "Nested",
+      "kind": 7,
+      "insertText": "Nested"
+    },
+    {
+      "label": "alias",
+      "kind": 6,
+      "insertText": "alias"
+    },
+    {
+      "label": "box",
+      "kind": 6,
+      "insertText": "box"
+    },
+    {
+      "label": "check",
+      "kind": 14,
+      "insertText": "check"
+    },
+    {
+      "label": "count",
+      "kind": 6,
+      "detail": "int",
+      "insertText": "count"
+    },
+    {
+      "label": "declared",
+      "kind": 6,
+      "detail": "any",
+      "insertText": "declared"
+    },
+    {
+      "label": "g",
+      "kind": 6,
+      "insertText": "g"
+    },
+    {
+      "label": "if",
+      "kind": 14,
+      "insertText": "if"
+    },
+    {
+      "label": "m",
+      "kind": 6,
+      "insertText": "m"
+    },
+    {
+      "label": "make",
+      "kind": 3,
+      "insertText": "make"
+    },
+    {
+      "label": "n",
+      "kind": 6,
+      "insertText": "n"
+    },
+    {
+      "label": "nested",
+      "kind": 6,
+      "insertText": "nested"
+    },
+    {
+      "label": "o",
+      "kind": 6,
+      "insertText": "o"
+    },
+    {
+      "label": "p",
+      "kind": 6,
+      "insertText": "p"
+    },
+    {
+      "label": "panic",
+      "kind": 14,
+      "insertText": "panic"
+    },
+    {
+      "label": "q",
+      "kind": 6,
+      "detail": "int",
+      "insertText": "q"
+    },
+    {
+      "label": "return",
+      "kind": 14,
+      "insertText": "return"
+    },
+    {
+      "label": "use",
+      "kind": 3,
+      "insertText": "use"
+    },
+    {
+      "label": "while",
+      "kind": 14,
+      "insertText": "while"
+    }
+  ]
+}

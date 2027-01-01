@@ -1,0 +1,46 @@
+{
+  "source": "source/recovery-duplicate-function.bal",
+  "position": {
+    "line": 19,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "check",
+      "kind": 14,
+      "insertText": "check"
+    },
+    {
+      "label": "if",
+      "kind": 14,
+      "insertText": "if"
+    },
+    {
+      "label": "local",
+      "kind": 6,
+      "detail": "int",
+      "insertText": "local"
+    },
+    {
+      "label": "panic",
+      "kind": 14,
+      "insertText": "panic"
+    },
+    {
+      "label": "repeated",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "insertText": "repeated"
+    },
+    {
+      "label": "return",
+      "kind": 14,
+      "insertText": "return"
+    },
+    {
+      "label": "while",
+      "kind": 14,
+      "insertText": "while"
+    }
+  ]
+}

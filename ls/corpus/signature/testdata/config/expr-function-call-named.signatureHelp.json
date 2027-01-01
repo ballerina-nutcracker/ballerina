@@ -8,26 +8,26 @@
     {
       "signatures": [
         {
-          "label": "fooF(a, b)",
+          "label": "fooF(float a, boolean b)",
           "parameters": [
             {
               "label": [
                 5,
-                6
+                12
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**a**"
+                "value": "**Parameter**  \n**`float` a**"
               }
             },
             {
               "label": [
-                8,
-                9
+                14,
+                23
               ],
               "documentation": {
                 "kind": "markdown",
-                "value": "**Parameter**  \n**b**"
+                "value": "**Parameter**  \n**`boolean` b**"
               }
             }
           ]

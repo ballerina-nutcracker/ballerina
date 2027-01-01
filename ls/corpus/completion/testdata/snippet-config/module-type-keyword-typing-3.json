@@ -6,6 +6,12 @@
   },
   "items": [
     {
+      "label": "COUNT",
+      "kind": 21,
+      "detail": "1",
+      "insertText": "COUNT"
+    },
+    {
       "label": "annotation",
       "kind": 15,
       "detail": "Snippet",

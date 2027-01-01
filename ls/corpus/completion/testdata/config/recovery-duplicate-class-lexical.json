@@ -1,0 +1,29 @@
+{
+  "source": "source/recovery-duplicate-class.bal",
+  "position": {
+    "line": 22,
+    "character": 17
+  },
+  "items": [
+    {
+      "label": "Repeated",
+      "kind": 7,
+      "insertText": "Repeated"
+    },
+    {
+      "label": "helper",
+      "kind": 3,
+      "insertText": "helper"
+    },
+    {
+      "label": "local",
+      "kind": 6,
+      "insertText": "local"
+    },
+    {
+      "label": "main",
+      "kind": 3,
+      "insertText": "main"
+    }
+  ]
+}

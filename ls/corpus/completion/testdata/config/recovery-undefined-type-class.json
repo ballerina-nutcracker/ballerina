@@ -1,0 +1,96 @@
+{
+  "source": "source/recovery-undefined-type-class.bal",
+  "position": {
+    "line": 29,
+    "character": 0
+  },
+  "items": [
+    {
+      "label": "FieldClass",
+      "kind": 7,
+      "insertText": "FieldClass"
+    },
+    {
+      "label": "Holder",
+      "kind": 7,
+      "insertText": "Holder"
+    },
+    {
+      "label": "InitClass",
+      "kind": 7,
+      "insertText": "InitClass"
+    },
+    {
+      "label": "MethodClass",
+      "kind": 7,
+      "insertText": "MethodClass"
+    },
+    {
+      "label": "Plain",
+      "kind": 7,
+      "detail": "object { int g }",
+      "insertText": "Plain"
+    },
+    {
+      "label": "RemoteClass",
+      "kind": 7,
+      "insertText": "RemoteClass"
+    },
+    {
+      "label": "a",
+      "kind": 6,
+      "insertText": "a"
+    },
+    {
+      "label": "check",
+      "kind": 14,
+      "insertText": "check"
+    },
+    {
+      "label": "fieldValue",
+      "kind": 6,
+      "insertText": "fieldValue"
+    },
+    {
+      "label": "holder",
+      "kind": 6,
+      "insertText": "holder"
+    },
+    {
+      "label": "if",
+      "kind": 14,
+      "insertText": "if"
+    },
+    {
+      "label": "methodValue",
+      "kind": 6,
+      "insertText": "methodValue"
+    },
+    {
+      "label": "panic",
+      "kind": 14,
+      "insertText": "panic"
+    },
+    {
+      "label": "plainValue",
+      "kind": 6,
+      "detail": "object { int g }",
+      "insertText": "plainValue"
+    },
+    {
+      "label": "return",
+      "kind": 14,
+      "insertText": "return"
+    },
+    {
+      "label": "self",
+      "kind": 6,
+      "insertText": "self"
+    },
+    {
+      "label": "while",
+      "kind": 14,
+      "insertText": "while"
+    }
+  ]
+}

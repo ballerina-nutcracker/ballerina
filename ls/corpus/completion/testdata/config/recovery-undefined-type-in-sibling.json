@@ -1,0 +1,72 @@
+{
+  "source": "source/recovery-undefined-type-in-sibling.bal",
+  "position": {
+    "line": 27,
+    "character": 21
+  },
+  "items": [
+    {
+      "label": "argument",
+      "kind": 6,
+      "detail": "int",
+      "sortText": "127",
+      "insertText": "argument"
+    },
+    {
+      "label": "globalValue",
+      "kind": 6,
+      "detail": "int",
+      "sortText": "127",
+      "insertText": "globalValue"
+    },
+    {
+      "label": "localValue",
+      "kind": 6,
+      "detail": "int",
+      "sortText": "127",
+      "insertText": "localValue"
+    },
+    {
+      "label": "sharedName",
+      "kind": 6,
+      "detail": "int",
+      "sortText": "127",
+      "insertText": "sharedName"
+    },
+    {
+      "label": "ScopeBox",
+      "kind": 7,
+      "detail": "object { function examine(int) returns nil; function memberMethod() returns nil; int memberOnly; int sharedName }",
+      "sortText": "128",
+      "insertText": "ScopeBox"
+    },
+    {
+      "label": "helper",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "sortText": "128",
+      "insertText": "helper"
+    },
+    {
+      "label": "main",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "sortText": "128",
+      "insertText": "main"
+    },
+    {
+      "label": "self",
+      "kind": 6,
+      "detail": "object { function examine(int) returns nil; function memberMethod() returns nil; int memberOnly; int sharedName }",
+      "sortText": "128",
+      "insertText": "self"
+    },
+    {
+      "label": "usesMissing",
+      "kind": 3,
+      "detail": "function() returns nil",
+      "sortText": "128",
+      "insertText": "usesMissing"
+    }
+  ]
+}

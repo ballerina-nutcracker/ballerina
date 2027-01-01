@@ -1,0 +1,40 @@
+{
+  "source": "recovery-undefined-rest-type.bal",
+  "position": {
+    "line": 18,
+    "character": 14
+  },
+  "expected": [
+    {
+      "signatures": [
+        {
+          "label": "spread(int count, ...rest)",
+          "parameters": [
+            {
+              "label": [
+                7,
+                16
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**`int` count**"
+              }
+            },
+            {
+              "label": [
+                18,
+                25
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**rest**"
+              }
+            }
+          ]
+        }
+      ],
+      "activeSignature": 0,
+      "activeParameter": 1
+    }
+  ]
+}

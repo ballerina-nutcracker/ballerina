@@ -5,6 +5,26 @@
     "character": 11
   },
   "expected": [
-    null
+    {
+      "signatures": [
+        {
+          "label": "fp(int)",
+          "parameters": [
+            {
+              "label": [
+                3,
+                6
+              ],
+              "documentation": {
+                "kind": "markdown",
+                "value": "**Parameter**  \n**`int`**"
+              }
+            }
+          ]
+        }
+      ],
+      "activeSignature": 0,
+      "activeParameter": 0
+    }
   ]
 }
