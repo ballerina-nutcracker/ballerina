@@ -1,0 +1,52 @@
+(count
+  (bb0 () ()
+    (return (position 29:5 29:25)
+      (invocation (position 29:12 29:24) lang.value (position 29:12 29:24) toString (position 29:14 29:22) (
+        (simple-var-ref (position 29:12 29:13) t (position 29:12 29:13)))))
+  )
+)
+(main
+  (bb0 () ()
+    (var-def (position 39:5 39:41)
+      (variable (position 39:5 39:41) a (position 39:10 39:11) (type
+        (user-defined-type (position 39:5 39:9) ById (position 39:5 39:9))) (expr
+        (table-constructor-expr (position 39:14 39:40)
+          (mapping-constructor-expr (position 39:21 39:39)
+            (key-value (position 39:22 39:27)
+              (key (position 39:22 39:24)
+                (literal (position 39:22 39:24) id))
+              (literal (position 39:26 39:27) 1))
+            (key-value (position 39:29 39:38)
+              (key (position 39:29 39:33)
+                (literal (position 39:29 39:33) name))
+              (literal (position 39:35 39:38) a)))))))
+    (var-def (position 40:5 40:23)
+      (variable (position 40:5 40:23) b (position 40:11 40:12) (type
+        (user-defined-type (position 40:5 40:10) ByInt (position 40:5 40:10))) (expr
+        (invocation (position 40:15 40:22) pass (position 40:15 40:19) (
+          (simple-var-ref (position 40:20 40:21) a (position 40:20 40:21)))))))
+    (expression-stmt (position 41:5 41:19)
+      (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+        (simple-var-ref (position 41:16 41:17) b (position 41:16 41:17)))))
+    (expression-stmt (position 42:5 42:26)
+      (invocation (position 42:5 42:25) io (position 42:5 42:7) println (position 42:8 42:15) (
+        (invocation (position 42:16 42:24) count (position 42:16 42:21) (
+          (simple-var-ref (position 42:22 42:23) a (position 42:22 42:23)))))))
+    (var-def (position 43:5 43:31)
+      (variable (position 43:5 43:31) c (position 43:25 43:26) (type
+        (table-type (position 43:5 43:24)
+          (constrained-type (position 43:11 43:23)
+            (builtin-ref-type (position 43:11 43:23) map)
+            (value-type (position 43:15 43:22) anydata)))) (expr
+        (simple-var-ref (position 43:29 43:30) a (position 43:29 43:30)))))
+    (expression-stmt (position 44:5 44:19)
+      (invocation (position 44:5 44:18) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (simple-var-ref (position 44:16 44:17) c (position 44:16 44:17)))))
+  )
+)
+(pass
+  (bb0 () ()
+    (return (position 33:5 33:14)
+      (simple-var-ref (position 33:12 33:13) t (position 33:12 33:13)))
+  )
+)

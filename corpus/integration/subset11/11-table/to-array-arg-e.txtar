@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: expect first argument to be a subtype of table<map<any|error>>
+  --> to-array-arg-e.bal:18:9
+   |
+18 |     _ = table:toArray(m); // @error
+   |         ^^^^^^^^^^^^^^^^

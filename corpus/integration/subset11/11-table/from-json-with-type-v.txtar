@@ -1,0 +1,8 @@
+-- stdout --
+table key(id) [{"id":1,"name":"a"},{"id":2,"name":"b"}]
+{"id":2,"name":"b"}
+true
+true
+true
+table key(id) [{"id":3,"name":"c"}]
+-- stderr --

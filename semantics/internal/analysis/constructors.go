@@ -71,6 +71,25 @@ func validateListConstructor(cx scope.Context, e *ast.BLangListConstructorExpr, 
 	return f, true
 }
 
+// validateTableConstructor validates each row against the row type of the inherent table type type resolution
+// selected. A table constructor is isolated only if all its rows are (spec 6.2.6).
+func validateTableConstructor(cx scope.Context, e *ast.BLangTableConstructorExpr, expected semtypes.SemType) (scope.Facts, bool) {
+	rowTy := semtypes.TableRowType(cx.TyCtx(), e.Type())
+	rows := scope.AllFacts
+	for _, row := range e.Rows {
+		rowFacts, ok := validateMappingConstructor(cx, row, rowTy)
+		if !ok {
+			return scope.NoFacts, false
+		}
+		rows = scope.Meet(rows, rowFacts)
+	}
+	f := scope.Either(scope.FactsOfType(cx, e), rows)
+	if !validateResolvedType(cx, e, expected) {
+		return f, false
+	}
+	return f, true
+}
+
 // fillerAvailable reports whether every object filler within f can be built by
 // `new T()` (§5.9.1): ClassInitFunctionType is ok, its parameter list accepts the
 // empty argument list, and its return type for that list contains no error.

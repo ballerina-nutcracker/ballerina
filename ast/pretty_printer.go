@@ -171,6 +171,8 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printConstrainedType(t)
 	case *BLangStreamType:
 		p.printStreamType(t)
+	case *BLangTableType:
+		p.printTableType(t)
 	case *BLangTypeDefinition:
 		p.printTypeDefinition(t)
 	case *BLangUserDefinedType:
@@ -181,6 +183,8 @@ func (p *PrettyPrinter) PrintInner(node BLangNode) {
 		p.printListConstructorExpr(t)
 	case *BLangMappingConstructorExpr:
 		p.printMappingConstructor(t)
+	case *BLangTableConstructorExpr:
+		p.printTableConstructor(t)
 	case *BLangMappingKeyValueField:
 		p.printMappingKeyValueField(t)
 	case *BLangMappingSpreadField:
@@ -2127,6 +2131,51 @@ func (p *PrettyPrinter) printStreamType(node *BLangStreamType) {
 	}
 	if node.CompletionType.TypeDescriptor != nil {
 		p.PrintInner(node.CompletionType.TypeDescriptor.(BLangNode))
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printTableType(node *BLangTableType) {
+	p.StartNode()
+	p.PrintString("table-type")
+	p.indentLevel++
+	if node.Row.TypeDescriptor != nil {
+		p.PrintInner(node.Row.TypeDescriptor.(BLangNode))
+	}
+	if node.HasKeySpecifier() {
+		p.printKeySpecifier(node.KeySpecifier)
+	}
+	if node.HasKeyConstraint() && node.KeyConstraint.TypeDescriptor != nil {
+		p.StartNode()
+		p.PrintString("key-constraint")
+		p.indentLevel++
+		p.PrintInner(node.KeyConstraint.TypeDescriptor.(BLangNode))
+		p.indentLevel--
+		p.EndNode()
+	}
+	p.indentLevel--
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printKeySpecifier(names []string) {
+	p.StartNode()
+	p.PrintString("key-specifier")
+	for _, name := range names {
+		p.PrintString(name)
+	}
+	p.EndNode()
+}
+
+func (p *PrettyPrinter) printTableConstructor(node *BLangTableConstructorExpr) {
+	p.StartNode()
+	p.PrintString("table-constructor-expr")
+	p.indentLevel++
+	if node.HasKeySpecifier {
+		p.printKeySpecifier(node.KeySpecifier)
+	}
+	for _, row := range node.Rows {
+		p.PrintInner(row)
 	}
 	p.indentLevel--
 	p.EndNode()

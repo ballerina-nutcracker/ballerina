@@ -189,6 +189,15 @@ type (
 		Definition     semtypes.Definition
 	}
 
+	BLangTableType struct {
+		bLangTypeBase
+		Row TypeData
+		// KeySpecifier is empty for the keyless `key()`; see HasKeySpecifier.
+		KeySpecifier  []string
+		KeyConstraint TypeData
+		flags         bLangTableTypeFlags
+	}
+
 	BLangTupleTypeNode struct {
 		bLangTypeBase
 		Definition semtypes.Definition
@@ -241,6 +250,9 @@ var (
 	_ BType             = &BLangStreamType{}
 	_ BLangNode         = &BLangStreamType{}
 	_ TypeDescriptor    = &BLangStreamType{}
+	_ BType             = &BLangTableType{}
+	_ BLangNode         = &BLangTableType{}
+	_ TypeDescriptor    = &BLangTableType{}
 	_ ObjectMember      = &BMethodDecl{}
 	_ ObjectMember      = &BObjectField{}
 	_ BLangNode         = &BObjectField{}
@@ -602,6 +614,35 @@ func NewBLangStreamType(valueType, completionType TypeData) *BLangStreamType {
 
 func (b *BLangStreamType) GetTypeKind() TypeKind {
 	return TypeKindStream
+}
+
+type bLangTableTypeFlags uint8
+
+const (
+	bLangTableTypeFlagKeySpecifier bLangTableTypeFlags = 1 << iota
+	bLangTableTypeFlagKeyConstraint
+)
+
+// HasKeySpecifier reports whether `key(...)` is written.
+func (b *BLangTableType) HasKeySpecifier() bool {
+	return b.flags&bLangTableTypeFlagKeySpecifier != 0
+}
+
+func (b *BLangTableType) SetKeySpecifier() {
+	b.flags |= bLangTableTypeFlagKeySpecifier
+}
+
+// HasKeyConstraint reports whether `key<K>` is written.
+func (b *BLangTableType) HasKeyConstraint() bool {
+	return b.flags&bLangTableTypeFlagKeyConstraint != 0
+}
+
+func (b *BLangTableType) SetKeyConstraint() {
+	b.flags |= bLangTableTypeFlagKeyConstraint
+}
+
+func (b *BLangTableType) GetTypeKind() TypeKind {
+	return TypeKindTable
 }
 
 func (b *BLangTupleTypeNode) GetMembers() []*BLangMemberTypeDesc {

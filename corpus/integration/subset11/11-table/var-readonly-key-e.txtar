@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot mutate readonly field 'id'
+  --> var-readonly-key-e.bal:22:9
+   |
+22 |         r.id = 2; // @error
+   |         ^^^^

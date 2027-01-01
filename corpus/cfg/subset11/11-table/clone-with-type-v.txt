@@ -1,0 +1,207 @@
+(main
+  (bb0 () ()
+    (var-def (position 41:5 41:73)
+      (variable (position 41:5 41:73) t (position 41:22 41:23) (type
+        (table-type (position 41:5 41:21)
+          (user-defined-type (position 41:11 41:12) R (position 41:11 41:12))
+          (key-specifier id))) (expr
+        (table-constructor-expr (position 41:26 41:72)
+          (mapping-constructor-expr (position 41:33 41:51)
+            (key-value (position 41:34 41:39)
+              (key (position 41:34 41:36)
+                (literal (position 41:34 41:36) id))
+              (literal (position 41:38 41:39) 1))
+            (key-value (position 41:41 41:50)
+              (key (position 41:41 41:45)
+                (literal (position 41:41 41:45) name))
+              (literal (position 41:47 41:50) a)))
+          (mapping-constructor-expr (position 41:53 41:71)
+            (key-value (position 41:54 41:59)
+              (key (position 41:54 41:56)
+                (literal (position 41:54 41:56) id))
+              (literal (position 41:58 41:59) 2))
+            (key-value (position 41:61 41:70)
+              (key (position 41:61 41:65)
+                (literal (position 41:61 41:65) name))
+              (literal (position 41:67 41:70) b)))))))
+    (var-def (position 43:5 43:53)
+      (variable (position 43:5 43:53) same (position 43:22 43:26) (type
+        (table-type (position 43:5 43:21)
+          (user-defined-type (position 43:11 43:12) R (position 43:11 43:12))
+          (key-specifier id))) (expr
+        (checked-expr (position 43:29 43:52)
+          (invocation (position 43:35 43:52) lang.value (position 43:35 43:52) cloneWithType (position 43:37 43:50) (
+            (simple-var-ref (position 43:35 43:36) t (position 43:35 43:36))
+            (typedesc-expr (position 43:35 43:52))))))))
+    (expression-stmt (position 44:5 44:44)
+      (invocation (position 44:5 44:43) io (position 44:5 44:7) println (position 44:8 44:15) (
+        (binary-expr (position 44:16 44:25) ==
+          (simple-var-ref (position 44:16 44:20) same (position 44:16 44:20))
+          (simple-var-ref (position 44:24 44:25) t (position 44:24 44:25)))
+        (literal (position 44:27 44:30)  )
+        (binary-expr (position 44:32 44:42) ===
+          (simple-var-ref (position 44:32 44:36) same (position 44:32 44:36))
+          (simple-var-ref (position 44:41 44:42) t (position 44:41 44:42))))))
+    (expression-stmt (position 45:5 45:36)
+      (invocation (position 45:5 45:35) io (position 45:5 45:7) println (position 45:8 45:15) (
+        (invocation (position 45:16 45:34) lang.value (position 45:16 45:34) toBalString (position 45:21 45:32) (
+          (simple-var-ref (position 45:16 45:20) same (position 45:16 45:20)))))))
+    (var-def (position 48:5 48:55)
+      (variable (position 48:5 48:55) floats (position 48:22 48:28) (type
+        (table-type (position 48:5 48:21)
+          (user-defined-type (position 48:11 48:12) F (position 48:11 48:12))
+          (key-specifier id))) (expr
+        (checked-expr (position 48:31 48:54)
+          (invocation (position 48:37 48:54) lang.value (position 48:37 48:54) cloneWithType (position 48:39 48:52) (
+            (simple-var-ref (position 48:37 48:38) t (position 48:37 48:38))
+            (typedesc-expr (position 48:37 48:54))))))))
+    (expression-stmt (position 49:5 49:38)
+      (invocation (position 49:5 49:37) io (position 49:5 49:7) println (position 49:8 49:15) (
+        (invocation (position 49:16 49:36) lang.value (position 49:16 49:36) toBalString (position 49:23 49:34) (
+          (simple-var-ref (position 49:16 49:22) floats (position 49:16 49:22)))))))
+    (expression-stmt (position 50:5 50:29)
+      (invocation (position 50:5 50:28) io (position 50:5 50:7) println (position 50:8 50:15) (
+        (index-based-access (position 50:16 50:27)
+          (simple-var-ref (position 50:16 50:22) floats (position 50:16 50:22))
+          (literal (position 50:23 50:26) 2)))))
+    (var-def (position 53:5 53:77)
+      (variable (position 53:5 53:77) scores (position 53:21 53:27) (type
+        (table-type (position 53:5 53:20)
+          (constrained-type (position 53:11 53:19)
+            (builtin-ref-type (position 53:11 53:19) map)
+            (value-type (position 53:15 53:18) int)))) (expr
+        (table-constructor-expr (position 53:30 53:76)
+          (mapping-constructor-expr (position 53:37 53:55)
+            (key-value (position 53:38 53:43)
+              (key (position 53:38 53:40)
+                (literal (position 53:38 53:40) id))
+              (literal (position 53:42 53:43) 1))
+            (key-value (position 53:45 53:54)
+              (key (position 53:45 53:50)
+                (literal (position 53:45 53:50) score))
+              (literal (position 53:52 53:54) 10)))
+          (mapping-constructor-expr (position 53:57 53:75)
+            (key-value (position 53:58 53:63)
+              (key (position 53:58 53:60)
+                (literal (position 53:58 53:60) id))
+              (literal (position 53:62 53:63) 2))
+            (key-value (position 53:65 53:74)
+              (key (position 53:65 53:70)
+                (literal (position 53:65 53:70) score))
+              (literal (position 53:72 53:74) 20)))))))
+    (var-def (position 54:5 54:59)
+      (variable (position 54:5 54:59) keyed (position 54:22 54:27) (type
+        (table-type (position 54:5 54:21)
+          (user-defined-type (position 54:11 54:12) M (position 54:11 54:12))
+          (key-specifier id))) (expr
+        (checked-expr (position 54:30 54:58)
+          (invocation (position 54:36 54:58) lang.value (position 54:36 54:58) cloneWithType (position 54:43 54:56) (
+            (simple-var-ref (position 54:36 54:42) scores (position 54:36 54:42))
+            (typedesc-expr (position 54:36 54:58))))))))
+    (expression-stmt (position 55:5 55:37)
+      (invocation (position 55:5 55:36) io (position 55:5 55:7) println (position 55:8 55:15) (
+        (invocation (position 55:16 55:35) lang.value (position 55:16 55:35) toBalString (position 55:22 55:33) (
+          (simple-var-ref (position 55:16 55:21) keyed (position 55:16 55:21)))))))
+    (var-def (position 56:5 56:23)
+      (variable (position 56:5 56:23) a (position 56:13 56:14) (type
+        (value-type (position 56:5 56:12) anydata)) (expr
+        (simple-var-ref (position 56:17 56:22) keyed (position 56:17 56:22)))))
+    (expression-stmt (position 57:5 57:39)
+      (invocation (position 57:5 57:38) io (position 57:5 57:7) println (position 57:8 57:15) (
+        (type-test-expr is (position 57:16 57:37)
+          (simple-var-ref (position 57:16 57:17) a (position 57:16 57:17))
+          (table-type (position 57:21 57:37)
+            (user-defined-type (position 57:27 57:28) M (position 57:27 57:28))
+            (key-specifier id))))))
+    (var-def (position 61:5 61:48)
+      (variable (position 61:5 61:48) unkeyed (position 61:14 61:21) (type
+        (table-type (position 61:5 61:13)
+          (user-defined-type (position 61:11 61:12) R (position 61:11 61:12)))) (expr
+        (checked-expr (position 61:24 61:47)
+          (invocation (position 61:30 61:47) lang.value (position 61:30 61:47) cloneWithType (position 61:32 61:45) (
+            (simple-var-ref (position 61:30 61:31) t (position 61:30 61:31))
+            (typedesc-expr (position 61:30 61:47))))))))
+    (expression-stmt (position 62:5 62:39)
+      (invocation (position 62:5 62:38) io (position 62:5 62:7) println (position 62:8 62:15) (
+        (invocation (position 62:16 62:37) lang.value (position 62:16 62:37) toBalString (position 62:24 62:35) (
+          (simple-var-ref (position 62:16 62:23) unkeyed (position 62:16 62:23)))))))
+    (var-def (position 63:5 63:57)
+      (variable (position 63:5 63:57) loose (position 63:25 63:30) (type
+        (table-type (position 63:5 63:24)
+          (constrained-type (position 63:11 63:23)
+            (builtin-ref-type (position 63:11 63:23) map)
+            (value-type (position 63:15 63:22) anydata)))) (expr
+        (checked-expr (position 63:33 63:56)
+          (invocation (position 63:39 63:56) lang.value (position 63:39 63:56) cloneWithType (position 63:41 63:54) (
+            (simple-var-ref (position 63:39 63:40) t (position 63:39 63:40))
+            (typedesc-expr (position 63:39 63:56))))))))
+    (expression-stmt (position 64:5 64:37)
+      (invocation (position 64:5 64:36) io (position 64:5 64:7) println (position 64:8 64:15) (
+        (invocation (position 64:16 64:35) lang.value (position 64:16 64:35) toBalString (position 64:22 64:33) (
+          (simple-var-ref (position 64:16 64:21) loose (position 64:16 64:21)))))))
+    (var-def (position 67:5 67:54)
+      (variable (position 67:5 67:54) u (position 67:26 67:27) (type
+        (union-type (position 67:5 67:25)
+          (value-type (position 67:5 67:8) int)
+          (table-type (position 67:9 67:25)
+            (user-defined-type (position 67:15 67:16) F (position 67:15 67:16))
+            (key-specifier id)))) (expr
+        (checked-expr (position 67:30 67:53)
+          (invocation (position 67:36 67:53) lang.value (position 67:36 67:53) cloneWithType (position 67:38 67:51) (
+            (simple-var-ref (position 67:36 67:37) t (position 67:36 67:37))
+            (typedesc-expr (position 67:36 67:53))))))))
+    (expression-stmt (position 68:5 68:39)
+      (invocation (position 68:5 68:38) io (position 68:5 68:7) println (position 68:8 68:15) (
+        (type-test-expr is (position 68:16 68:37)
+          (simple-var-ref (position 68:16 68:17) u (position 68:16 68:17))
+          (table-type (position 68:21 68:37)
+            (user-defined-type (position 68:27 68:28) F (position 68:27 68:28))
+            (key-specifier id))))))
+    (var-def (position 71:5 71:62)
+      (variable (position 71:5 71:62) ro (position 71:33 71:35) (type
+        (intersection-type (position 71:5 71:32)
+          (value-type (position 71:5 71:13) readonly)
+          (table-type (position 71:16 71:32)
+            (user-defined-type (position 71:22 71:23) R (position 71:22 71:23))
+            (key-specifier id)))) (expr
+        (checked-expr (position 71:38 71:61)
+          (invocation (position 71:44 71:61) lang.value (position 71:44 71:61) cloneWithType (position 71:46 71:59) (
+            (simple-var-ref (position 71:44 71:45) t (position 71:44 71:45))
+            (typedesc-expr (position 71:44 71:61))))))))
+    (var-def (position 72:5 72:26)
+      (variable (position 72:5 72:26) roValue (position 72:13 72:20) (type
+        (value-type (position 72:5 72:12) anydata)) (expr
+        (simple-var-ref (position 72:23 72:25) ro (position 72:23 72:25)))))
+    (expression-stmt (position 73:5 73:51)
+      (invocation (position 73:5 73:50) io (position 73:5 73:7) println (position 73:8 73:15) (
+        (type-test-expr is (position 73:16 73:35)
+          (simple-var-ref (position 73:16 73:23) roValue (position 73:16 73:23))
+          (value-type (position 73:27 73:35) readonly))
+        (literal (position 73:37 73:40)  )
+        (binary-expr (position 73:42 73:49) ==
+          (simple-var-ref (position 73:42 73:44) ro (position 73:42 73:44))
+          (simple-var-ref (position 73:48 73:49) t (position 73:48 73:49))))))
+    (var-def (position 76:5 76:34)
+      (variable (position 76:5 76:34) m (position 76:18 76:19) (type
+        (constrained-type (position 76:5 76:17)
+          (builtin-ref-type (position 76:5 76:17) map)
+          (value-type (position 76:9 76:16) anydata))) (expr
+        (mapping-constructor-expr (position 76:22 76:33)
+          (key-value (position 76:23 76:32)
+            (key (position 76:23 76:24)
+              (literal (position 76:23 76:24) t))
+            (simple-var-ref (position 76:26 76:32) scores (position 76:26 76:32)))))))
+    (var-def (position 77:5 77:40)
+      (variable (position 77:5 77:40) h (position 77:12 77:13) (type
+        (user-defined-type (position 77:5 77:11) Holder (position 77:5 77:11))) (expr
+        (checked-expr (position 77:16 77:39)
+          (invocation (position 77:22 77:39) lang.value (position 77:22 77:39) cloneWithType (position 77:24 77:37) (
+            (simple-var-ref (position 77:22 77:23) m (position 77:22 77:23))
+            (typedesc-expr (position 77:22 77:39))))))))
+    (expression-stmt (position 78:5 78:35)
+      (invocation (position 78:5 78:34) io (position 78:5 78:7) println (position 78:8 78:15) (
+        (invocation (position 78:16 78:33) lang.value (position 78:16 78:33) toBalString (position 78:20 78:31) (
+          (field-based-access (position 78:16 78:19) t (position 78:18 78:19)
+            (simple-var-ref (position 78:16 78:17) h (position 78:16 78:17))))))))
+  )
+)

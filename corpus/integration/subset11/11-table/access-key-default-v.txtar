@@ -1,0 +1,3 @@
+-- stdout --
+{"k":{"a":1},"name":"x"}
+-- stderr --

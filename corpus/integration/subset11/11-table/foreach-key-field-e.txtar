@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot mutate readonly field 'id'
+  --> foreach-key-field-e.bal:25:9
+   |
+25 |         r.id = 2; // @error
+   |         ^^^^

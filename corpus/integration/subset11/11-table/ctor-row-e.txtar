@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: identifier 'extra' cannot be used as a key for a rest field; use a string literal instead
+  --> ctor-row-e.bal:32:38
+   |
+32 |     return table [{id: 1, name: "a", extra: 2}]; // @error
+   |                                      ^^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "v"
+  --> ctor-row-e.bal:36:23
+   |
+36 |     return table [{k: "v"}]; // @error
+   |                       ^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected string, got 2
+  --> ctor-row-e.bal:24:33
+   |
+24 |     return table [{id: 1, name: 2}]; // @error
+   |                                 ^
+
+error[SEMANTIC_ERROR]: missing non-defaultable required record field 'name'
+  --> ctor-row-e.bal:28:19
+   |
+28 |     return table [{id: 1}]; // @error
+   |                   ^^^^^^^

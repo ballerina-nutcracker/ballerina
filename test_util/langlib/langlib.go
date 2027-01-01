@@ -155,6 +155,14 @@ var migratedLangLibs = []bundledLib{
 		version:    "0.0.1",
 	},
 	{
+		org:        "ballerina",
+		nameComps:  []string{"lang", "table"},
+		implicitID: "lang.table",
+		srcFS:      langlibs.FS,
+		balPath:    "ballerina/lang.table/0.0.1/any/lang.table.bal",
+		version:    "0.0.1",
+	},
+	{
 		org:       "ballerina",
 		nameComps: []string{"lang", "runtime"},
 		srcFS:     langlibs.FS,

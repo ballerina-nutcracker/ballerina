@@ -1,0 +1,35 @@
+module $anon.. v 0.0.0;
+show(table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id)) -> nil{
+  bb0 {
+    %2 = println(t) -> bb1;
+  }
+  bb1 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad v
+    %4 = ConstantLoad a
+    %5 = newMap {| id: int, v: string, never... |}{%1=%2, %3=%4}
+    %6 = newGenericTable table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id) [%5]
+    t = %6;
+    %8 = show(t) -> bb1;
+  }
+  bb1 {
+    %9 = ConstantLoad children
+    %10 = ConstantLoad 0
+    %11 = newArray [{| children: ..., t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), never... |}...][%10]{}
+    %12 = ConstantLoad t
+    %13 = newMap {| children: [{| children: ..., t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), never... |}...], t: table<{| id: int, v: string, never... |}|{| id: string, v: [never, never...], never... |}> key(id), never... |}{%9=%11, %12=t}
+    n = %13;
+    %16 = ConstantLoad t
+    %15 = n[%16];
+    %17 = show(%15) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

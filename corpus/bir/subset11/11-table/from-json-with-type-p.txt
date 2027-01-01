@@ -1,0 +1,36 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad id
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad name
+    %4 = ConstantLoad a
+    %5 = newMap {| json... |}{%1=%2, %3=%4}
+    %6 = ConstantLoad id
+    %7 = ConstantLoad 1
+    %8 = ConstantLoad name
+    %9 = ConstantLoad b
+    %10 = newMap {| json... |}{%6=%7, %8=%9}
+    %11 = ConstantLoad 2
+    %12 = newArray [json...][%11]{%5, %10}
+    j = %12;
+    %15 = ConstantLoad typedesc
+    %16 = fromJsonWithType(j,%15) -> bb1;
+  }
+  bb1 {
+    %17 = %16 is error
+    %17 ? bb2 : bb3;
+  }
+  bb2 {
+    panic %16;
+  }
+  bb3 {
+    %14 = %16;
+    GOTO bb4;
+  }
+  bb4 {
+    t = %14;
+    %19 = t;
+    return;
+  }
+}

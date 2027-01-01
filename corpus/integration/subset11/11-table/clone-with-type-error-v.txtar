@@ -1,0 +1,7 @@
+-- stdout --
+'table<{| anydata... |}> key()' value cannot be converted to 'table<{| id: int, name: string, never... |}> key(id)': duplicate key value '1'
+'2' value cannot be converted to 'string'
+'{| anydata... |}' value cannot be converted to '{| id: int, name: string, never... |}': field 'id' not present in value
+true
+'table<{| id: int, next: anydata, never... |}> key(id)' value has cyclic reference
+-- stderr --

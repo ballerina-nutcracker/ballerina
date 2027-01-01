@@ -968,6 +968,8 @@ func MapToLangPrefix(prefix string) string {
 		return "lang.xml"
 	case "object":
 		return "lang.object"
+	case "table":
+		return "lang.table"
 	default:
 		return prefix
 	}

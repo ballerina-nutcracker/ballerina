@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: both operands must belong to same basic type
+  --> ctor-row-resolve-e.bal:25:67
+   |
+25 |     table<R> key(id) t = table [{id: 1, name: "a"}, {id: 2, name: 1 + "s"}]; // @error
+   |                                                                   ^^^^^^^

@@ -1,0 +1,61 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 21:1 24:4) Node (position 21:6 21:10)
+    (record-type (position 21:11 24:3)
+      (field (position 22:5 22:21) id readonly
+        (value-type (position 22:14 22:17) int))
+      (field (position 23:5 23:26) children
+        (table-type (position 23:5 23:16)
+          (user-defined-type (position 23:11 23:15) Node (position 23:11 23:15))))))
+  (type-definition (position 26:1 29:4) Tree (position 26:6 26:10)
+    (record-type (position 26:11 29:3)
+      (field (position 27:5 27:21) id readonly
+        (value-type (position 27:14 27:17) int))
+      (field (position 28:5 28:31) kids
+        (table-type (position 28:5 28:25)
+          (user-defined-type (position 28:11 28:15) Tree (position 28:11 28:15))
+          (key-constraint
+            (value-type (position 28:21 28:24) int))))))
+  (function (position 31:1 36:2) main (position 31:17 31:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 31:24 36:2)
+      (var-def (position 32:5 32:69)
+        (variable (position 32:5 32:69) n (position 32:10 32:11) (type
+          (user-defined-type (position 32:5 32:9) Node (position 32:5 32:9))) (expr
+          (mapping-constructor-expr (position 32:14 32:68)
+            (key-value (position 32:15 32:20)
+              (key (position 32:15 32:17)
+                (literal (position 32:15 32:17) id))
+              (literal (position 32:19 32:20) 1))
+            (key-value (position 32:22 32:67)
+              (key (position 32:22 32:30)
+                (literal (position 32:22 32:30) children))
+              (table-constructor-expr (position 32:32 32:67)
+                (mapping-constructor-expr (position 32:39 32:66)
+                  (key-value (position 32:40 32:45)
+                    (key (position 32:40 32:42)
+                      (literal (position 32:40 32:42) id))
+                    (literal (position 32:44 32:45) 2))
+                  (key-value (position 32:47 32:65)
+                    (key (position 32:47 32:55)
+                      (literal (position 32:47 32:55) children))
+                    (table-constructor-expr (position 32:57 32:65))))))))))
+      (expression-stmt (position 33:5 33:19)
+        (invocation (position 33:5 33:18) io (position 33:5 33:7) println (position 33:8 33:15) (
+          (simple-var-ref (position 33:16 33:17) n (position 33:16 33:17)))))
+      (var-def (position 34:5 34:38)
+        (variable (position 34:5 34:38) t (position 34:10 34:11) (type
+          (user-defined-type (position 34:5 34:9) Tree (position 34:5 34:9))) (expr
+          (mapping-constructor-expr (position 34:14 34:37)
+            (key-value (position 34:15 34:20)
+              (key (position 34:15 34:17)
+                (literal (position 34:15 34:17) id))
+              (literal (position 34:19 34:20) 1))
+            (key-value (position 34:22 34:36)
+              (key (position 34:22 34:26)
+                (literal (position 34:22 34:26) kids))
+              (table-constructor-expr (position 34:28 34:36)))))))
+      (expression-stmt (position 35:5 35:19)
+        (invocation (position 35:5 35:18) io (position 35:5 35:7) println (position 35:8 35:15) (
+          (simple-var-ref (position 35:16 35:17) t (position 35:16 35:17))))))))

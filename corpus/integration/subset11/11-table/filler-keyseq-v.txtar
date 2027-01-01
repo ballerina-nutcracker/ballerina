@@ -1,0 +1,9 @@
+-- stdout --
+table key(id) []
+table key(id) []
+table key() []
+true
+true
+false
+false
+-- stderr --

@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int...], got [{| id: int, name: string, never... |}...]
+  --> to-array-e.bal:32:18
+   |
+32 |     int[] rows = table:toArray(t); // @error
+   |                  ^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible type: expected [{| name: string, never... |}...], got [{| id: int, name: string, never... |}...]
+  --> to-array-e.bal:27:16
+   |
+27 |     S[] rows = t.toArray(); // @error
+   |                ^^^^^^^^^^^

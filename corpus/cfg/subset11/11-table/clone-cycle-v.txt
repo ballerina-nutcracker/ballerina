@@ -1,0 +1,73 @@
+(main
+  (bb0 () (bb1 bb2)
+    (var-def (position 27:5 27:42)
+      (variable (position 27:5 27:42) t (position 27:22 27:23) (type
+        (table-type (position 27:5 27:21)
+          (user-defined-type (position 27:11 27:12) N (position 27:11 27:12))
+          (key-specifier id))) (expr
+        (table-constructor-expr (position 27:26 27:41)
+          (mapping-constructor-expr (position 27:33 27:40)
+            (key-value (position 27:34 27:39)
+              (key (position 27:34 27:36)
+                (literal (position 27:34 27:36) id))
+              (literal (position 27:38 27:39) 1)))))))
+    (var-def (position 28:5 28:17)
+      (variable (position 28:5 28:17) n (position 28:8 28:9) (type
+        (union-type (position 28:5 28:7)
+          (user-defined-type (position 28:5 28:6) N (position 28:5 28:6))
+          (value-type (position 28:6 28:7) null))) (expr
+        (index-based-access (position 28:12 28:16)
+          (simple-var-ref (position 28:12 28:13) t (position 28:12 28:13))
+          (literal (position 28:14 28:15) 1)))))
+    (type-test-expr is (position 29:8 29:14)
+      (simple-var-ref (position 29:8 29:9) n (position 29:8 29:9))
+      (user-defined-type (position 29:13 29:14) N (position 29:13 29:14)))
+  )
+  (bb1 (bb0) (bb2)
+    (assignment (position 30:9 30:20)
+      (field-based-access (position 30:9 30:15) next (position 30:11 30:15)
+        (simple-var-ref (position 30:9 30:10) n (position 30:9 30:10)))
+      (simple-var-ref (position 30:18 30:19) t (position 30:18 30:19)))
+  )
+  (bb2 (bb1 bb0) (bb3 bb4)
+    (var-def (position 32:5 32:36)
+      (variable (position 32:5 32:36) c (position 32:22 32:23) (type
+        (table-type (position 32:5 32:21)
+          (user-defined-type (position 32:11 32:12) N (position 32:11 32:12))
+          (key-specifier id))) (expr
+        (invocation (position 32:26 32:35) lang.value (position 32:26 32:35) clone (position 32:28 32:33) (
+          (simple-var-ref (position 32:26 32:27) t (position 32:26 32:27)))))))
+    (var-def (position 33:5 33:18)
+      (variable (position 33:5 33:18) cn (position 33:8 33:10) (type
+        (union-type (position 33:5 33:7)
+          (user-defined-type (position 33:5 33:6) N (position 33:5 33:6))
+          (value-type (position 33:6 33:7) null))) (expr
+        (index-based-access (position 33:13 33:17)
+          (simple-var-ref (position 33:13 33:14) c (position 33:13 33:14))
+          (literal (position 33:15 33:16) 1)))))
+    (type-test-expr is (position 34:8 34:15)
+      (simple-var-ref (position 34:8 34:10) cn (position 34:8 34:10))
+      (user-defined-type (position 34:14 34:15) N (position 34:14 34:15)))
+  )
+  (bb3 (bb2) (bb4)
+    (expression-stmt (position 35:9 35:35)
+      (invocation (position 35:9 35:34) io (position 35:9 35:11) println (position 35:12 35:19) (
+        (binary-expr (position 35:20 35:33) ===
+          (field-based-access (position 35:20 35:27) next (position 35:23 35:27)
+            (simple-var-ref (position 35:20 35:22) cn (position 35:20 35:22)))
+          (simple-var-ref (position 35:32 35:33) c (position 35:32 35:33))))))
+    (expression-stmt (position 36:9 36:35)
+      (invocation (position 36:9 36:34) io (position 36:9 36:11) println (position 36:12 36:19) (
+        (binary-expr (position 36:20 36:33) ===
+          (field-based-access (position 36:20 36:27) next (position 36:23 36:27)
+            (simple-var-ref (position 36:20 36:22) cn (position 36:20 36:22)))
+          (simple-var-ref (position 36:32 36:33) t (position 36:32 36:33))))))
+  )
+  (bb4 (bb3 bb2) ()
+    (expression-stmt (position 38:5 38:24)
+      (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (binary-expr (position 38:16 38:22) ==
+          (simple-var-ref (position 38:16 38:17) c (position 38:16 38:17))
+          (simple-var-ref (position 38:21 38:22) t (position 38:21 38:22))))))
+  )
+)

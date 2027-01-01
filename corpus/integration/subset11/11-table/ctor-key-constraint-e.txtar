@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible table type: expected table<{| code: string, id: int, never... |}> key<1|2>
+  --> ctor-key-constraint-e.bal:26:27
+   |
+26 |     table<R> key<1|2> t = table key(id) [{id: 1, code: "a"}]; // @error
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: incompatible table type: expected table<{| code: string, id: int, never... |}> key<[1, string, never...]>
+  --> ctor-key-constraint-e.bal:31:35
+   |
+31 |     table<R> key<[1, string]> t = table key(id, code) [{id: 1, code: "a"}]; // @error
+   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

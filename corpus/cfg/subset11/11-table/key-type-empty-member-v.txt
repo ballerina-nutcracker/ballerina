@@ -1,0 +1,33 @@
+(main
+  (bb0 () ()
+    (var-def (position 26:5 26:91)
+      (variable (position 26:5 26:91) t (position 26:63 26:64) (type
+        (table-type (position 26:5 26:62)
+          (union-type (position 26:11 26:53)
+            (user-defined-type (position 26:11 26:12) R (position 26:11 26:12))
+            (record-type (position 26:13 26:53)
+              (field (position 26:23 26:41) id readonly
+                (error-type (position 26:32 26:37)))
+              (field (position 26:42 26:50) v
+                (value-type (position 26:42 26:47) never))))
+          (key-specifier id))) (expr
+        (table-constructor-expr (position 26:67 26:90)
+          (mapping-constructor-expr (position 26:74 26:89)
+            (key-value (position 26:75 26:80)
+              (key (position 26:75 26:77)
+                (literal (position 26:75 26:77) id))
+              (literal (position 26:79 26:80) 2))
+            (key-value (position 26:82 26:88)
+              (key (position 26:82 26:83)
+                (literal (position 26:82 26:83) v))
+              (literal (position 26:85 26:88) b)))))))
+    (expression-stmt (position 27:5 27:19)
+      (invocation (position 27:5 27:18) io (position 27:5 27:7) println (position 27:8 27:15) (
+        (simple-var-ref (position 27:16 27:17) t (position 27:16 27:17)))))
+    (expression-stmt (position 28:5 28:22)
+      (invocation (position 28:5 28:21) io (position 28:5 28:7) println (position 28:8 28:15) (
+        (index-based-access (position 28:16 28:20)
+          (simple-var-ref (position 28:16 28:17) t (position 28:16 28:17))
+          (literal (position 28:18 28:19) 2)))))
+  )
+)
