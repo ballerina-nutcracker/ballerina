@@ -1070,6 +1070,10 @@ func (b *bLangWorkerSendExprBase) GetWorkerName() *BLangIdentifier {
 	return b.WorkerIdentifier
 }
 
+func (b *bLangInvocationBase) GetRawSymbol() model.Symbol {
+	return b.RawSymbol
+}
+
 func (b *bLangInvocationBase) SetRawSymbol(symbol model.Symbol) {
 	b.RawSymbol = symbol
 }

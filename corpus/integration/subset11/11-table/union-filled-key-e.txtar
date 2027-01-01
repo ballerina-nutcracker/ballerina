@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: ambiguous inherent type for mapping constructor
+  --> union-filled-key-e.bal:36:23
+   |
+36 |     Keyed|Unkeyed v = {t: table [{k: [1]}, {k: [1, 0]}]}; // @error
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,0 +1,42 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = fp $anon/.:$anonFunc$_0
+    f = %1;
+    %4 = f is function(float) returns float
+    %4 ? bb1 : bb2;
+  }
+  bb1 {
+    %5 = ConstantLoad 12
+    %6 = %5;
+    %7 = f(%6) -> bb4;
+  }
+  bb2 {
+    %8 = ConstantLoad 0
+    %3 = %8;
+    GOTO bb3;
+  }
+  bb3 {
+    %9 = ConstantLoad 1
+    %10 = newArray [float, never...][%9]{%3}
+    a = %10;
+    %12 = println(a) -> bb5;
+  }
+  bb4 {
+    %3 = %7;
+    GOTO bb3;
+  }
+  bb5 {
+    return;
+  }
+}
+$anonFunc$_0(float) -> float{
+  bb0 {
+    %3 = y;
+    %4 = ConstantLoad 2
+    %5 = %4;
+    %2 = * %3 %5;
+    %0 = %2;
+    return;
+  }
+}

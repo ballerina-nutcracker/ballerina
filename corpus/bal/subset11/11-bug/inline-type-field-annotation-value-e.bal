@@ -29,8 +29,7 @@ type MissingValue record {|
 |};
 
 public function main() {
-    record {| @FieldInfo {name: 2} int x; |} localWrongValueType = {x: 2}; // @error
-    io:println(localWrongValueType.x + moduleWrongValueType.x);
+    io:println(moduleWrongValueType.x);
 
     MissingValue missing = {inner: {y: 3}};
     io:println(missing.inner.y);

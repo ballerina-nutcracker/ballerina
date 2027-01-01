@@ -44,9 +44,9 @@ public function main() returns error? {
     One|Two m2 = {a: check value:cloneWithType(3)};
     io:println(m2); // @output {"a":3}
 
-    [int]|[int, int] l1 = [value:clone(4)];
+    [int]|[int, 1|2] l1 = [value:clone(4)];
     io:println(l1); // @output [4]
-    [int]|[int, int] l2 = [check value:cloneWithType(5)];
+    [int]|[int, 1|2] l2 = [check value:cloneWithType(5)];
     io:println(l2); // @output [5]
 
     Holder h1 = new (value:clone(6));

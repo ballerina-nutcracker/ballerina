@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected int, got "s"
+  --> field-misfit-e.bal:24:33
+   |
+24 |     record {| int x; |} _ = {x: "s"}; // @error
+   |                                 ^^^
