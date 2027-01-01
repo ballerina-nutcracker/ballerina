@@ -113,6 +113,11 @@
           "insertText": "clone"
         },
         {
+          "label": "cloneReadOnly",
+          "kind": 3,
+          "insertText": "cloneReadOnly"
+        },
+        {
           "label": "cloneWithType",
           "kind": 3,
           "insertText": "cloneWithType"

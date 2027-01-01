@@ -1,0 +1,31 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: expect first argument to be a subtype of Cloneable
+  --> value-clone-read-only-e.bal:30:9
+   |
+30 |     _ = a.cloneReadOnly(); // @error any is not a subtype of Cloneable
+   |         ^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: expect first argument to be a subtype of Cloneable
+  --> value-clone-read-only-e.bal:36:9
+   |
+36 |     _ = value:cloneReadOnly(strm); // @error stream is not a subtype of Cloneable
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: method not found: cloneReadOnly
+  --> value-clone-read-only-e.bal:33:9
+   |
+33 |     _ = c.cloneReadOnly(); // @error object values have no cloneReadOnly method
+   |         ^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: missing required parameter 'v'
+  --> value-clone-read-only-e.bal:38:9
+   |
+38 |     _ = value:cloneReadOnly(); // @error missing required argument
+   |         ^^^^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: too many arguments
+  --> value-clone-read-only-e.bal:39:34
+   |
+39 |     _ = value:cloneReadOnly(arr, arr); // @error too many arguments
+   |                                  ^^^
