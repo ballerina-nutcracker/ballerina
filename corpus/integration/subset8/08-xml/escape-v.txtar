@@ -1,6 +1,6 @@
 -- stdout --
-<e a="x&amp;amp;y&amp;quot;z">hello&amp;amp;world</e>
-pure text &amp;amp; entity
+<e a="x&amp;y&quot;z">hello&amp;world</e>
+pure text &amp; entity
 <!-- safe comment -->
 <?target some data?>
 -- stderr --
