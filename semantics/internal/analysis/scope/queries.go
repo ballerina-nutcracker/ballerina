@@ -165,10 +165,11 @@ func ReceiverSymbol(access *ast.BLangFieldBaseAccess) model.SymbolRef {
 	return receiver.Symbol()
 }
 
-// setRestricted records the restricted variable of lc and writes its lock key
-// and symbol on the lock node.
-func (lc *lockContext) setRestricted(sym model.SymbolRef, key string) {
-	common.Assert(func() bool { return lc.restricted.IsEmpty() })
+// setRestricted records the restricted variable of lc, replacing an optional
+// one, and writes its lock key and symbol on the lock node.
+func (lc *lockContext) setRestricted(sym model.SymbolRef, key string, optional bool) {
+	common.Assert(func() bool { return lc.restricted.IsEmpty() || lc.restrictedOptional })
+	lc.restrictedOptional = optional
 	lc.restricted = sym
 	lc.lock.LockKey = key
 	lc.lock.RestrictedSymbol = sym

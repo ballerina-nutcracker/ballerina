@@ -45,6 +45,25 @@ func (f FunctionInfo) IsExpressionClosure() bool { return f.kind == fnExpression
 // isSelf reports whether sym is the closure's self.
 func (f FunctionInfo) isSelf(sym model.SymbolRef) bool { return !f.self.IsEmpty() && sym == f.self }
 
+// isSelfReceiver reports whether the final-field and lock rules treat a field
+// access with receiver sym as an access through self. In a worker or lambda sym
+// may be a narrowed self; directly in a method body a narrowed self does not
+// count.
+func (f FunctionInfo) isSelfReceiver(cx Context, sym model.SymbolRef) bool {
+	if f.kind != fnMethod {
+		sym = cx.CompilerCtx().UnnarrowedSymbol(sym)
+	}
+	return f.isSelf(sym)
+}
+
+// needsLock reports whether an access to field with receiver sym, for which
+// isSelfReceiver holds, is allowed only inside a lock. An isolated field needs
+// none (spec §6.8.1.2), but through an unnarrowed self only an immutable one is
+// exempt.
+func (f FunctionInfo) needsLock(field fieldInfo, sym model.SymbolRef) bool {
+	return !field.immutable && (f.isSelf(sym) || !field.isolated)
+}
+
 // isClassInit reports whether the closure is the init method of its class.
 func (f FunctionInfo) isClassInit() bool { return !f.symbol.IsEmpty() && f.symbol == f.class.initFn }
 
@@ -61,6 +80,8 @@ type fieldInfo struct {
 	sym       model.SymbolRef
 	lockKey   string
 	immutable bool
+	// isolated is whether the field is an isolated field (spec §6.8.1.1).
+	isolated bool
 }
 
 // ClassInfo is the data of an enclosing class or service, built once at class
@@ -92,6 +113,7 @@ func NewClassInfo(cx Context, name string, isolated bool, classScope model.Scope
 			sym:       sym,
 			lockKey:   fieldLockKey(ctx.SymbolPackage(sym), name, sym, fieldName),
 			immutable: isImmutableField(cx, field),
+			isolated:  isIsolatedField(cx, field),
 		})
 	}
 	slices.SortFunc(info.fields, func(a, b fieldInfo) int { return strings.Compare(a.name, b.name) })
@@ -104,6 +126,12 @@ func NewClassInfo(cx Context, name string, isolated bool, classScope model.Scope
 // isImmutableField reports whether field is final and of a readonly type.
 func isImmutableField(cx Context, field *ast.BLangVariable) bool {
 	return field.IsFinal() && semtypes.IsSubtype(cx.TyCtx(), cx.CompilerCtx().SymbolType(field.Symbol()), semtypes.ValReadonly)
+}
+
+// isIsolatedField reports whether field is final and of a type that is a
+// subtype of readonly|isolated object {}.
+func isIsolatedField(cx Context, field *ast.BLangVariable) bool {
+	return field.IsFinal() && semtypes.IsSubtype(cx.TyCtx(), cx.CompilerCtx().SymbolType(field.Symbol()), semtypes.CreateIsolated(cx.TyCtx()))
 }
 
 func (c ClassInfo) IsIsolated() bool { return c.isolated }
@@ -208,7 +236,7 @@ func TargetWildcard(_ *ast.BLangWildCardBindingPattern) LValue {
 // symbol.
 func TargetField(cx Context, inner LValue, access *ast.BLangFieldBaseAccess) LValue {
 	fn, ok := EnclosingFunction(cx)
-	if ok && inner.kind == lvPlain && fn.isSelf(inner.root) {
+	if ok && inner.kind == lvPlain && fn.isSelfReceiver(cx, inner.root) {
 		if field, found := fn.class.field(access.Field.GetValue()); found {
 			return LValue{root: field.sym}
 		}
@@ -222,7 +250,7 @@ func TargetField(cx Context, inner LValue, access *ast.BLangFieldBaseAccess) LVa
 func FinalFieldReassigned(cx Context, access *ast.BLangFieldBaseAccess, compound bool) (string, bool) {
 	fn, ok := EnclosingFunction(cx)
 	receiver, isRef := access.Expr.(*ast.BLangVarRef)
-	if !ok || !isRef || !fn.isSelf(receiver.Symbol()) {
+	if !ok || !isRef || !fn.isSelfReceiver(cx, receiver.Symbol()) {
 		return "", false
 	}
 	name := access.Field.GetValue()

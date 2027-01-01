@@ -33,11 +33,11 @@ func outsideLockVarRef(cx Context, ref *ast.BLangVarRef) {
 // accessed through self inside a lock, except in the class's init method.
 func outsideLockFieldAccess(cx Context, access *ast.BLangFieldBaseAccess, receiver model.SymbolRef) {
 	fn, ok := EnclosingFunction(cx)
-	if !ok || !fn.isSelf(receiver) || !fn.class.IsIsolated() {
+	if !ok || !fn.isSelfReceiver(cx, receiver) || !fn.class.IsIsolated() {
 		return
 	}
 	field, ok := fn.class.field(access.Field.GetValue())
-	if !ok || field.immutable || fn.isClassInit() {
+	if !ok || !fn.needsLock(field, receiver) || fn.isClassInit() {
 		return
 	}
 	cx.SemanticErr("mutable field access within isolated object must be inside a lock statement", access.GetPosition())

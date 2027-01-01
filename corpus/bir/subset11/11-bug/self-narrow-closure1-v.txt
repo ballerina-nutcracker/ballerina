@@ -1,0 +1,870 @@
+module $anon.. v 0.0.0;
+total  int;
+class Counter {
+  n int
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 7
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      return;
+    }
+  }
+
+  next() -> int{
+    bb0 {
+      lock-start "$anon/.:Counter.n" GOTO bb1;
+    }
+    bb1 {
+      PushScopeFrame 8
+      %0 = ConstantLoad n
+      %1 = (1, self)[%0];
+      %2 = %1;
+      %3 = ConstantLoad 1
+      %4 = %3;
+      %5 = + %2 %4;
+      (1, self)[%0] = %5;
+      %7 = ConstantLoad n
+      %6 = (1, self)[%7];
+      (1, %0) = %6;
+      PopScopeFrame
+      lock-end "$anon/.:Counter.n" GOTO bb2;
+    }
+    bb2 {
+      return;
+    }
+    bb3 {
+      return;
+    }
+  }
+}
+class Box {
+  n int
+  scores {| int... |}
+  m int
+  c isolated object { private int n; isolated function next() returns int }
+  d isolated object { private int n; isolated function next() returns int }
+
+  inLambda() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      PushScopeFrame 3
+      %0 = closure_fp $anon/.:$anonFunc$_0
+      f = %0;
+      %2 = f() -> bb3;
+    }
+    bb3 {
+      (1, %0) = %2;
+      PopScopeFrame
+      return;
+    }
+  }
+
+  inWorker() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      %3 = createLatch() -> bb3;
+    }
+    bb3 {
+      $desugar$0 = %3;
+      %7 = closure_fp $anon/.:$worker:Box.inWorker:$function
+      $desugar$3 = %7;
+      %9 = closure_fp $anon/.:$worker:Box.inWorker:w
+      $desugar$4 = %9;
+      %11 = start $desugar$3() isolated=false -> bb4;
+    }
+    bb4 {
+      $desugar$1 = %11;
+      %12 = start $desugar$4() isolated=false -> bb5;
+    }
+    bb5 {
+      $desugar$2 = %12;
+      %13 = openLatch($desugar$0) -> bb6;
+    }
+    bb6 {
+      %14 = wait $desugar$1 -> bb7;
+    }
+    bb7 {
+      %0 = %14;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      %2 = ConstantLoad 1
+      %3 = ConstantLoad n
+      self[%3] = %2;
+      %4 = newMap {| int... |}{}
+      %5 = ConstantLoad scores
+      self[%5] = %4;
+      %6 = ConstantLoad 5
+      %7 = ConstantLoad m
+      self[%7] = %6;
+      %8 = newObject $anon/.:Counter
+      %9 = %8.init() -> bb1;
+    }
+    bb1 {
+      %11 = %9 is nil
+      %11 ? bb2 : bb3;
+    }
+    bb2 {
+      %10 = %8;
+      GOTO bb4;
+    }
+    bb3 {
+      %10 = %9;
+      GOTO bb4;
+    }
+    bb4 {
+      %12 = ConstantLoad c
+      self[%12] = %10;
+      %13 = newObject $anon/.:Counter
+      %14 = %13.init() -> bb5;
+    }
+    bb5 {
+      %16 = %14 is nil
+      %16 ? bb6 : bb7;
+    }
+    bb6 {
+      %15 = %13;
+      GOTO bb8;
+    }
+    bb7 {
+      %15 = %14;
+      GOTO bb8;
+    }
+    bb8 {
+      %17 = ConstantLoad d
+      self[%17] = %15;
+      return;
+    }
+  }
+
+  isolatedField() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      %3 = createLatch() -> bb3;
+    }
+    bb3 {
+      $desugar$0 = %3;
+      %7 = closure_fp $anon/.:$worker:Box.isolatedField:$function
+      $desugar$3 = %7;
+      %9 = closure_fp $anon/.:$worker:Box.isolatedField:w
+      $desugar$4 = %9;
+      %11 = start $desugar$3() isolated=false -> bb4;
+    }
+    bb4 {
+      $desugar$1 = %11;
+      %12 = start $desugar$4() isolated=false -> bb5;
+    }
+    bb5 {
+      $desugar$2 = %12;
+      %13 = openLatch($desugar$0) -> bb6;
+    }
+    bb6 {
+      %14 = wait $desugar$1 -> bb7;
+    }
+    bb7 {
+      %0 = %14;
+      return;
+    }
+  }
+
+  lockIsolatedThenMutableInLambda() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      PushScopeFrame 3
+      %0 = closure_fp $anon/.:$anonFunc$_3
+      f = %0;
+      %2 = f() -> bb3;
+    }
+    bb3 {
+      (1, %0) = %2;
+      PopScopeFrame
+      return;
+    }
+  }
+
+  lockIsolatedThenMutableInWorker() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      %3 = createLatch() -> bb3;
+    }
+    bb3 {
+      $desugar$0 = %3;
+      %7 = closure_fp $anon/.:$worker:Box.lockIsolatedThenMutableInWorker:$function
+      $desugar$3 = %7;
+      %9 = closure_fp $anon/.:$worker:Box.lockIsolatedThenMutableInWorker:w
+      $desugar$4 = %9;
+      %11 = start $desugar$3() isolated=false -> bb4;
+    }
+    bb4 {
+      $desugar$1 = %11;
+      %12 = start $desugar$4() isolated=false -> bb5;
+    }
+    bb5 {
+      $desugar$2 = %12;
+      %13 = openLatch($desugar$0) -> bb6;
+    }
+    bb6 {
+      %14 = wait $desugar$1 -> bb7;
+    }
+    bb7 {
+      %0 = %14;
+      return;
+    }
+  }
+
+  lockOneIsolatedInLambda() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      PushScopeFrame 3
+      %0 = closure_fp $anon/.:$anonFunc$_1
+      f = %0;
+      %2 = f() -> bb3;
+    }
+    bb3 {
+      (1, %0) = %2;
+      PopScopeFrame
+      return;
+    }
+  }
+
+  lockOneIsolatedInWorker() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      %3 = createLatch() -> bb3;
+    }
+    bb3 {
+      $desugar$0 = %3;
+      %7 = closure_fp $anon/.:$worker:Box.lockOneIsolatedInWorker:$function
+      $desugar$3 = %7;
+      %9 = closure_fp $anon/.:$worker:Box.lockOneIsolatedInWorker:w
+      $desugar$4 = %9;
+      %11 = start $desugar$3() isolated=false -> bb4;
+    }
+    bb4 {
+      $desugar$1 = %11;
+      %12 = start $desugar$4() isolated=false -> bb5;
+    }
+    bb5 {
+      $desugar$2 = %12;
+      %13 = openLatch($desugar$0) -> bb6;
+    }
+    bb6 {
+      %14 = wait $desugar$1 -> bb7;
+    }
+    bb7 {
+      %0 = %14;
+      return;
+    }
+  }
+
+  lockTwoIsolatedInLambda() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      PushScopeFrame 3
+      %0 = closure_fp $anon/.:$anonFunc$_2
+      f = %0;
+      %2 = f() -> bb3;
+    }
+    bb3 {
+      (1, %0) = %2;
+      PopScopeFrame
+      return;
+    }
+  }
+
+  lockTwoIsolatedInWorker() -> int{
+    bb0 {
+      %2 = self is object { function name() returns string }
+      %2 ? bb1 : bb2;
+    }
+    bb1 {
+      PushScopeFrame 1
+      %0 = ConstantLoad 0
+      (1, %0) = %0;
+      PopScopeFrame
+      return;
+    }
+    bb2 {
+      %3 = createLatch() -> bb3;
+    }
+    bb3 {
+      $desugar$0 = %3;
+      %7 = closure_fp $anon/.:$worker:Box.lockTwoIsolatedInWorker:$function
+      $desugar$3 = %7;
+      %9 = closure_fp $anon/.:$worker:Box.lockTwoIsolatedInWorker:w
+      $desugar$4 = %9;
+      %11 = start $desugar$3() isolated=false -> bb4;
+    }
+    bb4 {
+      $desugar$1 = %11;
+      %12 = start $desugar$4() isolated=false -> bb5;
+    }
+    bb5 {
+      $desugar$2 = %12;
+      %13 = openLatch($desugar$0) -> bb6;
+    }
+    bb6 {
+      %14 = wait $desugar$1 -> bb7;
+    }
+    bb7 {
+      %0 = %14;
+      return;
+    }
+  }
+}
+getTotal() -> int{
+  bb0 {
+    lock-start "$anon/.:total" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 0
+    (1, %0) = total;
+    PopScopeFrame
+    lock-end "$anon/.:total" GOTO bb2;
+  }
+  bb2 {
+    return;
+  }
+  bb3 {
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:Box
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    b = %3;
+    %6 = b.inWorker() -> bb5;
+  }
+  bb5 {
+    %7 = %6;
+    %8 = println(%7) -> bb6;
+  }
+  bb6 {
+    %9 = b.inLambda() -> bb7;
+  }
+  bb7 {
+    %10 = %9;
+    %11 = println(%10) -> bb8;
+  }
+  bb8 {
+    %12 = b.isolatedField() -> bb9;
+  }
+  bb9 {
+    %13 = %12;
+    %14 = println(%13) -> bb10;
+  }
+  bb10 {
+    %15 = getTotal() -> bb11;
+  }
+  bb11 {
+    %16 = %15;
+    %17 = println(%16) -> bb12;
+  }
+  bb12 {
+    %18 = newObject $anon/.:Box
+    %19 = %18.init() -> bb13;
+  }
+  bb13 {
+    %21 = %19 is nil
+    %21 ? bb14 : bb15;
+  }
+  bb14 {
+    %20 = %18;
+    GOTO bb16;
+  }
+  bb15 {
+    %20 = %19;
+    GOTO bb16;
+  }
+  bb16 {
+    inWorker = %20;
+    %23 = inWorker.lockOneIsolatedInWorker() -> bb17;
+  }
+  bb17 {
+    %24 = %23;
+    %25 = println(%24) -> bb18;
+  }
+  bb18 {
+    %26 = inWorker.lockTwoIsolatedInWorker() -> bb19;
+  }
+  bb19 {
+    %27 = %26;
+    %28 = println(%27) -> bb20;
+  }
+  bb20 {
+    %29 = inWorker.lockIsolatedThenMutableInWorker() -> bb21;
+  }
+  bb21 {
+    %30 = %29;
+    %31 = println(%30) -> bb22;
+  }
+  bb22 {
+    %32 = newObject $anon/.:Box
+    %33 = %32.init() -> bb23;
+  }
+  bb23 {
+    %35 = %33 is nil
+    %35 ? bb24 : bb25;
+  }
+  bb24 {
+    %34 = %32;
+    GOTO bb26;
+  }
+  bb25 {
+    %34 = %33;
+    GOTO bb26;
+  }
+  bb26 {
+    inLambda = %34;
+    %37 = inLambda.lockOneIsolatedInLambda() -> bb27;
+  }
+  bb27 {
+    %38 = %37;
+    %39 = println(%38) -> bb28;
+  }
+  bb28 {
+    %40 = inLambda.lockTwoIsolatedInLambda() -> bb29;
+  }
+  bb29 {
+    %41 = %40;
+    %42 = println(%41) -> bb30;
+  }
+  bb30 {
+    %43 = inLambda.lockIsolatedThenMutableInLambda() -> bb31;
+  }
+  bb31 {
+    %44 = %43;
+    %45 = println(%44) -> bb32;
+  }
+  bb32 {
+    return;
+  }
+}
+$anonFunc$_0() -> int{
+  bb0 {
+    lock-start "$anon/.:Box.scores" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 7
+    %0 = ConstantLoad 3
+    %2 = ConstantLoad scores
+    %1 = (3, self)[%2];
+    %3 = ConstantLoad a
+    %1[%3] = %0;
+    %5 = ConstantLoad scores
+    %4 = (3, self)[%5];
+    %6 = length(%4) -> bb2;
+  }
+  bb2 {
+    (1, %0) = %6;
+    PopScopeFrame
+    lock-end "$anon/.:Box.scores" GOTO bb3;
+  }
+  bb3 {
+    return;
+  }
+  bb4 {
+    return;
+  }
+}
+$anonFunc$_1() -> int{
+  bb0 {
+    lock-start "$anon/.:Box.c" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 3
+    %1 = ConstantLoad c
+    %0 = (3, self)[%1];
+    %2 = %0.next() -> bb2;
+  }
+  bb2 {
+    (1, %0) = %2;
+    PopScopeFrame
+    lock-end "$anon/.:Box.c" GOTO bb3;
+  }
+  bb3 {
+    return;
+  }
+  bb4 {
+    return;
+  }
+}
+$anonFunc$_2() -> int{
+  bb0 {
+    lock-start "$anon/.:Box.c" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 9
+    %2 = ConstantLoad c
+    %1 = (3, self)[%2];
+    %3 = %1.next() -> bb2;
+  }
+  bb2 {
+    %4 = %3;
+    %6 = ConstantLoad d
+    %5 = (3, self)[%6];
+    %7 = %5.next() -> bb3;
+  }
+  bb3 {
+    %8 = %7;
+    %0 = + %4 %8;
+    (1, %0) = %0;
+    PopScopeFrame
+    lock-end "$anon/.:Box.c" GOTO bb4;
+  }
+  bb4 {
+    return;
+  }
+  bb5 {
+    return;
+  }
+}
+$anonFunc$_3() -> int{
+  bb0 {
+    lock-start "$anon/.:Box.n" GOTO bb1;
+  }
+  bb1 {
+    PushScopeFrame 11
+    %1 = ConstantLoad c
+    %0 = (3, self)[%1];
+    %2 = %0.next() -> bb2;
+  }
+  bb2 {
+    next = %2;
+    %4 = ConstantLoad n
+    %5 = (3, self)[%4];
+    %6 = %5;
+    %7 = next;
+    %8 = + %6 %7;
+    (3, self)[%4] = %8;
+    %10 = ConstantLoad n
+    %9 = (3, self)[%10];
+    (1, %0) = %9;
+    PopScopeFrame
+    lock-end "$anon/.:Box.n" GOTO bb3;
+  }
+  bb3 {
+    return;
+  }
+  bb4 {
+    return;
+  }
+}
+$worker:Box.inWorker:$function() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = wait (1, $desugar$2) -> bb2;
+  }
+  bb2 {
+    %0 = %2;
+    return;
+  }
+}
+$worker:Box.inWorker:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    lock-start "$anon/.:Box.n" GOTO bb2;
+  }
+  bb2 {
+    PushScopeFrame 7
+    %0 = ConstantLoad n
+    %1 = (2, self)[%0];
+    %2 = %1;
+    %4 = ConstantLoad m
+    %3 = (2, self)[%4];
+    %5 = %3;
+    %6 = + %2 %5;
+    (2, self)[%0] = %6;
+    PopScopeFrame
+    lock-end "$anon/.:Box.n" GOTO bb3;
+  }
+  bb3 {
+    lock-start "$anon/.:Box.n" GOTO bb4;
+  }
+  bb4 {
+    PushScopeFrame 2
+    %1 = ConstantLoad n
+    %0 = (2, self)[%1];
+    (1, %0) = %0;
+    PopScopeFrame
+    lock-end "$anon/.:Box.n" GOTO bb5;
+  }
+  bb5 {
+    return;
+  }
+  bb6 {
+    return;
+  }
+}
+$worker:Box.isolatedField:$function() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = wait (1, $desugar$2) -> bb2;
+  }
+  bb2 {
+    %0 = %2;
+    return;
+  }
+}
+$worker:Box.isolatedField:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    lock-start "$anon/.:total" GOTO bb2;
+  }
+  bb2 {
+    PushScopeFrame 3
+    %1 = ConstantLoad c
+    %0 = (2, self)[%1];
+    %2 = %0.next() -> bb3;
+  }
+  bb3 {
+    total = %2;
+    PopScopeFrame
+    lock-end "$anon/.:total" GOTO bb4;
+  }
+  bb4 {
+    %3 = ConstantLoad c
+    %2 = (1, self)[%3];
+    %4 = %2.next() -> bb5;
+  }
+  bb5 {
+    %0 = %4;
+    return;
+  }
+}
+$worker:Box.lockIsolatedThenMutableInWorker:$function() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = wait (1, $desugar$2) -> bb2;
+  }
+  bb2 {
+    %0 = %2;
+    return;
+  }
+}
+$worker:Box.lockIsolatedThenMutableInWorker:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    lock-start "$anon/.:Box.n" GOTO bb2;
+  }
+  bb2 {
+    PushScopeFrame 11
+    %1 = ConstantLoad c
+    %0 = (2, self)[%1];
+    %2 = %0.next() -> bb3;
+  }
+  bb3 {
+    next = %2;
+    %4 = ConstantLoad n
+    %5 = (2, self)[%4];
+    %6 = %5;
+    %7 = next;
+    %8 = + %6 %7;
+    (2, self)[%4] = %8;
+    %10 = ConstantLoad n
+    %9 = (2, self)[%10];
+    (1, %0) = %9;
+    PopScopeFrame
+    lock-end "$anon/.:Box.n" GOTO bb4;
+  }
+  bb4 {
+    return;
+  }
+  bb5 {
+    return;
+  }
+}
+$worker:Box.lockOneIsolatedInWorker:$function() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = wait (1, $desugar$2) -> bb2;
+  }
+  bb2 {
+    %0 = %2;
+    return;
+  }
+}
+$worker:Box.lockOneIsolatedInWorker:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    lock-start "$anon/.:Box.c" GOTO bb2;
+  }
+  bb2 {
+    PushScopeFrame 3
+    %1 = ConstantLoad c
+    %0 = (2, self)[%1];
+    %2 = %0.next() -> bb3;
+  }
+  bb3 {
+    (1, %0) = %2;
+    PopScopeFrame
+    lock-end "$anon/.:Box.c" GOTO bb4;
+  }
+  bb4 {
+    return;
+  }
+  bb5 {
+    return;
+  }
+}
+$worker:Box.lockTwoIsolatedInWorker:$function() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    %2 = wait (1, $desugar$2) -> bb2;
+  }
+  bb2 {
+    %0 = %2;
+    return;
+  }
+}
+$worker:Box.lockTwoIsolatedInWorker:w() -> int{
+  bb0 {
+    %1 = waitOnLatch((1, $desugar$0)) -> bb1;
+  }
+  bb1 {
+    lock-start "$anon/.:Box.c" GOTO bb2;
+  }
+  bb2 {
+    PushScopeFrame 9
+    %2 = ConstantLoad c
+    %1 = (2, self)[%2];
+    %3 = %1.next() -> bb3;
+  }
+  bb3 {
+    %4 = %3;
+    %6 = ConstantLoad d
+    %5 = (2, self)[%6];
+    %7 = %5.next() -> bb4;
+  }
+  bb4 {
+    %8 = %7;
+    %0 = + %4 %8;
+    (1, %0) = %0;
+    PopScopeFrame
+    lock-end "$anon/.:Box.c" GOTO bb5;
+  }
+  bb5 {
+    return;
+  }
+  bb6 {
+    return;
+  }
+}

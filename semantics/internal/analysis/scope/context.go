@@ -130,9 +130,12 @@ type (
 		contextBase
 		ruleBase
 		factsBase
-		lock       *ast.BLangLock
-		locals     map[model.SymbolRef]struct{}
-		restricted model.SymbolRef
+		lock   *ast.BLangLock
+		locals map[model.SymbolRef]struct{}
+		// restrictedOptional is whether restricted needs no lock itself, so that a
+		// variable that does need one replaces it.
+		restrictedOptional bool
+		restricted         model.SymbolRef
 	}
 
 	isolatedExprContext struct {

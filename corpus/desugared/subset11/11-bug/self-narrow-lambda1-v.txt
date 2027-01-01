@@ -1,0 +1,60 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 33:34 33:48) lang (position 33:34 33:48) value (position 33:34 33:48) (as lang.value (position 33:34 33:48)))
+  (type-definition (position 19:1 21:3) Named (position 19:6 19:11)
+    (object-type (position 19:12 21:2)
+      (method-decl (position 20:5 20:36) name () (
+        (value-type (position 20:29 20:35) string)))))
+  (class-definition (position 25:1 37:2) Box (position 25:7 25:10)
+    (variable (position 26:5 26:15) n (position 26:9 26:10) (type
+      (value-type (position 26:5 26:8) int)))
+    (function (position 25:1 37:2) init (position <built-in>) () ()
+      (block-function-body (position 25:1 37:2)
+        (assignment (position 26:13 26:14)
+          (index-based-access (position 26:13 26:14)
+            (simple-var-ref (position 26:13 26:14) self (position <built-in>))
+            (literal (position 26:13 26:14) n))
+          (literal (position 26:13 26:14) 1))))
+    (function (position 28:5 36:6) describe (position 28:14 28:22) () (
+      (return-type-desc (position 28:33 28:39)
+        (value-type (position 28:33 28:39) string)))
+      (block-function-body (position 28:40 36:6)
+        (if (position 29:9 34:10)
+          (type-test-expr is (position 29:12 29:25)
+            (simple-var-ref (position 29:12 29:16) self (position 29:12 29:16))
+            (user-defined-type (position 29:20 29:25) Named (position 29:20 29:25)))
+          (block-stmt (position 29:26 34:10)
+            (var-def (position 30:13 32:15)
+              (variable (position 30:13 32:15) f (position 30:37 30:38) (type
+                (function-type (position 30:13 30:36) () (
+                  (value-type (position 30:33 30:36) int)))) (expr
+                (lambda (position 30:41 32:14)
+                  (function (position 30:41 32:14) $anonFunc$_0 (position <built-in>) () (
+                    (return-type-desc (position 30:61 30:64)
+                      (value-type (position 30:61 30:64) int)))
+                    (block-function-body (position 30:65 32:14)
+                      (return (position 31:17 31:31)
+                        (index-based-access (position 31:24 31:30)
+                          (simple-var-ref (position 31:24 31:28) self (position 31:24 31:28))
+                          (literal (position 31:24 31:30) n)))))))))
+            (return (position 33:13 33:49)
+              (binary-expr (position 33:20 33:48) +
+                (invocation (position 33:20 33:31) name (position 33:25 33:29) expr:
+                  (simple-var-ref (position 33:20 33:24) self (position 33:20 33:24)) ())
+                (invocation (position 33:34 33:48) lang.value (position 33:34 33:48) toString (position 33:38 33:46) (
+                  (invocation (position 33:34 33:37) f (position 33:34 33:35) ())))))) ())
+        (block-stmt (position 35:9 36:6)
+          (return (position 35:9 35:26)
+            (literal (position 35:16 35:25) unnamed))))))
+  (function (position 39:1 42:2) main (position 39:17 39:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 39:24 42:2)
+      (var-def (position 40:5 40:17)
+        (variable (position 40:5 40:17) b (position 40:9 40:10) (type
+          (user-defined-type (position 40:5 40:8) Box (position 40:5 40:8))) (expr
+          (new (position 40:13 40:16) ()))))
+      (expression-stmt (position 41:5 41:30)
+        (invocation (position 41:5 41:29) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:28) describe (position 41:18 41:26) expr:
+            (simple-var-ref (position 41:16 41:17) b (position 41:16 41:17)) ())))))))
