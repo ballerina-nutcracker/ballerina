@@ -28,7 +28,6 @@ import (
 	"time"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 )
@@ -42,10 +41,11 @@ func tempFileURI(t *testing.T, name string) string {
 	return u.String()
 }
 
-func newCoreServices() (*workspace.ProjectService, *compile.CompilationService, *event.Bus) {
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus)
-	return projects, compile.New(projects, bus, compile.WithDebounce(0)), bus
+func newCoreServices() (*workspace.ProjectService, *compile.CompilationService) {
+	projects := workspace.New(os.DirFS)
+	compiler := compile.New(projects, compile.WithDebounce(0))
+	projects.SetListener(compiler)
+	return projects, compiler
 }
 
 type pipeTransport struct {
@@ -70,10 +70,10 @@ func newTestSession(t *testing.T, versionSupport bool) *testSession {
 	serverRead, clientWrite := io.Pipe()
 	clientRead, serverWrite := io.Pipe()
 	transport := pipeTransport{reader: serverRead, writer: serverWrite}
-	projects, compiler, bus := newCoreServices()
+	projects, compiler := newCoreServices()
 	session := &testSession{
 		t:       t,
-		server:  New(transport, projects, compiler, bus),
+		server:  New(transport, projects, compiler),
 		clientW: clientWrite,
 		clientR: bufio.NewReader(clientRead),
 		done:    make(chan error, 1),
@@ -84,7 +84,8 @@ func newTestSession(t *testing.T, versionSupport bool) *testSession {
 			_ = serverWrite.Close()
 		},
 	}
-	t.Cleanup(func() { compiler.Shutdown(); bus.Close() })
+	compiler.SetListener(session.server)
+	t.Cleanup(func() { compiler.Shutdown() })
 	t.Cleanup(session.closeTransport)
 	go func() { session.done <- session.server.Serve() }()
 	session.initialize(versionSupport)
@@ -209,11 +210,12 @@ func TestPublishDiagnosticsTransportErrorReachesServe(t *testing.T) {
 	serverRead, clientWrite := io.Pipe()
 	clientRead, serverWrite := io.Pipe()
 	transport := pipeTransport{reader: serverRead, writer: serverWrite}
-	projects, compiler, bus := newCoreServices()
-	server := New(transport, projects, compiler, bus)
+	projects, compiler := newCoreServices()
+	server := New(transport, projects, compiler)
+	compiler.SetListener(server)
 	done := make(chan error, 1)
 	go func() { done <- server.Serve() }()
-	t.Cleanup(func() { compiler.Shutdown(); bus.Close() })
+	t.Cleanup(func() { compiler.Shutdown() })
 
 	session := &testSession{
 		t: t, server: server, clientW: clientWrite, clientR: bufio.NewReader(clientRead), done: done,
@@ -291,15 +293,16 @@ func TestDedupNotStaleAfterEviction(t *testing.T) {
 	serverRead, clientWrite := io.Pipe()
 	clientRead, serverWrite := io.Pipe()
 	transport := pipeTransport{reader: serverRead, writer: serverWrite}
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus, workspace.WithMaxProjects(1))
-	compiler := compile.New(projects, bus, compile.WithDebounce(0))
-	server := New(transport, projects, compiler, bus)
+
+	projects := workspace.New(os.DirFS, workspace.WithMaxProjects(1))
+	compiler := compile.New(projects, compile.WithDebounce(0))
+	projects.SetListener(compiler)
+	server := New(transport, projects, compiler)
+	compiler.SetListener(server)
 	done := make(chan error, 1)
 	go func() { done <- server.Serve() }()
 	t.Cleanup(func() {
 		compiler.Shutdown()
-		bus.Close()
 		if err := <-done; err != nil && !errors.Is(err, io.ErrClosedPipe) {
 			t.Errorf("Serve: %v", err)
 		}

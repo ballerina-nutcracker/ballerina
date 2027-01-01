@@ -22,7 +22,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
 
@@ -89,9 +88,8 @@ func TestWindowsDriveRootPathsAndDiscovery(t *testing.T) {
 func TestWindowsNestedModulesAndSiblingPrefixes(t *testing.T) {
 	t.Parallel()
 	root := t.TempDir()
-	bus := event.New()
-	defer bus.Close()
-	service := New(os.DirFS, bus)
+
+	service := New(os.DirFS)
 	uris := make(map[string]DocumentURI)
 	for _, folder := range []string{"shop", "shop2"} {
 		dir := filepath.Join(root, folder)

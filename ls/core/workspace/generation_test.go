@@ -19,17 +19,14 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
-
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 )
 
 func TestGenerationMonotonicAndProjectUpdated(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
-	svc := New(os.DirFS, bus)
-	var updates []event.ProjectUpdatedEvent
-	bus.Subscribe([]event.Kind{event.ProjectUpdated}, func(e event.Event) { updates = append(updates, e.(event.ProjectUpdatedEvent)) })
+
+	svc := New(os.DirFS)
+	var updates []uint64
+	svc.SetListener(recordingListener{updated: func(_ string, gen uint64) { updates = append(updates, gen) }})
 	u, err := FileURIFromPath(filepath.Join(t.TempDir(), "gen.bal"))
 	if err != nil {
 		t.Fatal(err)
@@ -47,16 +44,15 @@ func TestGenerationMonotonicAndProjectUpdated(t *testing.T) {
 			t.Fatalf("generation=%d ok=%v", gen, ok)
 		}
 	}
-	if len(updates) != 2 || updates[0].Generation() != 1 || updates[1].Generation() != 2 {
+	if len(updates) != 2 || updates[0] != 1 || updates[1] != 2 {
 		t.Fatalf("updates=%v", updates)
 	}
 }
 
 func TestPersistentProjectAcrossUpdates(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
-	svc := New(os.DirFS, bus)
+
+	svc := New(os.DirFS)
 	u, err := FileURIFromPath(filepath.Join(t.TempDir(), "persist.bal"))
 	if err != nil {
 		t.Fatal(err)
@@ -79,9 +75,8 @@ func TestPersistentProjectAcrossUpdates(t *testing.T) {
 
 func TestOpenDocumentsUnder(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
-	svc := New(os.DirFS, bus)
+
+	svc := New(os.DirFS)
 	root := t.TempDir()
 	for _, name := range []string{"od1.bal", "od2.bal"} {
 		u, err := FileURIFromPath(filepath.Join(root, name))

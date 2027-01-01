@@ -76,8 +76,8 @@ func TestClosePublicationBoundary(t *testing.T) {
 		}
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
-			projects, compiler, bus := newCoreServices()
-			defer bus.Close()
+			projects, compiler := newCoreServices()
+
 			defer compiler.Shutdown()
 			path := filepath.Join(t.TempDir(), "main.bal")
 			text := "public function main() { missing(); }\n"
@@ -88,19 +88,19 @@ func TestClosePublicationBoundary(t *testing.T) {
 			if _, err := projects.Apply(context.Background(), workspace.DocumentChange{Kind: workspace.ChangeOpen, URI: uri, Text: text, Version: 1}); err != nil {
 				t.Fatal(err)
 			}
-			compiler.Flush()
+			_ = compiler.Flush(context.Background())
 			diags, gen, ok := compiler.DiagnosticsFor(path)
 			if !ok || len(diags[uri]) == 0 {
 				t.Fatal("missing error for controlled publication")
 			}
 			transport := &diagnosticBarrierTransport{entered: make(chan struct{}), release: make(chan struct{})}
-			srv := New(transport, projects, compiler, nil)
-			defer srv.Flush()
+			srv := New(transport, projects, compiler)
+			defer func() { _ = compiler.Flush(context.Background()) }()
 			defer transport.releaseWrite()
 			closeParams, _ := json.Marshal(protocol.DidCloseTextDocumentParams{TextDocument: protocol.TextDocumentIdentifier{URI: uri.String()}})
 			closed := make(chan error, 1)
 			published := make(chan struct{})
-			publish := func() { srv.publishDocumentDiagnostics(path, gen, uri, diags[uri]); close(published) }
+			publish := func() { _ = srv.publishDocumentDiagnostics(path, gen, uri, diags[uri]); close(published) }
 			closeDocument := func() { closed <- srv.handleDidClose(closeParams) }
 			if closeFirst {
 				go closeDocument()
@@ -131,7 +131,7 @@ func TestClosePublicationBoundary(t *testing.T) {
 				t.Fatal(err)
 			}
 			<-published
-			srv.Flush()
+			_ = compiler.Flush(context.Background())
 			reader := bufio.NewReader(bytes.NewReader(transport.output.Bytes()))
 			cleared := false
 			count := 0

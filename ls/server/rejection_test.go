@@ -33,7 +33,7 @@ import (
 func runRawInput(t *testing.T, input string) (*Server, []protocol.Message, error) {
 	t.Helper()
 	transport := &batchTransport{reader: bytes.NewReader([]byte(input))}
-	srv := New(transport, nil, nil, nil)
+	srv := New(transport, nil, nil)
 	err := srv.Serve()
 	srv.cancelAndDrainTrackedRequests()
 	reader := bufio.NewReader(bytes.NewReader(transport.writer.Bytes()))
@@ -226,7 +226,7 @@ func TestRejectionWriteFailuresPropagate(t *testing.T) {
 			t.Parallel()
 			writeErr := errors.New("output unavailable")
 			transport := &failingOutputTransport{Reader: strings.NewReader(tc.input + rawFrame(validInitialize)), err: writeErr, failAfter: tc.successfulWrites}
-			srv := New(transport, nil, nil, nil)
+			srv := New(transport, nil, nil)
 			if err := srv.Serve(); !errors.Is(err, writeErr) {
 				t.Fatalf("Serve = %v, want output error", err)
 			}
@@ -243,7 +243,7 @@ func TestAsyncRejectionWriteFailureIsLogged(t *testing.T) {
 	writeErr := errors.New("output unavailable")
 	transport := &failingOutputTransport{Reader: strings.NewReader(input), err: writeErr, failAfter: 1}
 	var logs bytes.Buffer
-	srv := New(transport, nil, nil, nil, WithLogger(observability.New(&logs)))
+	srv := New(transport, nil, nil, WithLogger(observability.New(&logs)))
 	if err := srv.Serve(); err != nil {
 		t.Fatalf("Serve = %v, want async failure logged", err)
 	}

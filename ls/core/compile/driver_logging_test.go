@@ -25,7 +25,6 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
@@ -60,19 +59,19 @@ func TestRealCompilePackagePropagatesDependencyLogger(t *testing.T) {
 	repository := &panickingTransitiveRepository{
 		FileSystemRepository: projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), "."),
 	}
-	bus := event.New()
-	defer bus.Close()
-	projectService := workspace.New(os.DirFS, bus, workspace.WithRepositories([]projects.Repository{repository}))
+
+	projectService := workspace.New(os.DirFS, workspace.WithRepositories([]projects.Repository{repository}))
 	var logs bytes.Buffer
 	logger := observability.New(&logs)
-	compiler := New(projectService, bus, WithDebounce(0), WithLogger(logger))
+	compiler := New(projectService, WithDebounce(0), WithLogger(logger))
+	projectService.SetListener(compiler)
 	defer compiler.Shutdown()
-	failed := collectGen(t, bus, event.CompilationFailed)
-	succeeded := collectGen(t, bus, event.CompilationSucceeded)
+	failed := collectGen(t, compiler, cycleFailed)
+	succeeded := collectGen(t, compiler, cycleSucceeded)
 
 	uri := fileURI(t, filepath.Join(root, "main.bal"))
 	applyOpen(t, projectService, uri, "import acme/dep;\n\npublic function main() {\n    dep:Public value = {};\n    _ = value;\n}\n")
-	compiler.Flush()
+	_ = compiler.Flush(context.Background())
 
 	if attempts := repository.attempts.Load(); attempts != 2 {
 		t.Fatalf("GetPackage attempts = %d, want unresolved BFS lookup then uncached materialization panic", attempts)

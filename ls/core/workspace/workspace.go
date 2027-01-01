@@ -27,7 +27,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
 
@@ -109,7 +108,7 @@ type WatchedFileChange struct {
 // ProjectService owns open-document state and the source-root-keyed project index.
 type ProjectService struct {
 	openDir      func(string) fs.FS
-	bus          *event.Bus
+	listener     ProjectListener
 	mu           sync.RWMutex // guards documents, pendingRoots, and openMembers
 	documents    map[DocumentURI]Snapshot
 	pendingRoots map[DocumentURI]string // recovery membership only; guarded by mu
@@ -119,13 +118,12 @@ type ProjectService struct {
 	repositories []projects.Repository
 }
 
-// New creates a ProjectService with a host directory opener and an event bus.
+// New creates a ProjectService with a host directory opener.
 // Options configure the project count bound and package repositories.
-func New(openDir func(string) fs.FS, bus *event.Bus, opts ...Option) *ProjectService {
+func New(openDir func(string) fs.FS, opts ...Option) *ProjectService {
 	now := time.Now
 	s := &ProjectService{
 		openDir:      openDir,
-		bus:          bus,
 		documents:    make(map[DocumentURI]Snapshot),
 		pendingRoots: make(map[DocumentURI]string),
 		openMembers:  make(map[DocumentURI]bool),
@@ -304,17 +302,17 @@ func (s *ProjectService) importSetChanged(project projects.Project, change Docum
 }
 
 func (s *ProjectService) publishLifecycle(sourceRoot string, gen uint64) {
-	if s.bus == nil {
+	if s.listener == nil {
 		return
 	}
-	s.bus.Publish(event.NewProjectRegisteredEvent(sourceRoot))
-	s.bus.Publish(event.NewProjectUpdatedEvent(sourceRoot, gen))
+	s.listener.ProjectRegistered(sourceRoot)
+	s.listener.ProjectUpdated(sourceRoot, gen)
 }
 
 func (s *ProjectService) evictProject(root string) {
 	s.index.remove(root)
-	if s.bus != nil {
-		s.bus.Publish(event.NewProjectEvictedEvent(root, event.EvictionKindTransition))
+	if s.listener != nil {
+		s.listener.ProjectEvicted(root)
 	}
 }
 
@@ -329,10 +327,10 @@ func (s *ProjectService) refreshProject(root string, u DocumentURI) {
 }
 
 func (s *ProjectService) publishUpdated(sourceRoot string, gen uint64) {
-	if s.bus == nil {
+	if s.listener == nil {
 		return
 	}
-	s.bus.Publish(event.NewProjectUpdatedEvent(sourceRoot, gen))
+	s.listener.ProjectUpdated(sourceRoot, gen)
 }
 
 // reloadAt loads through a fresh overlay and replaces the index entry with a
@@ -377,8 +375,8 @@ func (s *ProjectService) reloadAt(sourceRoot string, u DocumentURI) uint64 {
 		lastTouched: s.now(),
 	}
 	gen, evictedRoot := s.index.putExisting(entry)
-	if evictedRoot != "" && s.bus != nil {
-		s.bus.Publish(event.NewProjectEvictedEvent(evictedRoot, event.EvictionLRU))
+	if evictedRoot != "" && s.listener != nil {
+		s.listener.ProjectEvicted(evictedRoot)
 	}
 	for _, moduleID := range pkg.ModuleIDs() {
 		module := pkg.Module(moduleID)
@@ -608,8 +606,8 @@ func (s *ProjectService) applyBallerinaTomlChange(kind WatchedFileKind, tomlPath
 		if !loaded {
 			gen = s.reloadAt(root, u)
 			generations[root] = gen
-			if s.bus != nil && (kind == WatchedFileCreate || kind == WatchedFileDelete) && previous[root] != 0 {
-				s.bus.Publish(event.NewProjectKindTransitionedEvent(root, root))
+			if s.listener != nil && (kind == WatchedFileCreate || kind == WatchedFileDelete) && previous[root] != 0 {
+				s.listener.ProjectKindTransitioned(root, root)
 				s.publishUpdated(root, gen)
 			} else {
 				s.publishLifecycle(root, gen)
@@ -670,8 +668,8 @@ func (s *ProjectService) invalidateProjectsUnder(dir string) ([]DocumentURI, map
 	s.index.invalidateUnder(dir)
 	for root := range previous {
 		s.index.remove(root)
-		if s.bus != nil {
-			s.bus.Publish(event.NewProjectEvictedEvent(root, event.EvictionKindTransition))
+		if s.listener != nil {
+			s.listener.ProjectEvicted(root)
 		}
 	}
 	sortDocumentURIs(documents)
@@ -719,7 +717,7 @@ func (s *ProjectService) applySourceFileChange(kind WatchedFileKind, filePath st
 	return nil
 }
 
-// Shutdown supersedes all indexed generations without closing the event bus.
+// Shutdown supersedes all indexed generations without notifying the listener.
 // It does not observe ctx cancellation.
 func (s *ProjectService) Shutdown(ctx context.Context) error {
 	_ = ctx

@@ -16,12 +16,12 @@
 package compile
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -38,7 +38,7 @@ func compileMessages(t *testing.T, svc *CompilationService, u workspace.Document
 	if err != nil {
 		t.Fatalf("ProjectKey: %v", err)
 	}
-	svc.Flush()
+	_ = svc.Flush(context.Background())
 	byURI, _, ok := svc.DiagnosticsFor(root)
 	if !ok {
 		t.Fatal("scheduled compilation has no stable diagnostics")
@@ -179,11 +179,11 @@ func openExternalDependencyServices(t *testing.T, source string) (*workspace.Pro
 	root := t.TempDir()
 	writeExternalDependencyFixture(t, root)
 
-	bus := event.New()
 	repository := projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), ".")
-	ps := workspace.New(os.DirFS, bus, workspace.WithRepositories([]projects.Repository{repository}))
-	svc := New(ps, bus, WithDebounce(0))
-	t.Cleanup(func() { svc.Shutdown(); bus.Close() })
+	ps := workspace.New(os.DirFS, workspace.WithRepositories([]projects.Repository{repository}))
+	svc := New(ps, WithDebounce(0))
+	ps.SetListener(svc)
+	t.Cleanup(func() { svc.Shutdown() })
 	u := fileURI(t, filepath.Join(root, "main.bal"))
 	applyOpen(t, ps, u, source)
 	return ps, svc, u

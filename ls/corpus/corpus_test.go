@@ -34,7 +34,6 @@ import (
 	"time"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 	"github.com/ballerina-nutcracker/ballerina/ls/server"
@@ -53,10 +52,12 @@ type transcript struct {
 	Unordered               bool              `json:"unordered,omitempty"`
 }
 
-// The reader is replaced between batches; the server and output buffer are reused.
+// The connection pauses between batches; the server and output buffer are reused.
 type stepTransport struct {
-	reader io.Reader
+	reader *batchReader
 	writer bytes.Buffer
+	done   chan struct{}
+	err    error
 }
 
 func (t *stepTransport) Read(p []byte) (int, error)  { return t.reader.Read(p) }
@@ -220,23 +221,32 @@ func runTranscriptWithCheck(t *testing.T, fixturePath string, check func(*worksp
 		t.Fatal(err)
 	}
 	transport := &stepTransport{}
-	bus := event.New()
-	defer bus.Close()
+
 	var gate *signatureGateRepository
 	var options []workspace.Option
 	if fixture.HoldSignatureDependency {
 		gate = newSignatureGateRepository(projects.NewFileSystemRepository(os.DirFS(filepath.Join(rootPath, "repository")), "."))
 		options = append(options, workspace.WithRepositories([]projects.Repository{gate}))
 	}
-	projectService := workspace.New(os.DirFS, bus, options...)
-	compiler := compile.New(projectService, bus, compile.WithDebounce(0))
+	projectService := workspace.New(os.DirFS, options...)
+	var compilerOptions []compile.Option
+	if gate == nil {
+		// Only flush, shutdown, and sealed reads start work, so that slow input
+		// cannot add diagnostics. Gated fixtures need the debounce to start work.
+		compilerOptions = append(compilerOptions, compile.WithDebounce(time.Hour))
+	}
+	compiler := compile.New(projectService, compilerOptions...)
+	projectService.SetListener(compiler)
 	defer compiler.Shutdown()
-	srv := server.New(transport, projectService, compiler, bus)
+	srv := server.New(transport, projectService, compiler)
+	compiler.SetListener(srv)
+	transport.start(srv)
+	defer transport.stop(t)
 	defer func() {
 		if gate != nil {
 			gate.release()
 		}
-		srv.Flush()
+		_ = srv.Flush(context.Background())
 	}()
 	var actual []json.RawMessage
 	for _, seg := range buildSegments(messages) {
@@ -262,11 +272,10 @@ func runTranscriptWithCheck(t *testing.T, fixturePath string, check func(*worksp
 			applyDiskWrite(t, rootPath, seg.diskWrite)
 			continue
 		}
-		transport.reader = bytes.NewReader(seg.input.Bytes())
 		if gate == nil {
 			transport.writer.Reset()
 		}
-		if err := srv.Serve(); err != nil {
+		if err := transport.exchange(seg.input.Bytes()); err != nil {
 			t.Fatalf("Serve: %v", err)
 		}
 		if gate != nil {

@@ -21,7 +21,6 @@ import (
 	"time"
 	"weak"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/tools/diagnostics"
 )
@@ -52,10 +51,10 @@ func TestReplacedDiagnosticEnvironmentsAreCollected(t *testing.T) {
 // retaining the project service or compilation snapshots through the GC check.
 func compileImportChangingEdits(t *testing.T) []weak.Pointer[diagnostics.DiagnosticEnv] {
 	t.Helper()
-	bus := event.New()
-	defer bus.Close()
-	ps := workspace.New(os.DirFS, bus)
-	svc := New(ps, bus, WithDebounce(0))
+
+	ps := workspace.New(os.DirFS)
+	svc := New(ps, WithDebounce(0))
+	ps.SetListener(svc)
 	defer svc.Shutdown()
 	u := tempFileURI(t, "main.bal")
 	withoutImport := "public function main() {\n    io:println(1);\n}\n"

@@ -19,7 +19,6 @@ package compile
 import (
 	"sync"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
 
@@ -166,25 +165,14 @@ func (s *SnapshotStore) clearInProgress(root string) {
 	s.notifyChange()
 }
 
-// publishStable checks the live generation, stores accepted snapshots, then
-// publishes success and diagnostics-ready events. Resolution errors suppress
-// CompilationDiagnosticsReady; stale snapshots emit CompilationCancelled.
-// With a nil bus, nothing is stored or published.
-func (s *SnapshotStore) publishStable(snap StableSnapshot, bus *event.Bus) {
-	if bus == nil {
-		return
-	}
+// publishStable stores only a current-generation result.
+func (s *SnapshotStore) publishStable(snap StableSnapshot) bool {
 	current, ok := s.currentGeneration(snap.key.SourceRoot)
 	if !ok || snap.key.Generation != current {
-		bus.Publish(event.NewCompilationCancelledEvent(snap.key.SourceRoot, snap.key.Generation))
-		return
+		return false
 	}
 	s.storeStable(snap)
-	bus.Publish(event.NewCompilationSucceededEvent(snap.key.SourceRoot, snap.descriptor, snap.key.Generation))
-	bus.Publish(event.NewResolutionDiagnosticsReadyEvent(snap.key.SourceRoot, snap.descriptor, snap.key.Generation))
-	if !snap.resolutionErrored {
-		bus.Publish(event.NewCompilationDiagnosticsReadyEvent(snap.key.SourceRoot, snap.descriptor, snap.key.Generation))
-	}
+	return true
 }
 
 // storeStable records the snapshot, evicting the earliest inserted root when

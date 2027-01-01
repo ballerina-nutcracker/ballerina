@@ -22,16 +22,15 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 )
 
 func TestSealedSourceRetainsParserInputAcrossEditAndEviction(t *testing.T) {
 	t.Parallel()
-	bus := event.New()
-	defer bus.Close()
-	projects := workspace.New(os.DirFS, bus)
-	compiler := New(projects, bus, WithDebounce(0))
+
+	projects := workspace.New(os.DirFS)
+	compiler := New(projects, WithDebounce(0))
+	projects.SetListener(compiler)
 	defer compiler.Shutdown()
 	root := t.TempDir()
 	if err := os.WriteFile(filepath.Join(root, "Ballerina.toml"), []byte("[package]\norg = \"testorg\"\nname = \"source66\"\nversion = \"0.1.0\"\n"), 0o644); err != nil {

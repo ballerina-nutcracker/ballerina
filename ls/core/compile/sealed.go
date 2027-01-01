@@ -190,7 +190,7 @@ func (s *CompilationService) SealedModuleFor(ctx stdcontext.Context, u workspace
 func (s *CompilationService) awaitStableGeneration(ctx stdcontext.Context, root string) (StableSnapshot, bool) {
 	const retryInterval = 5 * time.Millisecond
 	for {
-		if ctx.Err() != nil {
+		if ctx.Err() != nil || s.isClosed() {
 			return StableSnapshot{}, false
 		}
 		current, ok := s.reader.Generation(root)
@@ -206,55 +206,18 @@ func (s *CompilationService) awaitStableGeneration(ctx stdcontext.Context, root 
 		if ip, ok := s.store.InProgress(root); ok {
 			if ip.key.Generation < current {
 
-				s.ensureCycleQueued(root, current)
+				s.enqueueImmediately(root, current)
 			}
 			if !waitChannel(ctx, ip.Done()) {
 				return StableSnapshot{}, false
 			}
 			continue
 		}
-		if s.cycleQueuedOrRunning(root) {
-
-			if !s.waitStoreChange(ctx, retryInterval) {
-				return StableSnapshot{}, false
-			}
-			continue
-		}
-		s.ensureCycleQueued(root, current)
+		s.enqueueImmediately(root, current)
 		if !s.waitStoreChange(ctx, retryInterval) {
 			return StableSnapshot{}, false
 		}
 	}
-}
-
-// ensureCycleQueued enqueues immediately unless closed or a cycle is already
-// running or pending. It does not inspect debounce timers.
-func (s *CompilationService) ensureCycleQueued(root string, gen uint64) {
-	if s.isClosed() {
-		return
-	}
-	s.cycleMu.Lock()
-	inFlight := s.inFlight[root]
-	pending := s.pending[root] != nil
-	s.cycleMu.Unlock()
-	if inFlight || pending {
-		return
-	}
-	s.enqueueImmediately(root, gen)
-}
-
-func (s *CompilationService) cycleQueuedOrRunning(root string) bool {
-	s.cycleMu.Lock()
-	inFlight := s.inFlight[root]
-	pending := s.pending[root] != nil
-	s.cycleMu.Unlock()
-	if inFlight || pending {
-		return true
-	}
-	s.debounceMu.Lock()
-	armed := s.debounceTimers[root] != nil
-	s.debounceMu.Unlock()
-	return armed
 }
 
 func (s *CompilationService) waitStoreChange(ctx stdcontext.Context, retryInterval time.Duration) bool {
@@ -282,10 +245,9 @@ func waitChannel(ctx stdcontext.Context, ch <-chan struct{}) bool {
 func (s *CompilationService) markGenerationFailed(root string, gen uint64) {
 	s.cycleMu.Lock()
 	defer s.cycleMu.Unlock()
-	if s.failedGens == nil {
-		s.failedGens = make(map[string]uint64)
+	if gen > s.failedGens[root] {
+		s.failedGens[root] = gen
 	}
-	s.failedGens[root] = gen
 }
 
 func (s *CompilationService) generationFailed(root string, gen uint64) bool {

@@ -26,7 +26,6 @@ import (
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/observability"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
@@ -34,27 +33,31 @@ import (
 
 func newLoggingBatchServer(t *testing.T) (*Server, *batchTransport, *bytes.Buffer) {
 	t.Helper()
-	bus := event.New()
-	projects := workspace.New(os.DirFS, bus)
-	compiler := compile.New(projects, bus, compile.WithDebounce(0))
-	t.Cleanup(func() { compiler.Shutdown(); bus.Close() })
+
+	projects := workspace.New(os.DirFS)
+	compiler := compile.New(projects, compile.WithDebounce(0))
+	projects.SetListener(compiler)
+	t.Cleanup(func() { compiler.Shutdown() })
 	var logBuf bytes.Buffer
 	logger := observability.New(&logBuf)
 	bt := &batchTransport{}
-	return New(bt, projects, compiler, bus, WithLogger(logger)), bt, &logBuf
+	srv := New(bt, projects, compiler, WithLogger(logger))
+	compiler.SetListener(srv)
+	return srv, bt, &logBuf
 }
 
 func TestHostSelectedFileOutputReplacesStderr(t *testing.T) {
 	t.Parallel()
 	var stderr, fileOutput bytes.Buffer
 	selected := io.Writer(&fileOutput)
-	bus := event.New()
-	defer bus.Close()
-	service := workspace.New(os.DirFS, bus)
-	compiler := compile.New(service, bus, compile.WithDebounce(0))
+
+	service := workspace.New(os.DirFS)
+	compiler := compile.New(service, compile.WithDebounce(0))
+	service.SetListener(compiler)
 	defer compiler.Shutdown()
 	transport := &batchTransport{}
-	srv := New(transport, service, compiler, bus, WithLogger(observability.New(selected)))
+	srv := New(transport, service, compiler, WithLogger(observability.New(selected)))
+	compiler.SetListener(srv)
 	responses, err := runBatch(t, srv, transport, []protocol.Message{
 		reqMessage(`1`, "initialize", map[string]any{}),
 		reqMessage(`2`, "shutdown", nil),
@@ -83,14 +86,15 @@ func TestDiscoveryErrorsAreLoggedWithoutClientNotifications(t *testing.T) {
 		}
 		return os.DirFS(dir)
 	}
-	bus := event.New()
-	defer bus.Close()
-	service := workspace.New(opener, bus)
-	compiler := compile.New(service, bus, compile.WithDebounce(0))
+
+	service := workspace.New(opener)
+	compiler := compile.New(service, compile.WithDebounce(0))
+	service.SetListener(compiler)
 	defer compiler.Shutdown()
 	var logs bytes.Buffer
 	transport := &batchTransport{}
-	srv := New(transport, service, compiler, bus, WithLogger(observability.New(&logs)))
+	srv := New(transport, service, compiler, WithLogger(observability.New(&logs)))
+	compiler.SetListener(srv)
 	uri, err := workspace.FileURIFromPath(filepath.Join(root, "main.bal"))
 	if err != nil {
 		t.Fatal(err)

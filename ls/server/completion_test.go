@@ -29,8 +29,8 @@ import (
 
 func TestCompletionOnStaleTextIsIncomplete(t *testing.T) {
 	t.Parallel()
-	projects, compiler, bus := newCoreServices()
-	defer bus.Close()
+	projects, compiler := newCoreServices()
+
 	defer compiler.Shutdown()
 	uri, _ := workspace.FileURIFromPath(filepath.Join(t.TempDir(), "main.bal"))
 	requestText := "public function main() {\n    \n}\n"
@@ -40,8 +40,8 @@ func TestCompletionOnStaleTextIsIncomplete(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	compiler.Flush()
-	srv := New(&batchTransport{}, projects, compiler, nil)
+	_ = compiler.Flush(context.Background())
+	srv := New(&batchTransport{}, projects, compiler)
 	got := srv.handleCompletion(context.Background(), completion.Request{URI: uri, Text: requestText, Offset: 29})
 	if got.err != nil {
 		t.Fatalf("handleCompletion error = %v", got.err)

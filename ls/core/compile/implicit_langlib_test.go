@@ -21,7 +21,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 )
@@ -180,9 +179,7 @@ func intAndStringSource(importedLib string) string {
 // newDriverOnlyProjectService creates a workspace without a background compiler.
 func newDriverOnlyProjectService(t *testing.T) *workspace.ProjectService {
 	t.Helper()
-	bus := event.New()
-	t.Cleanup(bus.Close)
-	return workspace.New(os.DirFS, bus)
+	return workspace.New(os.DirFS)
 }
 
 func symbolSpaceCount(pkg *projects.Package) int {

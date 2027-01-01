@@ -43,7 +43,7 @@ func TestSerialOpenCloseDuringCompilation(t *testing.T) {
 	main := fileURI(t, filepath.Join(root, "main.bal"))
 	other := fileURI(t, filepath.Join(root, "other.bal"))
 	applyOpen(t, projectsSvc, main, text)
-	compiler.Flush()
+	_ = compiler.Flush(context.Background())
 	entered := make(chan struct{})
 	release := make(chan struct{})
 	var once sync.Once
@@ -118,7 +118,7 @@ func TestSerialOpenCloseDuringCompilation(t *testing.T) {
 		}
 	}
 	unblock()
-	compiler.Flush()
+	_ = compiler.Flush(context.Background())
 	diags, gen, ok := compiler.DiagnosticsFor(root)
 	current, known := projectsSvc.Generation(root)
 	if !ok || !known || gen != current || len(diags[main]) != 1 {

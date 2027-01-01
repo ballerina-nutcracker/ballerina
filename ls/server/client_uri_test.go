@@ -17,6 +17,7 @@ package server
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"encoding/json"
 	"io"
 	"io/fs"
@@ -26,7 +27,6 @@ import (
 	"testing/fstest"
 
 	"github.com/ballerina-nutcracker/ballerina/ls/core/compile"
-	"github.com/ballerina-nutcracker/ballerina/ls/core/event"
 	"github.com/ballerina-nutcracker/ballerina/ls/core/workspace"
 	"github.com/ballerina-nutcracker/ballerina/ls/protocol"
 )
@@ -90,13 +90,13 @@ func TestClientDiagnosticURI(t *testing.T) {
 			send("textDocument/didClose", protocol.DidCloseTextDocumentParams{TextDocument: protocol.TextDocumentIdentifier{URI: canonical.String()}})
 			send("$test/flush", nil)
 
-			bus := event.New()
-			defer bus.Close()
-			projects := workspace.New(tc.openDir, bus)
-			compiler := compile.New(projects, bus, compile.WithDebounce(0))
+			projects := workspace.New(tc.openDir)
+			compiler := compile.New(projects, compile.WithDebounce(0))
+			projects.SetListener(compiler)
 			defer compiler.Shutdown()
-			srv := New(pipeTransport{reader: &input, writer: &output}, projects, compiler, bus)
-			defer srv.Flush()
+			srv := New(pipeTransport{reader: &input, writer: &output}, projects, compiler)
+			compiler.SetListener(srv)
+			defer func() { _ = srv.Flush(context.Background()) }()
 			if err := srv.Serve(); err != nil {
 				t.Fatal(err)
 			}
