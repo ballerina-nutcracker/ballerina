@@ -4,6 +4,8 @@ New language fixtures go in the highest `bal/subset<N>/`, even for features of e
 
 Prefer a corpus test for any behaviour reachable from Ballerina source, and a focused Go test only for what a corpus test cannot exercise.
 
+CI rejects a test that runs exactly the same code as another one. Put variations that only change values or names in one fixture. See [Duplicate corpus tests](../doc/guides/DEVELOPING.md#duplicate-corpus-tests) for how to check.
+
 ## Directories
 
 - `bal/`: single-file language tests.
