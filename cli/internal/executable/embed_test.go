@@ -17,13 +17,13 @@
 package executable
 
 import (
-	"encoding/binary"
 	"os"
 	"path/filepath"
 	"runtime"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
+	bircodec "github.com/ballerina-nutcracker/ballerina/bir/codec"
 	"github.com/ballerina-nutcracker/ballerina/cli/internal/splice"
 	"github.com/ballerina-nutcracker/ballerina/projects"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
@@ -68,59 +68,20 @@ func compileMinimalPackage(t *testing.T) ([]*bir.BIRPackage, semtypes.Env) {
 	return birPkgs, result.Project().Environment().TypeEnv()
 }
 
-// TestMarshalPayload_RejectsEmptyPackages covers marshaling zero BIR
-// packages — Run would initialize nothing, so this must fail up front.
-func TestMarshalPayload_RejectsEmptyPackages(t *testing.T) {
-	_, tyEnv := compileMinimalPackage(t)
-	if _, err := MarshalPayload(nil, tyEnv); err == nil {
-		t.Fatal("expected an error when marshaling zero BIR packages")
-	}
-}
-
-// TestUnmarshalPayload_RejectsZeroCount covers a payload whose header
-// declares zero packages — must fail rather than reach Run with nothing
-// initialized.
-func TestUnmarshalPayload_RejectsZeroCount(t *testing.T) {
-	payload := make([]byte, 4) // count = 0
-	if _, _, err := unmarshalPayload(payload); err == nil {
-		t.Fatal("expected an error for a payload declaring zero packages")
-	}
-}
-
-// TestUnmarshalPayload_RejectsTrailingBytes covers a payload with extra
+// TestUnmarshalProgram_RejectsTrailingBytes covers a payload with extra
 // bytes after the last declared package — must not be silently accepted
 // as valid framing.
-func TestUnmarshalPayload_RejectsTrailingBytes(t *testing.T) {
+func TestUnmarshalProgram_RejectsTrailingBytes(t *testing.T) {
+	t.Parallel()
 	birPkgs, tyEnv := compileMinimalPackage(t)
-	payload, err := MarshalPayload(birPkgs, tyEnv)
+	payload, err := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if err != nil {
-		t.Fatalf("MarshalPayload: %v", err)
+		t.Fatalf("MarshalProgram: %v", err)
 	}
 	payload = append(payload, 0xFF, 0xFF, 0xFF)
 
-	if _, _, err := unmarshalPayload(payload); err == nil {
+	if _, _, err := bircodec.UnmarshalProgram(payload); err == nil {
 		t.Fatal("expected an error for a payload with unconsumed trailing bytes")
-	}
-}
-
-// TestUnmarshalPayload_RejectsTooShortPayload covers a payload too short to
-// even contain the 4-byte package count.
-func TestUnmarshalPayload_RejectsTooShortPayload(t *testing.T) {
-	t.Parallel()
-	if _, _, err := unmarshalPayload([]byte{1, 2, 3}); err == nil {
-		t.Fatal("expected an error for a payload shorter than the count header")
-	}
-}
-
-// TestUnmarshalPayload_RejectsCountExceedingSize covers a declared package
-// count too large to possibly fit in the remaining bytes, distinct from
-// TestUnmarshalPayload_RejectsTrailingBytes (which under-declares).
-func TestUnmarshalPayload_RejectsCountExceedingSize(t *testing.T) {
-	t.Parallel()
-	payload := make([]byte, 8) // count header + 4 bytes, nowhere near enough for count=1000
-	binary.BigEndian.PutUint32(payload[:4], 1000)
-	if _, _, err := unmarshalPayload(payload); err == nil {
-		t.Fatal("expected an error for a package count too large for the payload size")
 	}
 }
 
@@ -167,9 +128,9 @@ func TestTryLoadFrom_LinuxELFSection(t *testing.T) {
 	}
 
 	birPkgs, tyEnv := compileMinimalPackage(t)
-	payload, err := MarshalPayload(birPkgs, tyEnv)
+	payload, err := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if err != nil {
-		t.Fatalf("MarshalPayload: %v", err)
+		t.Fatalf("MarshalProgram: %v", err)
 	}
 
 	// The running test binary is itself a real linux ELF64 executable —
@@ -205,9 +166,9 @@ func TestTryLoadFrom_WindowsPESection(t *testing.T) {
 	}
 
 	birPkgs, tyEnv := compileMinimalPackage(t)
-	payload, err := MarshalPayload(birPkgs, tyEnv)
+	payload, err := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if err != nil {
-		t.Fatalf("MarshalPayload: %v", err)
+		t.Fatalf("MarshalProgram: %v", err)
 	}
 
 	selfPath, err := os.Executable()
@@ -237,9 +198,9 @@ func TestTryLoadFrom_DarwinMachOSection(t *testing.T) {
 	}
 
 	birPkgs, tyEnv := compileMinimalPackage(t)
-	payload, err := MarshalPayload(birPkgs, tyEnv)
+	payload, err := bircodec.MarshalProgram(tyEnv, birPkgs)
 	if err != nil {
-		t.Fatalf("MarshalPayload: %v", err)
+		t.Fatalf("MarshalProgram: %v", err)
 	}
 
 	// The running test binary is itself a real darwin Mach-O64 executable

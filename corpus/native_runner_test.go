@@ -707,6 +707,37 @@ func testBalBuildNativeDependencyGoToolchainUnavailable(t *testing.T, cli *balCL
 	}
 }
 
+// testBalBuildEmitBIRNativeDependencyWarns covers --emit-bir on a package
+// with native Go dependencies: the BIR is written without building a native
+// stub, so no Go toolchain is needed, and each native package is named in a
+// warning because the embedding program must link its Go code itself.
+func testBalBuildEmitBIRNativeDependencyWarns(t *testing.T, cli *balCLI) {
+	balBin, repoRoot, coverDir := cli.relBin, cli.repoRoot, cli.coverDir
+	tempHome, tempProject := setupNativeTestFixtures(t, repoRoot)
+
+	emptyPathDir := t.TempDir()
+	env := append(envWithoutVars(os.Environ(), "PATH", "Path"),
+		"BAL_ENV="+tempHome,
+		"BALLERINA_SRC="+repoRoot,
+		"PATH="+emptyPathDir,
+	)
+	if coverDir != "" {
+		env = append(env, "GOCOVERDIR="+coverDir)
+	}
+
+	outPath := filepath.Join(t.TempDir(), "program.bir")
+	stdout, stderr, code := runNativeCLICommandWithEnv(t, balBin, repoRoot, []string{"build", tempProject, "--emit-bir", outPath}, env)
+	if code != 0 {
+		t.Fatalf("bal build --emit-bir failed: exit=%d\nstdout:\n%s\nstderr:\n%s", code, stdout, stderr)
+	}
+	if !strings.Contains(stderr, "warning:") || !strings.Contains(stderr, "has native Go code") {
+		t.Errorf("expected a warning naming the native Go packages, got stderr:\n%s", stderr)
+	}
+	if _, err := os.Stat(outPath); err != nil {
+		t.Fatalf("expected emitted BIR at %s: %v", outPath, err)
+	}
+}
+
 // testNativeRunner_DriverSourceUnresolvable covers a native-dependency
 // project when the embedded driver cache extraction can't succeed. The
 // dev-build extraction path caches under BAL_ENV/interpreter-src (a private
