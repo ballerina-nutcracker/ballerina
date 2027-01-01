@@ -1,0 +1,29 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad a
+    %2 = ConstantLoad 1
+    %3 = ConstantLoad b
+    %4 = ConstantLoad 2
+    %5 = newMap {| int... |}{%1=%2, %3=%4}
+    m = %5;
+    $bp$0 = m;
+    %8 = ConstantLoad 0
+    %9 = newArray [string...][%8]{}
+    %10 = ConstantLoad typedesc
+    %11 = mappingRest($bp$0,%9,%10) -> bb1;
+  }
+  bb1 {
+    r = %11;
+    %13 = ConstantLoad 3
+    %14 = ConstantLoad c
+    r[%14] = %13;
+    %15 = println(m) -> bb2;
+  }
+  bb2 {
+    %16 = println(r) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}

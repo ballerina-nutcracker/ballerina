@@ -16,7 +16,11 @@
 
 package ast
 
-import "github.com/ballerina-nutcracker/ballerina/semtypes"
+import (
+	"slices"
+
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
+)
 
 func (*bLangBindingPatternBase) isBindingPattern() {}
 
@@ -46,6 +50,22 @@ type (
 		bLangBindingPatternBase
 		Members []BindingPatternNode
 		Rest    *BLangRestBindingPattern
+	}
+
+	// BLangMappingBindingPattern matches a mapping that has each field of Fields, whose value matches the field's
+	// pattern.
+	BLangMappingBindingPattern struct {
+		bLangBindingPatternBase
+		Fields []*BLangFieldBindingPattern
+		Rest   *BLangRestBindingPattern
+	}
+
+	// BLangFieldBindingPattern matches the value of field FieldName of a mapping against Pattern. The varname form
+	// `{x}` is FieldName x with Pattern a capture of x.
+	BLangFieldBindingPattern struct {
+		bLangBindingPatternBase
+		FieldName BLangIdentifier
+		Pattern   BindingPatternNode
 	}
 
 	BLangErrorBindingPattern struct {
@@ -99,6 +119,17 @@ type (
 
 func (*BLangWildCardBindingPattern) isWildCardBindingPattern() {}
 
+// FieldNames returns the names of the fields of p, each once, in source order.
+func (p *BLangMappingBindingPattern) FieldNames() []string {
+	var names []string
+	for _, field := range p.Fields {
+		if name := field.FieldName.GetValue(); !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
 // BindingPatternVariables returns the variables p declares, in source order.
 func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {
 	var collector patternVariableCollector
@@ -151,6 +182,7 @@ func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }
 var (
 	_ BindingPatternNode = &BLangCaptureBindingPattern{}
 	_ BindingPatternNode = &BLangListBindingPattern{}
+	_ BindingPatternNode = &BLangMappingBindingPattern{}
 	_ BindingPatternNode = &BLangWildCardBindingPattern{}
 	_ BindingPatternNode = &BLangErrorMessageBindingPattern{}
 	_ BindingPatternNode = &BLangRestBindingPattern{}
@@ -159,6 +191,8 @@ var (
 var (
 	_ BLangNode = &BLangCaptureBindingPattern{}
 	_ BLangNode = &BLangListBindingPattern{}
+	_ BLangNode = &BLangMappingBindingPattern{}
+	_ BLangNode = &BLangFieldBindingPattern{}
 	_ BLangNode = &BLangErrorBindingPattern{}
 	_ BLangNode = &BLangErrorMessageBindingPattern{}
 	_ BLangNode = &BLangErrorCauseBindingPattern{}

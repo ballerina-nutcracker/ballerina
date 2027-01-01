@@ -111,8 +111,8 @@ type (
 		Pattern BindingPatternNode
 	}
 
-	// BLangDestructuringAssignment is `Pattern = Expr;`, where Pattern is a list binding pattern whose captures and
-	// rests refer to existing variables. `_ = e;` is a BLangAssignment.
+	// BLangDestructuringAssignment is `Pattern = Expr;`, where Pattern is a list or mapping binding pattern whose
+	// captures and rests refer to existing variables. `_ = e;` is a BLangAssignment.
 	BLangDestructuringAssignment struct {
 		bLangStatementBase
 		Pattern BindingPatternNode

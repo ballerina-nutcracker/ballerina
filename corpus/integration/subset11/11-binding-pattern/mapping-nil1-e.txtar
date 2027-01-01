@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type '5'
+  --> mapping-nil1-e.bal:26:9
+   |
+26 |     var {a: x} = 5; // @error
+   |         ^^^^^^
+
+error[SEMANTIC_ERROR]: binding pattern may fail to match a value of type 'nil|{| name: string, never... |}'
+  --> mapping-nil1-e.bal:25:9
+   |
+25 |     var {name} = p; // @error
+   |         ^^^^^^

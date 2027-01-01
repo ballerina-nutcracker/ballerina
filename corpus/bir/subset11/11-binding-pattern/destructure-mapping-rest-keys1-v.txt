@@ -1,0 +1,28 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %3 = ConstantLoad f
+    %4 = ConstantLoad 1
+    %5 = ConstantLoad g
+    %6 = ConstantLoad 2
+    %7 = newMap {| f: int, int... |}{%3=%4, %5=%6}
+    $desugar$0 = %7;
+    %10 = ConstantLoad f
+    %9 = $desugar$0[%10];
+    f = %9;
+    %11 = ConstantLoad f
+    %12 = ConstantLoad 1
+    %13 = newArray [string...][%12]{%11}
+    %14 = ConstantLoad typedesc
+    %15 = mappingRest($desugar$0,%13,%14) -> bb1;
+  }
+  bb1 {
+    m = %15;
+    %16 = f;
+    %17 = ConstantLoad  
+    %18 = println(%16,%17,m) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}
