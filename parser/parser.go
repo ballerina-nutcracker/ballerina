@@ -10722,10 +10722,14 @@ func (b *ballerinaParser) parseMatchClause() build.TransientNode {
 	matchGuard := b.parseMatchGuard()
 	rightDoubleArrow := b.parseDoubleRightArrow()
 	blockStmt := b.parseBlockNode()
-	if b.isNodeListEmpty(matchPatterns) {
+	emptyMatchPatterns := b.isNodeListEmpty(matchPatterns)
+	if emptyMatchPatterns {
 		identifier := b.builder.MissingToken(cst.IDENTIFIER_TOKEN)
 		constantPattern := b.builder.CreateSimpleNameReferenceNode(identifier)
 		matchPatterns = b.builder.List([]build.TransientNode{constantPattern})
+	}
+	if emptyMatchPatterns || b.builder.ListAt(matchPatterns,
+		b.builder.ListLen(matchPatterns)-1).Kind() == cst.PIPE_TOKEN {
 		errorCode := &common.ERROR_MISSING_MATCH_PATTERN
 		if matchGuard.IsPresent() {
 			matchGuard = b.builder.AddDiagnostic(matchGuard, errorCode)
