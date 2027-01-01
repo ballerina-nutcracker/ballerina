@@ -38,11 +38,12 @@ isolated class LockRecovery {
 }
 -- ast --
 (package (position unknown)
-  (variable (position 1:1 18:1) outside (position 17:7 17:15) (type
-    (array-type (position 1:1 17:7)
-      (value-type (position 1:1 17:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 17:17 17:20)
-      (literal (position 17:18 17:19) 0))))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) outside (position 17:7 17:15) (type
+      (array-type (position 1:1 17:7)
+        (value-type (position 1:1 17:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 17:17 17:20)
+        (literal (position 17:18 17:19) 0)))))
   (class-definition (position 18:1 38:1) LockRecovery (position 19:16 19:29)
     (variable (position 20:1 21:1) state (position 20:11 20:17) (type
       (array-type (position 20:1 20:11)

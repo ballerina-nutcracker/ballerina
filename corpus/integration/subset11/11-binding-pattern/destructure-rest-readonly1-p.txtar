@@ -1,0 +1,6 @@
+-- stdout --
+1 true
+-- stderr --
+error: inherent type violation: cannot mutate readonly value
+        at push(destructure-rest-readonly1-p.bal:21)
+           main(destructure-rest-readonly1-p.bal:31)

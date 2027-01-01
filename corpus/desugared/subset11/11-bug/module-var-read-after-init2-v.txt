@@ -1,15 +1,20 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:11) n (position 19:5 19:6) (type
-    (value-type (position 19:1 19:4) int)))
-  (variable (position 20:1 20:14) inBranch (position 20:5 20:13) (type
-    (value-type (position 20:1 20:4) int)))
-  (variable (position 21:1 21:15) whileTrue (position 21:5 21:14) (type
-    (value-type (position 21:1 21:4) int)))
-  (variable (position 22:1 22:15) whileCond (position 22:5 22:14) (type
-    (value-type (position 22:1 22:4) int)))
-  (variable (position 23:1 23:17) foreachBody (position 23:5 23:16) (type
-    (value-type (position 23:1 23:4) int)))
+  (var-def (position 19:1 19:11)
+    (variable (position 19:1 19:11) n (position 19:5 19:6) (type
+      (value-type (position 19:1 19:4) int))))
+  (var-def (position 20:1 20:14)
+    (variable (position 20:1 20:14) inBranch (position 20:5 20:13) (type
+      (value-type (position 20:1 20:4) int))))
+  (var-def (position 21:1 21:15)
+    (variable (position 21:1 21:15) whileTrue (position 21:5 21:14) (type
+      (value-type (position 21:1 21:4) int))))
+  (var-def (position 22:1 22:15)
+    (variable (position 22:1 22:15) whileCond (position 22:5 22:14) (type
+      (value-type (position 22:1 22:4) int))))
+  (var-def (position 23:1 23:17)
+    (variable (position 23:1 23:17) foreachBody (position 23:5 23:16) (type
+      (value-type (position 23:1 23:4) int))))
   (function (position 25:1 51:2) init (position 25:10 25:14) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -29,35 +29,42 @@ function valid() {}
 -- ast --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
-  (variable (position 1:1 18:1) a (position 17:5 17:7) (type
-    (value-type (position 1:1 17:5) int)) (expr
-    (binary-expr (position 17:9 17:13) +
-      (literal (position 17:9 17:11) 1)
-      (simple-var-ref (position 17:13 17:13) (bad-identifier) (position 17:13 17:13)))))
-  (variable (position 18:1 19:1) b (position 18:5 18:7) (type
-    (value-type (position 18:1 18:5) int)) (expr
-    (simple-var-ref (position 18:9 18:14) mod (position 18:9 18:12) (bad-identifier) (position 18:13 18:14))))
-  (variable (position 19:1 20:1) c (position 19:7 19:9) (type
-    (bad-type qualified-reference (position 19:1 19:7) (tokens (":" 19:4 19:5)))) (expr
-    (literal (position 19:11 19:12) 1)))
-  (const (position 20:1 21:1) d (position 20:7 20:9) () (
-    (binary-expr (position 20:11 20:15) +
-      (literal (position 20:11 20:13) 1)
-      (simple-var-ref (position 20:15 20:15) (bad-identifier) (position 20:15 20:15)))))
-  (const (position 21:1 22:1) e (position 21:13 21:15) (
-    (bad-type qualified-reference (position 21:7 21:13) (tokens (":" 21:10 21:11)))) (
-    (literal (position 21:17 21:18) 1)))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) a (position 17:5 17:7) (type
+      (value-type (position 1:1 17:5) int)) (expr
+      (binary-expr (position 17:9 17:13) +
+        (literal (position 17:9 17:11) 1)
+        (simple-var-ref (position 17:13 17:13) (bad-identifier) (position 17:13 17:13))))))
+  (var-def (position 18:1 19:1)
+    (variable (position 18:1 19:1) b (position 18:5 18:7) (type
+      (value-type (position 18:1 18:5) int)) (expr
+      (simple-var-ref (position 18:9 18:14) mod (position 18:9 18:12) (bad-identifier) (position 18:13 18:14)))))
+  (var-def (position 19:1 20:1)
+    (variable (position 19:1 20:1) c (position 19:7 19:9) (type
+      (bad-type qualified-reference (position 19:1 19:7) (tokens (":" 19:4 19:5)))) (expr
+      (literal (position 19:11 19:12) 1))))
+  (var-def (position 20:1 21:1)
+    (const (position 20:1 21:1) d (position 20:7 20:9) () (
+      (binary-expr (position 20:11 20:15) +
+        (literal (position 20:11 20:13) 1)
+        (simple-var-ref (position 20:15 20:15) (bad-identifier) (position 20:15 20:15))))))
+  (var-def (position 21:1 22:1)
+    (const (position 21:1 22:1) e (position 21:13 21:15) (
+      (bad-type qualified-reference (position 21:7 21:13) (tokens (":" 21:10 21:11)))) (
+      (literal (position 21:17 21:18) 1))))
   (type-definition (position 22:1 23:1) A (position 22:6 22:8)
     (bad-type qualified-reference (position 22:8 22:13) (tokens (":" 22:11 22:12))))
   (type-definition (position 23:1 24:1) B (position 23:6 23:8)
     (bad-type qualified-reference (position 23:8 23:12) (tokens (":" 23:11 23:12))))
-  (const (position 24:1 25:1) (bad-identifier) (position 24:7 24:9) () (
-    (literal (position 24:11 24:12) 1)))
-  (variable (position 25:1 26:1) annotated (position 25:12 25:22) (type
-    (value-type (position 25:8 25:12) int)) (expr
-    (literal (position 25:24 25:25) 1))
-    (annotation-attachment (position 25:1 25:8) mod (position 25:2 25:5) (bad-identifier) (position 25:6 25:8)
-      (literal (position 25:1 25:8) true)))
+  (var-def (position 24:1 25:1)
+    (const (position 24:1 25:1) (bad-identifier) (position 24:7 24:9) () (
+      (literal (position 24:11 24:12) 1))))
+  (var-def (position 25:1 26:1)
+    (variable (position 25:1 26:1) annotated (position 25:12 25:22) (type
+      (value-type (position 25:8 25:12) int)) (expr
+      (literal (position 25:24 25:25) 1))
+      (annotation-attachment (position 25:1 25:8) mod (position 25:2 25:5) (bad-identifier) (position 25:6 25:8)
+        (literal (position 25:1 25:8) true))))
   (function (position 26:10 27:1) attached (position 26:19 26:27) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

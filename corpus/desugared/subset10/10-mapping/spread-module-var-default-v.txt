@@ -1,9 +1,10 @@
 (package (position unknown)
   (import-package (position 23:1 23:21) ballerina (position 23:8 23:18) io (position 23:18 23:20) (as io (position 23:18 23:20)))
-  (variable (position 36:1 36:51) modulePoint (position 36:24 36:35) (type
-    (intersection-type (position 36:7 36:23)
-      (user-defined-type (position 36:7 36:12) Point (position 36:7 36:12))
-      (value-type (position 36:15 36:23) readonly))))
+  (var-def (position 36:1 36:51)
+    (variable (position 36:1 36:51) modulePoint (position 36:24 36:35) (type
+      (intersection-type (position 36:7 36:23)
+        (user-defined-type (position 36:7 36:12) Point (position 36:7 36:12))
+        (value-type (position 36:15 36:23) readonly)))))
   (type-definition (position 25:1 28:4) Point (position 25:6 25:11)
     (record-type (position 25:12 28:3)
       (field (position 26:5 26:11) x

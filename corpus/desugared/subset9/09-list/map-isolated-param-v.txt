@@ -1,8 +1,9 @@
 (package (position unknown)
   (import-package (position 17:1 17:29) ballerina (position 17:8 17:18) lang (position 17:18 17:22) array (position 17:23 17:28) (as array (position 17:23 17:28)))
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 19:1 19:28) lockGuard (position 19:14 19:23) (type
-    (value-type (position 19:10 19:13) int)))
+  (var-def (position 19:1 19:28)
+    (variable (position 19:1 19:28) lockGuard (position 19:14 19:23) (type
+      (value-type (position 19:10 19:13) int))))
   (type-definition (position 43:1 45:4) MappedRecord (position 43:6 43:18)
     (record-type (position 43:19 45:3)
       (field (position 44:5 44:50) values

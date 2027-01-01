@@ -1,0 +1,45 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 3
+    %4 = ConstantLoad a
+    %5 = ConstantLoad b
+    %6 = ConstantLoad 5
+    %7 = newArray [int, int, int, string...][%6]{%1, %2, %3, %4, %5}
+    t = %7;
+    $bp$0 = t;
+    %11 = ConstantLoad 0
+    %10 = $bp$0[%11];
+    a = %10;
+    %14 = ConstantLoad 1
+    %13 = $bp$0[%14];
+    b = %13;
+    %17 = ConstantLoad 2
+    %16 = $bp$0[%17];
+    c = %16;
+    %19 = ConstantLoad 3
+    %20 = %19;
+    %21 = ConstantLoad typedesc
+    %22 = listRest($bp$0,%20,%21) -> bb1;
+  }
+  bb1 {
+    r = %22;
+    %26 = a;
+    %27 = b;
+    %25 = + %26 %27;
+    %28 = %25;
+    %29 = c;
+    %24 = + %28 %29;
+    sum = %24;
+    %31 = sum;
+    %32 = println(%31) -> bb2;
+  }
+  bb2 {
+    %33 = println(r) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}

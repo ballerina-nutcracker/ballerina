@@ -1,18 +1,22 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 18:1 18:21) ballerina (position 18:8 18:18) io (position 18:18 18:20) (as io (position 18:18 18:20)))
-  (const (position 20:1 20:24) N (position 20:7 20:8) () (
-    (binary-expr (position 20:11 20:23) +
-      (binary-expr (position 20:11 20:18) +
-        (simple-var-ref (position 20:11 20:13) N1 (position 20:11 20:13))
-        (simple-var-ref (position 20:16 20:18) N2 (position 20:16 20:18)))
-      (simple-var-ref (position 20:21 20:23) N3 (position 20:21 20:23)))))
-  (const (position 21:1 21:16) N1 (position 21:7 21:9) () (
-    (literal (position 21:12 21:15) 100)))
-  (const (position 22:1 22:15) N2 (position 22:7 22:9) () (
-    (literal (position 22:12 22:14) 20)))
-  (const (position 23:1 23:14) N3 (position 23:7 23:9) () (
-    (literal (position 23:12 23:13) 3)))
+  (var-def (position 20:1 20:24)
+    (const (position 20:1 20:24) N (position 20:7 20:8) () (
+      (binary-expr (position 20:11 20:23) +
+        (binary-expr (position 20:11 20:18) +
+          (simple-var-ref (position 20:11 20:13) N1 (position 20:11 20:13))
+          (simple-var-ref (position 20:16 20:18) N2 (position 20:16 20:18)))
+        (simple-var-ref (position 20:21 20:23) N3 (position 20:21 20:23))))))
+  (var-def (position 21:1 21:16)
+    (const (position 21:1 21:16) N1 (position 21:7 21:9) () (
+      (literal (position 21:12 21:15) 100))))
+  (var-def (position 22:1 22:15)
+    (const (position 22:1 22:15) N2 (position 22:7 22:9) () (
+      (literal (position 22:12 22:14) 20))))
+  (var-def (position 23:1 23:14)
+    (const (position 23:1 23:14) N3 (position 23:7 23:9) () (
+      (literal (position 23:12 23:13) 3))))
   (function (position 25:1 27:2) main (position 25:17 25:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

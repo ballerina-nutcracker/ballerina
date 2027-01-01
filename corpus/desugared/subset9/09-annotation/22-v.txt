@@ -2,18 +2,26 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position <built-in>) lang (position unknown) array (position unknown) (as lang.array (position <built-in>)))
   (import-package (position unknown) ballerina (position 49:12 49:32) lang (position 49:12 49:32) value (position 49:12 49:32) (as lang.value (position 49:12 49:32)))
-  (variable (position 49:12 49:32) $annotation$0 (position 49:12 49:32))
-  (variable (position 52:14 52:47) $annotation$1 (position 52:14 52:47))
-  (variable (position 55:17 55:43) $annotation$2 (position 55:17 55:43))
-  (variable (position 58:11 58:40) $annotation$3 (position 58:11 58:40))
-  (variable (position 61:15 61:54) $annotation$4 (position 61:15 61:54))
-  (variable (position 41:1 41:20) runtimeInt (position 41:5 41:15) (type
-    (value-type (position 41:1 41:4) int)))
-  (variable (position 42:1 42:26) runtimeFloat (position 42:7 42:19) (type
-    (value-type (position 42:1 42:6) float)))
-  (variable (position 43:1 43:28) runtimeList (position 43:7 43:18) (type
-    (array-type (position 43:1 43:6)
-      (value-type (position 43:1 43:4) int) dimensions: 1 ([]))))
+  (var-def (position 49:12 49:32)
+    (variable (position 49:12 49:32) $annotation$0 (position 49:12 49:32)))
+  (var-def (position 52:14 52:47)
+    (variable (position 52:14 52:47) $annotation$1 (position 52:14 52:47)))
+  (var-def (position 55:17 55:43)
+    (variable (position 55:17 55:43) $annotation$2 (position 55:17 55:43)))
+  (var-def (position 58:11 58:40)
+    (variable (position 58:11 58:40) $annotation$3 (position 58:11 58:40)))
+  (var-def (position 61:15 61:54)
+    (variable (position 61:15 61:54) $annotation$4 (position 61:15 61:54)))
+  (var-def (position 41:1 41:20)
+    (variable (position 41:1 41:20) runtimeInt (position 41:5 41:15) (type
+      (value-type (position 41:1 41:4) int))))
+  (var-def (position 42:1 42:26)
+    (variable (position 42:1 42:26) runtimeFloat (position 42:7 42:19) (type
+      (value-type (position 42:1 42:6) float))))
+  (var-def (position 43:1 43:28)
+    (variable (position 43:1 43:28) runtimeList (position 43:7 43:18) (type
+      (array-type (position 43:1 43:6)
+        (value-type (position 43:1 43:4) int) dimensions: 1 ([])))))
   (annotation (position 35:1 35:38) unaryInfo (position 35:20 35:29)
     (user-defined-type (position 35:12 35:19) IntInfo (position 35:12 35:19))
     (attach-point type))

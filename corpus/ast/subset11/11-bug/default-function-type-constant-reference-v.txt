@@ -7,20 +7,21 @@
         (value-type (position 19:17 19:24) boolean)
         (simple-var-ref (position 19:29 19:30) K (position 19:29 19:30)))) (
       (value-type (position 19:40 19:47) boolean))))
-  (const (position 21:1 21:50) K (position 21:15 21:16) (
-    (value-type (position 21:7 21:14) boolean)) (
-    (ternary-expr (position 21:19 21:49)
-      (literal (position 21:19 21:23) true)
-      (literal (position 21:26 21:30) true)
-      (group-expr (position 21:33 21:49)
-        (binary-expr (position 21:34 21:48) ==
-          (group-expr (position 21:34 21:42)
-            (type-conversion-expr (position 21:35 21:41)
-              (literal (position 21:39 21:41) <nil>)
-              (union-type (position 21:36 21:38)
-                (user-defined-type (position 21:36 21:37) F (position 21:36 21:37))
-                (value-type (position 21:37 21:38) null))))
-          (literal (position 21:46 21:48) <nil>))))))
+  (var-def (position 21:1 21:50)
+    (const (position 21:1 21:50) K (position 21:15 21:16) (
+      (value-type (position 21:7 21:14) boolean)) (
+      (ternary-expr (position 21:19 21:49)
+        (literal (position 21:19 21:23) true)
+        (literal (position 21:26 21:30) true)
+        (group-expr (position 21:33 21:49)
+          (binary-expr (position 21:34 21:48) ==
+            (group-expr (position 21:34 21:42)
+              (type-conversion-expr (position 21:35 21:41)
+                (literal (position 21:39 21:41) <nil>)
+                (union-type (position 21:36 21:38)
+                  (user-defined-type (position 21:36 21:37) F (position 21:36 21:37))
+                  (value-type (position 21:37 21:38) null))))
+            (literal (position 21:46 21:48) <nil>)))))))
   (function (position 23:1 25:2) echo (position 23:10 23:14) (
     (variable (position 23:15 23:24) p (position 23:23 23:24) (type
       (value-type (position 23:15 23:22) boolean)))) (

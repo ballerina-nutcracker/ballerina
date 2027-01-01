@@ -1,17 +1,19 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 19:1 19:18) HI (position 19:7 19:9) () (
-    (literal (position 19:12 19:17) hi!)))
+  (var-def (position 19:1 19:18)
+    (const (position 19:1 19:18) HI (position 19:7 19:9) () (
+      (literal (position 19:12 19:17) hi!))))
   (type-definition (position 21:1 21:21) Pair (position 21:6 21:10)
     (union-type (position 21:11 21:20)
       (finite-type (position 21:11 21:15)
         (literal (position 21:11 21:15) ab))
       (finite-type (position 21:16 21:20)
         (literal (position 21:16 21:20) cd))))
-  (variable (position 23:1 23:15) calls (position 23:5 23:10) (type
-    (value-type (position 23:1 23:4) int)) (expr
-    (literal (position 23:13 23:14) 0)))
+  (var-def (position 23:1 23:15)
+    (variable (position 23:1 23:15) calls (position 23:5 23:10) (type
+      (value-type (position 23:1 23:4) int)) (expr
+      (literal (position 23:13 23:14) 0))))
   (function (position 25:1 28:2) getStr (position 25:10 25:16) () (
     (return-type-desc (position 25:27 25:33)
       (value-type (position 25:27 25:33) string)))

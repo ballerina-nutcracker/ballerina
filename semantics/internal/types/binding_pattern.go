@@ -1,0 +1,192 @@
+// Copyright (c) 2026, WSO2 LLC. (http://www.wso2.com).
+//
+// WSO2 LLC. licenses this file to you under the Apache License,
+// Version 2.0 (the "License"); you may not use this file except
+// in compliance with the License.
+// You may obtain a copy of the License at
+//
+// http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing,
+// software distributed under the License is distributed on an
+// "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+// KIND, either express or implied.  See the License for the
+// specific language governing permissions and limitations
+// under the License.
+
+package types
+
+import (
+	"fmt"
+
+	"github.com/ballerina-nutcracker/ballerina/ast"
+	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
+	"github.com/ballerina-nutcracker/ballerina/semtypes"
+)
+
+// acceptedType returns A(p): the type of exactly the values p matches. Structure members are
+// CellMutabilityUnlimited cells. Capture and rest accept Val, wildcard accepts Any.
+func acceptedType(cx semtypes.Context, p ast.BindingPatternNode) semtypes.SemType {
+	switch p := p.(type) {
+	case *ast.BLangCaptureBindingPattern:
+		return semtypes.Val
+	case *ast.BLangWildCardBindingPattern:
+		return semtypes.Any
+	case *ast.BLangListBindingPattern:
+		members := make([]semtypes.SemType, len(p.Members))
+		for i, member := range p.Members {
+			members[i] = acceptedType(cx, member)
+		}
+		return listAcceptedType(cx, members, p.Rest != nil)
+	default:
+		// Unreachable: bindPattern reports any other pattern as an internal error before it computes accepted types
+		return semtypes.Never
+	}
+}
+
+// listAcceptedType returns the list type with the given member types, followed by any number of members when
+// hasRest is true.
+func listAcceptedType(cx semtypes.Context, members []semtypes.SemType, hasRest bool) semtypes.SemType {
+	rest := semtypes.Never
+	if hasRest {
+		rest = semtypes.Val
+	}
+	ld := semtypes.NewListDefinition()
+	return ld.Define(cx.Env(), members, semtypes.ListRest(rest), semtypes.ListMutability(semtypes.CellMutabilityUnlimited))
+}
+
+// listRestType returns the type of the list of the members of a list of type t from index n on; ok is false
+// when the list part of t is not atomic.
+func listRestType(cx semtypes.Context, t semtypes.SemType, n int) (semtypes.SemType, bool) {
+	list := semtypes.Intersect(t, semtypes.List)
+	if semtypes.IsNever(list) {
+		// No value is matched, as in unreachable code
+		return semtypes.Never, true
+	}
+	atomic := semtypes.ToListAtomicType(cx.Env(), list)
+	if atomic == nil {
+		return semtypes.SemType{}, false
+	}
+	var members []semtypes.SemType
+	for i := n; i < atomic.FixedLength(); i++ {
+		members = append(members, atomic.MemberAtInnerVal(i))
+	}
+	ld := semtypes.NewListDefinition()
+	return ld.Define(cx.Env(), members, semtypes.ListRest(atomic.Rest())), true
+}
+
+// bindDefinitionPattern binds the pattern of def, if it has one, against the type of its root variable.
+func bindDefinitionPattern(t typeResolver, def *ast.BLangVariableDef) bool {
+	return def.Pattern == nil || bindPattern(t, def.Pattern, t.symbolType(def.Var.Symbol()))
+}
+
+// bindPattern matches p against a value of type matched: it reports refutability, records
+// each sub-pattern's matched type and sets each capture and rest variable's symbol type.
+func bindPattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) bool {
+	cx := t.typeContext()
+	switch p := p.(type) {
+	case *ast.BLangCaptureBindingPattern:
+		setPatternType(t, p, matched)
+		if p.Var != nil {
+			updateSymbolType(t, p.Var, matched)
+		}
+		return true
+	case *ast.BLangWildCardBindingPattern:
+		setPatternType(t, p, matched)
+		if !semtypes.IsSubtype(cx, matched, semtypes.Any) {
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		return true
+	case *ast.BLangListBindingPattern:
+		setPatternType(t, p, matched)
+		// A list of the pattern's length (at least that length with a rest); whether each member matches is checked
+		// by its sub-pattern
+		shallow := make([]semtypes.SemType, len(p.Members))
+		for i := range shallow {
+			shallow[i] = semtypes.Val
+		}
+		if !semtypes.IsSubtype(cx, matched, listAcceptedType(cx, shallow, p.Rest != nil)) {
+			reportRefutablePattern(t, p, matched)
+			return false
+		}
+		ok := true
+		for i, member := range p.Members {
+			ok = bindPattern(t, member, semtypes.ListProj(cx, matched, semtypes.IntConst(int64(i)))) && ok
+		}
+		if p.Rest != nil && p.Rest.Ref != nil {
+			// The rest list is created with the list type of the variable it is assigned to
+			setPatternType(t, p.Rest, semtypes.Intersect(p.Rest.Ref.Type(), semtypes.List))
+		} else if p.Rest != nil {
+			restTy, isAtomic := listRestType(cx, matched, len(p.Members))
+			if !isAtomic {
+				t.unimplemented("rest binding pattern on a non-atomic type is not supported", p.Rest.GetPosition())
+				return false
+			}
+			setPatternType(t, p.Rest, restTy)
+			updateSymbolType(t, p.Rest.Var, restTy)
+		}
+		if ok && !semtypes.IsSubtype(cx, matched, acceptedType(cx, p)) {
+			// Each member's projection matches its sub-pattern, so the list matches the pattern
+			t.internalError("binding pattern members accept their projections but not the matched list", p.GetPosition())
+			return false
+		}
+		return ok
+	default:
+		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", p), p.GetPosition())
+		return false
+	}
+}
+
+// impliedType returns the type implied by the variables of a destructuring pattern. When the type cannot be
+// implied, it reports why and returns never.
+func impliedType(t typeResolver, p ast.BindingPatternNode) semtypes.SemType {
+	ty, failed := common.ImpliedType(t.typeContext(), p)
+	switch failed := failed.(type) {
+	case nil:
+		return ty
+	case *ast.BLangRestBindingPattern:
+		cx := t.typeContext()
+		if refTy := failed.Ref.Type(); semtypes.IsNever(semtypes.Intersect(refTy, semtypes.List)) {
+			t.semanticError(fmt.Sprintf("invalid rest binding pattern variable type '%s': expected a list type", semtypes.ToString(cx, refTy)), failed.GetPosition())
+		} else {
+			t.unimplemented("rest binding pattern on a non-atomic type is not supported", failed.GetPosition())
+		}
+	default:
+		t.internalError(fmt.Sprintf("unexpected binding pattern: %T", failed), failed.GetPosition())
+	}
+	return semtypes.Never
+}
+
+// resolveDestructuringAssignment resolves the right-hand side with the type implied by the pattern's variables as
+// its expected type, records each sub-pattern's matched type, and ends the narrowing of each variable assigned.
+// Whether the right-hand side has the implied type is checked by semantic analysis.
+func resolveDestructuringAssignment(t typeResolver, chain *binding, s *ast.BLangDestructuringAssignment) (statementEffect, bool) {
+	refs := ast.BindingPatternRefs(s.Pattern)
+	for _, ref := range refs {
+		// The variable's own type, not its narrowed type, is what may be assigned to it
+		if _, ok := resolveActionOrExpression(t, nil, ref, semtypes.SemType{}); !ok {
+			return statementEffect{}, false
+		}
+	}
+	implied := impliedType(t, s.Pattern)
+	if semtypes.IsNever(implied) {
+		return statementEffect{}, false
+	}
+	rhsResult, ok := resolveActionOrExpression(t, chain, s.Expr, implied)
+	if !ok {
+		return statementEffect{}, false
+	}
+	if rhsTy := s.Expr.Type(); semtypes.IsSubtype(t.typeContext(), rhsTy, implied) && !bindPattern(t, s.Pattern, rhsTy) {
+		return statementEffect{}, false
+	}
+	effect := defaultStmtEffect(sequentialChain(t, rhsResult.effect))
+	for _, ref := range refs {
+		effect = unnarrowSymbolAt(t, effect.binding, ref.Symbol(), ref.GetPosition())
+	}
+	return effect, true
+}
+
+func reportRefutablePattern(t typeResolver, p ast.BindingPatternNode, matched semtypes.SemType) {
+	t.semanticError(fmt.Sprintf("binding pattern may fail to match a value of type '%s'", semtypes.ToString(t.typeContext(), matched)), p.GetPosition())
+}

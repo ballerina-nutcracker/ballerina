@@ -1,0 +1,8 @@
+-- stdout --
+1
+-- stderr --
+warning[WARNING]: unused variable 'b'
+  --> list-unused1-v.bal:21:13
+   |
+21 |     var [a, b] = t; // @warn
+   |             ^

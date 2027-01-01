@@ -1,0 +1,30 @@
+module $anon.. v 0.0.0;
+$bp$0  [int, int, never...];
+a  int;
+b  int;
+calls  int;
+total  int;
+pair() -> [int, int, never...]{
+  bb0 {
+    %2 = ConstantLoad 1
+    %3 = %2;
+    %1 = + calls %3;
+    calls = %1;
+    %4 = ConstantLoad 10
+    %5 = ConstantLoad 2
+    %6 = newArray [int, int, never...][%5]{calls, %4}
+    %0 = %6;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = println(total) -> bb1;
+  }
+  bb1 {
+    %2 = println(calls) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}

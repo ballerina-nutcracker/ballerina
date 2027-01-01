@@ -84,11 +84,12 @@
       (return (position 48:5 48:34)
         (error-constructor-expr (position 48:12 48:33) (
           (literal (position 48:18 48:32) bad listener))))))
-  (variable (position 52:1 52:25) fe (position 52:15 52:17) (type
-    (union-type (position 52:7 52:14)
-      (user-defined-type (position 52:7 52:8) L (position 52:7 52:8))
-      (error-type (position 52:9 52:14)))) (expr
-    (invocation (position 52:20 52:24) mk (position 52:20 52:22) ())))
+  (var-def (position 52:1 52:25)
+    (variable (position 52:1 52:25) fe (position 52:15 52:17) (type
+      (union-type (position 52:7 52:14)
+        (user-defined-type (position 52:7 52:8) L (position 52:7 52:8))
+        (error-type (position 52:9 52:14)))) (expr
+      (invocation (position 52:20 52:24) mk (position 52:20 52:22) ()))))
   (service (position 54:1 55:2)
     (on
     (simple-var-ref (position 54:12 54:14) fe (position 54:12 54:14))))

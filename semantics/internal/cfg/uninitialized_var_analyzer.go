@@ -134,6 +134,11 @@ func (c *queryVarCollector) Visit(node ast.BLangNode) ast.Visitor {
 		return nil
 	case *ast.BLangVariableDef:
 		c.vars = append(c.vars, n.Var.Symbol())
+		if n.Pattern != nil {
+			for _, v := range ast.BindingPatternVariables(n.Pattern) {
+				c.vars = append(c.vars, v.Symbol())
+			}
+		}
 	}
 	return c
 }
@@ -237,9 +242,15 @@ func (a *uninitVarAnalyzer) analyzeNode(node ast.Node, state *initState) {
 		default:
 			state.markTracked(p)
 		}
+		a.markPatternInitialized(n, state)
 	case *ast.BLangAssignment:
 		a.checkExpression(n.Expr, state)
 		a.markAssignmentTarget(n.VarRef, state)
+	case *ast.BLangDestructuringAssignment:
+		a.checkExpression(n.Expr, state)
+		for _, ref := range ast.BindingPatternRefs(n.Pattern) {
+			a.markAssignmentTarget(ref, state)
+		}
 	case *ast.BLangCompoundAssignment:
 		a.checkExpression(n.VarRef, state)
 		a.checkExpression(n.Expr, state)
@@ -287,6 +298,17 @@ func (a *uninitVarAnalyzer) markAssignmentTarget(expr ast.BLangExpression, state
 	// For complex expressions (index access, field access), check the expression
 	// but don't mark anything as initialized - these modify existing data
 	a.checkExpression(expr, state)
+}
+
+// markPatternInitialized marks the variables of def's binding pattern, if it has one, initialized: the pattern binds
+// each of them from the root.
+func (a *uninitVarAnalyzer) markPatternInitialized(def *ast.BLangVariableDef, state *initState) {
+	if def.Pattern == nil {
+		return
+	}
+	for _, v := range ast.BindingPatternVariables(def.Pattern) {
+		state.markInitialized(a.vars.Intern(v.Symbol()))
+	}
 }
 
 // checkExpression walks an expression and checks all variable references
@@ -355,7 +377,7 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 	case *ast.BLangVariableDef:
 		// The only declarations within an expression are query variables, each bound by its clause: a from or join
 		// variable, which has no initializer, to each member of the collection, and a let or group by key variable
-		// to its initializer. They are initialized here; binding patterns are not yet handled separately. A declared
+		// to its initializer. They, and the variables of their binding patterns, are initialized here. A declared
 		// type can hold defaults, which are evaluated here too.
 		if tn := n.Var.TypeNode(); tn != nil {
 			ast.Walk(v, tn.(ast.BLangNode))
@@ -364,6 +386,7 @@ func (v *varRefChecker) Visit(node ast.BLangNode) ast.Visitor {
 			ast.Walk(v, n.Var.Expr)
 		}
 		v.state.markInitialized(v.analyzer.vars.Intern(n.Var.Symbol()))
+		v.analyzer.markPatternInitialized(n, v.state)
 		return nil
 	case *ast.BLangVariable:
 		v.analyzer.ctx.InternalError("unexpected variable declaration in an expression", n.GetPosition())
@@ -417,8 +440,10 @@ func analyzeUninitializedVars(
 // moduleScopeState returns the state in which every module variable is initialized.
 func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
-	for _, v := range pkg.GlobalVars {
-		state.markInitialized(vars.Intern(v.Symbol()))
+	for _, def := range pkg.GlobalVars {
+		for _, v := range def.Variables() {
+			state.markInitialized(vars.Intern(v.Symbol()))
+		}
 	}
 	return state
 }
@@ -427,11 +452,14 @@ func moduleScopeState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRe
 // initializer is initialized, and one without is declared but not yet initialized.
 func moduleInitState(pkg *ast.BLangPackage, vars *bitset.Context[model.SymbolRef]) *initState {
 	state := &initState{tracked: vars.New(), init: vars.New()}
-	for _, v := range pkg.GlobalVars {
-		if v.Expr == nil {
-			state.markTracked(vars.Intern(v.Symbol()))
-		} else {
-			state.markInitialized(vars.Intern(v.Symbol()))
+	for _, def := range pkg.GlobalVars {
+		// The variables of a binding pattern are initialized with their root
+		for _, v := range def.Variables() {
+			if def.Var.Expr == nil {
+				state.markTracked(vars.Intern(v.Symbol()))
+			} else {
+				state.markInitialized(vars.Intern(v.Symbol()))
+			}
 		}
 	}
 	return state

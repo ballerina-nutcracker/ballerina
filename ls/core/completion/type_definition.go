@@ -154,7 +154,8 @@ func constantLiteralDetail(pkgNode *ast.BLangPackage, name string) string {
 	if pkgNode == nil {
 		return ""
 	}
-	for _, constant := range pkgNode.Constants {
+	for _, def := range pkgNode.Constants {
+		constant := def.Var
 		if constant.Name.GetValue() != name {
 			continue
 		}

@@ -1,43 +1,46 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:30) base (position 19:7 19:11) (type
-    (array-type (position 19:1 19:6)
-      (value-type (position 19:1 19:4) int) dimensions: 1 ([]))) (expr
-    (list-constructor-expr (position 19:14 19:29)
-      (literal (position 19:15 19:16) 1)
-      (literal (position 19:18 19:19) 2)
-      (literal (position 19:21 19:22) 3)
-      (literal (position 19:24 19:25) 4)
-      (literal (position 19:27 19:28) 5))))
-  (variable (position 20:1 20:49) doubled (position 20:7 20:14) (type
-    (array-type (position 20:1 20:6)
-      (value-type (position 20:1 20:4) int) dimensions: 1 ([]))) (expr
-    (query-expr (position 20:17 20:48)
-      (from-clause (position 20:17 20:35)
-        (var-def (position 20:22 20:27)
-          (variable (position 20:22 20:27) x (position 20:26 20:27)))
-        (simple-var-ref (position 20:31 20:35) base (position 20:31 20:35)))
-      (select-clause (position 20:36 20:48)
-        (binary-expr (position 20:43 20:48) *
-          (simple-var-ref (position 20:43 20:44) x (position 20:43 20:44))
-          (literal (position 20:47 20:48) 2))))))
-  (variable (position 21:1 21:60) evens (position 21:7 21:12) (type
-    (array-type (position 21:1 21:6)
-      (value-type (position 21:1 21:4) int) dimensions: 1 ([]))) (expr
-    (query-expr (position 21:15 21:59)
-      (from-clause (position 21:15 21:33)
-        (var-def (position 21:20 21:25)
-          (variable (position 21:20 21:25) x (position 21:24 21:25)))
-        (simple-var-ref (position 21:29 21:33) base (position 21:29 21:33)))
-      (where-clause (position 21:34 21:50)
-        (binary-expr (position 21:40 21:50) ==
-          (binary-expr (position 21:40 21:45) %
-            (simple-var-ref (position 21:40 21:41) x (position 21:40 21:41))
-            (literal (position 21:44 21:45) 2))
-          (literal (position 21:49 21:50) 0)))
-      (select-clause (position 21:51 21:59)
-        (simple-var-ref (position 21:58 21:59) x (position 21:58 21:59))))))
+  (var-def (position 19:1 19:30)
+    (variable (position 19:1 19:30) base (position 19:7 19:11) (type
+      (array-type (position 19:1 19:6)
+        (value-type (position 19:1 19:4) int) dimensions: 1 ([]))) (expr
+      (list-constructor-expr (position 19:14 19:29)
+        (literal (position 19:15 19:16) 1)
+        (literal (position 19:18 19:19) 2)
+        (literal (position 19:21 19:22) 3)
+        (literal (position 19:24 19:25) 4)
+        (literal (position 19:27 19:28) 5)))))
+  (var-def (position 20:1 20:49)
+    (variable (position 20:1 20:49) doubled (position 20:7 20:14) (type
+      (array-type (position 20:1 20:6)
+        (value-type (position 20:1 20:4) int) dimensions: 1 ([]))) (expr
+      (query-expr (position 20:17 20:48)
+        (from-clause (position 20:17 20:35)
+          (var-def (position 20:22 20:27)
+            (variable (position 20:22 20:27) x (position 20:26 20:27)))
+          (simple-var-ref (position 20:31 20:35) base (position 20:31 20:35)))
+        (select-clause (position 20:36 20:48)
+          (binary-expr (position 20:43 20:48) *
+            (simple-var-ref (position 20:43 20:44) x (position 20:43 20:44))
+            (literal (position 20:47 20:48) 2)))))))
+  (var-def (position 21:1 21:60)
+    (variable (position 21:1 21:60) evens (position 21:7 21:12) (type
+      (array-type (position 21:1 21:6)
+        (value-type (position 21:1 21:4) int) dimensions: 1 ([]))) (expr
+      (query-expr (position 21:15 21:59)
+        (from-clause (position 21:15 21:33)
+          (var-def (position 21:20 21:25)
+            (variable (position 21:20 21:25) x (position 21:24 21:25)))
+          (simple-var-ref (position 21:29 21:33) base (position 21:29 21:33)))
+        (where-clause (position 21:34 21:50)
+          (binary-expr (position 21:40 21:50) ==
+            (binary-expr (position 21:40 21:45) %
+              (simple-var-ref (position 21:40 21:41) x (position 21:40 21:41))
+              (literal (position 21:44 21:45) 2))
+            (literal (position 21:49 21:50) 0)))
+        (select-clause (position 21:51 21:59)
+          (simple-var-ref (position 21:58 21:59) x (position 21:58 21:59)))))))
   (function (position 23:1 26:2) main (position 23:17 23:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

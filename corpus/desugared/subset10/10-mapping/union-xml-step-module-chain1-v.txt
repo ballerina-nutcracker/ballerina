@@ -1,50 +1,56 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 31:17 31:29) lang (position 31:17 31:29) xml (position 31:17 31:29) (as lang.xml (position 31:17 31:29)))
-  (variable (position 31:1 31:37) first (position 31:5 31:10) (type
-    (union-type (position 31:1 31:4)
-      (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
-      (user-defined-type (position 31:3 31:4) B (position 31:3 31:4)))))
-  (variable (position 32:1 32:33) second (position 32:5 32:11) (type
-    (union-type (position 32:1 32:4)
-      (user-defined-type (position 32:1 32:2) A (position 32:1 32:2))
-      (user-defined-type (position 32:3 32:4) B (position 32:3 32:4)))))
-  (variable (position 33:1 33:58) list (position 33:26 33:30) (type
-    (union-type (position 33:1 33:25)
-      (tuple-type (position 33:1 33:11)
-        (member (position 33:2 33:5)
-          (value-type (position 33:2 33:5) xml))
-        (member (position 33:7 33:10)
-          (value-type (position 33:7 33:10) int)))
-      (tuple-type (position 33:12 33:25)
-        (member (position 33:13 33:16)
-          (value-type (position 33:13 33:16) xml))
-        (member (position 33:18 33:24)
-          (value-type (position 33:18 33:24) string))))))
-  (variable (position 34:1 34:33) index (position 34:5 34:10) (type
-    (value-type (position 34:1 34:4) int)))
-  (variable (position 35:1 35:59) y (position 35:5 35:6) (type
-    (value-type (position 35:1 35:4) xml)))
-  (variable (position 36:1 36:133) lambda (position 36:79 36:85) (type
-    (union-type (position 36:1 36:78)
-      (tuple-type (position 36:1 36:42)
-        (member (position 36:2 36:36)
-          (function-type (position 36:2 36:36) (
-            (function-type-param (position 36:12 36:18)
-              (value-type (position 36:12 36:18) string))) (
-            (array-type (position 36:28 36:36)
-              (value-type (position 36:28 36:34) string) dimensions: 1 ([])))))
-        (member (position 36:38 36:41)
-          (value-type (position 36:38 36:41) int)))
-      (tuple-type (position 36:43 36:78)
-        (member (position 36:44 36:72)
-          (function-type (position 36:44 36:72) (
-            (function-type-param (position 36:54 36:57)
-              (value-type (position 36:54 36:57) xml))) (
-            (array-type (position 36:67 36:72)
-              (value-type (position 36:67 36:70) xml) dimensions: 1 ([])))))
-        (member (position 36:74 36:77)
-          (value-type (position 36:74 36:77) int))))))
+  (var-def (position 31:1 31:37)
+    (variable (position 31:1 31:37) first (position 31:5 31:10) (type
+      (union-type (position 31:1 31:4)
+        (user-defined-type (position 31:1 31:2) A (position 31:1 31:2))
+        (user-defined-type (position 31:3 31:4) B (position 31:3 31:4))))))
+  (var-def (position 32:1 32:33)
+    (variable (position 32:1 32:33) second (position 32:5 32:11) (type
+      (union-type (position 32:1 32:4)
+        (user-defined-type (position 32:1 32:2) A (position 32:1 32:2))
+        (user-defined-type (position 32:3 32:4) B (position 32:3 32:4))))))
+  (var-def (position 33:1 33:58)
+    (variable (position 33:1 33:58) list (position 33:26 33:30) (type
+      (union-type (position 33:1 33:25)
+        (tuple-type (position 33:1 33:11)
+          (member (position 33:2 33:5)
+            (value-type (position 33:2 33:5) xml))
+          (member (position 33:7 33:10)
+            (value-type (position 33:7 33:10) int)))
+        (tuple-type (position 33:12 33:25)
+          (member (position 33:13 33:16)
+            (value-type (position 33:13 33:16) xml))
+          (member (position 33:18 33:24)
+            (value-type (position 33:18 33:24) string)))))))
+  (var-def (position 34:1 34:33)
+    (variable (position 34:1 34:33) index (position 34:5 34:10) (type
+      (value-type (position 34:1 34:4) int))))
+  (var-def (position 35:1 35:59)
+    (variable (position 35:1 35:59) y (position 35:5 35:6) (type
+      (value-type (position 35:1 35:4) xml))))
+  (var-def (position 36:1 36:133)
+    (variable (position 36:1 36:133) lambda (position 36:79 36:85) (type
+      (union-type (position 36:1 36:78)
+        (tuple-type (position 36:1 36:42)
+          (member (position 36:2 36:36)
+            (function-type (position 36:2 36:36) (
+              (function-type-param (position 36:12 36:18)
+                (value-type (position 36:12 36:18) string))) (
+              (array-type (position 36:28 36:36)
+                (value-type (position 36:28 36:34) string) dimensions: 1 ([])))))
+          (member (position 36:38 36:41)
+            (value-type (position 36:38 36:41) int)))
+        (tuple-type (position 36:43 36:78)
+          (member (position 36:44 36:72)
+            (function-type (position 36:44 36:72) (
+              (function-type-param (position 36:54 36:57)
+                (value-type (position 36:54 36:57) xml))) (
+              (array-type (position 36:67 36:72)
+                (value-type (position 36:67 36:70) xml) dimensions: 1 ([])))))
+          (member (position 36:74 36:77)
+            (value-type (position 36:74 36:77) int)))))))
   (type-definition (position 19:1 22:4) A (position 19:6 19:7)
     (record-type (position 19:8 22:3)
       (field (position 20:5 20:11) v

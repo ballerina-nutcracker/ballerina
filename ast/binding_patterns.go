@@ -16,16 +16,36 @@
 
 package ast
 
+import "github.com/ballerina-nutcracker/ballerina/semtypes"
+
 func (*bLangBindingPatternBase) isBindingPattern() {}
 
+// SetType sets the type of the value the pattern is matched against.
+func (b *bLangBindingPatternBase) SetType(ty semtypes.SemType) {
+	b.Ty = ty
+}
+
 type (
+	// bLangBindingPatternBase is embedded by every binding pattern. Its type is the type of the value the pattern
+	// is matched against.
 	bLangBindingPatternBase struct {
 		bLangNodeBase
+		nodeWithTypeBase
 	}
 
+	// BLangCaptureBindingPattern binds the matched value to a new variable Var in a declaration, or assigns it to
+	// the existing variable Ref in a destructuring assignment. Exactly one of Var and Ref is non-nil.
 	BLangCaptureBindingPattern struct {
 		bLangBindingPatternBase
-		Identifier BLangIdentifier
+		Var *BLangVariable
+		Ref *BLangVarRef
+	}
+
+	// BLangListBindingPattern matches a list whose members match Members in order.
+	BLangListBindingPattern struct {
+		bLangBindingPatternBase
+		Members []BindingPatternNode
+		Rest    *BLangRestBindingPattern
 	}
 
 	BLangErrorBindingPattern struct {
@@ -63,27 +83,82 @@ type (
 		BindingPattern BindingPatternNode
 	}
 
+	// BLangRestBindingPattern binds the members (or fields) its enclosing pattern does not match to a new
+	// variable Var in a declaration, or assigns them to the existing variable Ref in a destructuring assignment.
+	// Exactly one of Var and Ref is non-nil.
 	BLangRestBindingPattern struct {
 		bLangBindingPatternBase
-		VariableName *BLangIdentifier
+		Var *BLangVariable
+		Ref *BLangVarRef
 	}
 
 	BLangWildCardBindingPattern struct {
 		bLangBindingPatternBase
-		nodeWithTypeBase
 	}
 )
 
 func (*BLangWildCardBindingPattern) isWildCardBindingPattern() {}
 
+// BindingPatternVariables returns the variables p declares, in source order.
+func BindingPatternVariables(p BindingPatternNode) []*BLangVariable {
+	var collector patternVariableCollector
+	Walk(&collector, p.(BLangNode))
+	return collector.vars
+}
+
+// BindingPatternRefs returns the variable references p assigns, in source order.
+func BindingPatternRefs(p BindingPatternNode) []*BLangVarRef {
+	var collector patternVariableCollector
+	Walk(&collector, p.(BLangNode))
+	return collector.refs
+}
+
+// Variables returns the variables d declares: Var, followed by the variables of Pattern, if any, in source order.
+func (d *BLangVariableDef) Variables() []*BLangVariable {
+	if d.Pattern == nil {
+		return []*BLangVariable{d.Var}
+	}
+	return append([]*BLangVariable{d.Var}, BindingPatternVariables(d.Pattern)...)
+}
+
+type patternVariableCollector struct {
+	vars []*BLangVariable
+	refs []*BLangVarRef
+}
+
+func (c *patternVariableCollector) Visit(node BLangNode) Visitor {
+	switch node := node.(type) {
+	case *BLangCaptureBindingPattern:
+		c.add(node.Var, node.Ref)
+		return nil
+	case *BLangRestBindingPattern:
+		c.add(node.Var, node.Ref)
+		return nil
+	}
+	return c
+}
+
+func (c *patternVariableCollector) add(v *BLangVariable, ref *BLangVarRef) {
+	if v != nil {
+		c.vars = append(c.vars, v)
+	} else {
+		c.refs = append(c.refs, ref)
+	}
+}
+
+func (c *patternVariableCollector) VisitTypeData(*TypeData) Visitor { return c }
+
 var (
-	_ BindingPatternNode     = &BLangCaptureBindingPattern{}
-	_ BindingPatternNode     = &BLangErrorMessageBindingPattern{}
-	_ RestBindingPatternNode = &BLangRestBindingPattern{}
+	_ BindingPatternNode = &BLangCaptureBindingPattern{}
+	_ BindingPatternNode = &BLangListBindingPattern{}
+	_ BindingPatternNode = &BLangWildCardBindingPattern{}
+	_ BindingPatternNode = &BLangErrorMessageBindingPattern{}
+	_ BindingPatternNode = &BLangRestBindingPattern{}
 )
 
 var (
 	_ BLangNode = &BLangCaptureBindingPattern{}
+	_ BLangNode = &BLangListBindingPattern{}
 	_ BLangNode = &BLangErrorBindingPattern{}
 	_ BLangNode = &BLangErrorMessageBindingPattern{}
 	_ BLangNode = &BLangErrorCauseBindingPattern{}
@@ -93,10 +168,6 @@ var (
 	_ BLangNode = &BLangRestBindingPattern{}
 	_ BLangNode = &BLangWildCardBindingPattern{}
 )
-
-func (b *BLangCaptureBindingPattern) GetIdentifier() *BLangIdentifier {
-	return &b.Identifier
-}
 
 func (b *BLangErrorBindingPattern) GetErrorTypeReference() *BLangUserDefinedType {
 	return b.ErrorTypeReference
@@ -138,7 +209,7 @@ func (b *BLangErrorFieldBindingPatterns) GetNamedArgBindingPatterns() []BLangNam
 	return b.NamedArgBindingPatterns
 }
 
-func (b *BLangErrorFieldBindingPatterns) GetRestBindingPattern() RestBindingPatternNode {
+func (b *BLangErrorFieldBindingPatterns) GetRestBindingPattern() *BLangRestBindingPattern {
 	return b.RestBindingPattern
 }
 
@@ -148,10 +219,6 @@ func (b *BLangNamedArgBindingPattern) GetIdentifier() *BLangIdentifier {
 
 func (b *BLangNamedArgBindingPattern) GetBindingPattern() BindingPatternNode {
 	return b.BindingPattern
-}
-
-func (b *BLangRestBindingPattern) GetIdentifier() *BLangIdentifier {
-	return b.VariableName
 }
 
 func (*BLangWildCardBindingPattern) actionOrExpression() {}

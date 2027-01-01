@@ -137,7 +137,7 @@ func analyzeFinalReassignments(
 func deferredFinalModuleVars(pkg *ast.BLangPackage) map[model.SymbolRef]bool {
 	result := make(map[model.SymbolRef]bool)
 	for i := range pkg.GlobalVars {
-		v := pkg.GlobalVars[i]
+		v := pkg.GlobalVars[i].Var
 		if v.Expr == nil && v.IsFinal() {
 			result[v.Symbol()] = true
 		}
@@ -262,6 +262,10 @@ func (a *possiblyAssignedAnalyzer) transfer(node ast.Node, state possiblyAssigne
 	switch n := node.(type) {
 	case *ast.BLangVariableDef:
 		delete(state, n.Var.Symbol())
+	case *ast.BLangDestructuringAssignment:
+		for _, ref := range ast.BindingPatternRefs(n.Pattern) {
+			a.assign(state, ref.Symbol(), "final '"+ref.VariableName.GetValue()+"'", ref, reportErrors)
+		}
 	case *ast.BLangAssignment:
 		switch target := n.VarRef.(type) {
 		case *ast.BLangVarRef:

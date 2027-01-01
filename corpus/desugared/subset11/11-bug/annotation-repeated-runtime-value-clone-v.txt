@@ -2,10 +2,12 @@
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
   (import-package (position unknown) ballerina (position 33:5 33:16) lang (position 33:5 33:16) array (position 33:5 33:16) (as lang.array (position 33:5 33:16)))
   (import-package (position unknown) ballerina (position 27:8 27:19) lang (position 27:8 27:19) value (position 27:8 27:19) (as lang.value (position 27:8 27:19)))
-  (variable (position 27:8 27:19) $annotation$0 (position 27:8 27:19))
-  (variable (position 25:1 25:20) mut (position 25:7 25:10) (type
-    (array-type (position 25:1 25:6)
-      (value-type (position 25:1 25:4) int) dimensions: 1 ([]))))
+  (var-def (position 27:8 27:19)
+    (variable (position 27:8 27:19) $annotation$0 (position 27:8 27:19)))
+  (var-def (position 25:1 25:20)
+    (variable (position 25:1 25:20) mut (position 25:7 25:10) (type
+      (array-type (position 25:1 25:6)
+        (value-type (position 25:1 25:4) int) dimensions: 1 ([])))))
   (annotation (position 23:1 23:33) infos (position 23:19 23:24)
     (array-type (position 23:12 23:18)
       (user-defined-type (position 23:12 23:16) Info (position 23:12 23:16)) dimensions: 1 ([]))

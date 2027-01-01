@@ -2,8 +2,9 @@
 -- stderr --
 (compilation-unit (position 1:1 1:1)
 (package-id $anon recovered-ast 0.0.0)
-  (variable (position 1:1 18:1) (bad-identifier) (position 17:4 17:4) (type
-    (user-defined-type (position 1:1 17:4) foo (position 1:1 17:4))))
+  (var-def (position 1:1 18:1)
+    (variable (position 1:1 18:1) (bad-identifier) (position 17:4 17:4) (type
+      (user-defined-type (position 1:1 17:4) foo (position 1:1 17:4)))))
   (function (position 21:1 27:1) add (position 21:10 21:13)
     (md-doc (position 18:1 20:1)
       (doc-lines

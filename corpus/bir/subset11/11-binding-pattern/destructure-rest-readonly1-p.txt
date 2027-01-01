@@ -1,0 +1,53 @@
+module $anon.. v 0.0.0;
+push(nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object) -> nil{
+  bb0 {
+    %2 = v is [nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|future|stream|list|mapping|table|xml|object...]
+    %2 ? bb1 : bb3;
+  }
+  bb1 {
+    PushScopeFrame 3
+    %0 = ConstantLoad 9
+    %1 = %0;
+    %2 = push((1, v),%1) -> bb2;
+  }
+  bb2 {
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb3 {
+    PushScopeFrame 0
+    PopScopeFrame
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad 2
+    %5 = ConstantLoad 3
+    %6 = ConstantLoad 3
+    %7 = newArray [int, nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly...][%6]{%3, %4, %5}
+    $desugar$0 = %7;
+    %10 = ConstantLoad 0
+    %9 = $desugar$0[%10];
+    a = %9;
+    %11 = ConstantLoad 1
+    %12 = %11;
+    %13 = ConstantLoad typedesc
+    %14 = listRest($desugar$0,%12,%13) -> bb1;
+  }
+  bb1 {
+    r = %14;
+    %15 = a;
+    %16 = ConstantLoad  
+    %17 = r is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %18 = %17;
+    %19 = println(%15,%16,%18) -> bb2;
+  }
+  bb2 {
+    %20 = push(r) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}

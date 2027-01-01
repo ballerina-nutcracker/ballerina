@@ -4,12 +4,14 @@
   (type-definition (position 18:1 18:41) IntSupplier (position 18:6 18:17)
     (function-type (position 18:18 18:40) () (
       (value-type (position 18:37 18:40) int))))
-  (variable (position 20:1 20:25) evaluationCount (position 20:5 20:20) (type
-    (value-type (position 20:1 20:4) int)) (expr
-    (literal (position 20:23 20:24) 0)))
-  (variable (position 21:1 21:25) bodyRan (position 21:9 21:16) (type
-    (value-type (position 21:1 21:8) boolean)) (expr
-    (literal (position 21:19 21:24) false)))
+  (var-def (position 20:1 20:25)
+    (variable (position 20:1 20:25) evaluationCount (position 20:5 20:20) (type
+      (value-type (position 20:1 20:4) int)) (expr
+      (literal (position 20:23 20:24) 0))))
+  (var-def (position 21:1 21:25)
+    (variable (position 21:1 21:25) bodyRan (position 21:9 21:16) (type
+      (value-type (position 21:1 21:8) boolean)) (expr
+      (literal (position 21:19 21:24) false))))
   (function (position 23:1 25:2) one (position 23:10 23:13) () (
     (return-type-desc (position 23:24 23:27)
       (value-type (position 23:24 23:27) int)))

@@ -1,0 +1,21 @@
+(call
+  (bb0 () ()
+    (return (position 26:5 26:16)
+      (invocation (position 26:12 26:15) f (position 26:12 26:13) ()))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 30:5 30:22)
+      (invocation (position 30:5 30:21) io (position 30:5 30:7) println (position 30:8 30:15) (
+        (simple-var-ref (position 30:16 30:20) sums (position 30:16 30:20)))))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (return (position 22:9 22:22)
+      (binary-expr (position 22:16 22:21) +
+        (simple-var-ref (position 22:16 22:17) a (position 22:16 22:17))
+        (simple-var-ref (position 22:20 22:21) b (position 22:20 22:21))))
+  )
+)

@@ -1,10 +1,11 @@
 (package (position unknown)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:47) moduleValue (position 19:30 19:41) (type
-    (record-type (position 19:1 19:29)
-      (field (position 19:11 19:26) value
-        (value-type (position 19:11 19:14) int)
-        (literal (position 19:23 19:25) 42)))))
+  (var-def (position 19:1 19:47)
+    (variable (position 19:1 19:47) moduleValue (position 19:30 19:41) (type
+      (record-type (position 19:1 19:29)
+        (field (position 19:11 19:26) value
+          (value-type (position 19:11 19:14) int)
+          (literal (position 19:23 19:25) 42))))))
   (type-definition (position 21:1 21:60) OuterFn (position 21:6 21:13)
     (function-type (position 21:14 21:59) (
       (function-type-param (position 21:23 21:46)

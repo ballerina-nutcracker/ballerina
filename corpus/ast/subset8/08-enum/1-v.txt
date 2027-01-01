@@ -1,15 +1,18 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (const (position 20:5 20:8) RED (position 20:5 20:8) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 20:5 20:8) RED)))
-  (const (position 21:5 21:20) GREEN (position 21:5 21:10) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 21:13 21:20) green)))
-  (const (position 22:5 22:9) BLUE (position 22:5 22:9) enum-member (
-    (value-type (position <built-in>) string)) (
-    (literal (position 22:5 22:9) BLUE)))
+  (var-def (position 20:5 20:8)
+    (const (position 20:5 20:8) RED (position 20:5 20:8) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 20:5 20:8) RED))))
+  (var-def (position 21:5 21:20)
+    (const (position 21:5 21:20) GREEN (position 21:5 21:10) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 21:13 21:20) green))))
+  (var-def (position 22:5 22:9)
+    (const (position 22:5 22:9) BLUE (position 22:5 22:9) enum-member (
+      (value-type (position <built-in>) string)) (
+      (literal (position 22:5 22:9) BLUE))))
   (type-definition (position 19:1 23:2) Color (position 19:13 19:18) enum
     (union-type (position 19:1 23:2)
       (union-type (position 19:1 23:2)

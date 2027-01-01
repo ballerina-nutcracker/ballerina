@@ -1,0 +1,8 @@
+-- stdout --
+1
+-- stderr --
+warning[WARNING]: unused variable 'b'
+  --> module-list-unused1-v.bal:19:9
+   |
+19 | var [a, b] = [1, 2]; // @warn
+   |         ^

@@ -1,37 +1,42 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:12) x (position 19:6 19:7) (type
-    (union-type (position 19:1 19:5)
-      (value-type (position 19:1 19:4) int)
-      (value-type (position 19:4 19:5) null))) (expr
-    (literal (position 19:10 19:11) 5)))
-  (variable (position 20:1 20:13) y (position 20:6 20:7) (type
-    (union-type (position 20:1 20:5)
-      (value-type (position 20:1 20:4) int)
-      (value-type (position 20:4 20:5) null))) (expr
-    (literal (position 20:10 20:12) <nil>)))
-  (variable (position 22:1 22:17) a (position 22:6 22:7) (type
-    (union-type (position 22:1 22:5)
-      (value-type (position 22:1 22:4) int)
-      (value-type (position 22:4 22:5) null))) (expr
-    (binary-expr (position 22:10 22:16) <<
-      (simple-var-ref (position 22:10 22:11) x (position 22:10 22:11))
-      (simple-var-ref (position 22:15 22:16) y (position 22:15 22:16)))))
-  (variable (position 23:1 23:17) b (position 23:6 23:7) (type
-    (union-type (position 23:1 23:5)
-      (value-type (position 23:1 23:4) int)
-      (value-type (position 23:4 23:5) null))) (expr
-    (binary-expr (position 23:10 23:16) >>
-      (simple-var-ref (position 23:10 23:11) x (position 23:10 23:11))
-      (simple-var-ref (position 23:15 23:16) y (position 23:15 23:16)))))
-  (variable (position 24:1 24:18) c (position 24:6 24:7) (type
-    (union-type (position 24:1 24:5)
-      (value-type (position 24:1 24:4) int)
-      (value-type (position 24:4 24:5) null))) (expr
-    (binary-expr (position 24:10 24:17) >>>
-      (simple-var-ref (position 24:10 24:11) x (position 24:10 24:11))
-      (simple-var-ref (position 24:16 24:17) y (position 24:16 24:17)))))
+  (var-def (position 19:1 19:12)
+    (variable (position 19:1 19:12) x (position 19:6 19:7) (type
+      (union-type (position 19:1 19:5)
+        (value-type (position 19:1 19:4) int)
+        (value-type (position 19:4 19:5) null))) (expr
+      (literal (position 19:10 19:11) 5))))
+  (var-def (position 20:1 20:13)
+    (variable (position 20:1 20:13) y (position 20:6 20:7) (type
+      (union-type (position 20:1 20:5)
+        (value-type (position 20:1 20:4) int)
+        (value-type (position 20:4 20:5) null))) (expr
+      (literal (position 20:10 20:12) <nil>))))
+  (var-def (position 22:1 22:17)
+    (variable (position 22:1 22:17) a (position 22:6 22:7) (type
+      (union-type (position 22:1 22:5)
+        (value-type (position 22:1 22:4) int)
+        (value-type (position 22:4 22:5) null))) (expr
+      (binary-expr (position 22:10 22:16) <<
+        (simple-var-ref (position 22:10 22:11) x (position 22:10 22:11))
+        (simple-var-ref (position 22:15 22:16) y (position 22:15 22:16))))))
+  (var-def (position 23:1 23:17)
+    (variable (position 23:1 23:17) b (position 23:6 23:7) (type
+      (union-type (position 23:1 23:5)
+        (value-type (position 23:1 23:4) int)
+        (value-type (position 23:4 23:5) null))) (expr
+      (binary-expr (position 23:10 23:16) >>
+        (simple-var-ref (position 23:10 23:11) x (position 23:10 23:11))
+        (simple-var-ref (position 23:15 23:16) y (position 23:15 23:16))))))
+  (var-def (position 24:1 24:18)
+    (variable (position 24:1 24:18) c (position 24:6 24:7) (type
+      (union-type (position 24:1 24:5)
+        (value-type (position 24:1 24:4) int)
+        (value-type (position 24:4 24:5) null))) (expr
+      (binary-expr (position 24:10 24:17) >>>
+        (simple-var-ref (position 24:10 24:11) x (position 24:10 24:11))
+        (simple-var-ref (position 24:16 24:17) y (position 24:16 24:17))))))
   (function (position 26:1 30:2) main (position 26:17 26:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

@@ -1,9 +1,10 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 16:1 16:21) ballerina (position 16:8 16:18) io (position 16:18 16:20) (as io (position 16:18 16:20)))
-  (variable (position 18:1 18:15) count (position 18:5 18:10) (type
-    (value-type (position 18:1 18:4) int)) (expr
-    (literal (position 18:13 18:14) 0)))
+  (var-def (position 18:1 18:15)
+    (variable (position 18:1 18:15) count (position 18:5 18:10) (type
+      (value-type (position 18:1 18:4) int)) (expr
+      (literal (position 18:13 18:14) 0))))
   (class-definition (position 20:1 24:2) Client (position 20:14 20:20)
     (resource-function (position 21:5 23:6) get (position 21:23 21:26)
       (param (position 21:27 21:38) first

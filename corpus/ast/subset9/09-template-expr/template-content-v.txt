@@ -1,13 +1,14 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (variable (position 19:1 19:43) XML_VALUE (position 19:5 19:14) (type
-    (value-type (position 19:1 19:4) xml)) (expr
-    (xml-template-literal (position 19:17 19:42)
-      (template-string "<root>")
-      (xml-template-content-insertion
-        (literal (position 19:30 19:33) x))
-      (template-string "</root>"))))
+  (var-def (position 19:1 19:43)
+    (variable (position 19:1 19:43) XML_VALUE (position 19:5 19:14) (type
+      (value-type (position 19:1 19:4) xml)) (expr
+      (xml-template-literal (position 19:17 19:42)
+        (template-string "<root>")
+        (xml-template-content-insertion
+          (literal (position 19:30 19:33) x))
+        (template-string "</root>")))))
   (function (position 21:1 31:2) main (position 21:17 21:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))

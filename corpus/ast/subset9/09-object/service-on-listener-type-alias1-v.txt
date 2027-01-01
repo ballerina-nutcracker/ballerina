@@ -76,10 +76,11 @@
           (error-type (position 35:38 35:43))
           (value-type (position 35:43 35:44) null))))
       (block-function-body (position 35:45 36:6))))
-  (variable (position 45:1 45:33) l (position 45:14 45:15) (type
-    (user-defined-type (position 45:1 45:13) ListenerType (position 45:1 45:13))) (expr
-    (new (position 45:18 45:32)
-      (user-defined-type (position 45:22 45:30) Listener (position 45:22 45:30)) ())))
+  (var-def (position 45:1 45:33)
+    (variable (position 45:1 45:33) l (position 45:14 45:15) (type
+      (user-defined-type (position 45:1 45:13) ListenerType (position 45:1 45:13))) (expr
+      (new (position 45:18 45:32)
+        (user-defined-type (position 45:22 45:30) Listener (position 45:22 45:30)) ()))))
   (service (position 47:1 48:2)
     (on
     (simple-var-ref (position 47:12 47:13) l (position 47:12 47:13))))

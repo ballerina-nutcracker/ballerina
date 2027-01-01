@@ -24,8 +24,8 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/common"
 )
 
-// extractAssignedName returns the name being assigned by a CFG node, or "" if not relevant.
-type extractAssignedName func(node ast.Node) string
+// extractAssignedNames returns the relevant names a CFG node assigns.
+type extractAssignedNames func(node ast.Node) []string
 
 // uninitAnalyzer performs dataflow analysis on a function's CFG to check whether
 // a set of named variables are initialized on all code paths.
@@ -35,10 +35,10 @@ type uninitAnalyzer struct {
 	nameIdx         *bitset.Context[string]
 	terminalInit    bitset.BitSet // intersection of names and init over reachable terminal exits that are not error exits
 	states          *initStateStore
-	extractAssigned extractAssignedName
+	extractAssigned extractAssignedNames
 }
 
-func newUninitAnalyzer(fcfg *functionCFG, names []string, extract extractAssignedName) *uninitAnalyzer {
+func newUninitAnalyzer(fcfg *functionCFG, names []string, extract extractAssignedNames) *uninitAnalyzer {
 	nameIdx := bitset.NewContext[string]()
 	declared := nameIdx.New()
 	for _, name := range names {
@@ -66,7 +66,7 @@ func (a *uninitAnalyzer) analyze() {
 		bb := &a.fcfg.bbs[i]
 		state := a.states.entryState(bb)
 		for _, node := range bb.nodes {
-			if name := a.extractAssigned(node); name != "" {
+			for _, name := range a.extractAssigned(node) {
 				state.markInitialized(a.nameIdx.Intern(name))
 			}
 		}
@@ -89,15 +89,15 @@ func (a *uninitAnalyzer) uninitializedNames() []string {
 }
 
 // extractFieldAssignment returns the field name for self.<field> assignments.
-func extractFieldAssignment(node ast.Node) string {
+func extractFieldAssignment(node ast.Node) []string {
 	if assignment, ok := node.(*ast.BLangAssignment); ok {
 		if fieldAccess, ok := assignment.VarRef.(*ast.BLangFieldBaseAccess); ok {
 			if common.IsSelfFieldAccess(fieldAccess) {
-				return fieldAccess.Field.GetValue()
+				return []string{fieldAccess.Field.GetValue()}
 			}
 		}
 	}
-	return ""
+	return nil
 }
 
 func analyzeUninitializedGlobalVars(
@@ -107,9 +107,9 @@ func analyzeUninitializedGlobalVars(
 	globalSymbols := make(map[model.SymbolRef]bool)
 	var varsNeedingInit []string
 	for i := range pkg.GlobalVars {
-		if pkg.GlobalVars[i].Expr == nil {
-			varsNeedingInit = append(varsNeedingInit, pkg.GlobalVars[i].Name.GetValue())
-			globalSymbols[pkg.GlobalVars[i].Symbol()] = true
+		if pkg.GlobalVars[i].Var.Expr == nil {
+			varsNeedingInit = append(varsNeedingInit, pkg.GlobalVars[i].Var.Name.GetValue())
+			globalSymbols[pkg.GlobalVars[i].Var.Symbol()] = true
 		}
 	}
 	if len(varsNeedingInit) == 0 {
@@ -118,8 +118,8 @@ func analyzeUninitializedGlobalVars(
 	if pkg.InitFunction == nil {
 		for _, name := range varsNeedingInit {
 			for i := range pkg.GlobalVars {
-				if pkg.GlobalVars[i].Name.GetValue() == name {
-					ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Name.GetPosition())
+				if pkg.GlobalVars[i].Var.Name.GetValue() == name {
+					ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Var.Name.GetPosition())
 					break
 				}
 			}
@@ -133,22 +133,30 @@ func analyzeUninitializedGlobalVars(
 	}
 	// Use a symbol-aware extractor that only matches assignments to the actual
 	// global variables, not to shadowed locals with the same name.
-	extractor := func(node ast.Node) string {
-		if assignment, ok := node.(*ast.BLangAssignment); ok {
-			if varRef, ok := assignment.VarRef.(*ast.BLangVarRef); ok {
-				if globalSymbols[varRef.Symbol()] {
-					return varRef.VariableName.GetValue()
-				}
+	extractor := func(node ast.Node) []string {
+		var targets []*ast.BLangVarRef
+		switch n := node.(type) {
+		case *ast.BLangAssignment:
+			if varRef, ok := n.VarRef.(*ast.BLangVarRef); ok {
+				targets = []*ast.BLangVarRef{varRef}
+			}
+		case *ast.BLangDestructuringAssignment:
+			targets = ast.BindingPatternRefs(n.Pattern)
+		}
+		var names []string
+		for _, varRef := range targets {
+			if globalSymbols[varRef.Symbol()] {
+				names = append(names, varRef.VariableName.GetValue())
 			}
 		}
-		return ""
+		return names
 	}
 	analyzer := newUninitAnalyzer(&fnCfg, varsNeedingInit, extractor)
 	analyzer.analyze()
 	for _, name := range analyzer.uninitializedNames() {
 		for i := range pkg.GlobalVars {
-			if pkg.GlobalVars[i].Name.GetValue() == name {
-				ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Name.GetPosition())
+			if pkg.GlobalVars[i].Var.Name.GetValue() == name {
+				ctx.SemanticError("variable '"+name+"' is not initialized", pkg.GlobalVars[i].Var.Name.GetPosition())
 				break
 			}
 		}

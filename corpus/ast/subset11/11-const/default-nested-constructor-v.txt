@@ -61,23 +61,26 @@
             (key (position 46:19 46:24)
               (literal (position 46:19 46:24) value))
             (literal (position 46:26 46:27) 3))))))
-  (const (position 49:1 49:23) A (position 49:16 49:17) (
-    (user-defined-type (position 49:7 49:15) Supplied (position 49:7 49:15))) (
-    (mapping-constructor-expr (position 49:20 49:22))))
-  (const (position 50:1 50:35) B (position 50:15 50:16) (
-    (user-defined-type (position 50:7 50:14) Omitted (position 50:7 50:14))) (
-    (mapping-constructor-expr (position 50:19 50:34)
-      (key-value (position 50:20 50:33)
-        (key (position 50:20 50:25)
-          (literal (position 50:20 50:25) inner))
-        (mapping-constructor-expr (position 50:27 50:33)
-          (key-value (position 50:28 50:32)
-            (key (position 50:28 50:29)
-              (literal (position 50:28 50:29) x))
-            (literal (position 50:31 50:32) 7)))))))
-  (const (position 51:1 51:21) C (position 51:14 51:15) (
-    (user-defined-type (position 51:7 51:13) Holder (position 51:7 51:13))) (
-    (mapping-constructor-expr (position 51:18 51:20))))
+  (var-def (position 49:1 49:23)
+    (const (position 49:1 49:23) A (position 49:16 49:17) (
+      (user-defined-type (position 49:7 49:15) Supplied (position 49:7 49:15))) (
+      (mapping-constructor-expr (position 49:20 49:22)))))
+  (var-def (position 50:1 50:35)
+    (const (position 50:1 50:35) B (position 50:15 50:16) (
+      (user-defined-type (position 50:7 50:14) Omitted (position 50:7 50:14))) (
+      (mapping-constructor-expr (position 50:19 50:34)
+        (key-value (position 50:20 50:33)
+          (key (position 50:20 50:25)
+            (literal (position 50:20 50:25) inner))
+          (mapping-constructor-expr (position 50:27 50:33)
+            (key-value (position 50:28 50:32)
+              (key (position 50:28 50:29)
+                (literal (position 50:28 50:29) x))
+              (literal (position 50:31 50:32) 7))))))))
+  (var-def (position 51:1 51:21)
+    (const (position 51:1 51:21) C (position 51:14 51:15) (
+      (user-defined-type (position 51:7 51:13) Holder (position 51:7 51:13))) (
+      (mapping-constructor-expr (position 51:18 51:20)))))
   (function (position 53:1 60:2) main (position 53:17 53:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
