@@ -1,0 +1,56 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad save failed
+    %2 = ConstantLoad code
+    %3 = ConstantLoad 500
+    %4 = ConstantLoad canRetry
+    %5 = ConstantLoad true
+    %6 = newMap mapping{%2=%3, %4=%5}
+    %7 = newError error<error&readonly&{| canRetry: boolean, code: int, never... |}>(%1, %6)
+    failure = %7;
+    $bp$0 = failure;
+    %10 = message($bp$0) -> bb1;
+  }
+  bb1 {
+    message = %10;
+    %12 = cause($bp$0) -> bb2;
+  }
+  bb2 {
+    cause = %12;
+    %14 = errorDetail($bp$0) -> bb3;
+  }
+  bb3 {
+    $desugar$0 = %14;
+    %17 = ConstantLoad code
+    %16 = $desugar$0[%17];
+    code = %16;
+    %19 = ConstantLoad code
+    %20 = ConstantLoad 1
+    %21 = newArray [string...][%20]{%19}
+    %22 = ConstantLoad typedesc
+    %23 = mappingRest($desugar$0,%21,%22) -> bb4;
+  }
+  bb4 {
+    other = %23;
+    %25 = println(message) -> bb5;
+  }
+  bb5 {
+    %26 = cause is nil
+    %27 = %26;
+    %28 = println(%27) -> bb6;
+  }
+  bb6 {
+    %29 = code;
+    %30 = println(%29) -> bb7;
+  }
+  bb7 {
+    %32 = ConstantLoad canRetry
+    %31 = other[%32];
+    %33 = %31;
+    %34 = println(%33) -> bb8;
+  }
+  bb8 {
+    return;
+  }
+}

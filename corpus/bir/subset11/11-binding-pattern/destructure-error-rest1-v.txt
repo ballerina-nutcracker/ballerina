@@ -1,0 +1,95 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad e
+    %2 = ConstantLoad code
+    %3 = ConstantLoad 1
+    %4 = ConstantLoad again
+    %5 = ConstantLoad true
+    %6 = newMap mapping{%2=%3, %4=%5}
+    %7 = newError error<readonly&{| again: boolean, code: int, never... |}>(%1, %6)
+    e = %7;
+    %9 = ConstantLoad 
+    m = %9;
+    %11 = ConstantLoad 0
+    c = %11;
+    %13 = ConstantLoad again
+    %14 = ConstantLoad false
+    %15 = newMap {| again: boolean, never... |}{%13=%14}
+    r = %15;
+    $desugar$0 = e;
+    %18 = message($desugar$0) -> bb1;
+  }
+  bb1 {
+    m = %18;
+    %19 = errorDetail($desugar$0) -> bb2;
+  }
+  bb2 {
+    $desugar$1 = %19;
+    %22 = ConstantLoad code
+    %21 = $desugar$1[%22];
+    c = %21;
+    %23 = ConstantLoad code
+    %24 = ConstantLoad 1
+    %25 = newArray [string...][%24]{%23}
+    %26 = ConstantLoad typedesc
+    %27 = mappingRest($desugar$1,%25,%26) -> bb3;
+  }
+  bb3 {
+    r = %27;
+    %28 = c;
+    %29 = println(m,%28,r) -> bb4;
+  }
+  bb4 {
+    %30 = newMap {| anydata... |}{}
+    all = %30;
+    $desugar$2 = e;
+    %33 = errorDetail($desugar$2) -> bb5;
+  }
+  bb5 {
+    $desugar$3 = %33;
+    %35 = ConstantLoad 0
+    %36 = newArray [string...][%35]{}
+    %37 = ConstantLoad typedesc
+    %38 = mappingRest($desugar$3,%36,%37) -> bb6;
+  }
+  bb6 {
+    all = %38;
+    %39 = ConstantLoad 1
+    %40 = ConstantLoad 1
+    %41 = newArray [anydata...][%40]{%39}
+    %42 = ConstantLoad x
+    all[%42] = %41;
+    %43 = println(all) -> bb7;
+  }
+  bb7 {
+    %44 = newMap {| again: boolean, anydata... |}{}
+    open = %44;
+    %46 = ConstantLoad 1
+    %47 = newArray [error<readonly&{| again: boolean, code: int, anydata... |}>, never...][%46]{e}
+    $desugar$4 = %47;
+    %50 = ConstantLoad 0
+    %49 = $desugar$4[%50];
+    $desugar$5 = %49;
+    %52 = errorDetail($desugar$5) -> bb8;
+  }
+  bb8 {
+    $desugar$6 = %52;
+    %55 = ConstantLoad code
+    %54 = $desugar$6[%55];
+    c = %54;
+    %56 = ConstantLoad code
+    %57 = ConstantLoad 1
+    %58 = newArray [string...][%57]{%56}
+    %59 = ConstantLoad typedesc
+    %60 = mappingRest($desugar$6,%58,%59) -> bb9;
+  }
+  bb9 {
+    open = %60;
+    %61 = c;
+    %62 = println(%61,open) -> bb10;
+  }
+  bb10 {
+    return;
+  }
+}
