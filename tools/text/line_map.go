@@ -42,11 +42,8 @@ func (lm lineMapImpl) LinePositionFromPosition(position int) (line, offset int, 
 		return 0, 0, err
 	}
 	textLine := lm.findLineFrom(position)
-	offset = position - textLine.StartOffset()
-	if l := textLine.Length(); offset > l {
-		offset = l
-	}
-	return textLine.LineNo(), offset, nil
+	byteOffset := min(position-textLine.StartOffset(), textLine.Length())
+	return textLine.LineNo(), textLine.Column(byteOffset), nil
 }
 
 func (lm lineMapImpl) positionRangeCheck(position int) error {
