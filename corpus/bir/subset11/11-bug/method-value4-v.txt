@@ -1,0 +1,98 @@
+module $anon.. v 0.0.0;
+class A {
+
+  get() -> int{
+    bb0 {
+      %2 = ConstantLoad 1
+      %0 = %2;
+      return;
+    }
+  }
+
+  init() -> nil{
+    bb0 {
+      return;
+    }
+  }
+}
+class B {
+  get function() returns int
+
+  init() -> nil{
+    bb0 {
+      %2 = fp $anon/.:$anonFunc$_0
+      %3 = ConstantLoad get
+      self[%3] = %2;
+      return;
+    }
+  }
+}
+call(object { function get() returns int }|object { function() returns int get }) -> int{
+  bb0 {
+    %2 = method_value ab.get
+    f = %2;
+    %4 = f() -> bb1;
+  }
+  bb1 {
+    %0 = %4;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = newObject $anon/.:A
+    %2 = %1.init() -> bb1;
+  }
+  bb1 {
+    %4 = %2 is nil
+    %4 ? bb2 : bb3;
+  }
+  bb2 {
+    %3 = %1;
+    GOTO bb4;
+  }
+  bb3 {
+    %3 = %2;
+    GOTO bb4;
+  }
+  bb4 {
+    %5 = call(%3) -> bb5;
+  }
+  bb5 {
+    %6 = %5;
+    %7 = println(%6) -> bb6;
+  }
+  bb6 {
+    %8 = newObject $anon/.:B
+    %9 = %8.init() -> bb7;
+  }
+  bb7 {
+    %11 = %9 is nil
+    %11 ? bb8 : bb9;
+  }
+  bb8 {
+    %10 = %8;
+    GOTO bb10;
+  }
+  bb9 {
+    %10 = %9;
+    GOTO bb10;
+  }
+  bb10 {
+    %12 = call(%10) -> bb11;
+  }
+  bb11 {
+    %13 = %12;
+    %14 = println(%13) -> bb12;
+  }
+  bb12 {
+    return;
+  }
+}
+$anonFunc$_0() -> 2{
+  bb0 {
+    %1 = ConstantLoad 2
+    %0 = %1;
+    return;
+  }
+}

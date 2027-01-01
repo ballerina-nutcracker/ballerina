@@ -1143,7 +1143,7 @@ func handleActionOrExpression(ctx context, curBB *bir.BIRBasicBlock, expr ast.BL
 	case *ast.BLangIndexBasedAccess:
 		return indexBasedAccess(ctx, curBB, expr)
 	case *ast.BLangFieldBaseAccess:
-		return optionalFieldAccess(ctx, curBB, expr)
+		return fieldBaseAccess(ctx, curBB, expr)
 	case *ast.BLangListConstructorExpr:
 		return listConstructorExpression(ctx, curBB, expr)
 	case *ast.BLangTypeConversionExpr:
@@ -1912,11 +1912,33 @@ func indexBasedAccess(ctx context, bb *bir.BIRBasicBlock, expr *ast.BLangIndexBa
 	}, true
 }
 
-func optionalFieldAccess(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangFieldBaseAccess) (expressionEffect, bool) {
-	if !expr.IsOptionalAccess() {
-		ctx.internalError("non-optional field access should have been desugared to index access", expr.GetPosition())
+// fieldBaseAccess generates the field accesses that desugar keeps: optional
+// field accesses and accesses that may name a method. Desugar lowers every
+// other field access to an index access.
+func fieldBaseAccess(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangFieldBaseAccess) (expressionEffect, bool) {
+	switch {
+	case expr.IsOptionalAccess():
+		return optionalFieldAccess(ctx, curBB, expr)
+	case desugar.IsMethodValueAccess(ctx.function().pkgCtx.typeContext(), expr):
+		return methodValueAccess(ctx, curBB, expr)
+	default:
+		ctx.internalError("non-optional field access to a field should have been desugared to index access", expr.GetPosition())
 		return expressionEffect{}, false
 	}
+}
+
+func methodValueAccess(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangFieldBaseAccess) (expressionEffect, bool) {
+	receiverEffect, ok := handleActionOrExpression(ctx, curBB, expr.Expr)
+	if !ok {
+		return receiverEffect, false
+	}
+	resultOperand := ctx.addTempVar(expr.Type())
+	load := bir.NewMethodValueLoad(expr.Field.GetValue(), resultOperand, receiverEffect.result, ctx.function().loc(expr.GetPosition()))
+	receiverEffect.block.Instructions = append(receiverEffect.block.Instructions, load)
+	return expressionEffect{result: resultOperand, block: receiverEffect.block}, true
+}
+
+func optionalFieldAccess(ctx context, curBB *bir.BIRBasicBlock, expr *ast.BLangFieldBaseAccess) (expressionEffect, bool) {
 	pos := ctx.function().loc(expr.GetPosition())
 	baseEffect, ok := handleActionOrExpression(ctx, curBB, expr.Expr)
 	if !ok {

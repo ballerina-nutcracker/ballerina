@@ -288,6 +288,8 @@ func execInstruction(ctx *extern.Context, inst bir.BIRNonTerminator, frame *Fram
 		execTypeTest(ctx, v, frame)
 	case *bir.FPLoad:
 		execFPLoad(ctx, v, frame)
+	case *bir.MethodValueLoad:
+		execMethodValueLoad(ctx, v, frame)
 	case *bir.NewXMLElement:
 		execNewXMLElement(ctx, v, frame)
 	case *bir.NewXMLPI:
