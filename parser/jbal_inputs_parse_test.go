@@ -20,20 +20,17 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/semtypes"
-	"github.com/ballerina-nutcracker/ballerina/test_util"
 )
 
 const jbalInputsDir = "testdata/bal"
 
-// TestJBalInputsParse parses every jBallerina input under testdata/bal, except those in
-// test_util.RegexParserIgnoreList, and requires that the parser neither panics nor reports an
-// INTERNAL_ERROR.
+// TestJBalInputsParse parses every jBallerina input under testdata/bal and requires that the
+// parser neither panics nor reports an INTERNAL_ERROR.
 // It is a Go test because these inputs are parser robustness cases, most of which no corpus
 // category runs: they are jBallerina sources with constructs the later stages do not support.
 func TestJBalInputsParse(t *testing.T) {
@@ -67,7 +64,7 @@ func TestJBalInputsParse(t *testing.T) {
 }
 
 // jbalInputs returns the paths of the .bal files under jbalInputsDir, relative to it with
-// forward slashes, except those in test_util.RegexParserIgnoreList.
+// forward slashes.
 func jbalInputs(t *testing.T) []string {
 	t.Helper()
 	var inputs []string
@@ -83,9 +80,7 @@ func jbalInputs(t *testing.T) []string {
 			return err
 		}
 		rel = filepath.ToSlash(rel)
-		if !slices.Contains(test_util.RegexParserIgnoreList, rel) {
-			inputs = append(inputs, rel)
-		}
+		inputs = append(inputs, rel)
 		return nil
 	})
 	if err != nil {
