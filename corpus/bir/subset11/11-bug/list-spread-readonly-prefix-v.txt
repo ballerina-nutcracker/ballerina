@@ -1,0 +1,112 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 2
+    %2 = ConstantLoad 3
+    %3 = ConstantLoad 2
+    %4 = newArray [int...][%3]{%1, %2}
+    items = %4;
+    %6 = ConstantLoad values
+    %7 = ConstantLoad 0
+    %8 = newArray [int, int...][%7]{}
+    $desugar$0 = %8;
+    %10 = ConstantLoad 1
+    %11 = %10;
+    %12 = push($desugar$0,%11) -> bb1;
+  }
+  bb1 {
+    $desugar$1 = items;
+    %14 = length($desugar$1) -> bb2;
+  }
+  bb2 {
+    $desugar$2 = %14;
+    %16 = ConstantLoad 0
+    $desugar$3 = %16;
+    GOTO bb3;
+  }
+  bb3 {
+    %19 = $desugar$3;
+    %20 = $desugar$2;
+    %18 = < %19 %20;
+    %18 ? bb4 : bb5;
+  }
+  bb4 {
+    PushScopeFrame 7
+    %0 = (1, $desugar$1)[(1, $desugar$3)];
+    %1 = %0;
+    %2 = push((1, $desugar$0),%1) -> bb6;
+  }
+  bb5 {
+    %21 = cloneReadOnly($desugar$0) -> bb7;
+  }
+  bb6 {
+    %4 = (1, $desugar$3);
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %3 = + %4 %6;
+    (1, $desugar$3) = %3;
+    PopScopeFrame
+    GOTO bb3;
+  }
+  bb7 {
+    %22 = newMap {| values: [int, int...], never... |}{%6=%21}
+    r = %22;
+    %25 = ConstantLoad values
+    %24 = r[%25];
+    %26 = println(%24) -> bb8;
+  }
+  bb8 {
+    %27 = ConstantLoad 0
+    %28 = newArray [int, int, int...][%27]{}
+    $desugar$4 = %28;
+    %30 = ConstantLoad 7
+    %31 = %30;
+    %32 = push($desugar$4,%31) -> bb9;
+  }
+  bb9 {
+    %33 = ConstantLoad 8
+    %34 = %33;
+    %35 = push($desugar$4,%34) -> bb10;
+  }
+  bb10 {
+    $desugar$5 = items;
+    %37 = length($desugar$5) -> bb11;
+  }
+  bb11 {
+    $desugar$6 = %37;
+    %39 = ConstantLoad 0
+    $desugar$7 = %39;
+    GOTO bb12;
+  }
+  bb12 {
+    %42 = $desugar$7;
+    %43 = $desugar$6;
+    %41 = < %42 %43;
+    %41 ? bb13 : bb14;
+  }
+  bb13 {
+    PushScopeFrame 7
+    %0 = (1, $desugar$5)[(1, $desugar$7)];
+    %1 = %0;
+    %2 = push((1, $desugar$4),%1) -> bb15;
+  }
+  bb14 {
+    %44 = cloneReadOnly($desugar$4) -> bb16;
+  }
+  bb15 {
+    %4 = (1, $desugar$7);
+    %5 = ConstantLoad 1
+    %6 = %5;
+    %3 = + %4 %6;
+    (1, $desugar$7) = %3;
+    PopScopeFrame
+    GOTO bb12;
+  }
+  bb16 {
+    tuple = %44;
+    %46 = println(tuple) -> bb17;
+  }
+  bb17 {
+    return;
+  }
+}

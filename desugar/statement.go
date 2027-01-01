@@ -691,29 +691,7 @@ func desugarForEachOnTable(cx *functionContext, collection ast.BLangActionOrExpr
 
 // createTableToArrayInvocation builds `lang.table:toArray(<tableExpr>)`, typed membersTy.
 func createTableToArrayInvocation(cx *functionContext, tableExpr ast.BLangExpression, membersTy semtypes.SemType, pos diagnostics.Location) *ast.BLangInvocation {
-	const pkgName = "lang.table"
-	space, ok := cx.getImportedSymbolSpace(pkgName)
-	if !ok {
-		cx.internalError(pkgName+" symbol space not found", pos)
-		return nil
-	}
-	symbolRef, ok := space.GetSymbol("toArray")
-	if !ok {
-		cx.internalError(pkgName+":toArray symbol not found", pos)
-		return nil
-	}
-	cx.addImplicitImport(pkgName, ast.BLangImportPackage{
-		OrgName:      newIdentifier("ballerina"),
-		PkgNameComps: []ast.BLangIdentifier{{Value: "lang"}, {Value: "table"}},
-		Alias:        newIdentifier(pkgName),
-	})
-	inv := &ast.BLangInvocation{PkgAlias: newIdentifier(pkgName)}
-	inv.Name = newIdentifier("toArray")
-	inv.ArgExprs = []ast.BLangExpression{tableExpr}
-	inv.SetSymbol(symbolRef)
-	inv.Ty = membersTy
-	setPositionIfMissing(inv, pos)
-	return inv
+	return createLangLibInvocation(cx, "table", "toArray", []ast.BLangExpression{tableExpr}, membersTy, pos)
 }
 
 func desugarForEachOnRange(cx *functionContext, rangeExpr *ast.BLangBinaryExpr, loopVarDef *ast.BLangVariableDef, body *ast.BLangBlockStmt, foreachScope model.Scope) desugaredNode[ast.StatementNode] {

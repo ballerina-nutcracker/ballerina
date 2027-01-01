@@ -295,6 +295,9 @@ type (
 		captureOwnerBase
 		QueryClauseList    []BLangNode
 		QueryConstructType TypeKind
+		// ConstructsReadonly is set by type resolution when the select clause constructs a read-only list or mapping.
+		// Type() cannot tell: a list type with no members is a subtype of readonly even if the list is mutable.
+		ConstructsReadonly bool
 	}
 
 	BLangCheckedExpr struct {

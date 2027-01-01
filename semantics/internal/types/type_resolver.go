@@ -5849,7 +5849,9 @@ func resolveQueryExpr(
 		switch expr.QueryConstructType {
 		case ast.TypeKindNone:
 			ld := semtypes.NewListDefinition()
-			queryTy = ld.Define(t.typeEnv(), nil, semtypes.ListRest(selectTy))
+			mutability := queryResultMutability(t, expectedType, semtypes.List)
+			queryTy = ld.Define(t.typeEnv(), nil, semtypes.ListRest(selectTy), semtypes.ListMutability(mutability))
+			setQueryConstructsReadonly(t, expr, mutability == semtypes.CellMutabilityNone)
 		case ast.TypeKindMap:
 			expectedSelectTy := common.MapQuerySelectExpectedType(t.typeEnv())
 			if !semtypes.IsSubtype(t.typeContext(), selectTy, expectedSelectTy) {
@@ -5861,7 +5863,9 @@ func resolveQueryExpr(
 			}
 			valueTy := semtypes.ListMemberTypeInnerVal(t.typeContext(), selectTy, semtypes.IntConst(1))
 			md := semtypes.NewMappingDefinition()
-			queryTy = md.Define(t.typeEnv(), nil, valueTy)
+			mutability := queryResultMutability(t, expectedType, semtypes.Mapping)
+			queryTy = md.Define(t.typeEnv(), nil, valueTy, semtypes.MappingMutability(mutability))
+			setQueryConstructsReadonly(t, expr, mutability == semtypes.CellMutabilityNone)
 		default:
 			t.unimplemented("query construct type is not supported yet", expr.GetPosition())
 			return semtypes.SemType{}, expressionEffect{}, false
@@ -5917,6 +5921,19 @@ func resolveQueryExpr(
 	}
 	setNodeType(t, expr, queryTy)
 	return queryTy, defaultExpressionEffect(chain), true
+}
+
+// queryResultMutability returns the mutability of the list or mapping a query constructs. The value is read-only when
+// the part of the expected type with the constructed basic type is a subtype of readonly (spec 6.35).
+func queryResultMutability(t typeResolver, expectedType semtypes.SemType, basicTy semtypes.SemType) semtypes.CellMutability {
+	if semtypes.IsZero(expectedType) {
+		return semtypes.CellMutabilityLimited
+	}
+	applicableTy := semtypes.Intersect(expectedType, basicTy)
+	if semtypes.IsEmpty(t.typeContext(), applicableTy) || !semtypes.IsSubtype(t.typeContext(), applicableTy, semtypes.ValReadonly) {
+		return semtypes.CellMutabilityLimited
+	}
+	return semtypes.CellMutabilityNone
 }
 
 func resolveQueryCollectionElementType(
