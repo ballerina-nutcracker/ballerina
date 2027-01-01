@@ -16,9 +16,13 @@ Handlers must not talk to the transport directly; they take typed params and ret
 - Keep project keys, filesystem roots and compiler names distinct; single files sharing a folder need separate keys.
 - Logs must never reach protocol output. The host owns the log writer; the server must not close it.
 
-## Testing — golden JSON fixtures
+## Testing
 
-Prefer fixture tests over Go unit tests, same philosophy as the compiler corpus: if a scenario can't be driven through a real LSP request against a `.bal` fixture, question whether it can happen in the real world.
+- Use a JSON config for one request with fixed editor settings. Put the source path, position and expected result in the config. See completion and signature help in `ls/corpus/`.
+- Use a Go test with a real server for multiple steps, malformed requests or different editor settings. See `ls/corpus/sequence_test.go`.
+- Use a transcript to test the session itself, such as lifecycle or document sync.
+
+## Transcript fixtures
 
 Use injected filesystems in tests; keep fixture writes in temporary directories and separate from production filesystem access.
 

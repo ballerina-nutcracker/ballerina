@@ -72,6 +72,11 @@ type signatureClient struct {
 
 func newSignatureClient(t *testing.T) *signatureClient {
 	t.Helper()
+	return newSessionClient(t, json.RawMessage(signatureClientCapabilities), nil)
+}
+
+func newSessionClient(t *testing.T, capabilities json.RawMessage, gate *dependencyGate) *signatureClient {
+	t.Helper()
 	client := &signatureClient{
 		input: make(chan signatureBatch), done: make(chan struct{}), nextID: 1,
 		pending: make(map[int]chan json.RawMessage), repositories: make(map[string]bool),
@@ -85,7 +90,9 @@ func newSignatureClient(t *testing.T) *signatureClient {
 		hasRepository := client.repositories[root]
 		client.mu.Unlock()
 		var repositories []projects.Repository
-		if hasRepository {
+		if gate != nil {
+			repositories = []projects.Repository{gate}
+		} else if hasRepository {
 			repositories = []projects.Repository{projects.NewFileSystemRepository(os.DirFS(filepath.Join(root, "repository")), ".")}
 		}
 		workspace.WithRepositories(repositories)(service)
@@ -105,6 +112,9 @@ func newSignatureClient(t *testing.T) *signatureClient {
 	}()
 	go client.read(t, output)
 	t.Cleanup(func() {
+		if gate != nil {
+			gate.release()
+		}
 		var input bytes.Buffer
 		if err := protocol.WriteMessage(&input, signatureConfigMessage(nil, "$test/flushRequests", map[string]any{})); err != nil {
 			t.Fatal(err)
@@ -126,7 +136,7 @@ func newSignatureClient(t *testing.T) *signatureClient {
 			t.Errorf("missing response ID: %d", id)
 		}
 	})
-	id, initialize, reply := client.request("initialize", map[string]any{"capabilities": json.RawMessage(signatureClientCapabilities)})
+	id, initialize, reply := client.request("initialize", map[string]any{"capabilities": capabilities})
 	var input bytes.Buffer
 	if err := protocol.WriteMessage(&input, initialize); err != nil {
 		t.Fatal(err)
