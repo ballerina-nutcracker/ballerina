@@ -1,0 +1,160 @@
+module $anon.. v 0.0.0;
+moduleVar  {| a: int, never... |}|{| a: int, b: int, never... |};
+class Holder {
+  val int
+
+  init(int) -> nil{
+    bb0 {
+      %3 = ConstantLoad val
+      self[%3] = val;
+      return;
+    }
+  }
+}
+main() -> nil|error{
+  bb0 {
+    %1 = println(moduleVar) -> bb1;
+  }
+  bb1 {
+    %2 = ConstantLoad a
+    %3 = ConstantLoad 2
+    %4 = %3;
+    %5 = clone(%4) -> bb2;
+  }
+  bb2 {
+    %6 = newMap {| a: int, never... |}{%2=%5}
+    m1 = %6;
+    %8 = println(m1) -> bb3;
+  }
+  bb3 {
+    %9 = ConstantLoad a
+    %11 = ConstantLoad 3
+    %12 = %11;
+    %13 = ConstantLoad typedesc
+    %14 = cloneWithType(%12,%13) -> bb4;
+  }
+  bb4 {
+    %15 = %14 is error
+    %15 ? bb5 : bb6;
+  }
+  bb5 {
+    %0 = %14;
+    return;
+  }
+  bb6 {
+    %10 = %14;
+    GOTO bb7;
+  }
+  bb7 {
+    %16 = newMap {| a: int, never... |}{%9=%10}
+    m2 = %16;
+    %18 = println(m2) -> bb8;
+  }
+  bb8 {
+    %19 = ConstantLoad 4
+    %20 = %19;
+    %21 = clone(%20) -> bb9;
+  }
+  bb9 {
+    %22 = ConstantLoad 1
+    %23 = newArray [int, never...][%22]{%21}
+    l1 = %23;
+    %25 = println(l1) -> bb10;
+  }
+  bb10 {
+    %27 = ConstantLoad 5
+    %28 = %27;
+    %29 = ConstantLoad typedesc
+    %30 = cloneWithType(%28,%29) -> bb11;
+  }
+  bb11 {
+    %31 = %30 is error
+    %31 ? bb12 : bb13;
+  }
+  bb12 {
+    %0 = %30;
+    return;
+  }
+  bb13 {
+    %26 = %30;
+    GOTO bb14;
+  }
+  bb14 {
+    %32 = ConstantLoad 1
+    %33 = newArray [int, never...][%32]{%26}
+    l2 = %33;
+    %35 = println(l2) -> bb15;
+  }
+  bb15 {
+    %36 = newObject $anon/.:Holder
+    %37 = ConstantLoad 6
+    %38 = %37;
+    %39 = clone(%38) -> bb16;
+  }
+  bb16 {
+    %40 = %36.init(%39) -> bb17;
+  }
+  bb17 {
+    %42 = %40 is nil
+    %42 ? bb18 : bb19;
+  }
+  bb18 {
+    %41 = %36;
+    GOTO bb20;
+  }
+  bb19 {
+    %41 = %40;
+    GOTO bb20;
+  }
+  bb20 {
+    h1 = %41;
+    %45 = ConstantLoad val
+    %44 = h1[%45];
+    %46 = %44;
+    %47 = println(%46) -> bb21;
+  }
+  bb21 {
+    %48 = newObject $anon/.:Holder
+    %50 = ConstantLoad 7
+    %51 = %50;
+    %52 = ConstantLoad typedesc
+    %53 = cloneWithType(%51,%52) -> bb22;
+  }
+  bb22 {
+    %54 = %53 is error
+    %54 ? bb23 : bb24;
+  }
+  bb23 {
+    %0 = %53;
+    return;
+  }
+  bb24 {
+    %49 = %53;
+    GOTO bb25;
+  }
+  bb25 {
+    %55 = %48.init(%49) -> bb26;
+  }
+  bb26 {
+    %57 = %55 is nil
+    %57 ? bb27 : bb28;
+  }
+  bb27 {
+    %56 = %48;
+    GOTO bb29;
+  }
+  bb28 {
+    %56 = %55;
+    GOTO bb29;
+  }
+  bb29 {
+    h2 = %56;
+    %60 = ConstantLoad val
+    %59 = h2[%60];
+    %61 = %59;
+    %62 = println(%61) -> bb30;
+  }
+  bb30 {
+    return;
+  }
+}

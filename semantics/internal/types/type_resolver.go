@@ -838,6 +838,11 @@ func (t *packageTypeResolver) ensureResolved(ref model.SymbolRef) bool {
 	if ref.IsEmpty() {
 		return false
 	}
+	switch t.getSymbol(ref).(type) {
+	case *model.OpaqueFunctionSymbol, model.DependentlyTypedFunctionSymbol:
+		// These have no type of their own: each call is monomorphized.
+		return true
+	}
 	if !semtypes.IsZero(t.symbolType(ref)) {
 		return true
 	}
@@ -6425,7 +6430,8 @@ func resolveQueryIntermediateClauses(t typeResolver, chain *binding, q *queryRes
 
 func resolveSimpleVarRef(t typeResolver, chain *binding, expr *ast.BLangVarRef) (expressionResult, bool) {
 	baseSymbol := expr.Symbol()
-	if _, ok := t.getSymbol(baseSymbol).(*model.OpaqueFunctionSymbol); ok {
+	switch t.getSymbol(baseSymbol).(type) {
+	case *model.OpaqueFunctionSymbol, model.DependentlyTypedFunctionSymbol:
 		t.unimplemented("'"+expr.VariableName.GetValue()+"' cannot be used as a function value", expr.GetPosition())
 		return expressionResult{}, false
 	}
