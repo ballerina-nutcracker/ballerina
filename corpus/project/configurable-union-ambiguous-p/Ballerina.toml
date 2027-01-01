@@ -1,0 +1,4 @@
+[package]
+org = "testorg"
+name = "ambiguous"
+version = "0.1.0"

@@ -208,7 +208,7 @@ func (e *fileIOExterns) readXml(ctx *extern.Context, args []values.BalValue) (va
 	if err != nil {
 		return fileIOError(fmt.Sprintf("error while reading file '%s': %s", path, err.Error())), nil
 	}
-	xmlVal, parseErr := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes(data), values.XMLLenientMode)
+	xmlVal, parseErr := values.ParseAsXMLValue(ctx.TypeCtx(), values.FromBytes(data), values.XMLLenientMode, false)
 	if parseErr != nil {
 		return fileIOError(fmt.Sprintf("error while parsing XML from file '%s': %s", path, parseErr.Error())), nil
 	}

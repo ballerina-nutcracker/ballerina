@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'd' is expected to be of type 'decimal', but found '-inf'
+        at testorg/decimalneginf:init(main.bal:21)

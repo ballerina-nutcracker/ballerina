@@ -1,0 +1,5 @@
+-- stdout --
+<a>b</a>
+true
+<e/>
+-- stderr --

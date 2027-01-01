@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: failed to parse configuration file 'Config.toml': TOML parse error: expected value but got "="
+        at testorg/tomlbad:init(main.bal:22)

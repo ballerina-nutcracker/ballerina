@@ -17,7 +17,7 @@
 package langinternalruntime
 
 import (
-	"errors"
+	"fmt"
 	"github.com/ballerina-nutcracker/ballerina/decimal"
 	"github.com/ballerina-nutcracker/ballerina/runtime"
 	"github.com/ballerina-nutcracker/ballerina/runtime/extern"
@@ -144,10 +144,28 @@ func (r *listenerRegistry) register(ctx *extern.Context, args []values.BalValue)
 	return nil, nil
 }
 
-// configurableValue returns the value of a configurable module variable. Reading
-// configuration is not supported yet, so it always fails.
-func configurableValue(_ *extern.Context, _ []values.BalValue) (values.BalValue, error) {
-	return nil, errors.New("configurable variables are not supported yet")
+// configurableValue returns the value configured through the platform for a configurable
+// module variable, or the result of its default supplier when none is configured. A required
+// variable with no configured value, and a configured value that cannot be used, are errors.
+func configurableValue(ctx *extern.Context, args []values.BalValue) (values.BalValue, error) {
+	org := args[0].(string)
+	pkg := args[1].(string)
+	module := args[2].(string)
+	name := args[3].(string)
+	defaultSupplier, hasDefault := args[4].(*values.Function)
+	td := args[5].(*values.TypeDesc)
+	ty := semtypes.Intersect(td.Constraint(), semtypes.ValReadonly)
+	value, found, err := ctx.Env.Platform.Config.Get(ctx.TypeCtx(), ty, org, pkg, module, name)
+	if err != nil {
+		return nil, err
+	}
+	if found {
+		return value, nil
+	}
+	if !hasDefault {
+		return nil, fmt.Errorf("value not provided for required configurable variable '%s'", name)
+	}
+	return ctx.InvokeFunctionValue(defaultSupplier, nil)
 }
 
 // latch is a one-shot barrier: strands that wait on it are held until it is

@@ -1,0 +1,6 @@
+ok = 1
+
+[food]
+name = "rice"
+price = 1.5
+extra = 1

@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'port' is given more than once in Config.toml: 'port', 'clash.port'
+        at testorg/clash:init(main.bal:22)

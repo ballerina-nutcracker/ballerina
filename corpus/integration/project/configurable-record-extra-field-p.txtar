@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: undefined field 'extra' provided for closed record in configurable variable 'food'
+        at testorg/recextra:init(main.bal:27)

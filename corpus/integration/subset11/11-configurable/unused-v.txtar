@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+warning[WARNING]: unused variable 'port'
+  --> unused-v.bal:21:1
+   |
+21 | configurable int port = 9090; // @warn
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

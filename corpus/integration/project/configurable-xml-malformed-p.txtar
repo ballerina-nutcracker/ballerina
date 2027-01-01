@@ -1,0 +1,4 @@
+-- stdout --
+-- stderr --
+error: configurable variable 'doc' is expected to be of type 'xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>', but found '<a>'
+        at testorg/xmlbad:init(main.bal:21)

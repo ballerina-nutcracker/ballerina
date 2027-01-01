@@ -296,7 +296,7 @@ func (c converter) tryConvertTableMembers(source BalValue, members []BalValue, t
 		}
 		rows[i] = converted.(*Map)
 		for _, earlier := range rows[:i] {
-			if tableRowKeysEqual(keySequence, earlier, rows[i]) {
+			if TableRowKeysEqual(keySequence, earlier, rows[i]) {
 				return nil, duplicateTableKey(tc, source, target, keySequence, rows[i])
 			}
 		}
