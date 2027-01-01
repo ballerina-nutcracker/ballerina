@@ -1,0 +1,32 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (variable (position 19:1 19:7) x (position 19:5 19:6) (type
+    (value-type (position 19:1 19:4) int)))
+  (variable (position 21:1 21:32) failInit (position 21:15 21:23) (type
+    (value-type (position 21:7 21:14) boolean)))
+  (function (position 23:1 28:2) init (position 23:10 23:14) () (
+    (return-type-desc (position 23:25 23:31)
+      (union-type (position 23:25 23:31)
+        (error-type (position 23:25 23:30))
+        (value-type (position 23:30 23:31) null))))
+    (block-function-body (position 23:32 28:2)
+      (assignment (position 21:26 21:31)
+        (simple-var-ref (position 21:26 21:31) failInit (position 21:15 21:23))
+        (literal (position 21:26 21:31) false))
+      (if (position 24:5 26:6)
+        (simple-var-ref (position 24:8 24:16) failInit (position 24:8 24:16))
+        (block-stmt (position 24:17 26:6)
+          (return (position 25:9 25:29)
+            (error-constructor-expr (position 25:16 25:28) (
+              (literal (position 25:22 25:27) neg))))) ())
+      (block-stmt (position 27:5 28:2)
+        (assignment (position 27:5 27:11)
+          (simple-var-ref (position 27:5 27:6) x (position 27:5 27:6))
+          (literal (position 27:9 27:10) 1)))))
+  (function (position 30:1 32:2) main (position 30:17 30:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 30:24 32:2)
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:17) x (position 31:16 31:17))))))))

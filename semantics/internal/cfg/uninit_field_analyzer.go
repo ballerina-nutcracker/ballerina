@@ -33,7 +33,7 @@ type uninitAnalyzer struct {
 	fcfg            *functionCFG
 	names           []string
 	nameIdx         *bitset.Context[string]
-	terminalInit    bitset.BitSet // intersection of names and init over reachable, non-panicking terminal exits
+	terminalInit    bitset.BitSet // intersection of names and init over reachable terminal exits that are not error exits
 	states          *initStateStore
 	extractAssigned extractAssignedName
 }
@@ -70,14 +70,14 @@ func (a *uninitAnalyzer) analyze() {
 				state.markInitialized(a.nameIdx.Intern(name))
 			}
 		}
-		if bb.isTerminal() && bb.isReachable() && !bb.panics {
+		if bb.isTerminal() && bb.isReachable() && !bb.errorExit {
 			a.terminalInit.And(&state.init)
 		}
 		a.states.setExit(bb, state)
 	}
 }
 
-// uninitializedNames returns the names that are not initialized on all terminal paths that do not panic.
+// uninitializedNames returns the names that are not initialized on all terminal paths that are not error exits.
 func (a *uninitAnalyzer) uninitializedNames() []string {
 	var result []string
 	for _, name := range a.names {
