@@ -1,0 +1,31 @@
+module $anon.. v 0.0.0;
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad inner
+    %2 = newError error<readonly&{| error<readonly&...>... |}>(%1)
+    inner = %2;
+    %4 = ConstantLoad wrapper
+    %5 = ConstantLoad nested
+    %6 = newMap mapping{%5=inner}
+    %7 = newError error<readonly&{| error<readonly&...>... |}>(%4, %6)
+    wrapper = %7;
+    err = wrapper;
+    %10 = err is error<readonly&{| error<readonly&...>... |}>
+    %11 = %10;
+    %12 = println(%11) -> bb1;
+  }
+  bb1 {
+    %13 = ConstantLoad t
+    %14 = ConstantLoad <nil>
+    %15 = newMap {| t: nil|typedesc<{| t: nil|typedesc<...>, never... |}>, never... |}{%13=%14}
+    r = %15;
+    %18 = ConstantLoad t
+    %17 = r[%18];
+    %19 = %17 is nil
+    %20 = %19;
+    %21 = println(%20) -> bb2;
+  }
+  bb2 {
+    return;
+  }
+}
