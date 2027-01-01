@@ -22,7 +22,8 @@ type Info record {|
 |};
 
 type Defaulted record {|
-    int[] list = fresh();
+    int[] given;
+    int[] list = [5];
 |};
 
 type Markup record {|
@@ -35,10 +36,6 @@ annotation Markup markup on type;
 
 int[] mut = [1, 2];
 readonly & int[] fixed = [7];
-
-isolated function fresh() returns int[] {
-    return [5];
-}
 
 @info {list: mut}
 type A int;
@@ -55,7 +52,7 @@ class C {
 @info {list: fixed}
 type Fixed int;
 
-@defaulted
+@defaulted {given: mut}
 type D int;
 
 // A constant expression that is evaluated at runtime.
@@ -93,8 +90,11 @@ public function main() {
     }
 
     Defaulted? d = D.@defaulted;
-    io:println(d); // @output {"list":[5]}
+    io:println(d); // @output {"given":[1,2],"list":[5]}
     io:println(d is readonly); // @output true
+    if d is Defaulted {
+        io:println(d.list is readonly); // @output true
+    }
 
     Markup? m = M.@markup;
     io:println(m is readonly); // @output true

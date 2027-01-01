@@ -1,0 +1,67 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:36:5
+   |
+36 |     a(); // @error
+   |     ^^^
+
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:38:5
+   |
+38 |     b(); // @error
+   |     ^^^
+
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:41:9
+   |
+41 |         c(); // @error
+   |         ^^^
+
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:45:5
+   |
+45 |     d(); // @error
+   |     ^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:21:30
+   |
+21 | final (function ())[] fns = [show]; // @error
+   |                              ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:22:48
+   |
+22 | final record {| function () f; |} holder = {f: show}; // @error
+   |                                                ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:23:36
+   |
+23 | final map<function ()> named = {s: show}; // @error
+   |                                    ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:24:22
+   |
+24 | final any anyValue = show; // @error
+   |                      ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:25:69
+   |
+25 | final error<record {| function () f; |}> detailErr = error("m", f = show); // @error
+   |                                                                     ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:26:38
+   |
+26 | final error openErr = error("m", f = show); // @error
+   |                                      ^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-init-function-holder-before-init-e.bal:32:26
+   |
+32 | final Holder objHolder = new; // @error
+   |                          ^^^

@@ -1,0 +1,13 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> uninit-var-module-type-default-lambda-e.bal:22:13
+   |
+22 | |} holder = {}; // @error
+   |             ^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> uninit-var-module-type-default-lambda-e.bal:20:16
+   |
+20 |         return value; // @error
+   |                ^^^^^

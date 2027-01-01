@@ -1,0 +1,37 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:32:16
+   |
+32 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:38:16
+   |
+38 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:48:20
+   |
+48 |             return x; // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:56:20
+   |
+56 |             return x; // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:69:28
+   |
+69 |                     return x; // @error
+   |                            ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> unkept-value-e.bal:86:20
+   |
+86 |             return x; // @error
+   |                    ^

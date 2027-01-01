@@ -22,10 +22,8 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final mqtt:Client c = check new (brokerUrl("anon"), "stream-close-v");
-
 // Isolated so the started strand blocks on a thread of its own instead of the one main runs on.
-isolated function readFromOwnStream() returns string|error {
+isolated function readFromOwnStream(mqtt:Client c) returns string|error {
     stream<mqtt:Message, error?> own = check c->receive();
     record {|mqtt:Message value;|}? next = check own.next();
     check own.close();
@@ -36,9 +34,10 @@ isolated function readFromOwnStream() returns string|error {
 }
 
 public function main() returns error? {
+    mqtt:Client c = check new (brokerUrl("anon"), "stream-close-v");
     check c->subscribe("stream-close-v/a");
     stream<mqtt:Message, error?> closed = check c->receive();
-    future<string|error> reader = start readFromOwnStream();
+    future<string|error> reader = start readFromOwnStream(c);
     runtime:sleep(0.5);
 
     // Closing a stream does not end the other streams of the client: the strand blocked on its

@@ -1,15 +1,9 @@
 module $anon.. v 0.0.0;
 $annotation$0  any;
+annotationName  string;
 identity(@$anon/.:0.0.0:parameterMeta({"name":"value"}) int) -> int{
   bb0 {
     %0 = value;
-    return;
-  }
-}
-annotationName() -> string{
-  bb0 {
-    %1 = ConstantLoad runtime-value
-    %0 = %1;
     return;
   }
 }

@@ -35,10 +35,12 @@ service class WatcherService {
     }
 }
 
-WatcherService watcherSvc = new;
+WatcherService? watcherSvc = ();
 
 function init() returns error? {
-    check dirListener.attach(watcherSvc);
+    WatcherService svc = new;
+    watcherSvc = svc;
+    check dirListener.attach(svc);
 }
 
 public function testMain() returns error? {
@@ -57,7 +59,10 @@ public function testMain() returns error? {
     }
     io:println("countAfterFirst=", countAfterFirst); // @output countAfterFirst=1
 
-    check dirListener.detach(watcherSvc);
+    WatcherService? svc = watcherSvc;
+    if svc is WatcherService {
+        check dirListener.detach(svc);
+    }
 
     string secondFile = check file:joinPath(watchDir, "two.txt");
     check file:create(secondFile);

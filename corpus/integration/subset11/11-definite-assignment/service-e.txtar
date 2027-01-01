@@ -1,0 +1,31 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'total' is not initialized
+  --> service-e.bal:40:5
+   |
+40 |     private int total; // @error
+   |     ^^^^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> service-e.bal:24:30
+   |
+24 | service on new http:Listener(port) { // @error
+   |                              ^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> service-e.bal:25:23
+   |
+25 |     private int max = bound; // @error
+   |                       ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> service-e.bal:29:20
+   |
+29 |         io:println(bound); // @error
+   |                    ^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> service-e.bal:33:40
+   |
+33 |     function describe() returns int => bound; // @error
+   |                                        ^^^^^

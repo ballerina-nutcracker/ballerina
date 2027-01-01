@@ -15,11 +15,7 @@
 
 import ballerina/io;
 
-function mayFail() returns int|error {
-    return 1;
-}
-
-final int moduleValue = check mayFail();
+final int moduleValue = check int:fromString("1");
 
 public function main() returns error? {
     io:println(moduleValue); // @output 1

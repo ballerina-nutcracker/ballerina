@@ -1,5 +1,11 @@
 -- stdout --
 -- stderr --
+error[SEMANTIC_ERROR]: variable 'value' is not initialized
+  --> module-var-read-before-init-e.bal:19:5
+   |
+19 | int value; // @error
+   |     ^^^^^
+
 error[SEMANTIC_ERROR]: variable may not be initialized
   --> module-var-read-before-init-e.bal:22:8
    |

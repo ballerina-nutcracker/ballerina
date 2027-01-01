@@ -16,11 +16,9 @@
 
 import ballerina/io;
 
-function endpoint() returns [string, int] {
-    return ["localhost", 8080];
-}
+[string, int] endpoint = ["localhost", 8080];
 
-final var [host, port] = endpoint();
+final var [host, port] = endpoint;
 
 public function main() {
     io:println(host, ":", port); // @output localhost:8080

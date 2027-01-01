@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> record-default-spread-runtime-annotation-e.bal:39:7
+   |
+39 | @info {...<MaybeY>X} // @error
+   |       ^^^^^^^^^^^^^^

@@ -13,12 +13,13 @@
 // KIND, either express or implied.  See the License for the
 // specific language governing permissions and limitations
 // under the License.
-final int value; // @error not initialized when the loop body never runs
+final int value;
 
 function init() {
     foreach int i in 0 ..< 3 {
         value = i; // @error assigned again on the next iteration
     }
+    value = 3; // @error assigned already if the loop body ran
 }
 
 public function main() {

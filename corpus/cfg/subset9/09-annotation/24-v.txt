@@ -1,9 +1,3 @@
-(annotationName
-  (bb0 () ()
-    (return (position 31:5 31:28)
-      (literal (position 31:12 31:27) runtime-value))
-  )
-)
 (identity
   (bb0 () ()
     (return (position 27:5 27:18)
@@ -12,19 +6,19 @@
 )
 (main
   (bb0 () ()
-    (expression-stmt (position 39:5 39:30)
-      (invocation (position 39:5 39:29) io (position 39:5 39:7) println (position 39:8 39:15) (
-        (invocation (position 39:16 39:28) identity (position 39:16 39:24) (
-          (literal (position 39:25 39:27) 42))))))
-    (expression-stmt (position 40:5 40:37)
-      (invocation (position 40:5 40:36) io (position 40:5 40:7) println (position 40:8 40:15) (
-        (invocation (position 40:16 40:35) runtimeIdentity (position 40:16 40:31) (
-          (literal (position 40:32 40:34) 84))))))
+    (expression-stmt (position 37:5 37:30)
+      (invocation (position 37:5 37:29) io (position 37:5 37:7) println (position 37:8 37:15) (
+        (invocation (position 37:16 37:28) identity (position 37:16 37:24) (
+          (literal (position 37:25 37:27) 42))))))
+    (expression-stmt (position 38:5 38:37)
+      (invocation (position 38:5 38:36) io (position 38:5 38:7) println (position 38:8 38:15) (
+        (invocation (position 38:16 38:35) runtimeIdentity (position 38:16 38:31) (
+          (literal (position 38:32 38:34) 84))))))
   )
 )
 (runtimeIdentity
   (bb0 () ()
-    (return (position 35:5 35:18)
-      (simple-var-ref (position 35:12 35:17) value (position 35:12 35:17)))
+    (return (position 33:5 33:18)
+      (simple-var-ref (position 33:12 33:17) value (position 33:12 33:17)))
   )
 )

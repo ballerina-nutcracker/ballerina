@@ -5,62 +5,53 @@
     (variable (position 25:1 25:20) base (position 25:11 25:15) (type
       (value-type (position 25:7 25:10) int)) (expr
       (literal (position 25:18 25:19) 5))))
-  (function (position 27:1 27:53) twice (position 27:19 27:24) (
-    (variable (position 27:25 27:30) x (position 27:29 27:30) (type
-      (value-type (position 27:25 27:28) int)))) (
-    (return-type-desc (position 27:40 27:43)
-      (value-type (position 27:40 27:43) int)))
-    (expr-function-body (position 27:44 27:53)
-      (binary-expr (position 27:47 27:52) *
-        (simple-var-ref (position 27:47 27:48) x (position 27:47 27:48))
-        (literal (position 27:51 27:52) 2))))
-  (function (position 30:1 30:46) bare (position 30:10 30:14) (
-    (variable (position 30:15 30:27) n (position 30:19 30:20) (type
-      (value-type (position 30:15 30:18) int)) (expr
-      (simple-var-ref (position 30:23 30:27) base (position 30:23 30:27))))) (
-    (return-type-desc (position 30:37 30:40)
-      (value-type (position 30:37 30:40) int)))
-    (expr-function-body (position 30:41 30:46)
-      (simple-var-ref (position 30:44 30:45) n (position 30:44 30:45))))
-  (var-def (position 34:1 34:33)
-    (variable (position 34:1 34:33) doubled (position 34:11 34:18) (type
-      (value-type (position 34:7 34:10) int)) (expr
-      (invocation (position 34:21 34:32) twice (position 34:21 34:26) (
-        (simple-var-ref (position 34:27 34:31) base (position 34:27 34:31)))))))
-  (function (position 37:1 37:67) fromPreceding (position 37:10 37:23) (
-    (variable (position 37:24 37:29) x (position 37:28 37:29) (type
-      (value-type (position 37:24 37:27) int)))
-    (variable (position 37:31 37:44) y (position 37:35 37:36) (type
-      (value-type (position 37:31 37:34) int)) (expr
-      (binary-expr (position 37:39 37:44) +
-        (simple-var-ref (position 37:39 37:40) x (position 37:39 37:40))
-        (literal (position 37:43 37:44) 1))))) (
-    (return-type-desc (position 37:54 37:57)
-      (value-type (position 37:54 37:57) int)))
-    (expr-function-body (position 37:58 37:67)
-      (binary-expr (position 37:61 37:66) +
-        (simple-var-ref (position 37:61 37:62) x (position 37:61 37:62))
-        (simple-var-ref (position 37:65 37:66) y (position 37:65 37:66)))))
-  (function (position 39:1 45:2) main (position 39:17 39:21) () (
+  (function (position 28:1 28:46) bare (position 28:10 28:14) (
+    (variable (position 28:15 28:27) n (position 28:19 28:20) (type
+      (value-type (position 28:15 28:18) int)) (expr
+      (simple-var-ref (position 28:23 28:27) base (position 28:23 28:27))))) (
+    (return-type-desc (position 28:37 28:40)
+      (value-type (position 28:37 28:40) int)))
+    (expr-function-body (position 28:41 28:46)
+      (simple-var-ref (position 28:44 28:45) n (position 28:44 28:45))))
+  (var-def (position 32:1 32:42)
+    (variable (position 32:1 32:42) hex (position 32:14 32:17) (type
+      (value-type (position 32:7 32:13) string)) (expr
+      (invocation (position 32:20 32:41) int (position 32:20 32:23) toHexString (position 32:24 32:35) (
+        (simple-var-ref (position 32:36 32:40) base (position 32:36 32:40)))))))
+  (function (position 35:1 35:67) fromPreceding (position 35:10 35:23) (
+    (variable (position 35:24 35:29) x (position 35:28 35:29) (type
+      (value-type (position 35:24 35:27) int)))
+    (variable (position 35:31 35:44) y (position 35:35 35:36) (type
+      (value-type (position 35:31 35:34) int)) (expr
+      (binary-expr (position 35:39 35:44) +
+        (simple-var-ref (position 35:39 35:40) x (position 35:39 35:40))
+        (literal (position 35:43 35:44) 1))))) (
+    (return-type-desc (position 35:54 35:57)
+      (value-type (position 35:54 35:57) int)))
+    (expr-function-body (position 35:58 35:67)
+      (binary-expr (position 35:61 35:66) +
+        (simple-var-ref (position 35:61 35:62) x (position 35:61 35:62))
+        (simple-var-ref (position 35:65 35:66) y (position 35:65 35:66)))))
+  (function (position 37:1 43:2) main (position 37:17 37:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 39:24 45:2)
-      (expression-stmt (position 40:5 40:24)
-        (invocation (position 40:5 40:23) io (position 40:5 40:7) println (position 40:8 40:15) (
-          (invocation (position 40:16 40:22) bare (position 40:16 40:20) ()))))
-      (expression-stmt (position 41:5 41:25)
-        (invocation (position 41:5 41:24) io (position 41:5 41:7) println (position 41:8 41:15) (
-          (invocation (position 41:16 41:23) bare (position 41:16 41:20) (
-            (literal (position 41:21 41:22) 9))))))
-      (expression-stmt (position 42:5 42:25)
-        (invocation (position 42:5 42:24) io (position 42:5 42:7) println (position 42:8 42:15) (
-          (simple-var-ref (position 42:16 42:23) doubled (position 42:16 42:23)))))
-      (expression-stmt (position 43:5 43:34)
-        (invocation (position 43:5 43:33) io (position 43:5 43:7) println (position 43:8 43:15) (
-          (invocation (position 43:16 43:32) fromPreceding (position 43:16 43:29) (
-            (literal (position 43:30 43:31) 1))))))
-      (expression-stmt (position 44:5 44:37)
-        (invocation (position 44:5 44:36) io (position 44:5 44:7) println (position 44:8 44:15) (
-          (invocation (position 44:16 44:35) fromPreceding (position 44:16 44:29) (
-            (literal (position 44:30 44:31) 1)
-            (literal (position 44:33 44:34) 5)))))))))
+    (block-function-body (position 37:24 43:2)
+      (expression-stmt (position 38:5 38:24)
+        (invocation (position 38:5 38:23) io (position 38:5 38:7) println (position 38:8 38:15) (
+          (invocation (position 38:16 38:22) bare (position 38:16 38:20) ()))))
+      (expression-stmt (position 39:5 39:25)
+        (invocation (position 39:5 39:24) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (invocation (position 39:16 39:23) bare (position 39:16 39:20) (
+            (literal (position 39:21 39:22) 9))))))
+      (expression-stmt (position 40:5 40:21)
+        (invocation (position 40:5 40:20) io (position 40:5 40:7) println (position 40:8 40:15) (
+          (simple-var-ref (position 40:16 40:19) hex (position 40:16 40:19)))))
+      (expression-stmt (position 41:5 41:34)
+        (invocation (position 41:5 41:33) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (invocation (position 41:16 41:32) fromPreceding (position 41:16 41:29) (
+            (literal (position 41:30 41:31) 1))))))
+      (expression-stmt (position 42:5 42:37)
+        (invocation (position 42:5 42:36) io (position 42:5 42:7) println (position 42:8 42:15) (
+          (invocation (position 42:16 42:35) fromPreceding (position 42:16 42:29) (
+            (literal (position 42:30 42:31) 1)
+            (literal (position 42:33 42:34) 5)))))))))

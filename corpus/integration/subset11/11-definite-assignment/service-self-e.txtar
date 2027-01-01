@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot use 'self' before every field is initialized
+  --> service-self-e.bal:25:9
+   |
+25 |         self.show(); // @error
+   |         ^^^^
+
+error[SEMANTIC_ERROR]: field 'count' may not be initialized
+  --> service-self-e.bal:24:20
+   |
+24 |         io:println(self.count); // @error
+   |                    ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: field 'total' is not initialized
+  --> service-self-e.bal:36:5
+   |
+36 |     private int total; // @error
+   |     ^^^^^^^^^^^^^^^^^^

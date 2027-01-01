@@ -1,0 +1,157 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:25:21
+   |
+25 |     io:println(c && b); // @error
+   |                     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:26:21
+   |
+26 |     io:println(c || b); // @error
+   |                     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:27:16
+   |
+27 |     io:println(opt ?: 1); // @error
+   |                ^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:28:20
+   |
+28 |     io:println(c ? x : 1); // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:29:24
+   |
+29 |     io:println(c ? 1 : x); // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:30:21
+   |
+30 |     io:println(trap x); // @error
+   |                     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:31:20
+   |
+31 |     io:println(use(x)); // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:32:27
+   |
+32 |     io:println(use(1, m = x)); // @error
+   |                           ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:33:20
+   |
+33 |     io:println([1, x]); // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:34:18
+   |
+34 |     io:println({[x.toString()]: 1}); // @error
+   |                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:35:26
+   |
+35 |     io:println(string `${x}`); // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:36:23
+   |
+36 |     io:println(<float>x); // @error
+   |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:37:16
+   |
+37 |     io:println(opt is int); // @error
+   |                ^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:38:34
+   |
+38 |     io:println(error("m", code = x)); // @error
+   |                                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:39:23
+   |
+39 |     io:println([1, 2][x]); // @error
+   |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:40:17
+   |
+40 |     io:println(-x); // @error
+   |                 ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:46:60
+   |
+46 |     function () returns int f = function () returns int => x; // @error
+   |                                                            ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:48:16
+   |
+48 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:58:19
+   |
+58 |         where n > x // @error
+   |                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:61:25
+   |
+61 |         let int k = n + x // @error
+   |                         ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:62:18
+   |
+62 |         order by x // @error
+   |                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:63:15
+   |
+63 |         limit x // @error
+   |               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:66:24
+   |
+66 |         join int m in [x] on n equals m // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:67:24
+   |
+67 |         select n + m + x; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:73:23
+   |
+73 |     record {| int f = x; |} r = {f: 1}; // @error
+   |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> expression-e.bal:77:35
+   |
+77 | function parameterDefault(int a = b, int b = 1) returns int => a + b; // @error
+   |                                   ^

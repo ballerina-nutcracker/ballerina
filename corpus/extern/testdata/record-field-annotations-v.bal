@@ -27,9 +27,7 @@ annotation marker on record field;
 // runtime even though it is attached to a record field.
 const annotation Meta sourceOnlyMeta on source record field;
 
-function runtimeName() returns string {
-    return "computed";
-}
+string runtimeName = "computed";
 
 type Person record {|
     @fieldMeta {name: "person-name"}
@@ -39,7 +37,7 @@ type Person record {|
     int age;
     @marker
     boolean active?;
-    @fieldMeta {name: runtimeName()}
+    @fieldMeta {name: runtimeName}
     string dynamic;
     @sourceOnlyMeta {name: "compile-time-only"}
     string sourceAnnotated;

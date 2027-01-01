@@ -32,14 +32,14 @@
 )
 (read
   (bb0 () ()
-    (var-def (position 39:9 39:23)
-      (variable (position 39:9 39:23) value (position 39:13 39:18) (type
-        (value-type (position 39:9 39:12) int)) (expr
-        (literal (position 39:21 39:22) 2))))
-    (return (position 40:9 40:35)
-      (binary-expr (position 40:16 40:34) +
-        (simple-var-ref (position 40:16 40:21) value (position 40:16 40:21))
-        (field-based-access (position 40:24 40:34) value (position 40:29 40:34)
-          (simple-var-ref (position 40:24 40:28) self (position 40:24 40:28)))))
+    (var-def (position 37:9 37:23)
+      (variable (position 37:9 37:23) value (position 37:13 37:18) (type
+        (value-type (position 37:9 37:12) int)) (expr
+        (literal (position 37:21 37:22) 2))))
+    (return (position 38:9 38:35)
+      (binary-expr (position 38:16 38:34) +
+        (simple-var-ref (position 38:16 38:21) value (position 38:16 38:21))
+        (field-based-access (position 38:24 38:34) value (position 38:29 38:34)
+          (simple-var-ref (position 38:24 38:28) self (position 38:24 38:28)))))
   )
 )

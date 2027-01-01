@@ -22,8 +22,6 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-
 const REQ_TOPIC = "showcase/request";
 const RESP_TOPIC = "showcase/response";
 
@@ -42,11 +40,11 @@ isolated service class Responder {
 }
 
 public function main() returns error? {
-    mqtt:Listener lsnr = check new (BROKER_URL, "showcase-listener", {topic: REQ_TOPIC, qos: 1}, manualAcks = true);
+    mqtt:Listener lsnr = check new (brokerUrl("anon"), "showcase-listener", {topic: REQ_TOPIC, qos: 1}, manualAcks = true);
     check lsnr.attach(new Responder());
     check lsnr.'start();
 
-    mqtt:Client c = check new (BROKER_URL, "showcase-client", connectionConfig = {keepAliveInterval: 30, cleanStart: true});
+    mqtt:Client c = check new (brokerUrl("anon"), "showcase-client", connectionConfig = {keepAliveInterval: 30, cleanStart: true});
     boolean connected = check c->isConnected();
     io:println("connected: ", connected); // @output connected: true
 

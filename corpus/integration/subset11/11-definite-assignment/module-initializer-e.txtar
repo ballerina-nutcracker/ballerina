@@ -1,0 +1,67 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-initializer-e.bal:44:20
+   |
+44 | int throughValue = stored(1); // @error
+   |                    ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-initializer-e.bal:55:27
+   |
+55 |     future<int> f = start stored(1); // @error
+   |                           ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-initializer-e.bal:42:14
+   |
+42 | int called = initialSize(); // @error
+   |              ^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-initializer-e.bal:43:37
+   |
+43 | function () returns int reference = initialSize; // @error
+   |                                     ^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-initializer-e.bal:49:11
+   |
+49 | Box box = new; // @error
+   |           ^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-initializer-e.bal:56:27
+   |
+56 |     future<int> g = start initialSize(); // @error
+   |                           ^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> module-initializer-e.bal:57:14
+   |
+57 |     Box? b = new Box(); // @error
+   |              ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> module-initializer-e.bal:45:19
+   |
+45 | Options omitted = {}; // @error
+   |                   ^^
+
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> module-initializer-e.bal:47:18
+   |
+47 | Options spread = {...partial}; // @error
+   |                  ^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> module-initializer-e.bal:48:19
+   |
+48 | Failure failure = error("failed"); // @error
+   |                   ^^^^^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot use a field default of this module before every module variable is initialized
+  --> module-initializer-e.bal:54:17
+   |
+54 |     Options o = {}; // @error
+   |                 ^^

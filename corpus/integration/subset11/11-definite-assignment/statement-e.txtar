@@ -1,0 +1,67 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+   --> statement-e.bal:102:5
+    |
+102 |     x += 1; // @error
+    |     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+   --> statement-e.bal:108:5
+    |
+108 |     list[0] = 1; // @error
+    |     ^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+   --> statement-e.bal:110:5
+    |
+110 |     m["a"] = 1; // @error
+    |     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:27:16
+   |
+27 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:35:16
+   |
+35 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:43:16
+   |
+43 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:56:16
+   |
+56 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:64:16
+   |
+64 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:74:16
+   |
+74 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:86:16
+   |
+86 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> statement-e.bal:96:20
+   |
+96 |         io:println(x); // @error
+   |                    ^

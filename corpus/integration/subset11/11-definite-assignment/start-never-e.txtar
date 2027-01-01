@@ -1,0 +1,25 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: field 'value' is not initialized
+  --> start-never-e.bal:26:5
+   |
+26 |     int value; // @error
+   |     ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: field 'value' may not be initialized
+  --> start-never-e.bal:30:20
+   |
+30 |         io:println(self.value); // @error
+   |                    ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> start-never-e.bal:42:16
+   |
+42 |     io:println(x); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> start-never-e.bal:48:16
+   |
+48 |     io:println(x); // @error
+   |                ^

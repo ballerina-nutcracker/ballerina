@@ -56,6 +56,8 @@ const (
 	PhaseTypeNarrowing
 	// PhaseSemanticAnalysis runs through semantic analysis
 	PhaseSemanticAnalysis
+	// PhaseDefiniteAssignment runs through definite assignment analysis
+	PhaseDefiniteAssignment
 	// PhaseCFG runs through CFG generation
 	PhaseCFG
 	// PhaseCFGAnalysis runs through CFG analysis (reachability, explicit return)
@@ -340,25 +342,31 @@ func RunPipelineWithContent(env *context.CompilerEnvironment, cx *context.Compil
 		return result, nil
 	}
 
-	// Phase 7: CFG Generation
+	// Phase 7: Definite Assignment Analysis
+	semantics.AnalyzeDefiniteAssignment(cx, result.Package)
+	if phase == PhaseDefiniteAssignment || cx.HasErrors() {
+		return result, nil
+	}
+
+	// Phase 8: CFG Generation
 	result.CFG = semantics.CreateControlFlowGraph(cx, result.Package)
 	if phase == PhaseCFG || cx.HasErrors() {
 		return result, nil
 	}
 
-	// Phase 8: CFG Analysis
+	// Phase 9: CFG Analysis
 	semantics.AnalyzeCFG(cx, result.Package, result.CFG)
 	if phase == PhaseCFGAnalysis || cx.HasErrors() {
 		return result, nil
 	}
 
-	// Phase 9: Desugar
+	// Phase 10: Desugar
 	result.Package = desugar.DesugarPackage(cx, result.Package, importedSymbols, result.Package.PackageID.PkgName.Value())
 	if phase == PhaseDesugar || cx.HasErrors() {
 		return result, nil
 	}
 
-	// Phase 10: BIR Generation
+	// Phase 11: BIR Generation
 	result.BIRPackage = birgen.GenBir(cx, result.Package)
 	if result.BIRPackage == nil {
 		return result, nil

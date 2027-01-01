@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> never-operand-e.bal:26:19
+   |
+26 |     io:println(e, x); // @error
+   |                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> never-operand-e.bal:32:19
+   |
+32 |     io:println(m, x); // @error
+   |                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> never-operand-e.bal:38:19
+   |
+38 |     io:println(m, x); // @error
+   |                   ^

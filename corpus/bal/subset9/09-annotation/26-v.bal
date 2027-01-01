@@ -24,17 +24,9 @@ annotation Meta serviceMeta on service;
 annotation Meta runtimeServiceMeta on service;
 annotation Meta parameterMeta on parameter;
 
-function annotationName() returns string {
-    return "runtime-service";
-}
-
-function alphaName() returns string {
-    return "runtime-alpha";
-}
-
-function betaName() returns string {
-    return "runtime-beta";
-}
+string annotationName = "runtime-service";
+string alphaName = "runtime-alpha";
+string betaName = "runtime-beta";
 
 class SimpleListener {
     public function attach(service object {} svc, string[]|string? attachPoint = ()) returns () {
@@ -57,13 +49,13 @@ class SimpleListener {
 }
 
 @serviceMeta {name: "declaration"}
-@runtimeServiceMeta {name: annotationName()}
+@runtimeServiceMeta {name: annotationName}
 service /annotated on new SimpleListener() {
-    function alpha(@parameterMeta {name: alphaName()} int value) returns int {
+    function alpha(@parameterMeta {name: alphaName} int value) returns int {
         return value;
     }
 
-    function beta(@parameterMeta {name: betaName()} int value) returns int {
+    function beta(@parameterMeta {name: betaName} int value) returns int {
         return value;
     }
 

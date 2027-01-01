@@ -19,6 +19,12 @@ class Child {
 
   init() -> nil{
     bb0 {
+      %2 = ConstantLoad 2
+      %3 = ConstantLoad id
+      self[%3] = %2;
+      %4 = ConstantLoad <nil>
+      %5 = ConstantLoad next
+      self[%5] = %4;
       return;
     }
   }

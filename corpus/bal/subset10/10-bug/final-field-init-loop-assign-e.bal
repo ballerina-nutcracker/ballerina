@@ -16,12 +16,13 @@
 import ballerina/io;
 
 class Foo {
-    final int value; // @error not initialized when the loop body never runs
+    final int value;
 
     function init() {
         foreach int i in 0 ..< 3 {
             self.value = i; // @error assigned again on the next iteration
         }
+        self.value = 3; // @error assigned already if the loop body ran
     }
 }
 

@@ -1,0 +1,169 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:32:5
+   |
+32 |     p.x = 1; // @error
+   |     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:35:11
+   |
+35 |     q.x = n; // @error
+   |           ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:37:15
+   |
+37 |     list[0] = n; // @error
+   |               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:40:24
+   |
+40 |     [first, second] = [n, 1]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:46:11
+   |
+46 |     panic e; // @error
+   |           ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:53:13
+   |
+53 |     int a = r->call(1); // @error
+   |             ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:54:21
+   |
+54 |     int b = s->call(n); // @error
+   |                     ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:55:13
+   |
+55 |     int c = r->/items/[1].get(1); // @error
+   |             ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:56:24
+   |
+56 |     int d = s->/items/[n].get(1); // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:57:31
+   |
+57 |     int e = s->/items/[1].get(n); // @error
+   |                               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:63:24
+   |
+63 |     int|error a = wait f; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:64:24
+   |
+64 |     int|error b = wait f | f; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:64:28
+   |
+64 |     int|error b = wait f | f; // @error
+   |                            ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:65:30
+   |
+65 |     map<int|error> c = wait {f}; // @error
+   |                              ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:73:23
+   |
+73 |     io:println(xml `${n}`); // @error
+   |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:74:26
+   |
+74 |     io:println(xml `<a>${n}</a>`); // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:75:29
+   |
+75 |     io:println(xml `<a b="${s}"/>`); // @error
+   |                             ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:76:27
+   |
+76 |     io:println(xml `<a/>${n}`); // @error
+   |                           ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:77:16
+   |
+77 |     io:println(x.<a>); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:78:16
+   |
+78 |     io:println(x/<a>); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:88:22
+   |
+88 |     io:println(check r); // @error
+   |                      ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:89:17
+   |
+89 |     io:println((n)); // @error
+   |                 ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:90:16
+   |
+90 |     io:println(b ? 1 : 2); // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:91:20
+   |
+91 |     io:println({...m}); // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:92:16
+   |
+92 |     io:println(list[0]); // @error
+   |                ^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:93:22
+   |
+93 |     io:println(error(s)); // @error
+   |                      ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:94:33
+   |
+94 |     table<Point> t = table [{x: n}]; // @error
+   |                                 ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> operand-read-e.bal:96:16
+   |
+96 |     io:println(d.@unknown is ()); // @error
+   |                ^

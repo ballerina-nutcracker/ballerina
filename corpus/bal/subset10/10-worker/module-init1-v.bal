@@ -16,28 +16,26 @@
 
 import ballerina/io;
 
-isolated function spin() returns int {
+final int moduleValue = [5000].map(isolated function (int count) returns int {
     int i = 0;
     int acc = 0;
-    while i < 5000 {
+    while i < count {
         acc += i;
         i += 1;
     }
     return acc;
-}
-
-final int moduleValue = spin();
+})[0];
 
 // Module-level initialization runs before the module `init` function starts
 // its named workers. The isolated `init` lets the worker run in parallel and
-// read the variable while the declaring strand would still be in `spin`, so it
+// read the variable while the declaring strand would still be computing it, so it
 // would observe the variable unset if module initialization ran after startup.
 isolated function init() {
     worker reader returns int {
         return moduleValue;
     }
     int observed = wait reader;
-    io:println(observed == spin()); // @output true
+    io:println(observed == 12497500); // @output true
 }
 
 public function main() {

@@ -1,0 +1,91 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> type-default-position-e.bal:69:22
+   |
+69 |         self.first = self.read(); // @error
+   |                      ^^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: cannot call or refer to a method, or a function of this module, before every module variable is initialized
+  --> type-default-position-e.bal:70:28
+   |
+70 |         io:println(combine(inner())); // @error
+   |                            ^^^^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:26:20
+   |
+26 |             return x; // @error
+   |                    ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:32:16
+   |
+32 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:43:16
+   |
+43 |         return x; // @error
+   |                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:49:24
+   |
+49 |     [record {| int a = x; |}] inTuple = [{a: 1}]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:50:29
+   |
+50 |     [int, record {| int a = x; |}...] inRest = [1]; // @error
+   |                             ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:51:33
+   |
+51 |     record {| record {| int a = x; |} f; |} inField = {f: {a: 1}}; // @error
+   |                                 ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:52:40
+   |
+52 |     record {| int f; record {| int a = x; |}...; |} inRestField = {f: 1}; // @error
+   |                                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:53:32
+   |
+53 |     object { record {| int a = x; |} f; }? inObject = (); // @error
+   |                                ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:54:34
+   |
+54 |     readonly & record {| int a = x; |} inIntersection = {a: 1}; // @error
+   |                                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:55:41
+   |
+55 |     stream<int, error<record {| int a = x; |}>?>? inCompletion = (); // @error
+   |                                         ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:56:63
+   |
+56 |     table<record {| readonly int k; |}> key<record {| int a = x; |}>? inKey = (); // @error
+   |                                                               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:57:46
+   |
+57 |     var inNew = new stream<record {| int a = x; |}>(new Generator()); // @error
+   |                                              ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> type-default-position-e.bal:75:16
+   |
+75 |         return x; // @error
+   |                ^

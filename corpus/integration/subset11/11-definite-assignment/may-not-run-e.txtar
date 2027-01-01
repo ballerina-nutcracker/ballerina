@@ -1,0 +1,73 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+   --> may-not-run-e.bal:100:42
+    |
+100 |     rows[stop() is int ? 0 : 1].count += x; // @error
+    |                                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:26:26
+   |
+26 |     io:println(selected, x); // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:33:23
+   |
+33 |     io:println(pairs, x); // @error
+   |                       ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:40:24
+   |
+40 |         collect [[i], [x]]; // @error
+   |                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:48:15
+   |
+48 |         limit x // @error
+   |               ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:57:51
+   |
+57 |         join int j in checkpanic error("stop") on x equals j // @error
+   |                                                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:66:26
+   |
+66 |         select j is () ? x : i; // @error
+   |                          ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:73:35
+   |
+73 |     nums[stop() is int ? 0 : 1] = x; // @error
+   |                                   ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:79:33
+   |
+79 |     rows[stop() is int ? 0 : 1][x] = 1; // @error
+   |                                 ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:84:34
+   |
+84 |     cubes[stop() is int ? 0 : 1][x][0] = 1; // @error
+   |                                  ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:89:40
+   |
+89 |     rows[stop() is int ? 0 : 1].values[x] = 1; // @error
+   |                                        ^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> may-not-run-e.bal:95:36
+   |
+95 |     nums[stop() is int ? 0 : 1] += x; // @error
+   |                                    ^

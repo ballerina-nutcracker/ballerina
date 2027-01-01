@@ -1,0 +1,66 @@
+module $anon.. v 0.0.0;
+after  int;
+alias  function(int) returns int;
+base  int;
+given  {| bound: int, size: int, never... |};
+hex  string;
+late  int;
+partial  {| bound: int, size: int, never... |};
+scaled  [int...];
+spread  {| bound: int, size: int, never... |};
+stored  function(int) returns int;
+sum  int;
+initialSize() -> int{
+  bb0 {
+    %0 = late;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad  
+    %2 = println(hex,%1,scaled) -> bb1;
+  }
+  bb1 {
+    %3 = ConstantLoad  
+    %4 = println(given,%3,spread) -> bb2;
+  }
+  bb2 {
+    %5 = println(sum) -> bb3;
+  }
+  bb3 {
+    return;
+  }
+}
+$anonFunc$_0(int) -> int{
+  bb0 {
+    %3 = n;
+    %2 = * %3 base;
+    %0 = %2;
+    return;
+  }
+}
+$anonFunc$_1(int) -> int{
+  bb0 {
+    %3 = n;
+    %2 = + %3 base;
+    %0 = %2;
+    return;
+  }
+}
+$default$0() -> int{
+  bb0 {
+    %1 = initialSize() -> bb1;
+  }
+  bb1 {
+    %0 = %1;
+    return;
+  }
+}
+$default$1() -> int{
+  bb0 {
+    %1 = ConstantLoad 10
+    %0 = %1;
+    return;
+  }
+}

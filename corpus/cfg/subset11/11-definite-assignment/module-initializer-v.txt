@@ -1,0 +1,62 @@
+(init
+  (bb0 () (bb1 bb3)
+    (binary-expr (position 53:8 53:16) >
+      (simple-var-ref (position 53:8 53:12) base (position 53:8 53:12))
+      (literal (position 53:15 53:16) 1))
+  )
+  (bb1 (bb0) (bb2)
+    (assignment (position 54:9 54:18)
+      (simple-var-ref (position 54:9 54:13) late (position 54:9 54:13))
+      (literal (position 54:16 54:17) 2))
+  )
+  (bb2 (bb1 bb3) ()
+    (expression-stmt (position 59:5 59:31)
+      (invocation (position 59:5 59:30) io (position 59:5 59:7) println (position 59:8 59:15) (
+        (invocation (position 59:16 59:29) initialSize (position 59:16 59:27) ()))))
+    (expression-stmt (position 60:5 60:26)
+      (invocation (position 60:5 60:25) io (position 60:5 60:7) println (position 60:8 60:15) (
+        (invocation (position 60:16 60:24) alias (position 60:16 60:21) (
+          (literal (position 60:22 60:23) 1))))))
+  )
+  (bb3 (bb0) (bb2)
+    (assignment (position 56:9 56:18)
+      (simple-var-ref (position 56:9 56:13) late (position 56:9 56:13))
+      (literal (position 56:16 56:17) 0))
+  )
+)
+(initialSize
+  (bb0 () ()
+    (simple-var-ref (position 63:48 63:52) late (position 63:48 63:52))
+  )
+)
+(main
+  (bb0 () ()
+    (expression-stmt (position 66:5 66:34)
+      (invocation (position 66:5 66:33) io (position 66:5 66:7) println (position 66:8 66:15) (
+        (simple-var-ref (position 66:16 66:19) hex (position 66:16 66:19))
+        (literal (position 66:21 66:24)  )
+        (simple-var-ref (position 66:26 66:32) scaled (position 66:26 66:32)))))
+    (expression-stmt (position 67:5 67:36)
+      (invocation (position 67:5 67:35) io (position 67:5 67:7) println (position 67:8 67:15) (
+        (simple-var-ref (position 67:16 67:21) given (position 67:16 67:21))
+        (literal (position 67:23 67:26)  )
+        (simple-var-ref (position 67:28 67:34) spread (position 67:28 67:34)))))
+    (expression-stmt (position 68:5 68:21)
+      (invocation (position 68:5 68:20) io (position 68:5 68:7) println (position 68:8 68:15) (
+        (simple-var-ref (position 68:16 68:19) sum (position 68:16 68:19)))))
+  )
+)
+($anonFunc$_0
+  (bb0 () ()
+    (binary-expr (position 36:59 36:67) *
+      (simple-var-ref (position 36:59 36:60) n (position 36:59 36:60))
+      (simple-var-ref (position 36:63 36:67) base (position 36:63 36:67)))
+  )
+)
+($anonFunc$_1
+  (bb0 () ()
+    (binary-expr (position 47:69 47:77) +
+      (simple-var-ref (position 47:69 47:70) n (position 47:69 47:70))
+      (simple-var-ref (position 47:73 47:77) base (position 47:73 47:77)))
+  )
+)

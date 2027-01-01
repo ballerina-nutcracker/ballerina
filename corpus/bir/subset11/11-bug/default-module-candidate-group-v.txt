@@ -1,11 +1,5 @@
 module $anon.. v 0.0.0;
 result  {| x: int, y: int, never... |}|{| x: string, never... |};
-choose({| x: int, y: int, never... |}|{| x: string, never... |}) -> {| x: int, y: int, never... |}|{| x: string, never... |}{
-  bb0 {
-    %0 = value;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %2 = ConstantLoad x

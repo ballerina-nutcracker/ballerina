@@ -13,11 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-function mayFail() returns int|error {
-    return error("module init failed");
-}
-
-final int moduleValue = check mayFail(); // @panic module init failed
+final int moduleValue = check int:fromString("x"); // @panic
 
 public function main() {
     _ = moduleValue;

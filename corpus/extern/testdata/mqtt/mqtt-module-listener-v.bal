@@ -23,18 +23,14 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-
-listener mqtt:Listener moduleListener = new (BROKER_URL, "module-listener-v-1", "module-listener-v/a");
-
-service on moduleListener {
+service on new mqtt:Listener(brokerUrl("anon"), "module-listener-v-1", "module-listener-v/a") {
     remote function onMessage(mqtt:Message message) returns error? {
         io:println("unexpected message on ", message.topic);
     }
 }
 
 // The cast avoids an ambiguous module-level list constructor (#1319).
-service on new mqtt:Listener(BROKER_URL, "module-listener-v-2", <mqtt:Subscription[]>[{topic: "module-listener-v/b", qos: 0}]) {
+service on new mqtt:Listener(brokerUrl("anon"), "module-listener-v-2", <mqtt:Subscription[]>[{topic: "module-listener-v/b", qos: 0}]) {
     remote function onMessage(mqtt:Message message, mqtt:Caller caller) returns error? {
         check caller->complete();
         io:println("unexpected message on ", message.topic);

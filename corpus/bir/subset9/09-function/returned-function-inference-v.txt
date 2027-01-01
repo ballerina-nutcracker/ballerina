@@ -1,4 +1,5 @@
 module $anon.. v 0.0.0;
+declaredFunction  function(int) returns int;
 moduleFunction  function(int) returns int;
 class Factory {
 
@@ -393,6 +394,12 @@ $anonFunc$_1(int) -> int{
   }
 }
 $anonFunc$_2(int) -> int{
+  bb0 {
+    %0 = implementationArg;
+    return;
+  }
+}
+$anonFunc$_3(int) -> int{
   bb0 {
     %0 = implementationArg;
     return;

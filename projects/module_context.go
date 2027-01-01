@@ -350,7 +350,7 @@ func resolveSymbolsAndTypes(moduleCtx *moduleContext) {
 	semantics.ResolvePublicNodeTypes(compilerCtx, pkgNode, moduleCtx.importedSymbols)
 }
 
-// analyzeAndCreateCFG performs local type resolution, semantic analysis, and CFG analysis.
+// analyzeAndCreateCFG performs local type resolution, semantic analysis, definite assignment analysis, and CFG analysis.
 func analyzeAndCreateCFG(moduleCtx *moduleContext) {
 	if moduleCtx.bLangPkg == nil || moduleCtx.compilerCtx == nil {
 		return
@@ -371,6 +371,11 @@ func analyzeAndCreateCFG(moduleCtx *moduleContext) {
 	}
 
 	semantics.AnalyzeSemantics(moduleCtx.compilerCtx, pkgNode, moduleCtx.importedSymbols)
+	if compilerCtx.HasErrors() {
+		return
+	}
+
+	semantics.AnalyzeDefiniteAssignment(compilerCtx, pkgNode)
 	if compilerCtx.HasErrors() {
 		return
 	}

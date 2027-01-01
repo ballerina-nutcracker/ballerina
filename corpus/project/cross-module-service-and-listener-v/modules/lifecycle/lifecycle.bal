@@ -14,50 +14,9 @@
 // specific language governing permissions and limitations
 // under the License.
 
-import ballerina/io;
+import testorg/crossmoduleserviceandlistener.listeners;
 
-public type ServiceLifeCycle service object {
-    public function onAttach(string message);
-    public function onDetach(string message);
-    public function trigger(string message);
-};
-
-public class MyListener {
-    private ServiceLifeCycle? s = ();
-
-    public function attach(ServiceLifeCycle svc, () attachPoint = ()) returns () {
-        var _ = attachPoint;
-        svc.onAttach("attached");
-        self.s = svc;
-    }
-
-    public function detach(ServiceLifeCycle svc) returns error? {
-        svc.onDetach("detached");
-        self.s = ();
-    }
-
-    public function 'start() returns error? {
-        io:println("listener start");
-    }
-
-    public function gracefulStop() returns error? {
-        io:println("graceful stop");
-    }
-
-    public function immediateStop() returns error? {
-        io:println("immediate stop");
-    }
-
-    function trigger(string message) {
-        var svc = self.s;
-        if svc == () {
-            panic error("no service");
-        }
-        svc.trigger(message);
-    }
-}
-
-public listener MyListener l = new ();
+public listener listeners:MyListener l = new ();
 
 public function trigger(string message) {
     l.trigger(message);

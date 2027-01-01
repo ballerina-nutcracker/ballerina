@@ -39,10 +39,13 @@ import (
 // This defines tests that validate exit status and signal handling since we can't validate those
 // via the corpus test harness
 
-const lifecycleTestSource = `
+// The listener classes have their own module: `new` of a class of this module may run code that
+// uses a module variable that is not yet initialized, so a module variable initializer can't do it.
+const lifecycleListenersSource = `
+import ballerina/lang.runtime;
 import ballerina/io;
 
-class ListenerOne {
+public class ListenerOne {
     public function attach(service object {} svc, () attachPoint = ()) returns error? {
         var _ = svc;
         var _ = attachPoint;
@@ -65,7 +68,7 @@ class ListenerOne {
     }
 }
 
-class ListenerTwo {
+public class ListenerTwo {
     public function attach(service object {} svc, () attachPoint = ()) returns error? {
         var _ = svc;
         var _ = attachPoint;
@@ -88,8 +91,36 @@ class ListenerTwo {
     }
 }
 
-listener ListenerOne l1 = new ();
-listener ListenerTwo l2 = new ();
+public class RegisteringListener {
+    public function attach(service object {} svc, () attachPoint = ()) returns error? {
+        var _ = svc;
+        var _ = attachPoint;
+    }
+
+    public function detach(service object {} svc) returns error? {
+        var _ = svc;
+    }
+
+    public function 'start() returns error? {
+        runtime:onGracefulStop(stopHandler);
+    }
+
+    public function gracefulStop() returns error? {
+    }
+
+    public function immediateStop() returns error? {
+    }
+}
+
+public function stopHandler() returns error? {
+}
+`
+
+const lifecycleTestSource = `
+import testorg/lifecycletest.listeners;
+
+listener listeners:ListenerOne l1 = new ();
+listener listeners:ListenerTwo l2 = new ();
 
 service on l1 {
 }
@@ -194,6 +225,7 @@ func TestLifecycleOnGracefulStopHandlers(t *testing.T) {
 	t.Parallel()
 	pal := newLifecycleTestPal(t)
 	rt := newLifecycleTestRuntime(t, `
+import ballerina/io;
 import ballerina/lang.runtime;
 `+lifecycleTestSource+`
 public function stopOne() returns error? {
@@ -360,33 +392,9 @@ func TestLifecycleOnGracefulStopAfterInitializationFailsFast(t *testing.T) {
 	t.Parallel()
 	pal := newLifecycleTestPal(t)
 	rt := newLifecycleTestRuntime(t, `
-import ballerina/lang.runtime;
+import testorg/lifecycletest.listeners;
 
-class RegisteringListener {
-    public function attach(service object {} svc, () attachPoint = ()) returns error? {
-        var _ = svc;
-        var _ = attachPoint;
-    }
-
-    public function detach(service object {} svc) returns error? {
-        var _ = svc;
-    }
-
-    public function 'start() returns error? {
-        runtime:onGracefulStop(stopHandler);
-    }
-
-    public function gracefulStop() returns error? {
-    }
-
-    public function immediateStop() returns error? {
-    }
-}
-
-public function stopHandler() returns error? {
-}
-
-listener RegisteringListener l = new ();
+listener listeners:RegisteringListener l = new ();
 
 service on l {
 }
@@ -450,6 +458,11 @@ name = "lifecycletest"
 version = "0.1.0"
 `)
 	writeFile(t, filepath.Join(dir, "main.bal"), source)
+	listenersDir := filepath.Join(dir, "modules", "listeners")
+	if err := os.MkdirAll(listenersDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, filepath.Join(listenersDir, "listeners.bal"), lifecycleListenersSource)
 
 	ballerinaEnvFs, err := ballerinaEnvFS()
 	if err != nil {

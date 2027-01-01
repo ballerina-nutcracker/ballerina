@@ -40,19 +40,14 @@ class Counter {
     int n = 0;
 }
 
-A|B g1 = {x: name()};
+A|B g1 = {x: "s".toUpperAscii()};
 
 A|B g2 = {x: "abc".length()};
 
 C|E g3 = {x: function() returns int { return 1; }};
 
-D|B g4 = {x: new};
-
-function name() returns string {
-    return "s";
-}
-
 public function main() {
+    D|B g4 = {x: new};
     io:println(g1 is B); // @output true
     io:println(g2 is A); // @output true
     io:println(g3 is C); // @output true

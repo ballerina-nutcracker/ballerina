@@ -225,22 +225,8 @@ public type MetaData record {|
 
 final boolean isWindows = os:getEnv("OS") == "Windows_NT";
 
-isolated function _initPathSep() returns string {
-    if isWindows {
-        return "\\";
-    }
-    return "/";
-}
-
-isolated function _initPathListSep() returns string {
-    if isWindows {
-        return ";";
-    }
-    return ":";
-}
-
-public final string pathSeparator = _initPathSep();
-public final string pathListSeparator = _initPathListSep();
+public final string pathSeparator = isWindows ? "\\" : "/";
+public final string pathListSeparator = isWindows ? ";" : ":";
 
 type RootInfo record {|
     string root;

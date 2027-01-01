@@ -17,6 +17,8 @@
 // Package bitset provides an unbounded bit set whose positions are assigned by a Context.
 package bitset
 
+import "slices"
+
 const wordBits = 64
 
 // Pos is a bit position: word index and single-bit mask within the word.
@@ -27,35 +29,43 @@ type Pos struct {
 
 // Context assigns dense bit positions to keys. Not safe for concurrent use.
 type Context[K comparable] struct {
+	parent  *Context[K] // nil if the Context extends no other
+	first   int         // index of the first key of this Context, after those of parent
 	indices map[K]int
 }
 
 func NewContext[K comparable]() *Context[K] {
-	return &Context[K]{indices: make(map[K]int)}
+	return &Context[K]{parent: nil, first: 0, indices: make(map[K]int)}
+}
+
+// Extend returns a Context that has the positions of c and assigns new ones after them, so its bit sets can be combined
+// with those of c. No key may be interned in c after that. Contexts that extend the same c can be used concurrently.
+func (c *Context[K]) Extend() *Context[K] {
+	return &Context[K]{parent: c, first: c.size(), indices: make(map[K]int)}
+}
+
+func (c *Context[K]) size() int {
+	return c.first + len(c.indices)
 }
 
 // Intern returns the position of k, assigning the next free index if k is new.
 func (c *Context[K]) Intern(k K) Pos {
-	i, ok := c.indices[k]
-	if !ok {
-		i = len(c.indices)
-		c.indices[k] = i
+	if p, ok := c.Lookup(k); ok {
+		return p
 	}
+	i := c.size()
+	c.indices[k] = i
 	return posOf(i)
 }
 
 // Lookup returns the position of k if it has been interned. It never interns.
 func (c *Context[K]) Lookup(k K) (Pos, bool) {
-	i, ok := c.indices[k]
-	if !ok {
-		return Pos{}, false
+	for ; c != nil; c = c.parent {
+		if i, ok := c.indices[k]; ok {
+			return posOf(i), true
+		}
 	}
-	return posOf(i), true
-}
-
-// New returns an empty BitSet with capacity for every position interned so far.
-func (c *Context[K]) New() BitSet {
-	return BitSet{words: make([]uint64, 0, (len(c.indices)+wordBits-1)/wordBits)}
+	return Pos{}, false
 }
 
 func posOf(i int) Pos {
@@ -63,8 +73,8 @@ func posOf(i int) Pos {
 }
 
 // BitSet is an unbounded set of positions; missing words read as zero.
-// A BitSet is meaningful only with the Context that created it; callers must not
-// combine bit sets created from different contexts.
+// A BitSet is meaningful only with the Context that assigned its positions and with
+// those that extend it; callers must not combine bit sets of unrelated contexts.
 type BitSet struct {
 	words []uint64
 }
@@ -78,6 +88,12 @@ func (s *BitSet) Set(p Pos) {
 	s.words[p.word] |= p.mask
 }
 
+func (s *BitSet) Clear(p Pos) {
+	if p.word < len(s.words) {
+		s.words[p.word] &^= p.mask
+	}
+}
+
 func (s *BitSet) Or(o *BitSet) {
 	s.grow(len(o.words))
 	for i, w := range o.words {
@@ -85,18 +101,19 @@ func (s *BitSet) Or(o *BitSet) {
 	}
 }
 
-// And intersects s with o. Words missing from o count as zero.
-func (s *BitSet) And(o *BitSet) {
-	n := min(len(s.words), len(o.words))
-	for i := range n {
-		s.words[i] &= o.words[i]
+// Intersects reports whether s and o have a position in common.
+func (s *BitSet) Intersects(o *BitSet) bool {
+	for i := range min(len(s.words), len(o.words)) {
+		if s.words[i]&o.words[i] != 0 {
+			return true
+		}
 	}
-	s.words = s.words[:n]
+	return false
 }
 
-// CopyFrom makes s equal to o, reusing the capacity of s. The result shares no memory with o.
-func (s *BitSet) CopyFrom(o *BitSet) {
-	s.words = append(s.words[:0], o.words...)
+// Clone returns a copy that shares no memory with s.
+func (s *BitSet) Clone() BitSet {
+	return BitSet{words: slices.Clone(s.words)}
 }
 
 func (s *BitSet) IsEmpty() bool {

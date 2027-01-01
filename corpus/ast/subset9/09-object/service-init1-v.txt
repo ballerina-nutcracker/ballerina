@@ -46,25 +46,22 @@
           (error-type (position 29:38 29:43))
           (value-type (position 29:43 29:44) null))))
       (block-function-body (position 29:45 30:6))))
-  (var-def (position 39:1 39:36)
-    (variable (position 39:1 39:36) l (position 39:25 39:26) (type
-      (user-defined-type (position 39:10 39:24) SimpleListener (position 39:10 39:24))) (expr
-      (new (position 39:29 39:35) ()))))
-  (service (position 41:1 46:2)
+  (service (position 39:1 44:2)
     (on
-    (simple-var-ref (position 41:12 41:13) l (position 41:12 41:13)))
-    (function (position 42:5 45:6) init (position 42:14 42:18) () (
-      (return-type-desc (position 42:29 42:35)
-        (union-type (position 42:29 42:35)
-          (error-type (position 42:29 42:34))
-          (value-type (position 42:34 42:35) null))))
-      (block-function-body (position 42:36 45:6)
-        (expression-stmt (position 43:9 43:43)
-          (invocation (position 43:9 43:42) io (position 43:9 43:11) println (position 43:12 43:19) (
-            (literal (position 43:20 43:41) service initialized))))
-        (return (position 44:9 44:19)
-          (literal (position 44:16 44:18) <nil>)))))
-  (function (position 48:1 49:2) main (position 48:17 48:21) () (
+    (new (position 39:12 39:32)
+      (user-defined-type (position 39:16 39:30) SimpleListener (position 39:16 39:30)) ()))
+    (function (position 40:5 43:6) init (position 40:14 40:18) () (
+      (return-type-desc (position 40:29 40:35)
+        (union-type (position 40:29 40:35)
+          (error-type (position 40:29 40:34))
+          (value-type (position 40:34 40:35) null))))
+      (block-function-body (position 40:36 43:6)
+        (expression-stmt (position 41:9 41:43)
+          (invocation (position 41:9 41:42) io (position 41:9 41:11) println (position 41:12 41:19) (
+            (literal (position 41:20 41:41) service initialized))))
+        (return (position 42:9 42:19)
+          (literal (position 42:16 42:18) <nil>)))))
+  (function (position 46:1 47:2) main (position 46:17 46:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 48:24 49:2))))
+    (block-function-body (position 46:24 47:2))))

@@ -22,7 +22,7 @@ function init() {
     function () f = function () {
         io:println(value); // @error
     };
-    f();
+    f(); // @error
     value = 5;
 }
 

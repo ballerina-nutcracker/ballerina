@@ -23,6 +23,11 @@ class Node {
 
 class Child {
     *Node;
+
+    function init() {
+        self.id = 2;
+        self.next = ();
+    }
 }
 
 public function main() {

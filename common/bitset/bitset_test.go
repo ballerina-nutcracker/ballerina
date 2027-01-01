@@ -16,7 +16,8 @@
 
 package bitset
 
-// These are unit tests because capacity reuse and Lookup misses are not observable through corpus output.
+// These are unit tests because Lookup misses and the sharing of positions and memory are not observable through corpus
+// output.
 
 import "testing"
 
@@ -35,36 +36,44 @@ func TestLookup(t *testing.T) {
 	}
 }
 
-func TestCopyFromReusesCapacity(t *testing.T) {
+func TestExtend(t *testing.T) {
 	t.Parallel()
-	src := setOf(1, 4, 70)
-	dst := setOf(0, 190)
-	backing := &dst.words[0]
-	dst.CopyFrom(&src)
-	assertBits(t, "reused", &dst, 1, 4, 70)
-	if &dst.words[0] != backing {
-		t.Error("CopyFrom did not reuse the receiver's capacity")
+	base := NewContext[int]()
+	for i := range 70 {
+		base.Intern(i)
+	}
+	a, b := base.Extend(), base.Extend()
+	if a.Intern(69) != posOf(69) {
+		t.Error("Extend did not keep the position of a key of the base")
+	}
+	if a.Intern(100) != posOf(70) || a.Extend().Intern(101) != posOf(71) {
+		t.Error("an extension did not assign the next free position")
+	}
+	if _, ok := b.Lookup(100); ok {
+		t.Error("a key of one extension was found in another")
 	}
 }
 
-func TestNewPreallocatesCapacity(t *testing.T) {
+func TestCloneSharesNoMemory(t *testing.T) {
 	t.Parallel()
-	c := internN(130)
-	s := c.New()
-	if !s.IsEmpty() {
-		t.Error("New returned a non-empty set")
-	}
-	if cap(s.words) < 3 {
-		t.Errorf("cap(words) = %d, want >= 3", cap(s.words))
-	}
+	s := setOf(1, 70)
+	clone := s.Clone()
+	clone.Clear(posOf(70))
+	clone.Clear(posOf(500))
+	clone.Set(posOf(2))
+	assertBits(t, "original", &s, 1, 70)
+	assertBits(t, "clone", &clone, 1, 2)
 }
 
-func internN(n int) *Context[int] {
-	c := NewContext[int]()
-	for i := range n {
-		c.Intern(i)
+func TestIntersects(t *testing.T) {
+	t.Parallel()
+	s, other, longer := setOf(1, 70), setOf(2), setOf(2, 70, 190)
+	if s.Intersects(&other) {
+		t.Error("disjoint sets intersect")
 	}
-	return c
+	if !s.Intersects(&longer) || !longer.Intersects(&s) {
+		t.Error("sets with a common position do not intersect")
+	}
 }
 
 func setOf(indices ...int) BitSet {

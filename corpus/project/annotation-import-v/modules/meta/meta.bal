@@ -46,11 +46,9 @@ public type Tagged record {|
     string value;
 |};
 
-function runtimeCode() returns int {
-    return 23;
-}
+int runtimeCode = 23;
 
-@info {name: "runtime-dependency", code: runtimeCode(), values: [23, 24]}
+@info {name: "runtime-dependency", code: runtimeCode, values: [23, 24]}
 public type RuntimeTagged record {|
     string value;
 |};

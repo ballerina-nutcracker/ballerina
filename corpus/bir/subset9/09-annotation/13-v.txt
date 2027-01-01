@@ -2,13 +2,6 @@ module $anon.. v 0.0.0;
 $annotation$0  any;
 $annotation$1  any;
 moduleMetadata  nil|{| code: int, never... |};
-code() -> int{
-  bb0 {
-    %1 = ConstantLoad 1
-    %0 = %1;
-    return;
-  }
-}
 main() -> nil{
   bb0 {
     %1 = moduleMetadata is {| code: int, never... |}

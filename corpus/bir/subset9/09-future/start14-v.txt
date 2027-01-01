@@ -1,5 +1,5 @@
 module $anon.. v 0.0.0;
-c  isolated client object { public isolated remote function $remote$value() returns {| int... |} };
+c  nil|isolated client object { public isolated remote function $remote$value() returns {| int... |} };
 class Client {
 
   init() -> nil{
@@ -23,30 +23,60 @@ valueFromLock() -> error|{| int... |}{
     lock-start "$anon/.:c" GOTO bb1;
   }
   bb1 {
-    PushScopeFrame 2
-    GOTO bb2;
+    PushScopeFrame 9
+    %1 = c is nil
+    %1 ? bb2 : bb3;
   }
   bb2 {
-    %1 = c.$remote$value() -> bb3;
+    %2 = newObject $anon/.:Client
+    %3 = %2.init() -> bb4;
   }
   bb3 {
-    %0 = %1;
-    GOTO bb4;
+    %0 = c;
+    GOTO bb8;
   }
   bb4 {
-    (1, %0) = %0;
-    PopScopeFrame
-    lock-end "$anon/.:c" GOTO bb5;
+    %5 = %3 is nil
+    %5 ? bb5 : bb6;
   }
   bb5 {
-    return;
+    %4 = %2;
+    GOTO bb7;
   }
   bb6 {
+    %4 = %3;
+    GOTO bb7;
+  }
+  bb7 {
+    %0 = %4;
+    GOTO bb8;
+  }
+  bb8 {
+    current = %0;
+    c = current;
+    GOTO bb9;
+  }
+  bb9 {
+    %8 = current.$remote$value() -> bb10;
+  }
+  bb10 {
+    %7 = %8;
+    GOTO bb11;
+  }
+  bb11 {
+    (1, %0) = %7;
+    PopScopeFrame
+    lock-end "$anon/.:c" GOTO bb12;
+  }
+  bb12 {
+    return;
+  }
+  bb13 {
     return;
   }
   
   error-table {
-    [bb2, bb3] -> bb4, %0
+    [bb9, bb10] -> bb11, %7
   }
 }
 main() -> nil|error{

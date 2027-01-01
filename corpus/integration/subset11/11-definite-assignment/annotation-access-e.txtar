@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: cannot access an annotation of a typedesc value before every annotation of this module is initialized
+  --> annotation-access-e.bal:36:22
+   |
+36 | Info? throughValue = tagged.@info; // @error
+   |                      ^^^^^^^^^^^^

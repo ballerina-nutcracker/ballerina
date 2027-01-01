@@ -27,11 +27,9 @@ function identity(@parameterMeta {name: "value"} int value) returns @returnMeta 
     return value;
 }
 
-function annotationName() returns string {
-    return "runtime-value";
-}
+string annotationName = "runtime-value";
 
-function runtimeIdentity(@parameterMeta {name: annotationName()} int value) returns int {
+function runtimeIdentity(@parameterMeta {name: annotationName} int value) returns int {
     return value;
 }
 

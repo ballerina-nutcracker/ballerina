@@ -1,5 +1,11 @@
 -- stdout --
 -- stderr --
+error[SEMANTIC_ERROR]: cannot call a function value before every module variable is initialized
+  --> module-var-read-before-init4-e.bal:25:5
+   |
+25 |     f(); // @error
+   |     ^^^
+
 error[SEMANTIC_ERROR]: variable may not be initialized
   --> module-var-read-before-init4-e.bal:23:20
    |

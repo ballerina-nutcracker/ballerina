@@ -2153,7 +2153,7 @@ func finishResolveClassDefinition(ms *compilationUnitSymbolResolver, blockRes *b
 	}
 
 	for _, m := range includedFields {
-		if _, exists := blockRes.GetSymbol(m.name); exists {
+		if lookup, exists := blockRes.GetSymbol(m.name); exists && lookup.kind == blockScopeKind {
 			continue
 		}
 		symbol := model.NewVariableSymbol(m.name, m.isPublic, false, false, diagnostics.NewBuiltinLocation())

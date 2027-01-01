@@ -1,0 +1,4 @@
+-- stdout --
+{"name":"init","size":7}
+{"size":7,"name":"n"}failed{"size":7,"name":"n"}1
+-- stderr --

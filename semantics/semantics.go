@@ -17,7 +17,8 @@
 // Package semantics provides the public API for semantic compilation stages.
 //
 // ResolveSymbols, ResolvePublicNodeTypes, ResolvePrivateNodesTypes,
-// AnalyzeSemantics, CreateControlFlowGraph, and AnalyzeCFG run in that order.
+// AnalyzeSemantics, AnalyzeDefiniteAssignment, CreateControlFlowGraph, and
+// AnalyzeCFG run in that order.
 // Stages report diagnostics through context.CompilerContext and mutate package ASTs.
 // Once symbol and public-node type resolution complete for dependencies, the
 // remaining per-package stages may run concurrently.
@@ -28,6 +29,7 @@ import (
 	"github.com/ballerina-nutcracker/ballerina/context"
 	"github.com/ballerina-nutcracker/ballerina/model"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/analysis"
+	"github.com/ballerina-nutcracker/ballerina/semantics/internal/assignment"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/cfg"
 	"github.com/ballerina-nutcracker/ballerina/semantics/internal/symbols"
 	semantictypes "github.com/ballerina-nutcracker/ballerina/semantics/internal/types"
@@ -109,6 +111,14 @@ func AnalyzeSemantics(
 	analysis.Analyze(ctx, pkg, importedSymbols, span)
 }
 
+// AnalyzeDefiniteAssignment checks that variables and fields are assigned
+// before they are read.
+func AnalyzeDefiniteAssignment(ctx *context.CompilerContext, pkg *ast.BLangPackage) {
+	span := ctx.StartPackageSpan("Definite Assignment Analysis", pkg.PackageID)
+	defer span.End()
+	assignment.Analyze(ctx, pkg, span)
+}
+
 // PackageCFG is the public handle for a package control-flow graph.
 type PackageCFG struct {
 	graph *cfg.PackageCFG
@@ -121,7 +131,7 @@ func CreateControlFlowGraph(ctx *context.CompilerContext, pkg *ast.BLangPackage)
 	return &PackageCFG{graph: cfg.Build(ctx, pkg, span)}
 }
 
-// AnalyzeCFG performs reachability, return, and initialization analyses.
+// AnalyzeCFG performs reachability, return, and final reassignment analyses.
 func AnalyzeCFG(ctx *context.CompilerContext, pkg *ast.BLangPackage, graph *PackageCFG) {
 	span := ctx.StartPackageSpan("CFG Analysis", pkg.PackageID)
 	defer span.End()

@@ -1,37 +1,40 @@
 module $anon.. v 0.0.0;
-config  {| host: string, port: int, timeout: int, never... |};
 defaultHost  string;
 defaultPort  int;
 main() -> nil{
   bb0 {
-    %1 = newMap {| host: string, port: int, timeout: int, never... |}{} defaults{port=$anon/.:$default$0, host=$anon/.:$default$1, timeout=$anon/.:$default$2}
-    c = %1;
-    %4 = ConstantLoad port
-    %3 = c[%4];
-    %5 = %3;
-    %6 = println(%5) -> bb1;
+    %1 = ConstantLoad host
+    %2 = ConstantLoad example.com
+    %3 = newMap {| host: string, port: int, timeout: int, never... |}{%1=%2} defaults{port=$anon/.:$default$0, host=$anon/.:$default$1, timeout=$anon/.:$default$2}
+    config = %3;
+    %5 = newMap {| host: string, port: int, timeout: int, never... |}{} defaults{port=$anon/.:$default$0, host=$anon/.:$default$1, timeout=$anon/.:$default$2}
+    c = %5;
+    %8 = ConstantLoad port
+    %7 = c[%8];
+    %9 = %7;
+    %10 = println(%9) -> bb1;
   }
   bb1 {
-    %8 = ConstantLoad host
-    %7 = c[%8];
-    %9 = println(%7) -> bb2;
+    %12 = ConstantLoad host
+    %11 = c[%12];
+    %13 = println(%11) -> bb2;
   }
   bb2 {
-    %11 = ConstantLoad timeout
-    %10 = c[%11];
-    %12 = %10;
-    %13 = println(%12) -> bb3;
+    %15 = ConstantLoad timeout
+    %14 = c[%15];
+    %16 = %14;
+    %17 = println(%16) -> bb3;
   }
   bb3 {
-    %15 = ConstantLoad host
-    %14 = config[%15];
-    %16 = println(%14) -> bb4;
+    %19 = ConstantLoad host
+    %18 = config[%19];
+    %20 = println(%18) -> bb4;
   }
   bb4 {
-    %18 = ConstantLoad port
-    %17 = config[%18];
-    %19 = %17;
-    %20 = println(%19) -> bb5;
+    %22 = ConstantLoad port
+    %21 = config[%22];
+    %23 = %21;
+    %24 = println(%23) -> bb5;
   }
   bb5 {
     return;

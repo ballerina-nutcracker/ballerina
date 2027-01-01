@@ -20,10 +20,6 @@ type R record {
     string b = "d";
 };
 
-function intOrErr() returns int|error {
-    return 5;
-}
-
 final int[] doubled = from int i in [1, 2, 3]
     let int k = i * 2
     select k;
@@ -39,7 +35,7 @@ map<int> mi = {a: 1};
 R r = {a: 1};
 int|error ie = 3;
 string? ns = ();
-int checked = check intOrErr();
+int checked = check int:fromString("5");
 final function () returns int fn = function() returns int {
     return mi.get("a") + 1;
 };

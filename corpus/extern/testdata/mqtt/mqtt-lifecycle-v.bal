@@ -22,8 +22,6 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-
 function show(string label, any|error result) {
     if result is error {
         io:println(label, ": ", result.message(), " (mqtt:Error=", result is mqtt:Error, ")");
@@ -44,7 +42,7 @@ function waitUntilConnected(mqtt:Client c) returns boolean|error {
 }
 
 public function main() returns error? {
-    mqtt:Client c = check new (BROKER_URL, "lifecycle-v-client");
+    mqtt:Client c = check new (brokerUrl("anon"), "lifecycle-v-client");
 
     mqtt:Error? r = c->reconnect();
     show("reconnect while connected", r); // @output reconnect while connected: Client is connected (mqtt:Error=true)

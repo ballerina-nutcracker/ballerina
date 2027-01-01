@@ -23,17 +23,13 @@ type Info record {|
 annotation Info info on type;
 annotation Info[] infos on type;
 
-function code() returns int {
-    return 1;
-}
-
-@info {code: code()}
+@info {code: "x".length()}
 type Target record {|
     string id;
 |};
 
 @infos {code: 2}
-@infos {code: code()}
+@infos {code: "x".length()}
 type RepeatedTarget record {|
     string id;
 |};

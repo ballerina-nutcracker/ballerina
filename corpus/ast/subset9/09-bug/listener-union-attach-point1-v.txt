@@ -56,21 +56,19 @@
           (error-type (position 28:38 28:43))
           (value-type (position 28:43 28:44) null))))
       (block-function-body (position 28:45 28:47))))
-  (var-def (position 35:1 35:20)
-    (variable (position 35:1 35:20) l (position 35:12 35:13) (type
-      (user-defined-type (position 35:10 35:11) L (position 35:10 35:11))) (expr
-      (new (position 35:16 35:19) ()))))
-  (service (position 37:1 38:2)
-    (user-defined-type (position 37:9 37:10) S (position 37:9 37:10))
-    (absolute-resource-path foo (position 37:12 37:15))
+  (service (position 35:1 36:2)
+    (user-defined-type (position 35:9 35:10) S (position 35:9 35:10))
+    (absolute-resource-path foo (position 35:12 35:15))
     (on
-    (simple-var-ref (position 37:19 37:20) l (position 37:19 37:20))))
-  (service (position 40:1 41:2)
-    (user-defined-type (position 40:9 40:10) S (position 40:9 40:10))
-    (absolute-resource-path foo (position 40:12 40:15) bar (position 40:16 40:19))
+    (new (position 35:19 35:26)
+      (user-defined-type (position 35:23 35:24) L (position 35:23 35:24)) ())))
+  (service (position 38:1 39:2)
+    (user-defined-type (position 38:9 38:10) S (position 38:9 38:10))
+    (absolute-resource-path foo (position 38:12 38:15) bar (position 38:16 38:19))
     (on
-    (simple-var-ref (position 40:23 40:24) l (position 40:23 40:24))))
-  (function (position 43:1 44:2) main (position 43:17 43:21) () (
+    (new (position 38:23 38:30)
+      (user-defined-type (position 38:27 38:28) L (position 38:27 38:28)) ())))
+  (function (position 41:1 42:2) main (position 41:17 41:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 43:24 44:2))))
+    (block-function-body (position 41:24 42:2))))

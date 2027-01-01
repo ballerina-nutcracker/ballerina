@@ -18,12 +18,10 @@ import ballerina/io;
 
 int calls = 0;
 
-function pair() returns [int, int] {
+var [a, b] = [[0].map(function (int i) returns int {
     calls += 1;
-    return [calls, 10];
-}
-
-var [a, b] = pair();
+    return calls + i;
+})[0], 10];
 int total = a + b;
 
 public function main() {

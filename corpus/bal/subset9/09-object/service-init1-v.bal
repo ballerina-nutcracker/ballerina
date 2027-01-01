@@ -36,9 +36,7 @@ class SimpleListener {
     }
 }
 
-listener SimpleListener l = new ();
-
-service on l {
+service on new SimpleListener() {
     function init() returns error? {
         io:println("service initialized"); // @output service initialized
         return ();

@@ -1,16 +1,6 @@
 module $anon.. v 0.0.0;
 base  int;
-doubled  int;
-twice(int) -> int{
-  bb0 {
-    %3 = x;
-    %4 = ConstantLoad 2
-    %5 = %4;
-    %2 = * %3 %5;
-    %0 = %2;
-    return;
-  }
-}
+hex  string;
 bare(int) -> int{
   bb0 {
     %0 = n;
@@ -49,7 +39,7 @@ main() -> nil{
     %11 = println(%10) -> bb5;
   }
   bb5 {
-    %12 = println(doubled) -> bb6;
+    %12 = println(hex) -> bb6;
   }
   bb6 {
     %13 = ConstantLoad 1

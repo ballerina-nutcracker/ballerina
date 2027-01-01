@@ -1,0 +1,43 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:25:13
+   |
+25 |             x = 1; // @error
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:26:13
+   |
+26 |             y = 1; // @error
+   |             ^^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:27:13
+   |
+27 |             continue; // @error
+   |             ^^^^^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:36:9
+   |
+36 |         int x = 0; // @error
+   |         ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:37:12
+   |
+37 |         if false { // @error
+   |            ^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:38:13
+   |
+38 |             int w = 1; // @error
+   |             ^^^^^^^^^^
+
+error[SEMANTIC_ERROR]: unreachable code
+  --> unreachable-dead-branch-e.bal:39:13
+   |
+39 |             io:println(w); // @error
+   |             ^^^^^^^^^^^^^^

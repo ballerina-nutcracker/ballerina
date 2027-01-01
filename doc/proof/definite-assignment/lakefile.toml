@@ -1,0 +1,5 @@
+name = "DefiniteAssignment"
+defaultTargets = ["DefiniteAssignment"]
+
+[[lean_lib]]
+name = "DefiniteAssignment"

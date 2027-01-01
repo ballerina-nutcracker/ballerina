@@ -16,6 +16,8 @@
 
 import ballerina/io;
 
+// The unreachable code is not reported here, because that check runs only if this one finds no error (see
+// unreachable-dead-branch-e).
 function f(boolean c) {
     int x;
     x = 0;
@@ -23,9 +25,9 @@ function f(boolean c) {
     boolean d = c;
     while d {
         if false {
-            x = 1; // @error
-            y = 1; // @error
-            continue; // @error
+            x = 1;
+            y = 1;
+            continue;
         }
         d = false;
     }

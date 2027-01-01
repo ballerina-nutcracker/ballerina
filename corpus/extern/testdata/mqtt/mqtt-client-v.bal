@@ -21,8 +21,6 @@ import ballerina/mqtt;
 
 isolated function brokerUrl(string listenerId) returns string = external;
 
-final string BROKER_URL = brokerUrl("anon");
-
 function printNext(stream<mqtt:Message, error?> s) returns error? {
     record {|mqtt:Message value;|}? next = check s.next();
     if next is () {
@@ -43,7 +41,7 @@ function readOne(stream<mqtt:Message, error?> s) returns string|error {
 }
 
 public function main() returns error? {
-    mqtt:Client c = check new (BROKER_URL, "client-v-main");
+    mqtt:Client c = check new (brokerUrl("anon"), "client-v-main");
 
     // Every subscription shape: string, string[], Subscription and Subscription[].
     check c->subscribe("client-v/a");

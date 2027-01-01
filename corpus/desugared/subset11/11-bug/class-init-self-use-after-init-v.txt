@@ -1,0 +1,313 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (import-package (position unknown) ballerina (position 58:21 58:39) lang (position 58:21 58:39) string (position 58:21 58:39) (as lang.string (position 58:21 58:39)))
+  (type-definition (position 48:1 50:3) Named (position 48:6 48:11)
+    (object-type (position 48:12 50:2)
+      (field (position 49:5 49:17) name
+        (value-type (position 49:5 49:11) string))))
+  (class-definition (position 19:1 42:2) Point (position 19:7 19:12)
+    (variable (position 20:5 20:11) x (position 20:9 20:10) (type
+      (value-type (position 20:5 20:8) int)))
+    (variable (position 21:5 21:11) y (position 21:9 21:10) (type
+      (value-type (position 21:5 21:8) int)))
+    (variable (position 22:5 22:15) z (position 22:9 22:10) (type
+      (value-type (position 22:5 22:8) int)))
+    (function (position 24:5 37:6) init (position 24:14 24:18) (
+      (variable (position 24:19 24:28) b (position 24:27 24:28) (type
+        (value-type (position 24:19 24:26) boolean)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 24:30 37:6)
+        (assignment (position 22:13 22:14)
+          (index-based-access (position 22:13 22:14)
+            (simple-var-ref (position 22:13 22:14) self (position <built-in>))
+            (literal (position 22:13 22:14) z))
+          (literal (position 22:13 22:14) 9))
+        (expression-stmt (position 25:9 25:28)
+          (invocation (position 25:9 25:27) io (position 25:9 25:11) println (position 25:12 25:19) (
+            (index-based-access (position 25:20 25:26)
+              (simple-var-ref (position 25:20 25:24) self (position 25:20 25:24))
+              (literal (position 25:20 25:26) z)))))
+        (assignment (position 26:9 26:20)
+          (index-based-access (position 26:9 26:15)
+            (simple-var-ref (position 26:9 26:13) self (position 26:9 26:13))
+            (literal (position 26:9 26:15) z))
+          (literal (position 26:18 26:19) 3))
+        (if (position 27:9 31:10)
+          (simple-var-ref (position 27:12 27:13) b (position 27:12 27:13))
+          (block-stmt (position 27:14 29:10)
+            (assignment (position 28:13 28:24)
+              (index-based-access (position 28:13 28:19)
+                (simple-var-ref (position 28:13 28:17) self (position 28:13 28:17))
+                (literal (position 28:13 28:19) x))
+              (literal (position 28:22 28:23) 1))) (
+          (block-stmt (position 29:16 31:10)
+            (assignment (position 30:13 30:24)
+              (index-based-access (position 30:13 30:19)
+                (simple-var-ref (position 30:13 30:17) self (position 30:13 30:17))
+                (literal (position 30:13 30:19) x))
+              (literal (position 30:22 30:23) 2)))))
+        (assignment (position 32:9 32:34)
+          (index-based-access (position 32:9 32:15)
+            (simple-var-ref (position 32:9 32:13) self (position 32:9 32:13))
+            (literal (position 32:9 32:15) y))
+          (binary-expr (position 32:18 32:33) +
+            (index-based-access (position 32:18 32:24)
+              (simple-var-ref (position 32:18 32:22) self (position 32:18 32:22))
+              (literal (position 32:18 32:24) x))
+            (index-based-access (position 32:27 32:33)
+              (simple-var-ref (position 32:27 32:31) self (position 32:27 32:31))
+              (literal (position 32:27 32:33) z))))
+        (expression-stmt (position 33:9 33:21)
+          (invocation (position 33:9 33:20) show (position 33:14 33:18) expr:
+            (simple-var-ref (position 33:9 33:13) self (position 33:9 33:13)) ()))
+        (var-def (position 34:9 34:35)
+          (variable (position 34:9 34:35) f (position 34:21 34:22) (type
+            (function-type (position 34:9 34:20) () (
+              (value-type (position <built-in>) null)))) (expr
+            (field-based-access (position 34:25 34:34) show (position 34:30 34:34)
+              (simple-var-ref (position 34:25 34:29) self (position 34:25 34:29))))))
+        (expression-stmt (position 35:9 35:13)
+          (invocation (position 35:9 35:12) f (position 35:9 35:10) ()))
+        (expression-stmt (position 36:9 36:22)
+          (invocation (position 36:9 36:21) report (position 36:9 36:15) (
+            (simple-var-ref (position 36:16 36:20) self (position 36:16 36:20)))))))
+    (function (position 39:5 41:6) show (position 39:14 39:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 39:21 41:6)
+        (expression-stmt (position 40:9 40:41)
+          (invocation (position 40:9 40:40) io (position 40:9 40:11) println (position 40:12 40:19) (
+            (index-based-access (position 40:20 40:26)
+              (simple-var-ref (position 40:20 40:24) self (position 40:20 40:24))
+              (literal (position 40:20 40:26) x))
+            (literal (position 40:28 40:31)  )
+            (index-based-access (position 40:33 40:39)
+              (simple-var-ref (position 40:33 40:37) self (position 40:33 40:37))
+              (literal (position 40:33 40:39) y))))))))
+  (class-definition (position 52:1 60:2) Labelled (position 52:7 52:15)
+    (variable (position 54:5 54:14) size (position 54:9 54:13) (type
+      (value-type (position 54:5 54:8) int)))
+    (function (position 56:5 59:6) init (position 56:14 56:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 56:21 59:6)
+        (assignment (position 57:9 57:27)
+          (index-based-access (position 57:9 57:18)
+            (simple-var-ref (position 57:9 57:13) self (position 57:9 57:13))
+            (literal (position 57:9 57:18) name))
+          (literal (position 57:21 57:26) abc))
+        (assignment (position 58:9 58:40)
+          (index-based-access (position 58:9 58:18)
+            (simple-var-ref (position 58:9 58:13) self (position 58:9 58:13))
+            (literal (position 58:9 58:18) size))
+          (invocation (position 58:21 58:39) lang.string (position 58:21 58:39) length (position 58:31 58:37) (
+            (index-based-access (position 58:21 58:30)
+              (simple-var-ref (position 58:21 58:25) self (position 58:21 58:25))
+              (literal (position 58:21 58:30) name))))))))
+  (class-definition (position 62:1 74:2) Defaulted (position 62:7 62:16)
+    (variable (position 63:5 63:11) x (position 63:9 63:10) (type
+      (value-type (position 63:5 63:8) int)))
+    (variable (position 64:5 64:15) z (position 64:9 64:10) (type
+      (value-type (position 64:5 64:8) int)))
+    (function (position 66:5 73:6) init (position 66:14 66:18) (
+      (variable (position 66:19 66:28) b (position 66:27 66:28) (type
+        (value-type (position 66:19 66:26) boolean)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 66:30 73:6)
+        (assignment (position 64:13 64:14)
+          (index-based-access (position 64:13 64:14)
+            (simple-var-ref (position 64:13 64:14) self (position <built-in>))
+            (literal (position 64:13 64:14) z))
+          (literal (position 64:13 64:14) 9))
+        (if (position 67:9 69:10)
+          (simple-var-ref (position 67:12 67:13) b (position 67:12 67:13))
+          (block-stmt (position 67:14 69:10)
+            (assignment (position 68:13 68:24)
+              (index-based-access (position 68:13 68:19)
+                (simple-var-ref (position 68:13 68:17) self (position 68:13 68:17))
+                (literal (position 68:13 68:19) z))
+              (literal (position 68:22 68:23) 3))) ())
+        (block-stmt (position 70:9 73:6)
+          (assignment (position 70:9 70:25)
+            (index-based-access (position 70:9 70:15)
+              (simple-var-ref (position 70:9 70:13) self (position 70:9 70:13))
+              (literal (position 70:9 70:15) x))
+            (index-based-access (position 70:18 70:24)
+              (simple-var-ref (position 70:18 70:22) self (position 70:18 70:22))
+              (literal (position 70:18 70:24) z)))
+          (var-def (position 71:9 71:51)
+            (variable (position 71:9 71:51) f (position 71:13 71:14) (expr
+              (lambda (position 71:17 71:50)
+                (function (position 71:17 71:50) $anonFunc$_0 (position <built-in>) () (
+                  (return-type-desc (position 71:37 71:40)
+                    (value-type (position 71:37 71:40) int)))
+                  (expr-function-body (position 71:41 71:50)
+                    (index-based-access (position 71:44 71:50)
+                      (simple-var-ref (position 71:44 71:48) self (position 71:44 71:48))
+                      (literal (position 71:44 71:50) z))))))))
+          (compound-assignment (position 72:9 72:23) +
+            (index-based-access (position 72:9 72:15)
+              (simple-var-ref (position 72:9 72:13) self (position 72:9 72:13))
+              (literal (position 72:9 72:15) x))
+            (invocation (position 72:19 72:22) f (position 72:19 72:20) ()))))))
+  (class-definition (position 76:1 86:2) Resettable (position 76:7 76:17)
+    (variable (position 77:5 77:11) x (position 77:9 77:10) (type
+      (value-type (position 77:5 77:8) int)))
+    (function (position 79:5 85:6) init (position 79:14 79:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 79:21 85:6)
+        (var-def (position 80:9 82:11)
+          (variable (position 80:9 82:11) reset (position 80:13 80:18) (expr
+            (lambda (position 80:21 82:10)
+              (function (position 80:21 82:10) $anonFunc$_1 (position <built-in>) () (
+                (return-type-desc (position <built-in>)
+                  (value-type (position <built-in>) null)))
+                (block-function-body (position 80:33 82:10)
+                  (assignment (position 81:13 81:24)
+                    (index-based-access (position 81:13 81:19)
+                      (simple-var-ref (position 81:13 81:17) self (position 81:13 81:17))
+                      (literal (position 81:13 81:19) x))
+                    (literal (position 81:22 81:23) 0))))))))
+        (assignment (position 83:9 83:20)
+          (index-based-access (position 83:9 83:15)
+            (simple-var-ref (position 83:9 83:13) self (position 83:9 83:13))
+            (literal (position 83:9 83:15) x))
+          (literal (position 83:18 83:19) 5))
+        (expression-stmt (position 84:9 84:17)
+          (invocation (position 84:9 84:16) reset (position 84:9 84:14) ())))))
+  (class-definition (position 88:1 111:2) Assigning (position 88:7 88:16)
+    (variable (position 89:5 89:11) x (position 89:9 89:10) (type
+      (value-type (position 89:5 89:8) int)))
+    (variable (position 90:5 90:11) y (position 90:9 90:10) (type
+      (value-type (position 90:5 90:8) int)))
+    (function (position 92:5 106:6) init (position 92:14 92:18) (
+      (variable (position 92:19 92:28) b (position 92:27 92:28) (type
+        (value-type (position 92:19 92:26) boolean)))) (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 92:30 106:6)
+        (var-def (position 93:9 102:11)
+          (variable (position 93:9 102:11) assign (position 93:13 93:19) (expr
+            (lambda (position 93:22 102:10)
+              (function (position 93:22 102:10) $anonFunc$_2 (position <built-in>) () (
+                (return-type-desc (position <built-in>)
+                  (value-type (position <built-in>) null)))
+                (block-function-body (position 93:34 102:10)
+                  (if (position 94:13 98:14)
+                    (simple-var-ref (position 94:16 94:17) b (position 94:16 94:17))
+                    (block-stmt (position 94:18 96:14)
+                      (assignment (position 95:17 95:28)
+                        (index-based-access (position 95:17 95:23)
+                          (simple-var-ref (position 95:17 95:21) self (position 95:17 95:21))
+                          (literal (position 95:17 95:23) x))
+                        (literal (position 95:26 95:27) 1))) (
+                    (block-stmt (position 96:20 98:14)
+                      (assignment (position 97:17 97:28)
+                        (index-based-access (position 97:17 97:23)
+                          (simple-var-ref (position 97:17 97:21) self (position 97:17 97:21))
+                          (literal (position 97:17 97:23) x))
+                        (literal (position 97:26 97:27) 2)))))
+                  (expression-stmt (position 99:13 99:32)
+                    (invocation (position 99:13 99:31) io (position 99:13 99:15) println (position 99:16 99:23) (
+                      (index-based-access (position 99:24 99:30)
+                        (simple-var-ref (position 99:24 99:28) self (position 99:24 99:28))
+                        (literal (position 99:24 99:30) x)))))
+                  (assignment (position 100:13 100:33)
+                    (index-based-access (position 100:13 100:19)
+                      (simple-var-ref (position 100:13 100:17) self (position 100:13 100:17))
+                      (literal (position 100:13 100:19) y))
+                    (binary-expr (position 100:22 100:32) +
+                      (index-based-access (position 100:22 100:28)
+                        (simple-var-ref (position 100:22 100:26) self (position 100:22 100:26))
+                        (literal (position 100:22 100:28) x))
+                      (literal (position 100:31 100:32) 1)))
+                  (expression-stmt (position 101:13 101:25)
+                    (invocation (position 101:13 101:24) show (position 101:18 101:22) expr:
+                      (simple-var-ref (position 101:13 101:17) self (position 101:13 101:17)) ()))))))))
+        (assignment (position 103:9 103:20)
+          (index-based-access (position 103:9 103:15)
+            (simple-var-ref (position 103:9 103:13) self (position 103:9 103:13))
+            (literal (position 103:9 103:15) x))
+          (literal (position 103:18 103:19) 5))
+        (assignment (position 104:9 104:20)
+          (index-based-access (position 104:9 104:15)
+            (simple-var-ref (position 104:9 104:13) self (position 104:9 104:13))
+            (literal (position 104:9 104:15) y))
+          (literal (position 104:18 104:19) 6))
+        (expression-stmt (position 105:9 105:18)
+          (invocation (position 105:9 105:17) assign (position 105:9 105:15) ()))))
+    (function (position 108:5 110:6) show (position 108:14 108:18) () (
+      (return-type-desc (position <built-in>)
+        (value-type (position <built-in>) null)))
+      (block-function-body (position 108:21 110:6)
+        (expression-stmt (position 109:9 109:41)
+          (invocation (position 109:9 109:40) io (position 109:9 109:11) println (position 109:12 109:19) (
+            (index-based-access (position 109:20 109:26)
+              (simple-var-ref (position 109:20 109:24) self (position 109:20 109:24))
+              (literal (position 109:20 109:26) x))
+            (literal (position 109:28 109:31)  )
+            (index-based-access (position 109:33 109:39)
+              (simple-var-ref (position 109:33 109:37) self (position 109:33 109:37))
+              (literal (position 109:33 109:39) y))))))))
+  (function (position 44:1 46:2) report (position 44:10 44:16) (
+    (variable (position 44:17 44:24) p (position 44:23 44:24) (type
+      (user-defined-type (position 44:17 44:22) Point (position 44:17 44:22))))) (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 44:26 46:2)
+      (expression-stmt (position 45:5 45:21)
+        (invocation (position 45:5 45:20) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (index-based-access (position 45:16 45:19)
+            (simple-var-ref (position 45:16 45:17) p (position 45:16 45:17))
+            (literal (position 45:16 45:19) z)))))))
+  (function (position 113:1 124:2) main (position 113:17 113:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 113:24 124:2)
+      (var-def (position 114:5 114:26)
+        (variable (position 114:5 114:26) p (position 114:11 114:12) (type
+          (user-defined-type (position 114:5 114:10) Point (position 114:5 114:10))) (expr
+          (new (position 114:15 114:25) (
+            (literal (position 114:20 114:24) true))))))
+      (var-def (position 115:5 115:30)
+        (variable (position 115:5 115:30) a (position 115:15 115:16) (type
+          (user-defined-type (position 115:5 115:14) Assigning (position 115:5 115:14))) (expr
+          (new (position 115:19 115:29) (
+            (literal (position 115:24 115:28) true))))))
+      (expression-stmt (position 116:5 116:14)
+        (invocation (position 116:5 116:13) show (position 116:7 116:11) expr:
+          (simple-var-ref (position 116:5 116:6) p (position 116:5 116:6)) ()))
+      (var-def (position 117:5 117:22)
+        (variable (position 117:5 117:22) l (position 117:14 117:15) (type
+          (user-defined-type (position 117:5 117:13) Labelled (position 117:5 117:13))) (expr
+          (new (position 117:18 117:21) ()))))
+      (expression-stmt (position 118:5 118:24)
+        (invocation (position 118:5 118:23) io (position 118:5 118:7) println (position 118:8 118:15) (
+          (index-based-access (position 118:16 118:22)
+            (simple-var-ref (position 118:16 118:17) l (position 118:16 118:17))
+            (literal (position 118:16 118:22) size)))))
+      (var-def (position 119:5 119:24)
+        (variable (position 119:5 119:24) r (position 119:16 119:17) (type
+          (user-defined-type (position 119:5 119:15) Resettable (position 119:5 119:15))) (expr
+          (new (position 119:20 119:23) ()))))
+      (expression-stmt (position 120:5 120:21)
+        (invocation (position 120:5 120:20) io (position 120:5 120:7) println (position 120:8 120:15) (
+          (index-based-access (position 120:16 120:19)
+            (simple-var-ref (position 120:16 120:17) r (position 120:16 120:17))
+            (literal (position 120:16 120:19) x)))))
+      (expression-stmt (position 121:5 121:14)
+        (invocation (position 121:5 121:13) show (position 121:7 121:11) expr:
+          (simple-var-ref (position 121:5 121:6) a (position 121:5 121:6)) ()))
+      (var-def (position 122:5 122:31)
+        (variable (position 122:5 122:31) d (position 122:15 122:16) (type
+          (user-defined-type (position 122:5 122:14) Defaulted (position 122:5 122:14))) (expr
+          (new (position 122:19 122:30) (
+            (literal (position 122:24 122:29) false))))))
+      (expression-stmt (position 123:5 123:21)
+        (invocation (position 123:5 123:20) io (position 123:5 123:7) println (position 123:8 123:15) (
+          (index-based-access (position 123:16 123:19)
+            (simple-var-ref (position 123:16 123:17) d (position 123:16 123:17))
+            (literal (position 123:16 123:19) x))))))))

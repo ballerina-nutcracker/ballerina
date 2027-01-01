@@ -1,0 +1,19 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> declared-type-e.bal:18:29
+   |
+18 |     final function (int x = g(0)) returns int g = function (int x) returns int { // @error
+   |                             ^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> declared-type-e.bal:24:31
+   |
+24 |         let function (int y = h(0)) returns int h = function (int y) returns int { // @error
+   |                               ^^^^
+
+error[SEMANTIC_ERROR]: variable may not be initialized
+  --> declared-type-e.bal:30:31
+   |
+30 |     foreach function (int x = k(0)) returns int k in [g] { // @error
+   |                               ^^^^

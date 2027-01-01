@@ -19,18 +19,20 @@ import ballerina/io;
 type Info record {| int code; |};
 annotation Info info on type;
 
-function nextCode() returns int {
-    io:println("annotation evaluated"); // @output annotation evaluated
-    return 7;
-}
+int calls = 0;
 
-@info {code: nextCode()}
+@info {
+    code: [7].map(function (int code) returns int {
+        calls += 1;
+        return code;
+    })[0]
+}
 public enum Status {
     READY = "ready"
 }
 
 public function main() {
-    io:println("main"); // @output main
+    io:println(calls); // @output 1
     Info? value = Status.@info;
     io:println(value); // @output {"code":7}
 }

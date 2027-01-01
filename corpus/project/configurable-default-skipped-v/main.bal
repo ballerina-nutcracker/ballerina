@@ -19,13 +19,14 @@
 
 import ballerina/io;
 
-function make(string label) returns int {
-    io:println("evaluated ", label);
-    return 7;
-}
-
-configurable int port = make("port");
-configurable int other = make("other");
+configurable int port = [7].map(function (int value) returns int {
+    io:println("evaluated port");
+    return value;
+})[0];
+configurable int other = [7].map(function (int value) returns int {
+    io:println("evaluated other");
+    return value;
+})[0];
 
 public function main() {
     io:println(port, " ", other);

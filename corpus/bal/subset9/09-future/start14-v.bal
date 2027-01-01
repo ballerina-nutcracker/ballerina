@@ -21,11 +21,13 @@ isolated client class Client {
     }
 }
 
-isolated Client c = new;
+isolated Client? c = ();
 
 function valueFromLock() returns map<int>|error {
     lock {
-        return trap c->value();
+        Client current = c ?: new;
+        c = current;
+        return trap current->value();
     }
 }
 

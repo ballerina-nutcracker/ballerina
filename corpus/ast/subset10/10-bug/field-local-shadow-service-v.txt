@@ -51,30 +51,27 @@
           (error-type (position 28:38 28:43))
           (value-type (position 28:43 28:44) null))))
       (block-function-body (position 28:45 28:47))))
-  (var-def (position 33:1 33:45)
-    (variable (position 33:1 33:45) listenerValue (position 33:25 33:38) (type
-      (user-defined-type (position 33:10 33:24) SimpleListener (position 33:10 33:24))) (expr
-      (new (position 33:41 33:44) ()))))
-  (service (position 35:1 42:2)
+  (service (position 33:1 40:2)
     (on
-    (simple-var-ref (position 35:12 35:25) listenerValue (position 35:12 35:25)))
-    (variable (position 36:5 36:27) value (position 36:17 36:22) (type
-      (value-type (position 36:13 36:16) int)) (expr
-      (literal (position 36:25 36:26) 5)))
-    (function (position 38:5 41:6) read (position 38:14 38:18) () (
-      (return-type-desc (position 38:29 38:32)
-        (value-type (position 38:29 38:32) int)))
-      (block-function-body (position 38:33 41:6)
-        (var-def (position 39:9 39:23)
-          (variable (position 39:9 39:23) value (position 39:13 39:18) (type
-            (value-type (position 39:9 39:12) int)) (expr
-            (literal (position 39:21 39:22) 2))))
-        (return (position 40:9 40:35)
-          (binary-expr (position 40:16 40:34) +
-            (simple-var-ref (position 40:16 40:21) value (position 40:16 40:21))
-            (field-based-access (position 40:24 40:34) value (position 40:29 40:34)
-              (simple-var-ref (position 40:24 40:28) self (position 40:24 40:28))))))))
-  (function (position 44:1 45:2) main (position 44:17 44:21) () (
+    (new (position 33:12 33:32)
+      (user-defined-type (position 33:16 33:30) SimpleListener (position 33:16 33:30)) ()))
+    (variable (position 34:5 34:27) value (position 34:17 34:22) (type
+      (value-type (position 34:13 34:16) int)) (expr
+      (literal (position 34:25 34:26) 5)))
+    (function (position 36:5 39:6) read (position 36:14 36:18) () (
+      (return-type-desc (position 36:29 36:32)
+        (value-type (position 36:29 36:32) int)))
+      (block-function-body (position 36:33 39:6)
+        (var-def (position 37:9 37:23)
+          (variable (position 37:9 37:23) value (position 37:13 37:18) (type
+            (value-type (position 37:9 37:12) int)) (expr
+            (literal (position 37:21 37:22) 2))))
+        (return (position 38:9 38:35)
+          (binary-expr (position 38:16 38:34) +
+            (simple-var-ref (position 38:16 38:21) value (position 38:16 38:21))
+            (field-based-access (position 38:24 38:34) value (position 38:29 38:34)
+              (simple-var-ref (position 38:24 38:28) self (position 38:24 38:28))))))))
+  (function (position 42:1 43:2) main (position 42:17 42:21) () (
     (return-type-desc (position <built-in>)
       (value-type (position <built-in>) null)))
-    (block-function-body (position 44:24 45:2))))
+    (block-function-body (position 42:24 43:2))))
