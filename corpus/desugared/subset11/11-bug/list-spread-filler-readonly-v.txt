@@ -1,0 +1,187 @@
+(package
+  (import-package ballerina io (as io))
+  (function replaceFirst (
+    (variable items (type
+      (tuple-type
+        (value-type int)
+        (value-type int))))) (
+    (value-type int))
+    (block-function-body
+      (assignment
+        (index-based-access
+          (simple-var-ref items)
+          (literal 0))
+        (literal 99))
+      (return
+        (literal 3))))
+  (function main () (
+    (value-type null))
+    (block-function-body
+      (var-def
+        (variable t (type
+          (tuple-type
+            (value-type int)
+            (value-type int))) (expr
+          (list-constructor-expr
+            (literal 1)
+            (literal 2)))))
+      (var-def
+        (variable $desugar$0 (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable $desugar$1 (expr
+          (index-based-access
+            (simple-var-ref $desugar$0)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$2 (expr
+          (index-based-access
+            (simple-var-ref $desugar$0)
+            (numeric-literal 1)))))
+      (var-def
+        (variable filled (type
+          (intersection-type
+            (value-type readonly)
+            (tuple-type
+              (value-type int)
+              (value-type int)
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (simple-var-ref $desugar$1)
+            (simple-var-ref $desugar$2)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref filled))))
+      (var-def
+        (variable value (type
+          (value-type any)) (expr
+          (simple-var-ref filled))))
+      (expression-stmt
+        (invocation io println (
+          (type-test-expr is
+            (simple-var-ref value)
+            (value-type readonly)))))
+      (var-def
+        (variable $desugar$3 (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable $desugar$4 (expr
+          (index-based-access
+            (simple-var-ref $desugar$3)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$5 (expr
+          (index-based-access
+            (simple-var-ref $desugar$3)
+            (numeric-literal 1)))))
+      (var-def
+        (variable exact (type
+          (intersection-type
+            (value-type readonly)
+            (tuple-type
+              (value-type int)
+              (value-type int)))) (expr
+          (list-constructor-expr
+            (simple-var-ref $desugar$4)
+            (simple-var-ref $desugar$5)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref exact))))
+      (var-def
+        (variable $desugar$6 (expr
+          (literal 0))))
+      (var-def
+        (variable $desugar$7 (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable $desugar$8 (expr
+          (index-based-access
+            (simple-var-ref $desugar$7)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$9 (expr
+          (index-based-access
+            (simple-var-ref $desugar$7)
+            (numeric-literal 1)))))
+      (var-def
+        (variable $desugar$10 (expr
+          (literal [1,2]))))
+      (var-def
+        (variable $desugar$11 (expr
+          (index-based-access
+            (simple-var-ref $desugar$10)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$12 (expr
+          (index-based-access
+            (simple-var-ref $desugar$10)
+            (numeric-literal 1)))))
+      (var-def
+        (variable open (type
+          (intersection-type
+            (array-type
+              (value-type int) dimensions: 1 ([]))
+            (value-type readonly))) (expr
+          (list-constructor-expr
+            (simple-var-ref $desugar$6)
+            (simple-var-ref $desugar$8)
+            (simple-var-ref $desugar$9)
+            (simple-var-ref $desugar$11)
+            (simple-var-ref $desugar$12)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref open))))
+      (var-def
+        (variable $desugar$13 (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable $desugar$14 (expr
+          (index-based-access
+            (simple-var-ref $desugar$13)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$15 (expr
+          (index-based-access
+            (simple-var-ref $desugar$13)
+            (numeric-literal 1)))))
+      (var-def
+        (variable $desugar$16 (expr
+          (invocation replaceFirst (
+            (simple-var-ref t))))))
+      (var-def
+        (variable $desugar$17 (expr
+          (simple-var-ref t))))
+      (var-def
+        (variable $desugar$18 (expr
+          (index-based-access
+            (simple-var-ref $desugar$17)
+            (numeric-literal 0)))))
+      (var-def
+        (variable $desugar$19 (expr
+          (index-based-access
+            (simple-var-ref $desugar$17)
+            (numeric-literal 1)))))
+      (var-def
+        (variable ordered (type
+          (intersection-type
+            (value-type readonly)
+            (array-type
+              (value-type int) dimensions: 1 ([
+              (literal 5)])))) (expr
+          (list-constructor-expr
+            (simple-var-ref $desugar$14)
+            (simple-var-ref $desugar$15)
+            (simple-var-ref $desugar$16)
+            (simple-var-ref $desugar$18)
+            (simple-var-ref $desugar$19)))))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref ordered))))
+      (assignment
+        (index-based-access
+          (simple-var-ref t)
+          (literal 1))
+        (literal 50))
+      (expression-stmt
+        (invocation io println (
+          (simple-var-ref filled)))))))

@@ -1,0 +1,107 @@
+module $anon.. v 0.0.0;
+replaceFirst([int, int, never...]) -> int{
+  bb0 {
+    %2 = ConstantLoad 99
+    %3 = ConstantLoad 0
+    items[%3] = %2;
+    %4 = ConstantLoad 3
+    %0 = %4;
+    return;
+  }
+}
+main() -> nil{
+  bb0 {
+    %1 = ConstantLoad 1
+    %2 = ConstantLoad 2
+    %3 = ConstantLoad 2
+    %4 = newArray [int, int, never...][%3]{%1, %2}
+    t = %4;
+    $desugar$0 = t;
+    %8 = ConstantLoad 0
+    %7 = $desugar$0[%8];
+    $desugar$1 = %7;
+    %11 = ConstantLoad 1
+    %10 = $desugar$0[%11];
+    $desugar$2 = %10;
+    %13 = ConstantLoad 0
+    %14 = ConstantLoad 3
+    %15 = newArray [int, int, int, never...][%14]{$desugar$1, $desugar$2, %13}
+    filled = %15;
+    %17 = println(filled) -> bb1;
+  }
+  bb1 {
+    value = filled;
+    %19 = value is nil|boolean|int|float|decimal|string|error|typedesc|handle|function|regexp|readonly|readonly|table|xml<xml:Text|xml:Element|xml:Comment|xml:ProcessingInstruction>|readonly
+    %20 = %19;
+    %21 = println(%20) -> bb2;
+  }
+  bb2 {
+    $desugar$3 = t;
+    %24 = ConstantLoad 0
+    %23 = $desugar$3[%24];
+    $desugar$4 = %23;
+    %27 = ConstantLoad 1
+    %26 = $desugar$3[%27];
+    $desugar$5 = %26;
+    %29 = ConstantLoad 2
+    %30 = newArray [int, int, never...][%29]{$desugar$4, $desugar$5}
+    exact = %30;
+    %32 = println(exact) -> bb3;
+  }
+  bb3 {
+    %33 = ConstantLoad 0
+    $desugar$6 = %33;
+    $desugar$7 = t;
+    %37 = ConstantLoad 0
+    %36 = $desugar$7[%37];
+    $desugar$8 = %36;
+    %40 = ConstantLoad 1
+    %39 = $desugar$7[%40];
+    $desugar$9 = %39;
+    %42 = ConstantLoad [1,2]
+    $desugar$10 = %42;
+    %45 = ConstantLoad 0
+    %44 = $desugar$10[%45];
+    $desugar$11 = %44;
+    %48 = ConstantLoad 1
+    %47 = $desugar$10[%48];
+    $desugar$12 = %47;
+    %50 = ConstantLoad 5
+    %51 = newArray [int...][%50]{$desugar$6, $desugar$8, $desugar$9, $desugar$11, $desugar$12}
+    open = %51;
+    %53 = println(open) -> bb4;
+  }
+  bb4 {
+    $desugar$13 = t;
+    %56 = ConstantLoad 0
+    %55 = $desugar$13[%56];
+    $desugar$14 = %55;
+    %59 = ConstantLoad 1
+    %58 = $desugar$13[%59];
+    $desugar$15 = %58;
+    %61 = replaceFirst(t) -> bb5;
+  }
+  bb5 {
+    $desugar$16 = %61;
+    $desugar$17 = t;
+    %65 = ConstantLoad 0
+    %64 = $desugar$17[%65];
+    $desugar$18 = %64;
+    %68 = ConstantLoad 1
+    %67 = $desugar$17[%68];
+    $desugar$19 = %67;
+    %70 = ConstantLoad 5
+    %71 = newArray [int, int, int, int, int, never...][%70]{$desugar$14, $desugar$15, $desugar$16, $desugar$18, $desugar$19}
+    ordered = %71;
+    %73 = println(ordered) -> bb6;
+  }
+  bb6 {
+    %74 = ConstantLoad 50
+    %75 = ConstantLoad 1
+    t[%75] = %74;
+    %76 = println(filled) -> bb7;
+  }
+  bb7 {
+    return;
+  }
+}

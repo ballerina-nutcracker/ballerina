@@ -1,0 +1,7 @@
+-- stdout --
+-- stderr --
+error[SEMANTIC_ERROR]: incompatible type: expected [int, string, boolean, never...], got [boolean|int|string...]
+  --> list-spread-filler-open-e.bal:18:36
+   |
+18 |     [int, string, boolean] _ = [...[1, "a"], true]; // @error
+   |                                    ^^^^^^^^

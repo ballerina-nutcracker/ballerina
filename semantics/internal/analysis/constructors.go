@@ -31,32 +31,30 @@ import (
 func validateListConstructor(cx scope.Context, e *ast.BLangListConstructorExpr, expected semtypes.SemType) (scope.Facts, bool) {
 	lat := e.AtomicType
 	members := scope.AllFacts
+	tyCtx := cx.TyCtx()
+	isReadonly := semtypes.IsSubtype(tyCtx, e.Type(), semtypes.ValReadonly)
 	memberIndex := 0
-	restMember := false
 	for i, member := range e.Exprs {
 		memberExpected := lat.MemberAtInnerVal(memberIndex)
-		if restMember || e.IsSpreadMember(i) {
-			memberExpected = lat.Rest()
-		}
+		nextIndex := min(memberIndex+1, lat.FixedLength())
 		if e.IsSpreadMember(i) {
-			listDefn := semtypes.NewListDefinition()
-			memberExpected = listDefn.Define(cx.CompilerCtx().GetTypeEnv(), nil, semtypes.ListRest(memberExpected))
+			nextIndex = semtypes.ListSpreadEnd(tyCtx, &lat, memberIndex, member.Type())
+			memberExpected = lat.Slice(cx.CompilerCtx().GetTypeEnv(), memberIndex, nextIndex)
 		}
 		memberFacts, ok := validateActionOrExpr(cx, member, memberExpected)
 		if !ok {
 			return scope.NoFacts, false
 		}
-		members = scope.Meet(members, memberFacts)
-		switch {
-		case e.IsSpreadMember(i):
-			restMember = true
-			memberIndex = lat.FixedLength()
-		case !restMember:
-			memberIndex++
+		if isReadonly && e.IsSpreadMember(i) {
+			if _, ok := semtypes.FixedListLength(tyCtx, member.Type()); !ok {
+				cx.UnimplementedErr("spread member without a fixed length in a read-only list constructor is not supported", member.GetPosition())
+				return scope.NoFacts, false
+			}
 		}
+		members = scope.Meet(members, memberFacts)
+		memberIndex = nextIndex
 	}
 	f := scope.Either(scope.FactsOfType(cx, e), members)
-	tyCtx := cx.TyCtx()
 	for i := memberIndex; i < lat.FixedLength(); i++ {
 		memberTy := lat.MemberAtInnerVal(i)
 		filler, ok := semtypes.FillerValue(tyCtx, memberTy)
