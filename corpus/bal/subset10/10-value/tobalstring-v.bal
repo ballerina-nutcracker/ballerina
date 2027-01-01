@@ -16,6 +16,8 @@
 
 import ballerina/io;
 
+type Int int;
+
 type Address record {|
     string city;
     string country;
@@ -122,7 +124,7 @@ public function main() {
     // cloneWithType failures carry a distinct error type name, which renders
     // as "error TypeName (...)" rather than the bare "error(...)".
     anydata badVal = "abc";
-    int|error convErr = badVal.cloneWithType(int);
+    int|error convErr = badVal.cloneWithType();
     (any|error)[] convErrWrapper = [convErr];
     io:println(convErrWrapper.toBalString());
     // @output [error {ballerina/lang.value}ConversionError ("'\"abc\"' value cannot be converted to 'int'",message="'\"abc\"' value cannot be converted to 'int'")]
@@ -161,7 +163,7 @@ public function main() {
     any streamVal = strm;
     io:println(streamVal.toBalString()); // @output stream
 
-    typedesc<anydata> td = int;
+    typedesc<anydata> td = Int;
     any typedescVal = td;
     io:println(typedescVal.toBalString()); // @output typedesc
 

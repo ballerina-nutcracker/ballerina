@@ -46,6 +46,8 @@ type Person record {|
     string plain;
 |};
 
+type Int int;
+
 type Plain record {|
     int x;
 |};
@@ -53,7 +55,7 @@ type Plain record {|
 public function main() {
     io:println(annotatedFields(Person)); //@output active,age,dynamic,name
     io:println(annotatedFields(Plain)); //@output
-    io:println(annotatedFields(int)); //@output
+    io:println(annotatedFields(Int)); //@output
     io:println(fieldMetaName(Person, "name")); //@output person-name
     io:println(fieldMetaName(Person, "age")); //@output person-age
     io:println(fieldMetaName(Person, "dynamic")); //@output computed

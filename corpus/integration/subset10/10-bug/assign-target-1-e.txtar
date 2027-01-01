@@ -15,5 +15,5 @@ error[SEMANTIC_ERROR]: cannot assign to function
 error[SEMANTIC_ERROR]: cannot assign to type
   --> assign-target-1-e.bal:26:5
    |
-26 |     T = int; // @error cannot assign to type
+26 |     T = T; // @error cannot assign to type
    |     ^

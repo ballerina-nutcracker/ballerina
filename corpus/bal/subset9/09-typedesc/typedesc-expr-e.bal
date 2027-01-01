@@ -14,7 +14,9 @@
 // specific language governing permissions and limitations
 // under the License.
 
+type Int int;
+
 public function main() {
-    int td = int; // @error
+    int td = Int; // @error
     _ = td;
 }

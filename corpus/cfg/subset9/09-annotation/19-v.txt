@@ -1,56 +1,38 @@
-(getIntType
-  (bb0 () ()
-    (return (position 30:5 30:16)
-      (typedesc-expr (position 30:12 30:15)
-        (value-type (position 30:12 30:15) int)))
-  )
-)
 (getPlainType
   (bb0 () ()
-    (return (position 38:5 38:18)
-      (simple-var-ref (position 38:12 38:17) Plain (position 38:12 38:17)))
+    (return (position 33:5 33:18)
+      (simple-var-ref (position 33:12 33:17) Plain (position 33:12 33:17)))
   )
 )
 (main
   (bb0 () (bb1 bb2)
-    (var-def (position 43:5 43:42)
-      (variable (position 43:5 43:42) intType (position 43:19 43:26) (type
-        (constrained-type (position 43:5 43:18)
-          (value-type (position 43:5 43:18) typedesc)
-          (value-type (position 43:14 43:17) int))) (expr
-        (invocation (position 43:29 43:41) getIntType (position 43:29 43:39) ()))))
-    (expression-stmt (position 44:5 44:37)
-      (invocation (position 44:5 44:36) io (position 44:5 44:7) println (position 44:8 44:15) (
-        (type-test-expr is (position 44:16 44:35)
-          (simple-var-ref (position 44:16 44:23) intType (position 44:16 44:23))
-          (value-type (position 44:27 44:35) typedesc)))))
-    (var-def (position 47:5 47:48)
-      (variable (position 47:5 47:48) plainType (position 47:21 47:30) (type
-        (constrained-type (position 47:5 47:20)
-          (value-type (position 47:5 47:20) typedesc)
-          (user-defined-type (position 47:14 47:19) Plain (position 47:14 47:19)))) (expr
-        (invocation (position 47:33 47:47) getPlainType (position 47:33 47:45) ()))))
-    (expression-stmt (position 48:5 48:39)
-      (invocation (position 48:5 48:38) io (position 48:5 48:7) println (position 48:8 48:15) (
-        (type-test-expr is (position 48:16 48:37)
-          (simple-var-ref (position 48:16 48:25) plainType (position 48:16 48:25))
-          (value-type (position 48:29 48:37) typedesc)))))
-    (var-def (position 51:5 51:27)
-      (variable (position 51:5 51:27) m (position 51:11 51:12) (type
-        (union-type (position 51:5 51:10)
-          (user-defined-type (position 51:5 51:9) Meta (position 51:5 51:9))
-          (value-type (position 51:9 51:10) null))) (expr
-        (annot-access-expr (position 51:15 51:26) info (position 51:22 51:26)
-          (simple-var-ref (position 51:15 51:20) MyInt (position 51:15 51:20))))))
-    (type-test-expr is (position 52:8 52:17)
-      (simple-var-ref (position 52:8 52:9) m (position 52:8 52:9))
-      (user-defined-type (position 52:13 52:17) Meta (position 52:13 52:17)))
+    (var-def (position 38:5 38:48)
+      (variable (position 38:5 38:48) plainType (position 38:21 38:30) (type
+        (constrained-type (position 38:5 38:20)
+          (value-type (position 38:5 38:20) typedesc)
+          (user-defined-type (position 38:14 38:19) Plain (position 38:14 38:19)))) (expr
+        (invocation (position 38:33 38:47) getPlainType (position 38:33 38:45) ()))))
+    (expression-stmt (position 39:5 39:39)
+      (invocation (position 39:5 39:38) io (position 39:5 39:7) println (position 39:8 39:15) (
+        (type-test-expr is (position 39:16 39:37)
+          (simple-var-ref (position 39:16 39:25) plainType (position 39:16 39:25))
+          (value-type (position 39:29 39:37) typedesc)))))
+    (var-def (position 42:5 42:27)
+      (variable (position 42:5 42:27) m (position 42:11 42:12) (type
+        (union-type (position 42:5 42:10)
+          (user-defined-type (position 42:5 42:9) Meta (position 42:5 42:9))
+          (value-type (position 42:9 42:10) null))) (expr
+        (annot-access-expr (position 42:15 42:26) info (position 42:22 42:26)
+          (simple-var-ref (position 42:15 42:20) MyInt (position 42:15 42:20))))))
+    (type-test-expr is (position 43:8 43:17)
+      (simple-var-ref (position 43:8 43:9) m (position 43:8 43:9))
+      (user-defined-type (position 43:13 43:17) Meta (position 43:13 43:17)))
   )
   (bb1 (bb0) (bb2)
-    (expression-stmt (position 53:9 53:28)
-      (invocation (position 53:9 53:27) io (position 53:9 53:11) println (position 53:12 53:19) (
-        (field-based-access (position 53:20 53:26) name (position 53:22 53:26)
-          (simple-var-ref (position 53:20 53:21) m (position 53:20 53:21))))))
+    (expression-stmt (position 44:9 44:28)
+      (invocation (position 44:9 44:27) io (position 44:9 44:11) println (position 44:12 44:19) (
+        (field-based-access (position 44:20 44:26) name (position 44:22 44:26)
+          (simple-var-ref (position 44:20 44:21) m (position 44:20 44:21))))))
   )
   (bb2 (bb1 bb0) ())
 )

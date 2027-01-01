@@ -15,6 +15,8 @@
 // under the License.
 import ballerina/io;
 
+type Int int;
+
 type IsoObj isolated object {
     isolated function id() returns int;
 };
@@ -31,7 +33,7 @@ isolated function double(int a) returns int => a * 2;
 
 isolated class Holder {
     final isolated function (int) returns int f = double;
-    final typedesc<int> td = int;
+    final typedesc<int> td = Int;
     public final IsoObj? maybe = new Iso();
     final IsoObj? none = ();
 }

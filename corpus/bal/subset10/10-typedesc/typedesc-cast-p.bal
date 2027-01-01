@@ -14,7 +14,9 @@
 // specific language governing permissions and limitations
 // under the License.
 
+type Int int;
+
 public function main() {
-    typedesc<anydata> ta = int;
+    typedesc<anydata> ta = Int;
     typedesc<string> _ = <typedesc<string>>ta; // @panic
 }

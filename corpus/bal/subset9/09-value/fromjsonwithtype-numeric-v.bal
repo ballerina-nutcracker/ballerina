@@ -22,39 +22,43 @@
 
 import ballerina/io;
 
+type Byte byte;
+type Decimal decimal;
+type Int int;
+
 public function main() returns error? {
     // byte upper boundary
     json maxByte = 255;
-    byte b = check maxByte.fromJsonWithType(byte);
+    byte b = check maxByte.fromJsonWithType();
     io:println(b); // @output 255
 
     // rounding pushes an in-range float just over the byte boundary
     json roundedOutOfRange = 255.6;
-    io:println(roundedOutOfRange.fromJsonWithType(byte) is error); // @output true
+    io:println(roundedOutOfRange.fromJsonWithType(Byte) is error); // @output true
 
     // float far outside int64 range (not NaN/Inf)
     json hugeFloat = 1e100;
-    io:println(hugeFloat.fromJsonWithType(int) is error); // @output true
+    io:println(hugeFloat.fromJsonWithType(Int) is error); // @output true
 
     // float just above int64 max
     float maxIntOverflow = 9223372036854775808.0;
     json maxIntOverflowJson = maxIntOverflow;
-    io:println(maxIntOverflowJson.fromJsonWithType(int) is error); // @output true
+    io:println(maxIntOverflowJson.fromJsonWithType(Int) is error); // @output true
 
     // decimal just above int64 max
     decimal tooBig = 9223372036854775808;
     json tooBigJson = tooBig;
-    io:println(tooBigJson.fromJsonWithType(int) is error); // @output true
+    io:println(tooBigJson.fromJsonWithType(Int) is error); // @output true
 
     float nan = 0.0/0.0;
     json nanJson = nan;
     float inf = 1.0/0.0;
     json infJson = inf;
 
-    io:println(nanJson.fromJsonWithType(decimal) is error); // @output true
-    io:println(infJson.fromJsonWithType(decimal) is error); // @output true
-    io:println(nanJson.fromJsonWithType(byte) is error); // @output true
-    io:println(infJson.fromJsonWithType(byte) is error); // @output true
+    io:println(nanJson.fromJsonWithType(Decimal) is error); // @output true
+    io:println(infJson.fromJsonWithType(Decimal) is error); // @output true
+    io:println(nanJson.fromJsonWithType(Byte) is error); // @output true
+    io:println(infJson.fromJsonWithType(Byte) is error); // @output true
 
     return;
 }

@@ -16,6 +16,9 @@
 
 import ballerina/io;
 
+type Byte byte;
+type Int int;
+
 type FloatArray float[];
 type DecimalArray decimal[];
 type IntArray int[];
@@ -37,55 +40,55 @@ type FloatRec record {|
 public function main() returns error? {
     // int → float
     anydata i = 1234;
-    float f = check i.cloneWithType(float);
+    float f = check i.cloneWithType();
     io:println(f); // @output 1234.0
 
     // float → int: round-to-even (1234.6 → 1235)
     anydata fv = 1234.6;
-    int iv = check fv.cloneWithType(int);
+    int iv = check fv.cloneWithType();
     io:println(iv); // @output 1235
 
     // float → int: round-to-even ties go to nearest even (2.5 → 2)
     anydata half = 2.5;
-    int halfInt = check half.cloneWithType(int);
+    int halfInt = check half.cloneWithType();
     io:println(halfInt); // @output 2
 
     // int → decimal
     anydata di = 7;
-    decimal d = check di.cloneWithType(decimal);
+    decimal d = check di.cloneWithType();
     io:println(d); // @output 7
 
     // float → decimal
     anydata fdv = 1.5;
-    decimal fd = check fdv.cloneWithType(decimal);
+    decimal fd = check fdv.cloneWithType();
     io:println(fd); // @output 1.5
 
     // decimal → int (rounds to nearest: 12.3456 → 12)
     decimal decVal = 12.3456;
     anydata decAny = decVal;
-    int fromDec = check decAny.cloneWithType(int);
+    int fromDec = check decAny.cloneWithType();
     io:println(fromDec); // @output 12
 
     // decimal → float
     decimal decF = 3.5;
     anydata decFAny = decF;
-    float floatFromDec = check decFAny.cloneWithType(float);
+    float floatFromDec = check decFAny.cloneWithType();
     io:println(floatFromDec); // @output 3.5
 
     // int → byte (0–255)
     anydata bv = 200;
-    byte b = check bv.cloneWithType(byte);
+    byte b = check bv.cloneWithType();
     io:println(b); // @output 200
 
     // float → byte
     anydata fbv = 200.0;
-    byte fb = check fbv.cloneWithType(byte);
+    byte fb = check fbv.cloneWithType();
     io:println(fb); // @output 200
 
     // decimal → byte (rounds to nearest: 42.9 → 43)
     decimal decByte = 42.9;
     anydata decByteAny = decByte;
-    byte dby = check decByteAny.cloneWithType(byte);
+    byte dby = check decByteAny.cloneWithType();
     io:println(dby); // @output 43
 
     // int[] → float[]
@@ -126,18 +129,18 @@ public function main() returns error? {
 
     // --- error cases ---
     anydata over = 256;
-    io:println(over.cloneWithType(byte) is error); // @output true
+    io:println(over.cloneWithType(Byte) is error); // @output true
 
     anydata neg = -1;
-    io:println(neg.cloneWithType(byte) is error); // @output true
+    io:println(neg.cloneWithType(Byte) is error); // @output true
 
     float nan = 0.0/0.0;
     anydata nanAny = nan;
-    io:println(nanAny.cloneWithType(int) is error); // @output true
+    io:println(nanAny.cloneWithType(Int) is error); // @output true
 
     float inf = 1.0/0.0;
     anydata infAny = inf;
-    io:println(infAny.cloneWithType(int) is error); // @output true
+    io:println(infAny.cloneWithType(Int) is error); // @output true
 
     return;
 }

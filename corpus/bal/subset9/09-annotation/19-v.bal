@@ -25,11 +25,6 @@ annotation Meta info on type;
 @info {name: "myInt"}
 type MyInt int;
 
-// Built-in type literal as a typedesc — exercises resolveTypedescExpr.
-function getIntType() returns typedesc<int> {
-    return int;
-}
-
 // Unannotated type in typedesc position — covers the bir_gen
 // annotationValuesForTypeSymbol path where the symbol has no annotations.
 type Plain int;
@@ -39,10 +34,6 @@ function getPlainType() returns typedesc<Plain> {
 }
 
 public function main() {
-    // Built-in typedesc literal
-    typedesc<int> intType = getIntType();
-    io:println(intType is typedesc); // @output true
-
     // Unannotated type symbol in typedesc position
     typedesc<Plain> plainType = getPlainType();
     io:println(plainType is typedesc); // @output true

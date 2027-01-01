@@ -16,12 +16,14 @@
 
 import ballerina/io;
 
+type Str string;
+
 function untyped(int val, typedesc retTy = <>) returns retTy = external;
 
 function baz(int val, typedesc<anydata> retTy = <>) returns retTy = external;
 
 function explicitTypedesc() returns string {
-    return baz(1, string);
+    return baz(1, Str);
 }
 
 function inferredTypedesc() returns int {

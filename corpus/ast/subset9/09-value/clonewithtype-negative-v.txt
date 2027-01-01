@@ -1,142 +1,143 @@
 (compilation-unit (position 1:1 1:1)
 (package-id $anon . 0.0.0)
   (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
-  (type-definition (position 19:1 22:4) Person (position 19:6 19:12)
-    (record-type (position 19:13 22:3)
-      (field (position 20:5 20:17) name
-        (value-type (position 20:5 20:11) string))
-      (field (position 21:5 21:13) age
-        (value-type (position 21:5 21:8) int))))
-  (type-definition (position 24:1 27:4) PersonNilRequired (position 24:6 24:23)
-    (record-type (position 24:24 27:3)
-      (field (position 25:5 25:17) name
-        (value-type (position 25:5 25:11) string))
-      (field (position 26:5 26:14) age
-        (union-type (position 26:5 26:9)
-          (value-type (position 26:5 26:8) int)
-          (value-type (position 26:8 26:9) null)))))
-  (type-definition (position 29:1 31:4) Closed (position 29:6 29:12)
-    (record-type (position 29:13 31:3)
-      (field (position 30:5 30:14) x
-        (value-type (position 30:5 30:11) string))))
-  (type-definition (position 33:1 33:27) StringArray (position 33:6 33:17)
-    (array-type (position 33:18 33:26)
-      (value-type (position 33:18 33:24) string) dimensions: 1 ([])))
-  (type-definition (position 34:1 34:21) IntArray (position 34:6 34:14)
-    (array-type (position 34:15 34:20)
-      (value-type (position 34:15 34:18) int) dimensions: 1 ([])))
-  (function (position 36:1 66:2) main (position 36:17 36:21) () (
-    (return-type-desc (position 36:32 36:38)
-      (union-type (position 36:32 36:38)
-        (error-type (position 36:32 36:37))
-        (value-type (position 36:37 36:38) null))))
-    (block-function-body (position 36:39 66:2)
-      (var-def (position 38:5 38:30)
-        (variable (position 38:5 38:30) badBool (position 38:13 38:20) (type
-          (value-type (position 38:5 38:12) anydata)) (expr
-          (literal (position 38:23 38:29) true))))
-      (expression-stmt (position 39:5 39:57)
-        (invocation (position 39:5 39:56) io (position 39:5 39:7) println (position 39:8 39:15) (
-          (type-test-expr is (position 39:16 39:55)
-            (invocation (position 39:16 39:46) cloneWithType (position 39:24 39:37) expr:
-              (simple-var-ref (position 39:16 39:23) badBool (position 39:16 39:23)) (
-              (typedesc-expr (position 39:38 39:45)
-                (value-type (position 39:38 39:45) boolean))))
-            (error-type (position 39:50 39:55))))))
-      (var-def (position 42:5 42:32)
-        (variable (position 42:5 42:32) badArr (position 42:13 42:19) (type
-          (value-type (position 42:5 42:12) anydata)) (expr
-          (list-constructor-expr (position 42:22 42:31)
-            (literal (position 42:23 42:24) 1)
-            (literal (position 42:26 42:27) 2)
-            (literal (position 42:29 42:30) 3)))))
-      (expression-stmt (position 43:5 43:60)
-        (invocation (position 43:5 43:59) io (position 43:5 43:7) println (position 43:8 43:15) (
-          (type-test-expr is (position 43:16 43:58)
-            (invocation (position 43:16 43:49) cloneWithType (position 43:23 43:36) expr:
-              (simple-var-ref (position 43:16 43:22) badArr (position 43:16 43:22)) (
-              (simple-var-ref (position 43:37 43:48) StringArray (position 43:37 43:48))))
-            (error-type (position 43:53 43:58))))))
-      (var-def (position 46:5 46:61)
-        (variable (position 46:5 46:61) extra (position 46:13 46:18) (type
-          (value-type (position 46:5 46:12) anydata)) (expr
-          (mapping-constructor-expr (position 46:21 46:60)
-            (key-value (position 46:22 46:35)
-              (key (position 46:22 46:26)
-                (literal (position 46:22 46:26) name))
-              (literal (position 46:28 46:35) Alice))
-            (key-value (position 46:37 46:44)
-              (key (position 46:37 46:40)
-                (literal (position 46:37 46:40) age))
-              (literal (position 46:42 46:44) 30))
-            (key-value (position 46:46 46:59)
-              (key (position 46:46 46:51)
-                (literal (position 46:46 46:51) extra))
-              (literal (position 46:53 46:59) oops))))))
-      (expression-stmt (position 47:5 47:54)
-        (invocation (position 47:5 47:53) io (position 47:5 47:7) println (position 47:8 47:15) (
-          (type-test-expr is (position 47:16 47:52)
-            (invocation (position 47:16 47:43) cloneWithType (position 47:22 47:35) expr:
-              (simple-var-ref (position 47:16 47:21) extra (position 47:16 47:21)) (
-              (simple-var-ref (position 47:36 47:42) Person (position 47:36 47:42))))
-            (error-type (position 47:47 47:52))))))
-      (var-def (position 50:5 50:39)
-        (variable (position 50:5 50:39) missing (position 50:13 50:20) (type
-          (value-type (position 50:5 50:12) anydata)) (expr
-          (mapping-constructor-expr (position 50:23 50:38)
-            (key-value (position 50:24 50:37)
-              (key (position 50:24 50:28)
-                (literal (position 50:24 50:28) name))
-              (literal (position 50:30 50:37) Alice))))))
-      (expression-stmt (position 51:5 51:56)
-        (invocation (position 51:5 51:55) io (position 51:5 51:7) println (position 51:8 51:15) (
-          (type-test-expr is (position 51:16 51:54)
-            (invocation (position 51:16 51:45) cloneWithType (position 51:24 51:37) expr:
-              (simple-var-ref (position 51:16 51:23) missing (position 51:16 51:23)) (
-              (simple-var-ref (position 51:38 51:44) Person (position 51:38 51:44))))
-            (error-type (position 51:49 51:54))))))
-      (var-def (position 54:5 54:29)
-        (variable (position 54:5 54:29) mapVal (position 54:13 54:19) (type
-          (value-type (position 54:5 54:12) anydata)) (expr
-          (mapping-constructor-expr (position 54:22 54:28)
-            (key-value (position 54:23 54:27)
-              (key (position 54:23 54:24)
-                (literal (position 54:23 54:24) a))
-              (literal (position 54:26 54:27) 1))))))
-      (expression-stmt (position 55:5 55:57)
-        (invocation (position 55:5 55:56) io (position 55:5 55:7) println (position 55:8 55:15) (
-          (type-test-expr is (position 55:16 55:55)
-            (invocation (position 55:16 55:46) cloneWithType (position 55:23 55:36) expr:
-              (simple-var-ref (position 55:16 55:22) mapVal (position 55:16 55:22)) (
-              (simple-var-ref (position 55:37 55:45) IntArray (position 55:37 55:45))))
-            (error-type (position 55:50 55:55))))))
-      (var-def (position 58:5 58:29)
-        (variable (position 58:5 58:29) arrVal (position 58:13 58:19) (type
-          (value-type (position 58:5 58:12) anydata)) (expr
-          (list-constructor-expr (position 58:22 58:28)
-            (literal (position 58:23 58:24) 1)
-            (literal (position 58:26 58:27) 2)))))
-      (expression-stmt (position 59:5 59:55)
-        (invocation (position 59:5 59:54) io (position 59:5 59:7) println (position 59:8 59:15) (
-          (type-test-expr is (position 59:16 59:53)
-            (invocation (position 59:16 59:44) cloneWithType (position 59:23 59:36) expr:
-              (simple-var-ref (position 59:16 59:22) arrVal (position 59:16 59:22)) (
-              (simple-var-ref (position 59:37 59:43) Closed (position 59:37 59:43))))
-            (error-type (position 59:48 59:53))))))
-      (var-def (position 62:5 62:44)
-        (variable (position 62:5 62:44) missingNilable (position 62:13 62:27) (type
-          (value-type (position 62:5 62:12) anydata)) (expr
-          (mapping-constructor-expr (position 62:30 62:43)
-            (key-value (position 62:31 62:42)
-              (key (position 62:31 62:35)
-                (literal (position 62:31 62:35) name))
-              (literal (position 62:37 62:42) Bob))))))
-      (expression-stmt (position 63:5 63:74)
-        (invocation (position 63:5 63:73) io (position 63:5 63:7) println (position 63:8 63:15) (
-          (type-test-expr is (position 63:16 63:72)
-            (invocation (position 63:16 63:63) cloneWithType (position 63:31 63:44) expr:
-              (simple-var-ref (position 63:16 63:30) missingNilable (position 63:16 63:30)) (
-              (simple-var-ref (position 63:45 63:62) PersonNilRequired (position 63:45 63:62))))
-            (error-type (position 63:67 63:72))))))
-      (return (position 65:5 65:12)
-        (literal (position 65:5 65:12) <nil>)))))
+  (type-definition (position 19:1 19:19) Bool (position 19:6 19:10)
+    (value-type (position 19:11 19:18) boolean))
+  (type-definition (position 21:1 24:4) Person (position 21:6 21:12)
+    (record-type (position 21:13 24:3)
+      (field (position 22:5 22:17) name
+        (value-type (position 22:5 22:11) string))
+      (field (position 23:5 23:13) age
+        (value-type (position 23:5 23:8) int))))
+  (type-definition (position 26:1 29:4) PersonNilRequired (position 26:6 26:23)
+    (record-type (position 26:24 29:3)
+      (field (position 27:5 27:17) name
+        (value-type (position 27:5 27:11) string))
+      (field (position 28:5 28:14) age
+        (union-type (position 28:5 28:9)
+          (value-type (position 28:5 28:8) int)
+          (value-type (position 28:8 28:9) null)))))
+  (type-definition (position 31:1 33:4) Closed (position 31:6 31:12)
+    (record-type (position 31:13 33:3)
+      (field (position 32:5 32:14) x
+        (value-type (position 32:5 32:11) string))))
+  (type-definition (position 35:1 35:27) StringArray (position 35:6 35:17)
+    (array-type (position 35:18 35:26)
+      (value-type (position 35:18 35:24) string) dimensions: 1 ([])))
+  (type-definition (position 36:1 36:21) IntArray (position 36:6 36:14)
+    (array-type (position 36:15 36:20)
+      (value-type (position 36:15 36:18) int) dimensions: 1 ([])))
+  (function (position 38:1 68:2) main (position 38:17 38:21) () (
+    (return-type-desc (position 38:32 38:38)
+      (union-type (position 38:32 38:38)
+        (error-type (position 38:32 38:37))
+        (value-type (position 38:37 38:38) null))))
+    (block-function-body (position 38:39 68:2)
+      (var-def (position 40:5 40:30)
+        (variable (position 40:5 40:30) badBool (position 40:13 40:20) (type
+          (value-type (position 40:5 40:12) anydata)) (expr
+          (literal (position 40:23 40:29) true))))
+      (expression-stmt (position 41:5 41:54)
+        (invocation (position 41:5 41:53) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (type-test-expr is (position 41:16 41:52)
+            (invocation (position 41:16 41:43) cloneWithType (position 41:24 41:37) expr:
+              (simple-var-ref (position 41:16 41:23) badBool (position 41:16 41:23)) (
+              (simple-var-ref (position 41:38 41:42) Bool (position 41:38 41:42))))
+            (error-type (position 41:47 41:52))))))
+      (var-def (position 44:5 44:32)
+        (variable (position 44:5 44:32) badArr (position 44:13 44:19) (type
+          (value-type (position 44:5 44:12) anydata)) (expr
+          (list-constructor-expr (position 44:22 44:31)
+            (literal (position 44:23 44:24) 1)
+            (literal (position 44:26 44:27) 2)
+            (literal (position 44:29 44:30) 3)))))
+      (expression-stmt (position 45:5 45:60)
+        (invocation (position 45:5 45:59) io (position 45:5 45:7) println (position 45:8 45:15) (
+          (type-test-expr is (position 45:16 45:58)
+            (invocation (position 45:16 45:49) cloneWithType (position 45:23 45:36) expr:
+              (simple-var-ref (position 45:16 45:22) badArr (position 45:16 45:22)) (
+              (simple-var-ref (position 45:37 45:48) StringArray (position 45:37 45:48))))
+            (error-type (position 45:53 45:58))))))
+      (var-def (position 48:5 48:61)
+        (variable (position 48:5 48:61) extra (position 48:13 48:18) (type
+          (value-type (position 48:5 48:12) anydata)) (expr
+          (mapping-constructor-expr (position 48:21 48:60)
+            (key-value (position 48:22 48:35)
+              (key (position 48:22 48:26)
+                (literal (position 48:22 48:26) name))
+              (literal (position 48:28 48:35) Alice))
+            (key-value (position 48:37 48:44)
+              (key (position 48:37 48:40)
+                (literal (position 48:37 48:40) age))
+              (literal (position 48:42 48:44) 30))
+            (key-value (position 48:46 48:59)
+              (key (position 48:46 48:51)
+                (literal (position 48:46 48:51) extra))
+              (literal (position 48:53 48:59) oops))))))
+      (expression-stmt (position 49:5 49:54)
+        (invocation (position 49:5 49:53) io (position 49:5 49:7) println (position 49:8 49:15) (
+          (type-test-expr is (position 49:16 49:52)
+            (invocation (position 49:16 49:43) cloneWithType (position 49:22 49:35) expr:
+              (simple-var-ref (position 49:16 49:21) extra (position 49:16 49:21)) (
+              (simple-var-ref (position 49:36 49:42) Person (position 49:36 49:42))))
+            (error-type (position 49:47 49:52))))))
+      (var-def (position 52:5 52:39)
+        (variable (position 52:5 52:39) missing (position 52:13 52:20) (type
+          (value-type (position 52:5 52:12) anydata)) (expr
+          (mapping-constructor-expr (position 52:23 52:38)
+            (key-value (position 52:24 52:37)
+              (key (position 52:24 52:28)
+                (literal (position 52:24 52:28) name))
+              (literal (position 52:30 52:37) Alice))))))
+      (expression-stmt (position 53:5 53:56)
+        (invocation (position 53:5 53:55) io (position 53:5 53:7) println (position 53:8 53:15) (
+          (type-test-expr is (position 53:16 53:54)
+            (invocation (position 53:16 53:45) cloneWithType (position 53:24 53:37) expr:
+              (simple-var-ref (position 53:16 53:23) missing (position 53:16 53:23)) (
+              (simple-var-ref (position 53:38 53:44) Person (position 53:38 53:44))))
+            (error-type (position 53:49 53:54))))))
+      (var-def (position 56:5 56:29)
+        (variable (position 56:5 56:29) mapVal (position 56:13 56:19) (type
+          (value-type (position 56:5 56:12) anydata)) (expr
+          (mapping-constructor-expr (position 56:22 56:28)
+            (key-value (position 56:23 56:27)
+              (key (position 56:23 56:24)
+                (literal (position 56:23 56:24) a))
+              (literal (position 56:26 56:27) 1))))))
+      (expression-stmt (position 57:5 57:57)
+        (invocation (position 57:5 57:56) io (position 57:5 57:7) println (position 57:8 57:15) (
+          (type-test-expr is (position 57:16 57:55)
+            (invocation (position 57:16 57:46) cloneWithType (position 57:23 57:36) expr:
+              (simple-var-ref (position 57:16 57:22) mapVal (position 57:16 57:22)) (
+              (simple-var-ref (position 57:37 57:45) IntArray (position 57:37 57:45))))
+            (error-type (position 57:50 57:55))))))
+      (var-def (position 60:5 60:29)
+        (variable (position 60:5 60:29) arrVal (position 60:13 60:19) (type
+          (value-type (position 60:5 60:12) anydata)) (expr
+          (list-constructor-expr (position 60:22 60:28)
+            (literal (position 60:23 60:24) 1)
+            (literal (position 60:26 60:27) 2)))))
+      (expression-stmt (position 61:5 61:55)
+        (invocation (position 61:5 61:54) io (position 61:5 61:7) println (position 61:8 61:15) (
+          (type-test-expr is (position 61:16 61:53)
+            (invocation (position 61:16 61:44) cloneWithType (position 61:23 61:36) expr:
+              (simple-var-ref (position 61:16 61:22) arrVal (position 61:16 61:22)) (
+              (simple-var-ref (position 61:37 61:43) Closed (position 61:37 61:43))))
+            (error-type (position 61:48 61:53))))))
+      (var-def (position 64:5 64:44)
+        (variable (position 64:5 64:44) missingNilable (position 64:13 64:27) (type
+          (value-type (position 64:5 64:12) anydata)) (expr
+          (mapping-constructor-expr (position 64:30 64:43)
+            (key-value (position 64:31 64:42)
+              (key (position 64:31 64:35)
+                (literal (position 64:31 64:35) name))
+              (literal (position 64:37 64:42) Bob))))))
+      (expression-stmt (position 65:5 65:74)
+        (invocation (position 65:5 65:73) io (position 65:5 65:7) println (position 65:8 65:15) (
+          (type-test-expr is (position 65:16 65:72)
+            (invocation (position 65:16 65:63) cloneWithType (position 65:31 65:44) expr:
+              (simple-var-ref (position 65:16 65:30) missingNilable (position 65:16 65:30)) (
+              (simple-var-ref (position 65:45 65:62) PersonNilRequired (position 65:45 65:62))))
+            (error-type (position 65:67 65:72))))))
+      (return (position 67:5 67:12)
+        (literal (position 67:5 67:12) <nil>)))))
