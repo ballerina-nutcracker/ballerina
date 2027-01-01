@@ -1,0 +1,51 @@
+(package (position unknown)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (annotation (position 21:1 21:30) info (position 21:17 21:21)
+    (user-defined-type (position 21:12 21:16) Info (position 21:12 21:16))
+    (attach-point type))
+  (type-definition (position 19:1 19:34) Info (position 19:6 19:10)
+    (record-type (position 19:11 19:33)
+      (field (position 19:21 19:30) code
+        (value-type (position 19:21 19:24) int))))
+  (type-definition (position 23:1 27:2) Color (position 24:6 24:11) enum
+    (union-type (position 23:1 27:2)
+      (user-defined-type (position 25:5 25:8) RED (position 25:5 25:8))
+      (user-defined-type (position 26:5 26:10) GREEN (position 26:5 26:10))))
+  (type-definition (position 32:1 35:2) Size (position 32:13 32:17) enum
+    (annotation-attachment (position 29:1 29:16) info (position 29:2 29:6)
+      (mapping-constructor-expr (position 29:7 29:16)
+        (key-value (position 29:8 29:15)
+          (key (position 29:8 29:12)
+            (literal (position 29:8 29:12) code))
+          (literal (position 29:14 29:15) 5))))
+    (union-type (position 32:1 35:2)
+      (user-defined-type (position 33:5 33:10) SMALL (position 33:5 33:10))
+      (user-defined-type (position 34:5 34:10) LARGE (position 34:5 34:10))))
+  (function (position 37:1 44:2) main (position 37:17 37:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 37:24 44:2)
+      (var-def (position 38:5 38:19)
+        (variable (position 38:5 38:19) c (position 38:11 38:12) (type
+          (user-defined-type (position 38:5 38:10) Color (position 38:5 38:10))) (expr
+          (literal (position 38:15 38:18) RED))))
+      (expression-stmt (position 39:5 39:19)
+        (invocation (position 39:5 39:18) io (position 39:5 39:7) println (position 39:8 39:15) (
+          (simple-var-ref (position 39:16 39:17) c (position 39:16 39:17)))))
+      (var-def (position 40:5 40:20)
+        (variable (position 40:5 40:20) s (position 40:10 40:11) (type
+          (user-defined-type (position 40:5 40:9) Size (position 40:5 40:9))) (expr
+          (literal (position 40:14 40:19) l))))
+      (expression-stmt (position 41:5 41:19)
+        (invocation (position 41:5 41:18) io (position 41:5 41:7) println (position 41:8 41:15) (
+          (simple-var-ref (position 41:16 41:17) s (position 41:16 41:17)))))
+      (var-def (position 42:5 42:26)
+        (variable (position 42:5 42:26) i (position 42:11 42:12) (type
+          (union-type (position 42:5 42:10)
+            (user-defined-type (position 42:5 42:9) Info (position 42:5 42:9))
+            (value-type (position 42:9 42:10) null))) (expr
+          (annot-access-expr (position 42:15 42:25) info (position 42:21 42:25)
+            (simple-var-ref (position 42:15 42:19) Size (position 42:15 42:19))))))
+      (expression-stmt (position 43:5 43:19)
+        (invocation (position 43:5 43:18) io (position 43:5 43:7) println (position 43:8 43:15) (
+          (simple-var-ref (position 43:16 43:17) i (position 43:16 43:17))))))))

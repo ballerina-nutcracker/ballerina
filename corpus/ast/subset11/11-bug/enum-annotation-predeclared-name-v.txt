@@ -1,0 +1,40 @@
+(compilation-unit (position 1:1 1:1)
+(package-id $anon . 0.0.0)
+  (import-package (position 17:1 17:21) ballerina (position 17:8 17:18) io (position 17:18 17:20) (as io (position 17:18 17:20)))
+  (type-definition (position 19:1 19:37) Note (position 19:6 19:10)
+    (record-type (position 19:11 19:36)
+      (field (position 19:21 19:33) text
+        (value-type (position 19:21 19:27) string))))
+  (annotation (position 21:1 21:36) deprecated (position 21:17 21:27)
+    (user-defined-type (position 21:12 21:16) Note (position 21:12 21:16))
+    (attach-point type))
+  (const (position 25:5 25:8) RED (position 25:5 25:8) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 25:5 25:8) RED)))
+  (const (position 26:5 26:10) GREEN (position 26:5 26:10) enum-member (
+    (value-type (position <built-in>) string)) (
+    (literal (position 26:5 26:10) GREEN)))
+  (type-definition (position 23:1 27:2) Color (position 24:6 24:11) enum
+    (annotation-attachment (position 23:1 23:32) deprecated (position 23:2 23:12)
+      (mapping-constructor-expr (position 23:13 23:32)
+        (key-value (position 23:14 23:31)
+          (key (position 23:14 23:18)
+            (literal (position 23:14 23:18) text))
+          (literal (position 23:20 23:31) use Shade))))
+    (union-type (position 23:1 27:2)
+      (user-defined-type (position 25:5 25:8) RED (position 25:5 25:8))
+      (user-defined-type (position 26:5 26:10) GREEN (position 26:5 26:10))))
+  (function (position 29:1 32:2) main (position 29:17 29:21) () (
+    (return-type-desc (position <built-in>)
+      (value-type (position <built-in>) null)))
+    (block-function-body (position 29:24 32:2)
+      (var-def (position 30:5 30:33)
+        (variable (position 30:5 30:33) n (position 30:11 30:12) (type
+          (union-type (position 30:5 30:10)
+            (user-defined-type (position 30:5 30:9) Note (position 30:5 30:9))
+            (value-type (position 30:9 30:10) null))) (expr
+          (annot-access-expr (position 30:15 30:32) deprecated (position 30:22 30:32)
+            (simple-var-ref (position 30:15 30:20) Color (position 30:15 30:20))))))
+      (expression-stmt (position 31:5 31:19)
+        (invocation (position 31:5 31:18) io (position 31:5 31:7) println (position 31:8 31:15) (
+          (simple-var-ref (position 31:16 31:17) n (position 31:16 31:17))))))))
