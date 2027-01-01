@@ -280,17 +280,22 @@ func slice(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
 }
 
 func strip(_ *extern.Context, args []values.BalValue) (values.BalValue, error) {
-	var result []values.XMLValue
+	var kept []values.XMLValue
 	for _, item := range asXML(args[0]).IterItems() {
-		switch item := item.(type) {
+		switch item.(type) {
 		case *values.XMLComment, *values.XMLProcessingInstruction:
-		case *values.XMLText:
-			if strings.Trim(item.Body, " \t\r\n") != "" {
-				result = append(result, item)
-			}
 		default:
-			result = append(result, item)
+			kept = append(kept, item)
 		}
+	}
+	// Removing comments and processing instructions can leave text items next to
+	// each other. Merge them before checking for whitespace-only text.
+	var result []values.XMLValue
+	for _, item := range values.NewNormalizedXMLSequence(kept).IterItems() {
+		if text, ok := item.(*values.XMLText); ok && strings.Trim(text.Body, " \t\r\n") == "" {
+			continue
+		}
+		result = append(result, item)
 	}
 	return values.NewNormalizedXMLSequence(result), nil
 }
