@@ -332,17 +332,29 @@ func TestParseMacOSMaxRSSMiB(t *testing.T) {
 func TestHyperfineFlagsWithPositiveWarmup(t *testing.T) {
 	t.Parallel()
 	b := &benchmark{config: config{warmup: 3, runs: 7}}
-	got := b.hyperfineFlags(b.runs, b.warmup)
+	got := b.hyperfineFlags(b.runs, b.warmup, "1-v.bal")
 	want := []string{"--show-output", "--warmup", "3", "--runs", "7"}
 	if !slices.Equal(got, want) {
 		t.Fatalf("hyperfineFlags() = %v, want %v", got, want)
 	}
 }
 
+func TestHyperfineFlagsIgnoreExpectedFailures(t *testing.T) {
+	t.Parallel()
+	b := &benchmark{}
+	for _, target := range []string{"cases/errors-e.bal", "cases/services-p.bal", "cases/project-p", "cases/project-p/."} {
+		got := b.hyperfineFlags(2, 0, target)
+		want := []string{"--ignore-failure=1", "--warmup", "0", "--runs", "2"}
+		if !slices.Equal(got, want) {
+			t.Fatalf("hyperfineFlags(%q) = %v, want %v", target, got, want)
+		}
+	}
+}
+
 func TestHyperfineFlagsOmitsWarmupWhenZero(t *testing.T) {
 	t.Parallel()
 	b := &benchmark{config: config{warmup: 0, runs: 2}}
-	got := b.hyperfineFlags(b.runs, b.warmup)
+	got := b.hyperfineFlags(b.runs, b.warmup, "1-v.bal")
 	want := []string{"--show-output", "--warmup", "0", "--runs", "2"}
 	if !slices.Equal(got, want) {
 		t.Fatalf("hyperfineFlags() = %v, want %v", got, want)

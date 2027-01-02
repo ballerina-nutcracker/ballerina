@@ -20,6 +20,7 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/ballerina-nutcracker/ballerina/bir"
@@ -97,8 +98,13 @@ func compileForSerializationBench(b *testing.B, tc test_util.TestCase) *serializ
 	return &serializationFixture{birPkg: birPkg, exportedSymbols: exported, compilerEnv: compilerEnv, tyEnv: tyEnv}
 }
 
+// benchTestPairs returns the benchmarks that compile without errors.
 func benchTestPairs(b *testing.B) []test_util.TestCase {
-	return test_util.GetTests(b, test_util.Bench, func(path string) bool { return true })
+	return test_util.GetTests(b, test_util.Bench, func(path string) bool { return !isErrorBench(path) })
+}
+
+func isErrorBench(path string) bool {
+	return strings.HasSuffix(path, "-e.bal")
 }
 
 func BenchmarkBIRMarshal(b *testing.B) {

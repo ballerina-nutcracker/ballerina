@@ -270,7 +270,7 @@ printf '{"results":[{"command":"%s","times":[0.5],"stddev":null}]}' "$name" > "$
 	t.Setenv("PAIR_LOG", log)
 	prependPath(t, dir)
 	b := &benchmark{config: config{warmup: 2}}
-	export, err := b.runTimeBenchmark([]string{"--command-name", "B", "base command", "--command-name", "H", "head command"}, 4, dir, "case", nil)
+	export, err := b.runTimeBenchmark([]string{"--command-name", "B", "base command", "--command-name", "H", "head command"}, "1-v.bal", 4, dir, "case", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -322,7 +322,7 @@ func TestRealHyperfineSingleSample(t *testing.T) {
 		command = `"` + command + `"`
 	}
 	b := &benchmark{config: config{warmup: 0}}
-	export, err := b.runTimeBenchmark([]string{"--command-name", "base", command, "--command-name", "head", command}, 2, t.TempDir(), "probe", nil)
+	export, err := b.runTimeBenchmark([]string{"--command-name", "base", command, "--command-name", "head", command}, "1-v.bal", 2, t.TempDir(), "probe", nil)
 	if err != nil {
 		t.Fatal(err)
 	}

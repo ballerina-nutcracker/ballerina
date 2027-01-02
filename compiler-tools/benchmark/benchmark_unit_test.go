@@ -223,6 +223,21 @@ func TestRunMemoryBenchmarkReportsCommandFailure(t *testing.T) {
 	}
 }
 
+func TestRunMemorySampleAcceptsExpectedFailure(t *testing.T) {
+	skipMemoryBenchmarkUnsupported(t)
+
+	restore := stubExecCommand(t, []memoryCommandStub{{stderr: memoryCommandOutputForMiB(2), exitCode: 1}})
+	defer restore()
+
+	got, err := runMemorySample("bal", "errors-e.bal")
+	if err != nil {
+		t.Fatalf("runMemorySample() error = %v", err)
+	}
+	if got != 2 {
+		t.Fatalf("runMemorySample() = %v, want 2", got)
+	}
+}
+
 func TestRunMemoryBenchmarkReportsHeadFailure(t *testing.T) {
 	skipMemoryBenchmarkUnsupported(t)
 

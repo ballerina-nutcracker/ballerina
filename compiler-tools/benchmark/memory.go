@@ -19,6 +19,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"os"
@@ -106,7 +107,10 @@ func runMemorySample(interpreter, target string) (float64, error) {
 		if ctx.Err() != nil {
 			return 0, fmt.Errorf("command timed out after %s: %w\n%s", memorySampleTimeout, ctx.Err(), stderr.String())
 		}
-		return 0, fmt.Errorf("command failed: %w\n%s", err, stderr.String())
+		var exit *exec.ExitError
+		if !expectsFailure(target) || !errors.As(err, &exit) || exit.ExitCode() != failureExitCode {
+			return 0, fmt.Errorf("command failed: %w\n%s", err, stderr.String())
+		}
 	}
 	return tool.parser(stderr.String())
 }
