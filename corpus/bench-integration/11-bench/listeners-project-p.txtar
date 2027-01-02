@@ -1,0 +1,5 @@
+-- stdout --
+done
+-- stderr --
+error: stop listeners
+        at bench/listeners:main(main.bal:3531)
